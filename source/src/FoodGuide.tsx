@@ -32,7 +32,7 @@ function PlaceCard({ place: p, occasion, t }: { place: FoodPlace; occasion: stri
       <ul className="hl-food-facts">{p.facts.map((f, i) => <li key={i}><span>{t(f.zh, f.en)}</span><Source url={f.url} t={t} /></li>)}</ul>
     </details>
     {p.hours.length > 0 && <details className="hl-food-more">
-      <summary><Clock aria-hidden="true" />{t('营业时间（官网原文）', 'Opening hours (as published)')}</summary>
+      <summary><Clock aria-hidden="true" />{t('营业时间（附来源）', 'Opening hours (with source)')}</summary>
       <ul className="hl-food-hours" lang="en-NZ">{p.hours.map((h, i) => <li key={i}>{h.text}</li>)}</ul>
       <Source url={p.hours[0].url} t={t} />
     </details>}
