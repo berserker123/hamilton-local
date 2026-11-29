@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeCurrency } from './currency.mjs';
 import { activeArticles, activeNews, talkHref } from './river-talk.mjs';
+import { isFestivePeriod } from './festive-window.mjs';
 export const SITE = 'https://hamiltonlocal.nz';
 export const FEED_CAP_BLACKFRIDAY = 20;
 const readJson = (root, rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -11,7 +12,11 @@ const both = (zh, en) => zh && en && zh !== en ? zh + ' / ' + en : (zh || en || 
 
 export function feedItems(root = '.') {
   const events = readJson(root, 'src/events-and-markets.json');
-  const deals = readJson(root, 'src/data/blackfriday.json');
+  const festiveOn = isFestivePeriod();
+  const dealsFile = festiveOn && fs.existsSync(path.join(root, 'src/data/festive.json')) ? 'src/data/festive.json' : 'src/data/blackfriday.json';
+  const deals = readJson(root, dealsFile);
+  const dealsCategory = festiveOn ? '圣诞优惠' : '黑五优惠';
+  const dealsSource = festiveOn ? 'festive' : 'blackfriday';
   const items = [];
   for (const e of events.events_this_week || []) {
     const span = e.dates?.length ? e.dates[0] + (e.dates.length > 1 ? ' – ' + e.dates[e.dates.length - 1] : '') : '';
@@ -38,19 +43,20 @@ export function feedItems(root = '.') {
   const top = [...deals].sort((a, b) => discount(b) - discount(a) || String(a.id).localeCompare(String(b.id))).slice(0, FEED_CAP_BLACKFRIDAY);
   for (const d of top) {
     items.push({
-      source: 'blackfriday', guid: 'hl-blackfriday-' + d.id, title: both(d.nameZh, d.nameEn || d.name) + ' · NZ$' + d.salePrice, link: d.productUrl || SITE + '/living/blackfriday/', pubDate: d.checkedAt,
-      description: [d.store, d.offerLabel].filter(Boolean).join(' · '), category: '黑五优惠',
+      source: dealsSource, guid: 'hl-' + dealsSource + '-' + d.id, title: both(d.nameZh, d.nameEn || d.name) + ' · NZ$' + d.salePrice, link: d.productUrl || SITE + '/living/blackfriday/', pubDate: d.checkedAt,
+      description: [d.store, d.offerLabel].filter(Boolean).join(' · '), category: dealsCategory,
     });
   }
   return items;
 }
 
 export function renderFeed(root = '.') {
+  const festiveOn = isFestivePeriod();
   const items = feedItems(root);
   const dates = items.map(i => Date.parse(i.pubDate)).filter(Number.isFinite);
   const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">', '<channel>',
     '<title>Hamilton Local 汉密尔顿本地</title>', '<link>' + SITE + '/</link>',
-    '<description>' + xmlEsc('汉密尔顿本地活动、屯里二三事与黑五优惠 · Hamilton events, Tron Talk and Black Friday deals') + '</description>',
+    '<description>' + xmlEsc(festiveOn ? '汉密尔顿本地活动、屯里二三事与圣诞优惠 · Hamilton events, Tron Talk and Festive deals' : '汉密尔顿本地活动、屯里二三事与黑五优惠 · Hamilton events, Tron Talk and Black Friday deals') + '</description>',
     '<language>zh-CN</language>', '<atom:link href="' + SITE + '/feed.xml" rel="self" type="application/rss+xml"/>'];
   if (dates.length) out.push('<lastBuildDate>' + new Date(Math.max(...dates)).toUTCString() + '</lastBuildDate>');
   for (const i of items) {

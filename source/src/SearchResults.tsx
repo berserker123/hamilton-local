@@ -27,7 +27,7 @@ export function SearchResults({ query, t }: { query: string; t: T }) {
           <input
             type="search"
             aria-label={t('搜索本地信息', 'Search local information')}
-            placeholder={t('搜亚超、游乐场、家庭医生、黑五商品或工具…', 'Search grocers, playgrounds, GP, Black Friday or tools…')}
+            placeholder={t('搜亚超、游乐场、家庭医生、圣诞优惠或工具…', 'Search grocers, playgrounds, GP, Festive deals or tools…')}
             value={input}
             onChange={e => setInput(e.target.value)}
           />

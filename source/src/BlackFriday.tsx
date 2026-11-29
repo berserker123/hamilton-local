@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BadgePercent, Calendar, ShieldCheck } from 'lucide-react';
 import DATA from './data/blackfriday.json';
+import FESTIVE_DATA from './data/festive.json';
 import { CATEGORIES, Deal, realDiscount, selectDeals, verdict, Verdict } from './blackfriday-model';
 import KIT from './data/gta6-kit.json';
 import TODAY_DATA from './data/blackfriday-today.json';
-import { KitSlotConfig, kitSummary, resolveKit } from './gta6-kit-model';
+import FESTIVE_TODAY_DATA from './data/festive-today.json';
+import { KitSlot, KitSlotConfig, kitSummary, resolveKit } from './gta6-kit-model';
+import { FESTIVE_END, FESTIVE_START, isAfterFestive, isEnded, showDealsTab, showFestive } from './festive-window.mjs';
 
 type T = (zh: string, en: string) => string;
 const DEALS = DATA as Deal[];
@@ -37,9 +40,9 @@ function VerdictPill({ value, t, variant }: { value: Verdict; t: T; variant?: 0 
   return <span className={'bf-verdict bf-verdict-' + CLASSES[value]}>{t(value, LABELS[value])}</span>;
 }
 const SINGLE_ITEM_NOTE_EN = 'Single-item price. The buy-two save-15% promotion is not included.';
-function Gta6Kit({ t }: { t: T }) {
+function Gta6Kit({ t, slots = KIT_SLOTS }: { t: T; slots?: KitSlot[] }) {
   const english = t('中', 'en') === 'en';
-  const summary = kitSummary(KIT_SLOTS);
+  const summary = kitSummary(slots);
   const checked = summary.firstChecked === summary.lastChecked ? summary.lastChecked : `${summary.firstChecked} – ${summary.lastChecked}`;
   return <section className="bf-kit" aria-labelledby="bf-kit-title" data-testid="bf-gta6-kit">
     <div className="bf-kit-head">
@@ -56,7 +59,7 @@ function Gta6Kit({ t }: { t: T }) {
       </div>
     </div>
     <p className="bf-kit-lede">{t('手柄、电视、固态硬盘之外，再补上网络、零食、充电座和氛围灯。每一项都用同一套评级，价格取自新西兰商家页面。', 'Beyond the controller, TV and SSD: network, snacks, a charging dock and backlighting. Every pick is rated the same way, with prices from NZ retailer pages.')}</p>
-    <div className="bf-kit-grid">{KIT_SLOTS.map(slot => {
+    <div className="bf-kit-grid">{slots.map(slot => {
       const { pick, alternatives } = slot, discount = realDiscount(pick);
       return <article className={'bf-kit-card' + (alternatives.length ? ' bf-kit-card-wide' : '')} key={slot.id} data-kit-slot={slot.id}>
         <div className="bf-kit-main">
@@ -81,28 +84,50 @@ function Gta6Kit({ t }: { t: T }) {
     })}</div>
     <p className="bf-kit-foot">{t(`价格核对：${checked} · NZD。合计为每项推荐款现价相加${summary.hasPromoCode ? '，其中有需要优惠码的价格，见卡片说明' : ''}。价格以商家页面为准，可能随时变动。`, `Prices checked: ${checked} · NZD. The total adds up the current price of each recommended pick${summary.hasPromoCode ? '; some prices need a promo code, see the card notes' : ''}. Prices follow the retailer page and may change at any time.`)}</p>
   </section>;
-}export function BlackFridayBanner({ t }: { t: T }) {
-  const english = t('中', 'en') === 'en';
-  return <div className="sb-container bf-banner-wrap"><a className="bf-banner" href="/living/blackfriday/" data-testid="bf-home-banner"><span className="bf-banner-icon"><BadgePercent aria-hidden="true" /></span><span className="bf-banner-copy">{english
-    ? <><strong lang="en-NZ">Black Friday · See what you’re really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
-    : <><strong lang="zh-CN">黑五专区 · 真假优惠一眼看清</strong><span lang="en-NZ">Black Friday · See what you’re really saving</span></>
-  }</span><span className="bf-banner-date">27 NOV 2026</span><ArrowUpRight aria-label={t('查看黑五专区', 'Explore Black Friday')} /></a></div>;
+}function festiveOpts(now?: number, forceMode?: 'festive' | 'blackfriday') {
+  return {
+    now,
+    force: forceMode,
+    search: typeof location !== 'undefined' ? location.search : '',
+    hostname: typeof location !== 'undefined' ? location.hostname : '',
+  };
 }
-type TodayItem = { zh: string; en: string; price: number; noteZh?: string; noteEn?: string };
-type TodayPick = { store: string; url: string; endsZh: string; endsEn: string; items: TodayItem[] };
-type ChainStore = { store: string; url: string; zh: string; en: string };
-type ChainGroup = { zh: string; en: string; stores: ChainStore[] };
-const TODAY = TODAY_DATA as { checkedAt: string; picks: TodayPick[]; chains: ChainGroup[] };
-function TodayDeals({ t }: { t: T }) {
+export function BlackFridayBanner({ t, now, forceMode }: { t: T; now?: number; forceMode?: 'festive' | 'blackfriday' }) {
+  const opts = festiveOpts(now, forceMode);
+  if (!showDealsTab(opts)) return null;
+  const festive = showFestive(opts);
   const english = t('中', 'en') === 'en';
+  return <div className="sb-container bf-banner-wrap"><a className="bf-banner" href={festive ? '/living/festive/' : '/living/blackfriday/'} data-testid="bf-home-banner"><span className="bf-banner-icon"><BadgePercent aria-hidden="true" /></span><span className="bf-banner-copy">{festive
+    ? (english
+      ? <><strong lang="en-NZ">Festive deals · See what you’re really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
+      : <><strong lang="zh-CN">圣诞优惠 · 真假优惠一眼看清</strong><span lang="en-NZ">Festive deals · See what you’re really saving</span></>)
+    : (english
+      ? <><strong lang="en-NZ">Black Friday · See what you’re really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
+      : <><strong lang="zh-CN">黑五专区 · 真假优惠一眼看清</strong><span lang="en-NZ">Black Friday · See what you’re really saving</span></>)
+  }</span><span className="bf-banner-date">{festive ? '2–26 DEC 2026' : '27 NOV 2026'}</span><ArrowUpRight aria-label={festive ? t('查看圣诞优惠', 'Explore Festive deals') : t('查看黑五专区', 'Explore Black Friday')} /></a></div>;
+}
+type TodayItem = { zh: string; en: string; price: number; noteZh?: string; noteEn?: string; ends?: string | null };
+type TodayPick = { store: string; url: string; endsZh: string; endsEn: string; ends?: string | null; items: TodayItem[] };
+type ChainStore = { store: string; url: string; zh: string; en: string; ends?: string | null };
+type ChainGroup = { zh: string; en: string; stores: ChainStore[] };
+type TodayData = { checkedAt: string; picks: TodayPick[]; chains: ChainGroup[]; status?: string; noteZh?: string; noteEn?: string };
+function TodayDeals({ t, festive, now = Date.now() }: { t: T; festive: boolean; now?: number }) {
+  const english = t('中', 'en') === 'en';
+  const today = (festive ? FESTIVE_TODAY_DATA : TODAY_DATA) as TodayData;
+  const picks = (today.picks || []).map(p => ({ ...p, items: (p.items || []).filter(i => !isEnded(i.ends ?? p.ends, now)) })).filter(p => !isEnded(p.ends, now) && p.items.length);
+  const chains = (today.chains || []).map(g => ({ ...g, stores: (g.stores || []).filter(s => !isEnded(s.ends, now)) })).filter(g => g.stores.length);
+  const empty = festive && (today.status === 'preparing' || (!picks.length && !chains.length));
   return <section className="bf-today" aria-labelledby="bf-today-title" data-testid="bf-today">
     <div className="bf-kit-head"><div>
-      <p className="bf-kicker">{t('11月27日 黑五当天', 'Black Friday, 27 November')}</p>
+      <p className="bf-kicker">{festive ? t('圣诞与节礼日', 'Christmas and Boxing Day') : t('11月27日 黑五当天', 'Black Friday, 27 November')}</p>
       {english ? <h3 id="bf-today-title" lang="en-NZ">New today</h3>
-        : <><h3 id="bf-today-title" lang="zh-CN">今天新上的黑五</h3><p className="bf-kit-en" lang="en-NZ">New today</p></>}
+        : <><h3 id="bf-today-title" lang="zh-CN">{festive ? '今日圣诞优惠' : '今天新上的黑五'}</h3><p className="bf-kit-en" lang="en-NZ">New today</p></>}
     </div></div>
-    <p className="bf-today-note">{t(`${TODAY.checkedAt} 上午在各家官网核对。「标省」「标价」是商家自己写的，没有用价格历史核过，以店内为准。`, `Checked on each retailer’s website on the morning of ${TODAY.checkedAt}. “Save” and “ticket” figures are the retailer’s own and have not been checked against price history.`)}</p>
-    <div className="bf-today-grid">{TODAY.picks.map(p => <article className="bf-today-card" key={p.store}>
+    {empty
+      ? <p className="bf-today-note">{t(today.noteZh || '内容整理中', today.noteEn || 'Content being prepared')}</p>
+      : <>
+    <p className="bf-today-note">{t(`${today.checkedAt} 在各家官网核对。「标省」「标价」是商家自己写的，没有用价格历史核过，以店内为准。`, `Checked on each retailer’s website on ${today.checkedAt}. “Save” and “ticket” figures are the retailer’s own and have not been checked against price history.`)}</p>
+    <div className="bf-today-grid">{picks.map(p => <article className="bf-today-card" key={p.store}>
       <div className="bf-card-top"><span>{p.store}</span><span className="bf-today-ends">{t(p.endsZh, p.endsEn)}</span></div>
       <ul>{p.items.map(i => <li key={i.en}>
         <span className="bf-today-name">{t(i.zh, i.en)}{(english ? i.noteEn : i.noteZh) && <small>{t(i.noteZh ?? '', i.noteEn ?? '')}</small>}</span>
@@ -110,11 +135,12 @@ function TodayDeals({ t }: { t: T }) {
       </li>)}</ul>
       <div className="bf-card-actions"><a href={p.url} target="_blank" rel="noopener noreferrer">{t('去官网看', 'Visit store')}<ArrowUpRight aria-hidden="true" /></a></div>
     </article>)}</div>
-    <h4 className="bf-today-sub">{t('各大连锁店折扣', 'Storewide sales at the big chains')}</h4>
-    <div className="bf-today-chains">{TODAY.chains.map(g => <div className="bf-today-chain" key={g.en}>
+    {!!chains.length && <><h4 className="bf-today-sub">{t('各大连锁店折扣', 'Storewide sales at the big chains')}</h4>
+    <div className="bf-today-chains">{chains.map(g => <div className="bf-today-chain" key={g.en}>
       <p className="bf-kicker">{t(g.zh, g.en)}</p>
       <ul>{g.stores.map(s => <li key={s.store}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.store}</a><span>{t(s.zh, s.en)}</span></li>)}</ul>
-    </div>)}</div>
+    </div>)}</div></>}
+    </>}
   </section>;
 }
 function PriceCheckPanel({ t }: { t: T }) {
@@ -145,8 +171,21 @@ function PriceCheckPanel({ t }: { t: T }) {
     </form>
   </section>;
 }
-export function BlackFriday({ t, query = '', pageSize }: { t: T; query?: string; pageSize?: number }) {
+export function BlackFriday({ t, query = '', pageSize, tab, now, forceMode }: { t: T; query?: string; pageSize?: number; tab?: string; now?: number; forceMode?: 'festive' | 'blackfriday' }) {
+  const opts = festiveOpts(now, forceMode);
+  const festive = showFestive(opts);
+  const ended = isAfterFestive(opts.now ?? Date.now()) && !festive;
+  const comingSoon = tab === 'festive' && !festive && !ended;
   const english = t('中', 'en') === 'en';
+  const deals = ((festive ? FESTIVE_DATA : DATA) as Deal[]).filter(d => !isEnded(d.saleEnds, opts.now ?? Date.now()));
+  const stores = [...new Set(deals.map(d => d.store))].sort();
+  const activeCategories = CATEGORIES.filter(([zh]) => deals.some(d => d.category === zh));
+  let kitSlots: KitSlot[] | null = null;
+  if (!festive) kitSlots = KIT_SLOTS;
+  else {
+    try { kitSlots = resolveKit(KIT.slots as KitSlotConfig[], deals); }
+    catch { kitSlots = null; }
+  }
   const batchSize = pageSize ?? (typeof window === 'undefined' ? Infinity : BF_BATCH_SIZE);
   const [category, setCategory] = useState('all');
   const [store, setStore] = useState('all');
@@ -155,18 +194,20 @@ export function BlackFriday({ t, query = '', pageSize }: { t: T; query?: string;
   const [visibleCount, setVisibleCount] = useState(batchSize);
   useEffect(() => { setSearchQuery(query); }, [query]);
   useEffect(() => { setVisibleCount(batchSize); }, [category, store, sort, searchQuery, batchSize]);
-  const shown = selectDeals(DEALS, category, store, sort, searchQuery);
+  const shown = selectDeals(deals, category, store, sort, searchQuery);
   const visible = Number.isFinite(visibleCount) ? shown.slice(0, visibleCount) : shown;
   const remaining = Math.max(0, shown.length - visible.length);
-  const dates = [...new Set(DEALS.map(d => d.checkedAt.slice(0, 10)))].sort();
+  const dates = [...new Set(deals.map(d => d.checkedAt.slice(0, 10)))].sort();
   function reset() { setCategory('all'); setStore('all'); setSort('discount'); setSearchQuery(''); setVisibleCount(batchSize); }
   const hasFilter = category !== 'all' || store !== 'all' || !!searchQuery.trim();
+  if (comingSoon) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞优惠</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('圣诞优惠从 12 月 2 日起上线，办到 12 月 26 日。', 'Festive deals start on 2 December and run until 26 December.')}</p></div></section>;
+  if (ended) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞优惠</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('本期圣诞与节礼日优惠已经结束。', 'This season’s Christmas and Boxing Day deals have ended.')}</p></div></section>;
   return <section className="bf-page" aria-labelledby="bf-title">
     <div className="bf-intro">
-      <div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">Black Friday</h2> : <><h2 id="bf-title" lang="zh-CN">黑五专区</h2><p className="bf-title-en" lang="en-NZ">Black Friday</p></>}</div><span className="bf-date"><Calendar aria-hidden="true" /><span>{t('新西兰黑五', 'NZ Black Friday')}<strong>{t('11月27日 · 周五', 'Fri 27 November')}<small>2026</small></strong></span></span></div>
+      <div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">{festive ? 'Festive deals' : 'Black Friday'}</h2> : <><h2 id="bf-title" lang="zh-CN">{festive ? '圣诞优惠' : '黑五专区'}</h2><p className="bf-title-en" lang="en-NZ">{festive ? 'Festive deals' : 'Black Friday'}</p></>}</div><span className="bf-date"><Calendar aria-hidden="true" /><span>{festive ? t('圣诞与节礼日', 'Christmas and Boxing Day') : t('新西兰黑五', 'NZ Black Friday')}<strong>{festive ? t('12月2日–12月26日', '2–26 December') : t('11月27日 · 周五', 'Fri 27 November')}<small>2026</small></strong></span></span></div>
       <p>{t('把商家现价与近三个月的平时价放在一起看，少一点冲动，多一点依据。', 'Compare retailer prices with the typical price over the last three months, for a more informed shop.')}</p>
       <p className="bf-checked"><ShieldCheck aria-hidden="true" />{t('价格核对', 'Prices checked')}：{dates.length ? (dates.length > 1 ? `${dates[0]} – ${dates[dates.length - 1]}` : dates[0]) : '—'} · NZD</p>
-      <p className="bf-research-note">{t('本页为黑五前价格观察。未标明黑五活动的商品显示当前价；历史不足的条目不计算折扣，也不作优惠判断。', 'This is a pre-Black Friday price watch. Listings without an explicit Black Friday promotion show current prices. Incomplete history means no calculated discount or deal verdict.')}</p>
+      <p className="bf-research-note">{festive ? t('本页为圣诞与节礼日优惠观察。只收录已在商家页面核对过的现价；历史不足的条目不计算折扣，也不作优惠判断。', 'This page watches Christmas and Boxing Day offers. Only prices checked on retailer pages are listed. Incomplete history means no calculated discount or deal verdict.') : t('本页为黑五前价格观察。未标明黑五活动的商品显示当前价；历史不足的条目不计算折扣，也不作优惠判断。', 'This is a pre-Black Friday price watch. Listings without an explicit Black Friday promotion show current prices. Incomplete history means no calculated discount or deal verdict.')}</p>
       <details className="bf-method"><summary>{t('怎样判断真假优惠？', 'How are offers assessed?')}</summary><ul>
         <li><VerdictPill value="真优惠" t={t} />{t('现价低于平时价，且不高于近三个月最低价加$1。', 'Below typical price and within $1 of, or below, the three-month low.')}</li>
         <li><VerdictPill value="一般" t={t} />{t('比平时价低，但未达近三个月最低价；低于约10%或常规促销同样适用。', 'Below typical price but above the three-month low, including savings under about 10% or regular promotions.')}</li>
@@ -177,14 +218,14 @@ export function BlackFriday({ t, query = '', pageSize }: { t: T; query?: string;
       <p className="bf-research-note">{t('平时价为 PriceSpy 同款商品近90天日价的中位数，按卡片标明的市场最低价或所列商家历史计算。市场数据不代表该商家的日常售价；3月最低采用同一范围与窗口，不含运费及二手商品。', 'Typical price is the ~90-day median of PriceSpy’s daily prices for the exact variant, using either the market-low series or the listed store’s history as marked on each card. Market data is not the store’s usual price. The three-month low uses the same scope and window, excluding delivery and used items.')}</p>
       <p className="bf-disclaimer">{t('价格以商家页面为准，可能随时变动', 'Prices are subject to the retailer’s page and may change at any time.')}</p>
     </div>
-    <TodayDeals t={t} />
+    <TodayDeals t={t} festive={festive} now={opts.now} />
     <PriceCheckPanel t={t} />
-    <Gta6Kit t={t} />
+    {kitSlots && kitSlots.length ? <Gta6Kit t={t} slots={kitSlots} /> : null}
     <div className="bf-filters" aria-label={t('筛选优惠', 'Filter listings')}>
-      <div className="bf-categories" role="group" aria-label={t('商品分类', 'Category')}><button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>{t('全部', 'All')}</button>{ACTIVE_CATEGORIES.map(([zh, en]) => <button type="button" key={zh} aria-pressed={category === zh} onClick={() => setCategory(zh)}>{t(zh, en)}</button>)}</div>
-      <div className="bf-selects"><label>{t('商家', 'Store')}<select aria-label={t('选择商家', 'Choose store')} value={store} onChange={e => setStore(e.target.value)}><option value="all">{t('全部商家', 'All stores')}</option>{STORES.map(s => <option key={s}>{s}</option>)}</select></label><label>{t('排序', 'Sort')}<select aria-label={t('排序方式', 'Sort by')} value={sort} onChange={e => setSort(e.target.value)}><option value="discount">{t('折扣最大', 'Biggest discount')}</option><option value="newest">{t('最新加入', 'Newest added')}</option><option value="price">{t('价格从低到高', 'Price: low to high')}</option></select></label></div>
+      <div className="bf-categories" role="group" aria-label={t('商品分类', 'Category')}><button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>{t('全部', 'All')}</button>{activeCategories.map(([zh, en]) => <button type="button" key={zh} aria-pressed={category === zh} onClick={() => setCategory(zh)}>{t(zh, en)}</button>)}</div>
+      <div className="bf-selects"><label>{t('商家', 'Store')}<select aria-label={t('选择商家', 'Choose store')} value={store} onChange={e => setStore(e.target.value)}><option value="all">{t('全部商家', 'All stores')}</option>{stores.map(s => <option key={s}>{s}</option>)}</select></label><label>{t('排序', 'Sort')}<select aria-label={t('排序方式', 'Sort by')} value={sort} onChange={e => setSort(e.target.value)}><option value="discount">{t('折扣最大', 'Biggest discount')}</option><option value="newest">{t('最新加入', 'Newest added')}</option><option value="price">{t('价格从低到高', 'Price: low to high')}</option></select></label></div>
     </div>
-    <div className="bf-results"><p role="status" aria-live="polite">{t(`${shown.length} 件商品 / 共 ${DEALS.length} 件`, `${shown.length} of ${DEALS.length} listings`)}{remaining > 0 ? t(`（当前显示前 ${visible.length} 件）`, ` (showing ${visible.length})`) : ''}</p>{searchQuery.trim() && <span className="bf-query-pill" data-testid="bf-query-pill">{t(`关键词：${searchQuery.trim()}`, `Search: ${searchQuery.trim()}`)}</span>}{sort === 'discount' && <span>{t('未核实折扣排在最后', 'Unverified discounts appear last')}</span>}{hasFilter && <button type="button" onClick={reset}>{t('清除筛选', 'Clear filters')}</button>}</div>
+    <div className="bf-results"><p role="status" aria-live="polite">{t(`${shown.length} 件商品 / 共 ${deals.length} 件`, `${shown.length} of ${deals.length} listings`)}{remaining > 0 ? t(`（当前显示前 ${visible.length} 件）`, ` (showing ${visible.length})`) : ''}</p>{searchQuery.trim() && <span className="bf-query-pill" data-testid="bf-query-pill">{t(`关键词：${searchQuery.trim()}`, `Search: ${searchQuery.trim()}`)}</span>}{sort === 'discount' && <span>{t('未核实折扣排在最后', 'Unverified discounts appear last')}</span>}{hasFilter && <button type="button" onClick={reset}>{t('清除筛选', 'Clear filters')}</button>}</div>
     {shown.length ? (() => {
       let unverifiedIdx = 0;
       return <><div className="bf-grid">{visible.map(d => {
@@ -197,7 +238,7 @@ export function BlackFriday({ t, query = '', pageSize }: { t: T; query?: string;
             ? <h3 lang="en-NZ">{d.name}</h3>
             : <><h3 lang="zh-CN">{d.nameZh}</h3><p lang="en-NZ">{d.name}</p></>
           }</div>
-          <div className="bf-price"><span>{d.blackFridayConfirmed ? t('黑五价', 'Black Friday price') : t('当前价 · 黑五价待确认', 'Current price · BF offer unconfirmed')}</span><strong>{money(d.salePrice)}</strong><small>NZD</small></div>
+          <div className="bf-price"><span>{festive ? t('当前价', 'Current price') : (d.blackFridayConfirmed ? t('黑五价', 'Black Friday price') : t('当前价 · 黑五价待确认', 'Current price · BF offer unconfirmed'))}</span><strong>{money(d.salePrice)}</strong><small>NZD</small></div>
           <dl className="bf-comparison"><div><dt>{t('平时价', 'Typical price')}<small>{d.historyScope === 'retailer' ? t('近90天商家日价中位数', '90-day store median') : t('近90天市场日价中位数', '90-day market median')}</small></dt><dd>{d.historyVerified && d.typicalPrice != null ? money(d.typicalPrice) : t('暂无记录', 'Not tracked')}</dd></div><div><dt>{t('3月最低', '3-month low')}</dt><dd>{d.historyVerified && d.lowestPrice90d != null ? money(d.lowestPrice90d) : t('暂无记录', 'Not tracked')}</dd></div><div><dt>{t('真实折扣', 'Real discount')}</dt><dd>{discount == null ? '—' : `${discount}%`}</dd></div></dl>
           <p className="bf-history-note">{humor ? t(humor.noteZh, humor.noteEn) : discount == null ? t('历史价格不足，暂不判断是否优惠。', 'Insufficient price history to assess this offer.') : d.historyScope === 'retailer' ? t('以同款商家日价中位数计算，不以RRP计算。', 'Compared with this store’s exact-variant median, not RRP.') : t('以同款市场日价中位数计算，不以RRP计算。', 'Compared with the exact variant’s market median, not RRP.')}</p>
           {d.currentPriceRecheck?.status === 'domain-blocked' && <p className="bf-history-note">{t('本轮未能刷新商家价格；保留早前记录，核对日期见下。', 'Retailer refresh unavailable; earlier price retained, see the checked date below.')}</p>}

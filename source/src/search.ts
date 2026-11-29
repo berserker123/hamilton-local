@@ -1,8 +1,10 @@
 import { href } from './site-routes.mjs';
+import { showFestive } from './festive-window.mjs';
 import { SUPERMARKETS } from './local-data';
 import PLACES from './places.json';
 import PLAYGROUNDS from './playgrounds.json';
 import BLACKFRIDAY from './data/blackfriday.json';
+import FESTIVE from './data/festive.json';
 import { Deal, matchesDealQuery } from './blackfriday-model';
 import TALK from './data/river-talk.json';
 import { activeArticles, activeNews, talkHref } from './river-talk.mjs';
@@ -40,10 +42,10 @@ export const POPULAR_SUGGESTIONS: readonly SearchResultItem[] = [
     descZh: '税号 IRD、银行开户、海外驾照转换、登记家庭医生与社区服务卡', descEn: 'IRD number, bank account, licence conversion, GP enrolment & CSC',
   },
   {
-    id: 'blackfriday', href: href('living', 'blackfriday'),
+    id: 'festive', href: href('living', 'festive'),
     tagZh: '本地生活', tagEn: 'Local Living',
-    titleZh: '黑五专区 · 真假优惠对比', titleEn: 'Black Friday · Real savings check',
-    descZh: '用近 90 天平时价核对热门商品与数码家电折扣', descEn: 'Compare current retailer prices against 90-day typical prices',
+    titleZh: '圣诞优惠 · 真假优惠对比', titleEn: 'Festive deals · Real savings check',
+    descZh: '用近 90 天平时价核对圣诞与节礼日商家优惠', descEn: 'Compare Christmas and Boxing Day retailer prices against 90-day typical prices',
   },
   {
     id: 'grocers', href: href('living', 'grocers'),
@@ -74,13 +76,14 @@ export const POPULAR_SUGGESTIONS: readonly SearchResultItem[] = [
 const GP_PATTERN = /\b(?:gp|doctors?|family\s*doctor|general\s*practitioner)\b|家庭医生|全科医生|找医生|看医生|看病/i;
 const PLAYGROUND_PATTERN = /\bplaygrounds?\b|游乐场|儿童乐园|滑梯/i;
 const BLACKFRIDAY_GENERIC = /黑五|black\s*friday/i;
+const FESTIVE_GENERIC = /圣诞优惠|节礼日|festive\s*deals?|boxing\s*day/i;
 const GROCER_GENERIC = /亚超|亚洲超市|华人超市|杂货|asian\s*grocer|grocers?|supermarkets?/i;
 
 const TALK_COLUMN = /屯里|二三事|tron\s*talk|市政大白话|人生通关|通关攻略|抠门研究所|喊一嗓子|^(?:每日)?快讯$|^新闻$|^news$|^daily\s*briefing$/i;
 
 const DAILY_EXTRA_IDS = ['zealong', 'te-awa', 'sanctuary-mountain', 'wairere-falls'];
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && ((p.km != null && p.km <= 10 && !p.indoor) || DAILY_EXTRA_IDS.includes(p.id)));
-const DEALS = BLACKFRIDAY as Deal[];
+const DEALS = [...(BLACKFRIDAY as Deal[]), ...(FESTIVE as Deal[])].filter((d, i, all) => all.findIndex(x => x.id === d.id) === i);
 
 function isMeaningfulToken(q: string): boolean {
   return q.length >= 2 || /[\u3400-\u9fff]/.test(q);
@@ -167,7 +170,12 @@ export function searchMatches(query: string): SearchResultItem[] {
 }
 
 /** Resolves a search query to a destination URL. Never defaults unmatched queries to the grocers page. */
-export function resolveSearch(query: string): string {
+export function dealsPath(opts: { now?: number; search?: string; hostname?: string; force?: 'festive' | 'blackfriday' } = {}, q?: string) {
+  const tab = showFestive(opts) ? 'festive' : 'blackfriday';
+  return href('living', tab, q);
+}
+
+export function resolveSearch(query: string, opts: { now?: number; search?: string; hostname?: string; force?: 'festive' | 'blackfriday' } = {}): string {
   const q = query.trim();
   if (!q) return href('search');
 
@@ -179,9 +187,10 @@ export function resolveSearch(query: string): string {
     return href('kids', 'map');
   }
 
+  if (FESTIVE_GENERIC.test(q)) return dealsPath(opts);
   if (BLACKFRIDAY_GENERIC.test(q)) return href('living', 'blackfriday');
   if (isMeaningfulToken(q) && DEALS.some(d => matchesDealQuery(d, q))) {
-    return href('living', 'blackfriday', q);
+    return dealsPath(opts, q);
   }
 
   if (/一键查|地址查询|查地址|address\s*lookup/i.test(q)) return href('tools', 'lookup');

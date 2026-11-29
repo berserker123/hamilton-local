@@ -31,7 +31,7 @@ import { PhotoPlaceholderCaption } from './PhotoPlaceholderCaption';
 import { WeekendPhotoCredit } from './WeekendPhotoCredit';
 import SECTION_PHOTOS from './section-photos.json';
 import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
-import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta } from './site-routes.mjs';
+import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab } from './site-routes.mjs';
 import { navigate } from './navigate';
 import { RiverTalkHome, RiverTalkPage } from './RiverTalk';
 import { FoodGuide } from './FoodGuide';
@@ -76,14 +76,16 @@ function Empty({ t, title, detail }: { t: T; title?: string; detail?: string }) 
   return <div className="ia-empty sb-card" data-testid="empty-state"><span className="sb-icon-disc"><BookOpen /></span><p className="ia-kicker">{t('慢慢整理，认真收录', 'A guide worth taking time over')}</p><h2>{title || t('内容整理中', 'Coming soon')}</h2><p>{detail || t('确认好实用的信息，再和你分享。', 'We’re gathering useful local information to share here.')}</p></div>;
 }
 function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 'search'>; tab: string; t: T }) {
-  const tabs = TABS[route];
+  const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
+  const tabs = navTabs(route, opts);
+  const selected = selectedNavTab(route, tab, tabs);
   return <div role="tablist" aria-label={t(SECTIONS.find(s => s.id === route)!.zh, SECTIONS.find(s => s.id === route)!.en)} className="sb-tabs ia-tabs ia-tabs-compact" onKeyDown={e => {
-    const current = tabs.findIndex(item => item[0] === tab);
+    const current = tabs.findIndex(item => item[0] === selected);
     const next = e.key === 'ArrowRight' ? (current + 1) % tabs.length : e.key === 'ArrowLeft' ? (current + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
     if (next < 0) return;
     e.preventDefault(); navigate(href(route, tabs[next][0]));
     requestAnimationFrame(() => document.getElementById('tab-' + tabs[next][0])?.focus());
-  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === tab} aria-controls="section-panel" tabIndex={id === tab ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === tab ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
+  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
 }
 type Place = typeof PLACES[number];
 function placeHref(p: Place) {
@@ -153,7 +155,7 @@ const DAILY_EXTRA_IDS = ['zealong', 'te-awa', 'sanctuary-mountain', 'wairere-fal
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && ((p.km != null && p.km <= 10 && !p.indoor) || DAILY_EXTRA_IDS.includes(p.id)));
 function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
-  if (tab === 'blackfriday') return <BlackFriday t={t} query={q} />;
+  if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'stays') return <Stays t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;
@@ -301,7 +303,7 @@ export default function App() {
   const sectionPhoto = SECTION_PHOTOS.find(photo => photo.route === (state.route === 'privacy' || state.route === 'search' ? 'living' : state.route));
   function toast(text: string) { setMessage(text); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setMessage(''), 3200); }
   useEffect(() => { const change = () => { setState(readRoute()); setModal(null); }; window.addEventListener('hl-navigate', change); return () => { window.removeEventListener('hl-navigate', change); clearTimeout(toastTimer.current); }; }, []);
-  useEffect(() => { try { localStorage.setItem('hl-lang', lang); } catch {} applyDocumentMeta(location.pathname, lang); }, [lang, state]);
+  useEffect(() => { try { localStorage.setItem('hl-lang', lang); } catch {} applyDocumentMeta(location.pathname, lang, location.search, location.hostname); }, [lang, state]);
   const previousRoute = useRef(state.route);
   useEffect(() => {
     const routeChanged = previousRoute.current !== state.route;

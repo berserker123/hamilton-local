@@ -1,6 +1,7 @@
 // Shared by the SPA and the static GitHub Pages build.
 import riverTalkData from './data/river-talk.json' with { type: 'json' };
 import { talkHref, talkIdFromPath } from './river-talk.mjs';
+import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
 export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
 export const TOOL_TABS = [
   ['bins','垃圾分类与收运','Rubbish & recycling'], ['lookup','一键查','Address lookup'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
@@ -44,8 +45,12 @@ export function canonicalHash(hash) {
 }
 
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
+export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
+export const FESTIVE_TAB = ['festive', '圣诞优惠', 'Festive deals'];
+const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays']];
+const DEAL_TABS = new Set(['blackfriday', 'festive']);
 export const TABS = {
-  living: [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays'], ['blackfriday', '黑五专区', 'Black Friday']],
+  living: [...LIVING_CORE, FESTIVE_TAB],
   weekend: [['picks', '活动日历', 'Events Calendar'], ['markets', '周末集市', 'Weekend markets']],
   kids: [['map', 'Playground 地图', 'Playground map'], ['places', '遛娃好去处', 'Family outings'], ['parties', '派对与场地', 'Parties & venues']],
   services: [['home', '房屋维护', 'Home maintenance'], ['trades', '专业工种', 'Skilled trades'], ['daily', '生活便民', 'Everyday services'], ['pets', '宠物指南', 'Pet Guide'], ['advisors', '专业顾问', 'Professional Advice']],
@@ -78,12 +83,39 @@ export const NOINDEX_PATHS = new Set([
 const sectionPath = route => route === 'weekend' ? 'whatson' : route;
 
 export function href(route, tab, q, at) {
-  const path = route === 'home' || !Object.hasOwn(SECTIONS, route) ? '/' : '/' + sectionPath(route) + '/' + (TABS[route]?.some(item => item[0] === tab) ? tab + '/' : '');
+  const knownTab = TABS[route]?.some(item => item[0] === tab) || (route === 'living' && DEAL_TABS.has(tab));
+  const path = route === 'home' || !Object.hasOwn(SECTIONS, route) ? '/' : '/' + sectionPath(route) + '/' + (knownTab ? tab + '/' : '');
   const params = new URLSearchParams();
   if (q) params.set('q', q);
   if (AT_IDS.has(at)) params.set('at', at);
   return path + (params.size ? '?' + params : '');
 }
+
+export function livingNavTabs(opts = {}) {
+  if (showFestive(opts)) return [...LIVING_CORE, FESTIVE_TAB];
+  if (showDealsTab(opts)) return [...LIVING_CORE, BLACKFRIDAY_TAB];
+  return LIVING_CORE;
+}
+
+export function navTabs(route, opts = {}) {
+  if (route === 'living') return livingNavTabs(opts);
+  return TABS[route];
+}
+
+export function selectedNavTab(route, tab, tabs) {
+  const list = tabs || navTabs(route);
+  if (list.some(item => item[0] === tab)) return tab;
+  if (route === 'living' && DEAL_TABS.has(tab)) {
+    const deals = list.find(item => DEAL_TABS.has(item[0]));
+    if (deals) return deals[0];
+  }
+  return tab;
+}
+
+const BF_META = {
+  zh: { title: '黑五专区 · 本地生活 · Hamilton Local', description: 'Hamilton Local · 本地生活 · 黑五专区：对照近 90 天平时价，查看新西兰商家黑五优惠。价格来自商家页面，未核到的不收录。' },
+  en: { title: 'Black Friday · Local Living · Hamilton Local', description: 'Hamilton Local · Local Living · Black Friday: compare NZ retailer Black Friday offers with typical prices from the last 90 days. Prices come from retailer pages; unverified offers are left out.' },
+};
 
 const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
   const section = SECTIONS[route];
@@ -99,7 +131,16 @@ const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
   };
   return [make(), ...(TABS[route] || []).map(([tab]) => make(tab))];
 });
-export const PAGES = [...CORE_PAGES, {
+const festivePage = CORE_PAGES.find(page => page.path === '/living/festive/');
+if (festivePage) {
+  festivePage.zh = { title: FESTIVE_META.zh.title, description: FESTIVE_META.zh.description };
+  festivePage.en = { title: FESTIVE_META.en.title, description: FESTIVE_META.en.description };
+}
+const BLACKFRIDAY_PAGE = {
+  path: '/living/blackfriday/', route: 'living', tab: 'blackfriday', noindex: false,
+  zh: BF_META.zh, en: BF_META.en,
+};
+export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
   path: '/talk/', route: 'talk', tab: '', noindex: false,
   zh: { title: SECTIONS.talk[0] + ' · Hamilton Local', description: SECTIONS.talk[2] },
   en: { title: SECTIONS.talk[1] + ' · Hamilton Local', description: SECTIONS.talk[3] },
@@ -125,7 +166,8 @@ function parse(pathname, search = '') {
   route = Object.hasOwn(SECTIONS, name) ? name : 'home';
   const next = new URLSearchParams(query);
   if (route === 'living' && next.get('tab') === 'places' && next.get('at') === 'upick') next.set('tab', 'upick');
-  const tab = TABS[route]?.find(item => item[0] === next.get('tab'))?.[0] || TABS[route]?.[0][0] || '';
+  const requested = next.get('tab');
+  const tab = TABS[route]?.find(item => item[0] === requested)?.[0] || (route === 'living' && DEAL_TABS.has(requested) ? requested : null) || TABS[route]?.[0][0] || '';
   return { route, tab, params: next, explicitTab: next.has('tab') };
 }
 
@@ -186,8 +228,10 @@ export function renderSitemap() {
     + '\n</urlset>\n';
 }
 
-export function applyDocumentMeta(pathname, lang) {
-  const page = PAGES.find(page => page.path === pathname);
+export function applyDocumentMeta(pathname, lang, search = '', hostname) {
+  let page = PAGES.find(page => page.path === pathname);
+  const festiveOn = showFestive({ search, hostname });
+  if (pathname === '/living/blackfriday/' && festiveOn) page = PAGES.find(page => page.path === '/living/festive/') || page;
   const shouldNoindex = !page || !!page.noindex;
   const existing = document.querySelector('meta[name="robots"][content="noindex"]');
   if (shouldNoindex) {
@@ -206,6 +250,9 @@ export function applyDocumentMeta(pathname, lang) {
   const set = (selector, attr, value) => document.querySelector(selector)?.setAttribute(attr, value);
   for (const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]']) set(selector, 'content', copy.description);
   for (const selector of ['meta[property="og:title"]','meta[name="twitter:title"]']) set(selector, 'content', copy.title);
-  set('link[rel="canonical"]', 'href', SITE_ORIGIN + (page?.path || pathname));
-  set('meta[property="og:url"]', 'content', SITE_ORIGIN + (page?.path || pathname));
+  const canonicalPath = (festiveOn && (pathname === '/living/blackfriday/' || pathname === '/living/festive/'))
+    ? '/living/festive/'
+    : (page?.path || pathname);
+  set('link[rel="canonical"]', 'href', SITE_ORIGIN + canonicalPath);
+  set('meta[property="og:url"]', 'content', SITE_ORIGIN + canonicalPath);
 }

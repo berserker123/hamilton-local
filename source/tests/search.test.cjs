@@ -36,13 +36,20 @@ test('GP / 家庭医生 / doctor route to search results linking both urgent car
   assert.match(htmlEn, /Enrol with a GP/);
 });
 
-test('Dyson / 戴森 and other Black Friday products/brands route to Black Friday page', () => {
+test('Dyson / 戴森 and other deal products/brands route to the active deals page', () => {
+  const before = { now: Date.parse('2026-11-29T12:00:00+13:00') };
+  const during = { now: Date.parse('2026-12-02T12:00:00+13:00') };
   for (const q of ['Dyson', '戴森', 'iPhone', 'AirPods', 'Sony', '乐高', 'MacBook', 'Weber']) {
-    const target = search.resolveSearch(q);
+    const target = search.resolveSearch(q, before);
     assert.equal(target, '/living/blackfriday/?q=' + encodeURIComponent(q), `${q} -> ${target}`);
+    const festive = search.resolveSearch(q, during);
+    assert.equal(festive, '/living/festive/?q=' + encodeURIComponent(q), `${q} festive -> ${festive}`);
   }
   assert.equal(search.resolveSearch('黑五'), '/living/blackfriday/');
   assert.equal(search.resolveSearch('Black Friday'), '/living/blackfriday/');
+  assert.equal(search.resolveSearch('圣诞优惠', during), '/living/festive/');
+  assert.equal(search.resolveSearch('Festive deals', during), '/living/festive/');
+  assert.equal(search.resolveSearch('Boxing Day', during), '/living/festive/');
 });
 
 test('游乐场 / playground route to dedicated Playground map page', () => {
@@ -65,7 +72,7 @@ test('gibberish routes to no-results page and NEVER defaults to Asian grocers', 
   assert.match(htmlEn, /No results, try these/);
   assert.doesNotMatch(htmlZh, /没有匹配的门店/);
   assert.ok(htmlZh.includes('/tools/bins/'));
-  assert.ok(htmlZh.includes('/living/blackfriday/'));
+  assert.ok(htmlZh.includes('/living/festive/'));
   assert.ok(htmlZh.includes('/kids/map/'));
 });
 

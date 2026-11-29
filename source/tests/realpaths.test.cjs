@@ -5,9 +5,9 @@ const routes=()=>import('../src/site-routes.mjs');
 
 test('every current section and tab round-trips through a canonical trailing-slash URL',async()=>{
   const {PAGES,readRoute,href,legacyHashPath}=await routes();
-  const tabs={tools:['bins','lookup','urgent','bus','pay','checklist','gst','units','seasonal','other'],living:['grocers','dining','places','upick','stays','blackfriday'],weekend:['picks','markets'],kids:['map','places','parties'],services:['home','trades','daily','pets','advisors']};
+  const tabs={tools:['bins','lookup','urgent','bus','pay','checklist','gst','units','seasonal','other'],living:['grocers','dining','places','upick','stays','festive'],weekend:['picks','markets'],kids:['map','places','parties'],services:['home','trades','daily','pets','advisors']};
   const sectionPages=PAGES.filter(p=>!p.path.startsWith('/talk/'));
-  assert.equal(sectionPages.length,34);
+  assert.equal(sectionPages.length,35);
   assert.ok(!PAGES.some(p=>p.path.startsWith('/news/')));
   assert.deepEqual(readRoute('/news/'),{route:'talk',tab:'',q:'',at:''});
   assert.deepEqual(readRoute('/news/old-story/'),{route:'talk',tab:'',q:'',at:''});
@@ -23,6 +23,11 @@ test('every current section and tab round-trips through a canonical trailing-sla
       assert.deepEqual(readRoute(path),{route,tab,q:'',at:''});
     }
   }
+  assert.equal(href('living','blackfriday'),'/living/blackfriday/');
+  assert.equal(legacyHashPath('#/living?tab=blackfriday'),'/living/blackfriday/');
+  assert.ok(PAGES.some(p=>p.path==='/living/blackfriday/'));
+  assert.deepEqual(readRoute('/living/blackfriday/'),{route:'living',tab:'blackfriday',q:'',at:''});
+  assert.ok(PAGES.some(p=>p.path==='/living/festive/'));
 });
 
 test('legacy hash aliases preserve search, anchors and display options while moving to real paths',async()=>{
@@ -83,7 +88,7 @@ test('each static document has distinct title, description, canonical and matchi
   const sitemap=renderSitemap();
   const excluded=['/living/dining/','/services/home/','/services/trades/','/services/daily/','/services/advisors/','/search/'];
   assert.equal((sitemap.match(/<loc>/g)||[]).length,PAGES.filter(p=>!p.noindex).length);
-  for(const path of ['/tools/bus/','/living/blackfriday/','/services/pets/','/whatson/picks/'])assert.ok(sitemap.includes('https://hamiltonlocal.nz'+path),path);
+  for(const path of ['/tools/bus/','/living/blackfriday/','/living/festive/','/services/pets/','/whatson/picks/'])assert.ok(sitemap.includes('https://hamiltonlocal.nz'+path),path);
   for(const path of excluded){
     assert.ok(!sitemap.includes('<loc>https://hamiltonlocal.nz'+path+'</loc>'),path+' must be excluded from sitemap');
     const page=PAGES.find(p=>p.path===path);

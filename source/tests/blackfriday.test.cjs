@@ -15,7 +15,7 @@ test('price check exposes an isolated new-tab GET search between the intro and f
   const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
   const mod = { exports: {} };
   new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
-  const html = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh }));
+  const html = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: zh => zh }));
   const form = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/)?.[0];
   assert.ok(form, 'a product search form is rendered');
   assert.match(form, /action="https:\/\/pricespy.co.nz\/search"/);
@@ -115,7 +115,7 @@ test('refresh 2026-11-27: counts, dates, retailer filters (including Bunnings & 
   const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
   const mod = { exports: {} };
   new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
-  const html = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh }));
+  const html = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: zh => zh }));
   assert.ok(html.includes(`${data.length} 件商品 / 共 ${data.length} 件`));
   const dates = [...new Set(data.map(d => d.checkedAt.slice(0, 10)))].sort();
   const expectedRange = dates.length > 1 ? `${dates[0]} – ${dates[dates.length - 1]}` : dates[0];
@@ -142,7 +142,7 @@ test('unverified items render alternating bilingual humorous labels without expo
   new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
   const { BlackFriday, UNVERIFIED_LABELS } = mod.exports;
   for (const [lang, t] of [['zh', zh => zh], ['en', (_zh, en) => en]]) {
-    const html = renderToStaticMarkup(React.createElement(BlackFriday, { t }));
+    const html = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t }));
     assert.doesNotMatch(html, /待核实/, `${lang} UI must not show 待核实`);
     assert.doesNotMatch(html, /History unverified/, `${lang} UI must not show History unverified`);
     const deals = require('../src/data/blackfriday.json');
@@ -188,8 +188,8 @@ test('apple flagship items include verified airport tax-free tips without affect
     assert.equal(realDiscount(d), realDiscount({ ...d, taxFreeOffer: undefined }), d.id);
     assert.equal(verdict(d), verdict({ ...d, taxFreeOffer: undefined }), d.id);
   }
-  const htmlZh = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh }));
-  const htmlEn = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: (_zh, en) => en }));
+  const htmlZh = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: zh => zh }));
+  const htmlEn = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: (_zh, en) => en }));
   assert.equal((htmlZh.match(/data-testid="bf-taxfree-tip"/g) || []).length, taxFreeDeals.length);
   assert.equal((htmlEn.match(/data-testid="bf-taxfree-tip"/g) || []).length, taxFreeDeals.length);
   assert.ok(htmlZh.includes('超级省钱妙招 · 机场免税'));
@@ -212,20 +212,20 @@ test('batching, keyword search, EN homepage banner and >=12px font sizes', () =>
   const { BlackFriday, BlackFridayBanner, BF_BATCH_SIZE } = mod.exports;
 
   assert.equal(BF_BATCH_SIZE, 12);
-  const pagedHtml = renderToStaticMarkup(React.createElement(BlackFriday, { t: zh => zh, pageSize: 12 }));
+  const pagedHtml = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t: zh => zh, pageSize: 12 }));
   assert.equal((pagedHtml.match(/data-deal-id="/g) || []).length, 12);
   assert.match(pagedHtml, /data-testid="bf-pager"/);
   assert.ok(pagedHtml.includes(`显示更多（还有 ${data.length - 12} 件）`));
 
-  const dysonHtml = renderToStaticMarkup(React.createElement(BlackFriday, { t: zh => zh, query: '戴森', pageSize: 12 }));
+  const dysonHtml = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t: zh => zh, query: '戴森', pageSize: 12 }));
   const dysonCount = (dysonHtml.match(/data-deal-id="/g) || []).length;
   assert.ok(dysonCount >= 2, '戴森 matches Dyson deals');
   assert.doesNotMatch(dysonHtml, /data-testid="bf-pager"/);
 
-  const appleHtml = renderToStaticMarkup(React.createElement(BlackFriday, { t: (_zh, en) => en, query: 'Apple', pageSize: 12 }));
+  const appleHtml = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t: (_zh, en) => en, query: 'Apple', pageSize: 12 }));
   assert.match(appleHtml, /data-testid="bf-taxfree-tip"/);
 
-  const bannerEn = renderToStaticMarkup(React.createElement(BlackFridayBanner, { t: (_zh, en) => en }));
+  const bannerEn = renderToStaticMarkup(React.createElement(BlackFridayBanner, { forceMode: 'blackfriday', t: (_zh, en) => en }));
   assert.match(bannerEn, /<strong lang="en-NZ">Black Friday/);
   assert.doesNotMatch(bannerEn, /黑五专区/);
 
@@ -246,7 +246,7 @@ test('mobile header theme pill (shown on the Black Friday page) is never below 1
   }
 });
 
-test('Local Living Black Friday tab uses a single label matching the other tabs without a second-line subtitle', async () => {
+test('Local Living deals tab uses a single label matching the other tabs without a second-line subtitle', async () => {
   const fs = require('node:fs');
   const app = fs.readFileSync('src/App.tsx', 'utf8');
   const tabsMatch = app.match(/function Tabs\([\s\S]*?\n\}/);
@@ -260,9 +260,55 @@ test('Local Living Black Friday tab uses a single label matching the other tabs 
   const css = fs.readFileSync('src/styles.css', 'utf8');
   assert.doesNotMatch(css, /\.bf-tab-label\b/, 'unused .bf-tab-label CSS must not exist');
   assert.doesNotMatch(css, /#tab-blackfriday\s*\{/, '#tab-blackfriday must not have custom height/padding overrides');
-  assert.match(css, /html body \.ia-root\[data-route="living"\] \.ia-tabs\.ia-tabs-compact:has\(#tab-blackfriday\)\s*\{\s*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);\s*\}/);
-  assert.match(css, /html body \.ia-root\[data-route="living"\] \.ia-tabs\.ia-tabs-compact:has\(#tab-blackfriday\)\s*\{\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);\s*\}/);
+  assert.doesNotMatch(css, /#tab-festive\s*\{/, '#tab-festive must not have custom height/padding overrides');
+  assert.match(css, /html body \.ia-root\[data-route="living"\] \.ia-tabs\.ia-tabs-compact:has\(> \.sb-tab:nth-child\(6\)\)\s*\{\s*grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\);\s*\}/);
+  assert.match(css, /html body \.ia-root\[data-route="living"\] \.ia-tabs\.ia-tabs-compact:has\(> \.sb-tab:nth-child\(6\)\)\s*\{\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);\s*\}/);
 
-  const { TABS } = await import('../src/site-routes.mjs');
-  assert.deepEqual(TABS.living.find(([id]) => id === 'blackfriday'), ['blackfriday', '黑五专区', 'Black Friday']);
+  const { TABS, livingNavTabs, FESTIVE_TAB, BLACKFRIDAY_TAB } = await import('../src/site-routes.mjs');
+  assert.deepEqual(TABS.living.find(([id]) => id === 'festive'), FESTIVE_TAB);
+  assert.equal(TABS.living.some(([id]) => id === 'blackfriday'), false);
+  const before = livingNavTabs({ now: Date.parse('2026-11-29T12:00:00+13:00') });
+  const during = livingNavTabs({ now: Date.parse('2026-12-02T12:00:00+13:00') });
+  const after = livingNavTabs({ now: Date.parse('2026-12-27T12:00:00+13:00') });
+  assert.deepEqual(before.find(([id]) => id === 'blackfriday'), BLACKFRIDAY_TAB);
+  assert.deepEqual(during.find(([id]) => id === 'festive'), FESTIVE_TAB);
+  assert.ok(!after.some(([id]) => id === 'festive' || id === 'blackfriday'));
+});
+
+test('festive mode uses approved names, current-price wording, and hides ended today cards', () => {
+  const React = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
+  const mod = { exports: {} };
+  new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
+  const now = Date.parse('2026-12-02T12:00:00+13:00');
+  const htmlZh = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh, forceMode: 'festive', now, tab: 'festive' }));
+  const htmlEn = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: (_zh, en) => en, forceMode: 'festive', now, tab: 'festive' }));
+  const bannerZh = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: zh => zh, forceMode: 'festive', now }));
+  const bannerEn = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: (_zh, en) => en, forceMode: 'festive', now }));
+  assert.match(htmlZh, /圣诞优惠/);
+  assert.match(htmlEn, /Festive deals/);
+  assert.doesNotMatch(htmlZh, /黑五专区|黑五价|今天新上的黑五/);
+  assert.doesNotMatch(htmlEn, /Black Friday price|BF offer unconfirmed/);
+  assert.match(bannerZh, /圣诞优惠/);
+  assert.match(bannerEn, /Festive deals/);
+  assert.doesNotMatch(bannerEn, /黑五专区/);
+  assert.match(bannerZh, /\/living\/festive\//);
+  assert.match(htmlZh, /内容整理中|今日圣诞优惠/);
+  assert.doesNotMatch(htmlZh, /待核实/);
+  assert.doesNotMatch(htmlEn, /History unverified/);
+});
+
+test('the festive page is gated before 2 Dec and after 26 Dec unless localhost preview is used', () => {
+  const React = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
+  const mod = { exports: {} };
+  new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
+  const before = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh, now: Date.parse('2026-11-29T12:00:00+13:00'), tab: 'festive' }));
+  assert.match(before, /圣诞优惠从 12 月 2 日起上线/);
+  const after = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh, now: Date.parse('2026-12-27T12:00:00+13:00'), tab: 'festive' }));
+  assert.match(after, /已经结束/);
+  const bannerGone = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: zh => zh, now: Date.parse('2026-12-27T12:00:00+13:00') }));
+  assert.equal(bannerGone, '');
 });
