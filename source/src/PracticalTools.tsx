@@ -211,8 +211,9 @@ const SHORTCUTS = [
   {tab:'other',at:'tool-find-school',zh:'学区查询',en:'Find a school',noteZh:'输入地址，查学校和学区',noteEn:'Check schools and zones',Icon:BookOpen},
   {tab:'units',at:'tool-beds',zh:'床和床垫尺寸',en:'Bed sizes',noteZh:'新西兰和国内对照',noteEn:'NZ and China compared',Icon:BedDouble},
 ] as const;
-export function CommonTools({t}:{t:T}) {
-  return <section className="v25g-common" id="common-tools"><div className="sb-container"><div className="v25g-common-heading"><div><BilingualTitle as="h2" zh="常用工具" en="Everyday tools" t={t} /></div><a href="/tools/pay/" className="sb-action">{t('全部工具','All tools')}<ArrowRight aria-hidden="true" /></a></div><div className="v25g-shortcuts">{SHORTCUTS.map(item=><a className="sb-card v25g-shortcut" href={href('tools', item.tab, undefined, item.at)} key={item.at}><item.Icon aria-hidden="true" /><BilingualTitle zh={item.zh} en={item.en} t={t} /></a>)}</div></div></section>;
+/** `children` sit between the heading and the shortcut tiles (homepage: the address lookup bar). */
+export function CommonTools({t,children}:{t:T;children?:React.ReactNode}) {
+  return <section className="v25g-common" id="common-tools"><div className="sb-container"><div className="v25g-common-heading"><div><BilingualTitle as="h2" zh="常用工具" en="Everyday tools" t={t} /></div><a href="/tools/pay/" className="sb-action">{t('全部工具','All tools')}<ArrowRight aria-hidden="true" /></a></div>{children}<div className="v25g-shortcuts">{SHORTCUTS.map(item=><a className="sb-card v25g-shortcut" href={href('tools', item.tab, undefined, item.at)} key={item.at}><item.Icon aria-hidden="true" /><BilingualTitle zh={item.zh} en={item.en} t={t} /></a>)}</div></div></section>;
 }
 export function PracticalTools({tab,t}:{tab:string;t:T}) {
   if(tab==='checklist')return <ArrivalChecklist t={t} />;

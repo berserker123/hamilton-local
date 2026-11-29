@@ -16,7 +16,7 @@ The section is 实用工具, never 实用工具箱. English stays Daily Essentia
 
 ## Homepage order
 
-Frank, 2026-11-30: hero, deals banner (Black Friday, then Festive deals 2–26 Dec), 常用工具 first as before, 一键查 (the address data loads only when someone clicks the box), 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar), 屯里食堂 (dice and occasion links), 屯里二三事, subscribe form, stats, shortcuts.
+Frank, 2026-11-30: six blocks below the hero, nothing repeated. Deals banner (Black Friday, then Festive deals 2–26 Dec); 常用工具 with the 一键查 address bar inside it, above the tool tiles (the address data loads only when someone clicks the box); 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar); 屯里食堂 (dice and occasion links); 屯里二三事; subscribe form. The stats block and the scrolling shortcuts were removed as duplicates.
 
 ## Titles
 

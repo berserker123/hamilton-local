@@ -56,7 +56,8 @@ export function HomeWeek({ t }: { t: T }) {
 }
 
 export function HomeLookup({ t }: { t: T }) {
-  return <section className="hl-home-band hl-home-lookup" data-testid="home-lookup"><div className="sb-container"><LookupTool t={t} lazy /></div></section>;
+  // Sits inside the 常用工具 band (Frank 2026-11-30), so no section or container of its own.
+  return <div className="hl-home-lookup" data-testid="home-lookup"><LookupTool t={t} lazy compact /></div>;
 }
 
 export function HomeFood({ t }: { t: T }) {

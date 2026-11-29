@@ -20,7 +20,8 @@ function todayNZ(): string {
 }
 
 /** `lazy`: on the homepage the address data downloads only when someone clicks into the box. */
-export function LookupTool({ t, lazy = false }: { t: T; lazy?: boolean }) {
+/** `compact`: a one-line label instead of the section heading, for the homepage tools band. */
+export function LookupTool({ t, lazy = false, compact = false }: { t: T; lazy?: boolean; compact?: boolean }) {
   const chinese = t('中', 'en') !== 'en';
   const [status, setStatus] = useState<Status>('idle');
   const [index, setIndex] = useState<LookupIndex | null>(null);
@@ -58,8 +59,10 @@ export function LookupTool({ t, lazy = false }: { t: T; lazy?: boolean }) {
   const showList = open && hits.length > 0;
   const noMatch = status === 'ready' && open && query.trim().length >= 3 && /[a-z]/i.test(query) && hits.length === 0;
 
-  return <section id="tool-lookup" className="v25g-tools hl-lookup">
-    <div className="v25-directory-heading v25g-heading"><BilingualTitle as="h2" zh="一键查" en="Address lookup" t={t} /><p className="v25g-intro">{t('输入 Hamilton 的地址，一次看到：在哪些学校的学区内、最近的急诊、附近的游乐场。', 'Enter a Hamilton address to see its school zones, the nearest urgent care and playgrounds nearby.')}</p></div>
+  return <section id="tool-lookup" className={'v25g-tools hl-lookup' + (compact ? ' hl-lookup-compact' : '')}>
+    {compact
+      ? <p className="hl-lookup-compact-title"><strong>{t('一键查', 'Address lookup')}</strong><span>{t('输入 Hamilton 的地址，看学区、最近的急诊和附近的游乐场', 'Enter a Hamilton address for school zones, the nearest urgent care and playgrounds')}</span></p>
+      : <div className="v25-directory-heading v25g-heading"><BilingualTitle as="h2" zh="一键查" en="Address lookup" t={t} /><p className="v25g-intro">{t('输入 Hamilton 的地址，一次看到：在哪些学校的学区内、最近的急诊、附近的游乐场。', 'Enter a Hamilton address to see its school zones, the nearest urgent care and playgrounds nearby.')}</p></div>}
     <div className="sb-card v25g-calculator">
       <label className="hl-lookup-label" htmlFor="lookup-input">{t('地址（英文，例如 12 Grey Street）', 'Address (e.g. 12 Grey Street)')}</label>
       <div className="hl-lookup-field">
