@@ -11,7 +11,7 @@ test('festival wording in titles and descriptions has one exclusive category',()
  assert.deepEqual(result.picks.map(x=>x.id),['f','e']);assert.deepEqual(result.markets.map(x=>x.id),['m']);assert.deepEqual(result.festivals.map(x=>x.id),['f']);
 });
 test('actual data merges festivals into weekly picks by date',()=>{
- const {AGENDA}=moduleUnderTest();assert.equal(AGENDA.picks.length,44);assert.equal(AGENDA.markets.length,10);
+ const {AGENDA}=moduleUnderTest();assert.equal(AGENDA.picks.length,63);assert.equal(AGENDA.markets.length,10);
  for (const id of ['tainui-kapa-haka-festival-2026']) assert.ok(AGENDA.picks.some(item=>item.id===id), id);
  const dates=AGENDA.picks.map(item=>Array.isArray(item.dates)&&item.dates.length?[...item.dates].sort()[0]:'9999-99-99');
  assert.deepEqual(dates, [...dates].sort());

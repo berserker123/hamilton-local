@@ -15,6 +15,31 @@
   "existing_site_markets_note": "v14 weekend/markets currently lists two cards that are the SAME Hamilton Farmers’ Market (organiser site + Claudelands venue page). Cambridge and other Waikato markets are not yet on the site.",
   "events_this_week": [
     {
+      "id": "collections-unseen-2026",
+      "title_zh": "馆藏揭秘展 Collections Unseen",
+      "title_en": "Collections Unseen",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily 10:00–17:00",
+      "venue": "Te Whare Taonga o Waikato Museum & Gallery, 1 Grantham Street",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://tewharetaonga.nz/public/whats-on/exhibitions/collections-unseen",
+      "source_kind": "Official museum",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "平时少见的馆藏，分厨房、通信、生活等六个主题；展至 2027-05-30。",
+      "http_status": 200
+    },
+    {
       "id": "fossil-finds-2026",
       "title_zh": "化石展 Fossil Finds",
       "title_en": "Fossil Finds",
@@ -37,6 +62,124 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "怀卡托各地出土的化石（Rex Williams 收藏），全年龄；展期至 2027-02-07，博物馆每天 10am–5pm。",
+      "http_status": 200
+    },
+    {
+      "id": "garden-place-christmas-tree-2026",
+      "title_zh": "27 米圣诞树 SkyCity Hamilton Christmas Tree",
+      "title_en": "SkyCity Hamilton Christmas Tree",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily",
+      "venue": "Garden Place",
+      "town": "Hamilton",
+      "price_zh": "公共广场",
+      "price_en": "Public square",
+      "source_url": "https://www.lovethecentre.co.nz/events/skycity-hamilton-christmas-tree/",
+      "source_kind": "Love the Centre (Hamilton Central Business Association)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "27 米高的圣诞树，11/28 点亮，展到 2027-01-03，每晚亮灯（官网没写亮灯时段）；12/5 Carols in the City 时可以顺路看。",
+      "http_status": 200
+    },
+    {
+      "id": "hautamiro-2026",
+      "title_zh": "编织装置展 Hautāmiro: Bound by the Winds",
+      "title_en": "Hautāmiro: Bound by the Winds",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily 10:00–17:00",
+      "venue": "Te Whare Taonga o Waikato Museum & Gallery, 1 Grantham Street",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://tewharetaonga.nz/public/whats-on/exhibitions/hautamiro",
+      "source_kind": "Official museum",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "Mataaho Collective 的大型编织装置，和编织传承展相邻；展至 2027-03-07。",
+      "http_status": 200
+    },
+    {
+      "id": "iti-te-kupu-badges-2026",
+      "title_zh": "小徽章大故事展 Tiny Statements: The Power of Badges",
+      "title_en": "Iti te Kupu, Nui te Kōrero | Tiny Statements: The Power of Badges",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily 10:00–17:00",
+      "venue": "Te Whare Taonga o Waikato Museum & Gallery, 1 Grantham Street",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://tewharetaonga.nz/public/whats-on/exhibitions/iti-te-kupu-nui-te-korero-tiny-statements",
+      "source_kind": "Official museum",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "Te Papa 巡展，200 多枚徽章，有童书作家 Margaret Mahy 挂满徽章的围巾；展至 2027-03-28。",
+      "http_status": 200
+    },
+    {
+      "id": "library-my-craft-2026-11-30",
+      "title_zh": "儿童手工 My Craft",
+      "title_en": "My Craft",
+      "dates": [
+        "2026-11-30",
+        "2026-12-02"
+      ],
+      "time": "Mon Chartwell / Wed Rototuna, 15:30–16:30",
+      "venue": "Hamilton City Libraries (see times)",
+      "town": "Hamilton",
+      "price_zh": "免费，需报名",
+      "price_en": "Free; sign-up required",
+      "source_url": "https://hamiltonlibraries.co.nz/all-events/whats-on/my-craft",
+      "source_kind": "Official Hamilton City Libraries",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "6–9 岁儿童手工，材料由图书馆提供；Chartwell 和 Rototuna 分别报名。",
+      "http_status": 200
+    },
+    {
+      "id": "library-storytime-2026-11-30",
+      "title_zh": "幼儿故事会 Storytime Puaawai",
+      "title_en": "Storytime Puaawai",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "time": "Mon Glenview / Tue Central / Wed Hillcrest / Fri Chartwell / Sat Rototuna, 10:30–11:15",
+      "venue": "Hamilton City Libraries (see times)",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free",
+      "source_url": "https://hamiltonlibraries.co.nz/all-events/whats-on/storytime-puaawai",
+      "source_kind": "Official Hamilton City Libraries",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "给婴幼儿和学龄前儿童的故事、儿歌和律动，不用报名；只在学期内举办。",
       "http_status": 200
     },
     {
@@ -87,6 +230,81 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "20 多位本地手作人的圣诞礼物和装饰；11/28–12/12 每天 10am–4pm。",
+      "http_status": 200
+    },
+    {
+      "id": "town-hall-christmas-festival-cambridge-2026",
+      "title_zh": "剑桥圣诞节 Cambridge Christmas Festival",
+      "title_en": "Cambridge Christmas Festival",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Mon–Sat 10:00–20:30; Sun 10:00–17:30",
+      "venue": "Cambridge Town Hall, Victoria Street",
+      "town": "Cambridge",
+      "price_zh": "免费，欢迎捐款",
+      "price_en": "Free entry; koha welcome",
+      "source_url": "https://www.cth.co.nz/events-calendar/",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Official venue (Cambridge Town Hall) + Destination Cambridge",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "第 25 届：圣诞树展、礼品店、茶室和合唱；周末 12:00–13:00 圣诞老人到场。展期 11/27–12/12，12/6 起改为 10:00–17:30。",
+      "http_status": 200
+    },
+    {
+      "id": "whakahokia-2026",
+      "title_zh": "部落珍宝展 Whakahokia!",
+      "title_en": "Whakahokia!",
+      "dates": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily 10:00–17:00",
+      "venue": "Te Whare Taonga o Waikato Museum & Gallery, 1 Grantham Street",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://tewharetaonga.nz/public/whats-on/exhibitions/whakahokia",
+      "source_kind": "Official museum",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "Ngaati Hauaa 部落的珍宝和故事，首次集中展出；展至 2028-02-06。",
+      "http_status": 200
+    },
+    {
+      "id": "library-wriggle-rhyme-2026-12-01",
+      "title_zh": "婴幼儿律动儿歌 Wriggle & Rhyme",
+      "title_en": "Wriggle & Rhyme",
+      "dates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "time": "Tue Chartwell / Wed Central / Thu St Andrews & Dinsdale / Fri Rototuna, 10:30–11:00",
+      "venue": "Hamilton City Libraries (see times)",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free",
+      "source_url": "https://hamiltonlibraries.co.nz/all-events/whats-on/wriggle-and-rhyme",
+      "source_kind": "Official Hamilton City Libraries",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "给 2 岁以下宝宝的唱歌和律动，哥哥姐姐也可以来；只在学期内举办。",
       "http_status": 200
     },
     {
@@ -153,6 +371,73 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "Tainui 地区小学生毛利表演（kapa haka）比赛，两天；免费停车，入场自由捐款。",
+      "http_status": 200
+    },
+    {
+      "id": "tamahere-christmas-festival-2026",
+      "title_zh": "Tamahere 圣诞节 St Stephen’s Christmas Festival",
+      "title_en": "St Stephen’s Tamahere Christmas Festival",
+      "dates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "time": "Tue–Sat 10:00–16:00",
+      "venue": "St Stephen's Tamahere, 14 Tamahere Drive",
+      "town": "Tamahere",
+      "price_zh": "入场费未标明（茶室和小店另付）",
+      "price_en": "Entry fee not stated (tea room and shop extra)",
+      "source_url": "https://www.ststephenstamahere.org.nz/christmas-festival/",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Official organiser (St Stephen’s Tamahere)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "圣诞小店（手工装饰和小礼物）和茶室，收入捐给本地慈善；周日不开，12/5 傍晚有黄昏市集。剑桥官方周历写小店和茶室 13:00–16:00，以教堂官网为准。",
+      "http_status": 200
+    },
+    {
+      "id": "cambridge-cruise-night-2026-12-02",
+      "title_zh": "剑桥老爷车夜 Cambridge Cruise Night",
+      "title_en": "Cambridge Cruise Night (Stragglers Rod & Custom)",
+      "dates": [
+        "2026-12-02"
+      ],
+      "time": "17:30",
+      "venue": "Victoria Street (main street), Cambridge",
+      "town": "Cambridge",
+      "price_zh": "街边观看，未标明收费",
+      "price_en": "Street display; no fee listed",
+      "source_url": "https://www.cambridge.co.nz/events/",
+      "source_kind": "Destination Cambridge what’s-on calendar",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "每月第一个周三，经典车、改装车 17:30 起停满主街，随便看。",
+      "http_status": 200
+    },
+    {
+      "id": "library-lego-club-2026-12-02",
+      "title_zh": "乐高俱乐部 LEGO Club",
+      "title_en": "LEGO Club",
+      "dates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-06"
+      ],
+      "time": "Wed Glenview / Thu Chartwell / Fri Hillcrest 15:30–16:30; Sun Chartwell 14:00–15:00",
+      "venue": "Hamilton City Libraries (see times)",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free",
+      "source_url": "https://hamiltonlibraries.co.nz/all-events/whats-on/lego-club",
+      "source_kind": "Official Hamilton City Libraries",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "乐高挑战，乐高由图书馆提供；14 岁以下须家长陪同。",
       "http_status": 200
     },
     {
@@ -236,6 +521,25 @@
       "http_status": 200
     },
     {
+      "id": "library-sew-knot-bag-2026-12-03",
+      "title_zh": "缝纫课：做结袋 Sew a Knot Bag",
+      "title_en": "Sew a Knot Bag",
+      "dates": [
+        "2026-12-03"
+      ],
+      "time": "17:45–19:45",
+      "venue": "Chartwell Library",
+      "town": "Hamilton",
+      "price_zh": "免费，需报名",
+      "price_en": "Free; registration required",
+      "source_url": "https://hamiltonlibraries.co.nz/all-events/tis-the-season/sew-a-knot-bag",
+      "source_kind": "Official Hamilton City Libraries",
+      "from_facebook": false,
+      "family_friendly": false,
+      "notes_zh": "面向成人的缝纫机入门，做一个结袋当圣诞礼物；缝纫机和布料都提供，11/26 起报名。",
+      "http_status": 200
+    },
+    {
       "id": "night-discovery-walk-2026-12-03",
       "title_zh": "花园夜行导览 Night-time Discovery Walk at Hamilton Gardens",
       "title_en": "Night-time Discovery Walk at Hamilton Gardens",
@@ -296,6 +600,27 @@
       "http_status": 200
     },
     {
+      "id": "diane-prince-exhibition-2026",
+      "title_zh": "艺术家新展 Diane Prince: Activist Artist",
+      "title_en": "Diane Prince: Activist Artist",
+      "dates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily 10:00–17:00",
+      "venue": "Te Whare Taonga o Waikato Museum & Gallery, 1 Grantham Street",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://tewharetaonga.nz/whats-on/exhibitions/diane-prince-activist-artist",
+      "source_kind": "Official museum",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "新展 12/4 开幕，毛利艺术家 Diane Prince 的绘画、编织和装置；展至 2027-07-11。",
+      "http_status": 200
+    },
+    {
       "id": "diane-prince-floor-talk-2026-12-04",
       "title_zh": "艺术家导览 Diane Prince: Artist Activist Floor Talk",
       "title_en": "Diane Prince: Artist Activist – Floor Talk",
@@ -316,6 +641,27 @@
       "from_facebook": false,
       "family_friendly": false,
       "notes_zh": "新展《Diane Prince: Activist Artist》12/4 开幕（免费，展至 2027-07-11）；艺术家本人在 Gallery 11 讲解作品，名额有限。",
+      "http_status": 200
+    },
+    {
+      "id": "fight-the-power-2026",
+      "title_zh": "艺术与抗议展 Fight The Power, Whawhai ki te Mana",
+      "title_en": "Fight The Power, Whawhai ki te Mana",
+      "dates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "time": "Daily 10:00–17:00",
+      "venue": "Te Whare Taonga o Waikato Museum & Gallery, 1 Grantham Street",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://tewharetaonga.nz/whats-on/exhibitions/fight-the-power-whawhai-ki-te-mana",
+      "source_kind": "Official museum",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "新展 12/4 开幕：横幅、徽章、海报讲新西兰一百多年的社会运动；展至 2027-07-11。",
       "http_status": 200
     },
     {
@@ -415,6 +761,28 @@
       "from_facebook": false,
       "family_friendly": false,
       "notes_zh": "升学和职业咨询、校园参观；现场有儿童区和音乐表演，校内免费停车。",
+      "http_status": 200
+    },
+    {
+      "id": "cambridge-carols-2026-12-05",
+      "title_zh": "剑桥户外圣诞颂歌会 Christmas Carols with The Salvation Army",
+      "title_en": "Christmas Carols with The Salvation Army Brass Band",
+      "dates": [
+        "2026-12-05"
+      ],
+      "time": "19:00–20:00",
+      "venue": "Cambridge Raceway, 1 Taylor Street",
+      "town": "Cambridge",
+      "price_zh": "免费（可自愿投硬币捐款）",
+      "price_en": "Free (optional gold coin donation)",
+      "source_url": "https://www.cambridgecommunitychurch.nz/events",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Official organiser (Cambridge Community Church)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "救世军铜管乐队伴奏，草地上唱圣诞歌；带野餐垫和零食，小朋友有免费冰淇淋（送完为止），禁酒。雨天改到 12/12。",
       "http_status": 200
     },
     {
@@ -618,6 +986,25 @@
       "http_status": 200
     },
     {
+      "id": "pasifika-maketi-2026-12-05",
+      "title_zh": "太平洋岛国快闪市集 Pasifika Pop-Up Maketi",
+      "title_en": "Pasifika Pop-Up Maketi",
+      "dates": [
+        "2026-12-05"
+      ],
+      "time": "08:00–14:00",
+      "venue": "Fraser Tech Rugby Club (this week only)",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free entry",
+      "source_url": "https://www.lovethecentre.co.nz/events/pasifika-pop-up-maketi/",
+      "source_kind": "Love the Centre",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "太平洋岛国美食、手工和圣诞礼物；平时在 K’aute Pasifika Fale（100 Seddon Road），12/5 这场改在 Fraser Tech 橄榄球俱乐部。",
+      "http_status": 200
+    },
+    {
       "id": "scratchmaths-rototuna-2026-12-05",
       "title_zh": "儿童编程艺术课 Exploring with ScratchMaths – Generative Art",
       "title_en": "Exploring with ScratchMaths – Generative Art",
@@ -697,6 +1084,28 @@
       "http_status": 200
     },
     {
+      "id": "te-awamutu-christmas-parade-2026-12-05",
+      "title_zh": "Te Awamutu 圣诞游行 Rotary Christmas Parade",
+      "title_en": "Te Awamutu Rotary Christmas Parade",
+      "dates": [
+        "2026-12-05"
+      ],
+      "time": "11:00–12:30",
+      "venue": "2 Alexandra Street, Te Awamutu",
+      "town": "Te Awamutu",
+      "price_zh": "街头游行，未标明收费",
+      "price_en": "Street parade; no fee listed",
+      "source_url": "https://portal.clubrunner.ca/12128/Event/rotary-christmas-parade-2026",
+      "also": [
+        "https://www.rotaryteawamutu.org.nz/"
+      ],
+      "source_kind": "Official organiser (Rotary Club of Te Awamutu)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "今年主题「Kiwi Christmas」，上午 11 点开始；扶轮社另一处写 11:00–13:00。",
+      "http_status": 200
+    },
+    {
       "id": "waikato-christmas-market-2026-12-05",
       "title_zh": "怀卡托圣诞市集 Waikato Christmas Market",
       "title_en": "Waikato Christmas Market",
@@ -754,6 +1163,25 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "今年主题「复古圣诞」。",
+      "http_status": 200
+    },
+    {
+      "id": "cambridge-miniature-trains-2026-12-06",
+      "title_zh": "迷你小火车 Miniature Trains",
+      "title_en": "Miniature Trains – Cambridge Model Engineering Society",
+      "dates": [
+        "2026-12-06"
+      ],
+      "time": "09:30–12:15",
+      "venue": "Leamington Domain, Wordsworth Street",
+      "town": "Cambridge",
+      "price_zh": "每人 $2（5 岁以下随付费成人免费）",
+      "price_en": "$2 per ride (under 5 free with a paying adult)",
+      "source_url": "https://www.cambridge.co.nz/events/",
+      "source_kind": "Destination Cambridge what’s-on calendar (Cambridge Model Engineering Society)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "每月第一、第三个周日，天气不好会停；要穿包头鞋，可刷卡。旁边旧保龄球俱乐部有模型铁路展（周末 10:00–12:30，自愿捐款）。",
       "http_status": 200
     },
     {
@@ -1101,11 +1529,6 @@
       "url": "https://tewharetaonga.nz/public/whats-on/events/international-day-of-people-with-disabilities"
     },
     {
-      "name": "Collections Unseen / Hautāmiro / Iti te Kupu / Whakahokia! (Museum)",
-      "reason": "博物馆长期展览，本周只收化石展和编织展作代表，避免列表过长。",
-      "url": "https://tewharetaonga.nz/public/whats-on/exhibitions/collections-unseen"
-    },
-    {
       "name": "Ūkaipō: Decolonising the Documentary Lens (Te Awamutu Museum)",
       "reason": "纪录摄影展，偏成人向，展期到 2027 年，未收录。",
       "url": "https://www.eventfinda.co.nz/2026/ukaipo-decolonising-the-documentary-lens/te-awamutu"
@@ -1204,6 +1627,16 @@
       "name": "Tamahere Country Market (5 Dec)",
       "reason": "与 Tamahere Twilight Market 是同一场（12/5 改为 16:00–20:00 黄昏场），已合并。",
       "url": "https://www.eventfinda.co.nz/2025/tamahere-country-market/hamilton"
+    },
+    {
+      "name": "Christmas Scavenger Hunt – Tamahere Hub (1–24 Dec)",
+      "reason": "怀卡托区议会页面只写日期，没写开放时间，Hub 的开放时间也查不到，暂不收。",
+      "url": "https://www.waikatodistrict.govt.nz/events/upcoming-events/event/2026/12/01/default-calendar/christmas-scavenger-hunt---tamahere-hub"
+    },
+    {
+      "name": "Te Puku O Te Ika Waka Ama (Lake Karāpiro, 5–6 Dec)",
+      "reason": "毛利独木舟比赛，官方周历只写了封湖区域，没写观赛安排。",
+      "url": "https://www.cambridge.co.nz/events/"
     }
   ],
   "network_recheck": {
