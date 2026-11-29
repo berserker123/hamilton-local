@@ -118,13 +118,13 @@ const FOOD_WORDS = /美食|餐厅|饭店|吃饭|好吃|早茶|饮茶|生日|约�
 function foodMatches(q: string): SearchResultItem[] {
   if (Array.from(q).length < 2) return [];
   const lower = q.toLowerCase();
-  const places = FOOD.places.filter(p => [p.name, p.cuisineZh, p.cuisineEn, p.suburb, ...p.occasions.flatMap(o => [o.whyZh, o.whyEn]), ...p.facts.flatMap(f => [f.zh, f.en])].join(' ').toLowerCase().includes(lower));
+  const places = FOOD.places.filter(p => [p.name, p.nameZh, p.cuisineZh, p.cuisineEn, p.suburb, ...p.occasions.flatMap(o => [o.whyZh, o.whyEn]), ...p.facts.flatMap(f => [f.zh, f.en])].join(' ').toLowerCase().includes(lower));
   const results: SearchResultItem[] = places.slice(0, 6).map(p => {
     const first = p.occasions[0];
     const occasion = FOOD_OCCASIONS.find(o => o.id === first.id)!;
     return {
       id: 'food-' + p.id, href: href('living', 'dining') + '?o=' + first.id, tagZh: '本地生活 · 屯里食堂 · ' + occasion.zh, tagEn: 'Local Living · Tron Eats · ' + occasion.en,
-      titleZh: p.name, titleEn: p.name, descZh: [p.cuisineZh, first.whyZh].filter(Boolean).join(' · '), descEn: [p.cuisineEn, first.whyEn].filter(Boolean).join(' · '),
+      titleZh: p.nameZh ? p.name + ' ' + p.nameZh : p.name, titleEn: p.name, descZh: [p.cuisineZh, first.whyZh].filter(Boolean).join(' · '), descEn: [p.cuisineEn, first.whyEn].filter(Boolean).join(' · '),
     };
   });
   if (!results.length && FOOD_WORDS.test(q)) results.push({

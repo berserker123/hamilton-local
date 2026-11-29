@@ -4,6 +4,7 @@
     {
       "id": "banh-mi-caphe",
       "name": "Banh Mi Caphe",
+      "nameZh": null,
       "cuisineZh": "越南菜",
       "cuisineEn": "Vietnamese",
       "suburb": "Hamilton Central",
@@ -76,6 +77,7 @@
     {
       "id": "cafe-fresca",
       "name": "Café Fresca",
+      "nameZh": null,
       "cuisineZh": "咖啡馆早午餐",
       "cuisineEn": "Cafe breakfast and lunch",
       "suburb": "Hamilton Lake",
@@ -118,6 +120,7 @@
     {
       "id": "canton-hong-kong",
       "name": "Canton Hong Kong Restaurant",
+      "nameZh": "京宴餐厅",
       "cuisineZh": "中餐、港式烧味及点心",
       "cuisineEn": "Chinese; Cantonese roast meats and dim sum",
       "suburb": "Hamilton Central",
@@ -195,6 +198,7 @@
     {
       "id": "chim-choo-ree",
       "name": "Chim Choo Ree",
+      "nameZh": null,
       "cuisineZh": "新西兰及欧洲融合菜",
       "cuisineEn": "New Zealand and European fusion",
       "suburb": "Hamilton Central",
@@ -253,6 +257,7 @@
     {
       "id": "chim-thai",
       "name": "Chim Thai",
+      "nameZh": null,
       "cuisineZh": "泰餐及分享小盘",
       "cuisineEn": "Thai; tapas and sharing plates",
       "suburb": "Rototuna",
@@ -307,6 +312,7 @@
     {
       "id": "cream-eatery",
       "name": "Cream Eatery",
+      "nameZh": null,
       "cuisineZh": "咖啡馆餐、蛋糕及咖啡",
       "cuisineEn": "Cafe, cakes and coffee",
       "suburb": "Hamilton Central",
@@ -360,6 +366,7 @@
     {
       "id": "dagu-rice-noodle-hamilton",
       "name": "Dagu Rice Noodle — Hamilton",
+      "nameZh": "大鼓米线",
       "cuisineZh": "云南风味米线",
       "cuisineEn": "Yunnan-style rice noodles",
       "suburb": "Hamilton Central",
@@ -395,6 +402,7 @@
     {
       "id": "daikoku-hamilton",
       "name": "Daikoku Hamilton",
+      "nameZh": null,
       "cuisineZh": "日式铁板烧",
       "cuisineEn": "Japanese teppanyaki",
       "suburb": null,
@@ -481,6 +489,7 @@
     {
       "id": "duck-island-grey-street",
       "name": "Duck Island Ice Cream — Grey Street",
+      "nameZh": null,
       "cuisineZh": "冰淇淋",
       "cuisineEn": "Ice cream",
       "suburb": "Hamilton East",
@@ -519,7 +528,8 @@
     },
     {
       "id": "ducky-chinese",
-      "name": "Ducky 有鸭 Chinese Restaurant",
+      "name": "Ducky Chinese Restaurant",
+      "nameZh": "有鸭餐馆",
       "cuisineZh": "中餐，主打鸭菜",
       "cuisineEn": "Chinese, duck dishes a speciality",
       "suburb": "Hamilton Central",
@@ -550,6 +560,7 @@
     {
       "id": "dumpling-house-cbd-express",
       "name": "Dumpling House — CBD Express",
+      "nameZh": "香饽饽",
       "cuisineZh": "东北风味中餐、饺子和面食",
       "cuisineEn": "Northeastern Chinese-style dishes, dumplings and noodles",
       "suburb": "Hamilton Central",
@@ -590,6 +601,7 @@
     {
       "id": "dumpling-house-grey-street",
       "name": "Dumpling House — Grey Street",
+      "nameZh": "香饽饽",
       "cuisineZh": "中式饺子、饭类及面食",
       "cuisineEn": "Chinese dumplings, rice and noodles",
       "suburb": "Hamilton East",
@@ -628,6 +640,7 @@
     {
       "id": "eden-noodles-hamilton",
       "name": "Eden Noodles Cafe Hamilton",
+      "nameZh": null,
       "cuisineZh": "川味面食、饺子及抄手",
       "cuisineEn": "Sichuan noodles, dumplings and wontons",
       "suburb": null,
@@ -676,6 +689,7 @@
     {
       "id": "edo-japanese",
       "name": "Edo Japanese Restaurant",
+      "nameZh": null,
       "cuisineZh": "日料、拉面、寿司及盖饭",
       "cuisineEn": "Japanese; ramen, sushi and donburi",
       "suburb": null,
@@ -743,6 +757,7 @@
     {
       "id": "ethos",
       "name": "Ethos",
+      "nameZh": null,
       "cuisineZh": "咖啡馆餐及柜台餐食",
       "cuisineEn": "Cafe meals and cabinet food",
       "suburb": "Hillcrest",
@@ -778,6 +793,7 @@
     {
       "id": "garden-place-noodle-bar",
       "name": "Garden Place Noodle Bar",
+      "nameZh": null,
       "cuisineZh": "中式手工面和米粉",
       "cuisineEn": "Chinese handmade noodles and rice noodles",
       "suburb": "Hamilton Central",
@@ -818,6 +834,7 @@
     {
       "id": "gather-food-house",
       "name": "Gather Food House",
+      "nameZh": null,
       "cuisineZh": "早午餐、汉堡及烘焙",
       "cuisineEn": "Cafe brunch, burgers and baking",
       "suburb": "Frankton",
@@ -853,6 +870,7 @@
     {
       "id": "good-george-dining-hall",
       "name": "Good George Dining Hall",
+      "nameZh": null,
       "cuisineZh": "汉堡、披萨及酒馆餐",
       "cuisineEn": "Burgers, pizza and pub food",
       "suburb": "Frankton",
@@ -897,6 +915,7 @@
     {
       "id": "gothenburg",
       "name": "Gothenburg",
+      "nameZh": null,
       "cuisineZh": "多国风味分享小盘",
       "cuisineEn": "International tapas",
       "suburb": "Hamilton Central",
@@ -971,6 +990,7 @@
     {
       "id": "hamilton-hotel-public-bar-bistro",
       "name": "Hamilton Hotel Public Bar & Bistro",
+      "nameZh": null,
       "cuisineZh": "新西兰小酒馆菜及酒吧餐",
       "cuisineEn": "New Zealand bistro and pub food",
       "suburb": "Hamilton Central",
@@ -1010,6 +1030,7 @@
     {
       "id": "hayes-common",
       "name": "Hayes Common",
+      "nameZh": null,
       "cuisineZh": "时令早午餐",
       "cuisineEn": "Seasonal cafe breakfast and lunch",
       "suburb": "Hamilton East",
@@ -1050,6 +1071,7 @@
     {
       "id": "iguana",
       "name": "Iguana Street Bar & Restaurant",
+      "nameZh": null,
       "cuisineZh": null,
       "cuisineEn": null,
       "suburb": "Hamilton Central",
@@ -1127,6 +1149,7 @@
     {
       "id": "jukebox-diner",
       "name": "Jukebox Diner",
+      "nameZh": null,
       "cuisineZh": "汉堡及咖啡馆餐",
       "cuisineEn": "Diner burgers and cafe food",
       "suburb": "Dinsdale",
@@ -1186,6 +1209,7 @@
     {
       "id": "king-of-skewers-hamilton",
       "name": "King of Skewers Hotpot — Hamilton",
+      "nameZh": "签王串串香火锅",
       "cuisineZh": "四川风味串串火锅",
       "cuisineEn": "Sichuan-style skewer hot pot",
       "suburb": "Hamilton Central",
@@ -1230,6 +1254,7 @@
     {
       "id": "last-place",
       "name": "Last Place",
+      "nameZh": null,
       "cuisineZh": "汉堡及酒吧小食",
       "cuisineEn": "Burgers and bar snacks",
       "suburb": "Hamilton Central",
@@ -1273,6 +1298,7 @@
     {
       "id": "little-honey",
       "name": "Little Honey",
+      "nameZh": null,
       "cuisineZh": "现代咖啡馆餐及多国分享小盘",
       "cuisineEn": "Modern cafe and international share plates",
       "suburb": "Hamilton Central",
@@ -1361,6 +1387,7 @@
     {
       "id": "lone-star-rototuna",
       "name": "Lone Star Rototuna",
+      "nameZh": null,
       "cuisineZh": "牛排、排骨及汉堡",
       "cuisineEn": "Steaks, ribs and burgers",
       "suburb": "Rototuna",
@@ -1445,6 +1472,7 @@
     {
       "id": "master-house",
       "name": "Master House Chinese Restaurant",
+      "nameZh": "美味居酒家",
       "cuisineZh": "粤菜、饮茶点心",
       "cuisineEn": "Cantonese; yum cha",
       "suburb": null,
@@ -1508,6 +1536,7 @@
     {
       "id": "mizzoni-hamilton",
       "name": "Mizzoni — Hamilton",
+      "nameZh": null,
       "cuisineZh": "柴火披萨及意式面食",
       "cuisineEn": "Woodfired pizza and Italian-style pasta",
       "suburb": "Pukete",
@@ -1543,6 +1572,7 @@
     {
       "id": "nua-thai",
       "name": "NUA Restaurant",
+      "nameZh": null,
       "cuisineZh": "泰餐",
       "cuisineEn": "Thai",
       "suburb": null,
@@ -1587,6 +1617,7 @@
     {
       "id": "on-a-roll-vialou",
       "name": "On a Roll — Vialou Street",
+      "nameZh": null,
       "cuisineZh": "亚洲风味刈包及越南法棍",
       "cuisineEn": "Asian street-food-inspired bao and banh mi",
       "suburb": "Hamilton Central",
@@ -1630,6 +1661,7 @@
     {
       "id": "palate",
       "name": "Palate",
+      "nameZh": null,
       "cuisineZh": "新西兰时令菜",
       "cuisineEn": "Seasonal New Zealand",
       "suburb": "Hamilton Central",
@@ -1701,6 +1733,7 @@
     {
       "id": "regatta",
       "name": "Regatta",
+      "nameZh": null,
       "cuisineZh": "新西兰餐",
       "cuisineEn": "New Zealand",
       "suburb": "Hamilton Central",
@@ -1736,6 +1769,7 @@
     {
       "id": "reggies",
       "name": "Reggie's",
+      "nameZh": null,
       "cuisineZh": "意式披萨及意面",
       "cuisineEn": "Italian-style pizza and pasta",
       "suburb": "Hamilton East",
@@ -1771,6 +1805,7 @@
     {
       "id": "rice-rice-baby-hamilton",
       "name": "Rice Rice Baby — Hamilton East",
+      "nameZh": null,
       "cuisineZh": "越南菜",
       "cuisineEn": "Vietnamese",
       "suburb": "Hamilton East",
@@ -1814,6 +1849,7 @@
     {
       "id": "saigon-noon-cbd",
       "name": "Saigon Noon CBD",
+      "nameZh": null,
       "cuisineZh": "越南菜",
       "cuisineEn": "Vietnamese",
       "suburb": "Hamilton Central",
@@ -1852,6 +1888,7 @@
     {
       "id": "shang-hai-chinese-rototuna",
       "name": "Shang Hai Chinese Restaurant — Rototuna",
+      "nameZh": null,
       "cuisineZh": "中餐、炒菜和饺子",
       "cuisineEn": "Chinese stir-fries and dumplings",
       "suburb": "Rototuna North",
@@ -1895,6 +1932,7 @@
     {
       "id": "shanghai-skycity",
       "name": "Shanghai Restaurant — SkyCity Hamilton",
+      "nameZh": null,
       "cuisineZh": "中餐及亚洲融合菜、饮茶点心",
       "cuisineEn": "Chinese and Asian fusion; yum cha",
       "suburb": "Hamilton Central",
@@ -1969,6 +2007,7 @@
     {
       "id": "shinjuku",
       "name": "Shinjuku Japanese Restaurant",
+      "nameZh": null,
       "cuisineZh": "日料",
       "cuisineEn": "Japanese",
       "suburb": "Hamilton Central",
@@ -2032,6 +2071,7 @@
     {
       "id": "shivani-hamilton",
       "name": "Shivani Hamilton",
+      "nameZh": null,
       "cuisineZh": "印度素食",
       "cuisineEn": "Vegetarian Indian",
       "suburb": "Melville",
@@ -2062,6 +2102,7 @@
     {
       "id": "sichuan-style-hamilton",
       "name": "Sichuan Style — Hamilton",
+      "nameZh": "重庆味道",
       "cuisineZh": "川菜",
       "cuisineEn": "Sichuan Chinese",
       "suburb": "Hamilton Central",
@@ -2119,6 +2160,7 @@
     {
       "id": "singh-sweets",
       "name": "Singh Sweets",
+      "nameZh": null,
       "cuisineZh": "印度素食",
       "cuisineEn": "Vegetarian Indian",
       "suburb": null,
@@ -2144,6 +2186,7 @@
     {
       "id": "smith-and-mckenzie",
       "name": "Smith & McKenzie Steak House",
+      "nameZh": null,
       "cuisineZh": "牛排馆",
       "cuisineEn": "Steakhouse",
       "suburb": "Chartwell",
@@ -2238,6 +2281,7 @@
     {
       "id": "soul-boul-hamilton",
       "name": "Soul Boul — Hamilton",
+      "nameZh": null,
       "cuisineZh": "思慕雪碗、巴西莓碗及吐司",
       "cuisineEn": "Smoothie bowls, acai bowls and toast",
       "suburb": "Hamilton East",
@@ -2281,6 +2325,7 @@
     {
       "id": "tasty-garden",
       "name": "Tasty Garden",
+      "nameZh": null,
       "cuisineZh": "中餐、饮茶点心及粤式菜",
       "cuisineEn": "Chinese; yum cha and Cantonese-style dishes",
       "suburb": "Chartwell",
@@ -2339,6 +2384,7 @@
     {
       "id": "thai-classic",
       "name": "Thai Classic",
+      "nameZh": null,
       "cuisineZh": "泰餐",
       "cuisineEn": "Thai",
       "suburb": null,
@@ -2379,6 +2425,7 @@
     {
       "id": "the-chilli-house-hamilton",
       "name": "The Chilli House — Hamilton",
+      "nameZh": null,
       "cuisineZh": "川菜、饺子、面食及锅类",
       "cuisineEn": "Sichuan Chinese; dumplings, noodles and hot pot",
       "suburb": "Hamilton Central",
@@ -2446,6 +2493,7 @@
     {
       "id": "the-cook",
       "name": "The Cook",
+      "nameZh": null,
       "cuisineZh": "酒馆餐、汉堡及披萨",
       "cuisineEn": "Pub meals, burgers and pizza",
       "suburb": "Hamilton East",
@@ -2489,6 +2537,7 @@
     {
       "id": "the-green",
       "name": "The Green",
+      "nameZh": null,
       "cuisineZh": "新西兰时令品尝套餐",
       "cuisineEn": "Seasonal New Zealand tasting menu",
       "suburb": "Hamilton East",
@@ -2527,6 +2576,7 @@
     {
       "id": "thyme-square",
       "name": "Thyme Square",
+      "nameZh": null,
       "cuisineZh": "素食晚餐菜",
       "cuisineEn": "Vegetarian dinner dishes",
       "suburb": "Hamilton East",
@@ -2570,6 +2620,7 @@
     {
       "id": "tongkun",
       "name": "Tongkun BBQ & Chicken",
+      "nameZh": null,
       "cuisineZh": "韩式炭火烤肉自助及炸鸡",
       "cuisineEn": "Korean charcoal BBQ buffet and fried chicken",
       "suburb": "Hamilton Central",
@@ -2628,6 +2679,7 @@
     {
       "id": "valentines-hamilton",
       "name": "Valentines Hamilton",
+      "nameZh": null,
       "cuisineZh": "自助餐",
       "cuisineEn": "Buffet",
       "suburb": "Hamilton Central",
@@ -2680,6 +2732,7 @@
     {
       "id": "victors-place",
       "name": "Victor's Place",
+      "nameZh": "福滿樓酒家",
       "cuisineZh": "马来西亚菜及中餐、饮茶点心",
       "cuisineEn": "Malaysian and Chinese; yum cha",
       "suburb": "Hamilton Central",
@@ -2728,6 +2781,7 @@
     {
       "id": "weave-eatery",
       "name": "Weave Eatery",
+      "nameZh": null,
       "cuisineZh": "时令咖啡馆餐及烘焙",
       "cuisineEn": "Seasonal cafe meals and baking",
       "suburb": "Ruakura",
@@ -2763,6 +2817,7 @@
     {
       "id": "xian-food-bar-hamilton",
       "name": "Xi’an Food Bar — Hamilton",
+      "nameZh": "西安饭庄",
       "cuisineZh": "陕西西安风味面食和小吃",
       "cuisineEn": "Xi’an-style Shaanxi noodles and snacks",
       "suburb": "Hamilton Central",

@@ -55,6 +55,14 @@ test('dice pick never repeats the last place and covers every place',async()=>{
   assert.equal(pickRandom([],null),null);
 });
 
+test('Chinese names sit in nameZh, not inside the English name',()=>{
+  for(const p of data.places){
+    assert.doesNotMatch(p.name,/[一-鿿]/,p.id);
+    if(p.nameZh!=null)assert.match(p.nameZh,/^[一-鿿]{2,}$/,p.id);
+  }
+  assert.equal(data.places.find(p=>p.id==='ducky-chinese').nameZh,'有鸭餐馆');
+});
+
 test('the guide never names or links media outlets',()=>{
   const text=JSON.stringify(data);
   assert.doesNotMatch(text,/spinoff/i);

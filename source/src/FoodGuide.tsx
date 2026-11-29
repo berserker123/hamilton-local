@@ -22,7 +22,7 @@ function PlaceCard({ place: p, occasion, t }: { place: FoodPlace; occasion: stri
   const why = reasonFor(p, occasion);
   const meta = [t(p.cuisineZh || '', p.cuisineEn || ''), p.suburb].filter(Boolean).join(' · ');
   return <article className="hl-food-card" data-food-id={p.id}>
-    <h3 lang="en-NZ">{p.name}</h3>
+    <h3><span lang="en-NZ">{p.name}</span>{p.nameZh && <span className="hl-food-namezh" lang="zh-CN">{p.nameZh}</span>}</h3>
     {meta && <p className="hl-food-meta">{meta}</p>}
     {why && <p className="hl-food-why">{t(why.whyZh, why.whyEn)}</p>}
     {p.price && <p className="hl-food-line"><span className="hl-food-label">{t('价格参考', 'Prices')}</span><span lang="en-NZ">{p.price.text}</span><Source url={p.price.url} t={t} /></p>}

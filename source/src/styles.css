@@ -5095,6 +5095,7 @@ html body .ia-root .v25g-shortcut h3:last-child { grid-row: 1 / span 2; align-se
 .hl-food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .hl-food-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 20px; border: 1px solid var(--hl-line); border-radius: 14px; background: var(--hl-surface); }
 .hl-food-card h3 { margin: 0; color: var(--hl-ink); font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.hl-food-namezh { display: inline-block; margin-left: 8px; font-family: var(--sans); font-size: 16px; font-weight: 600; }
 .hl-food-meta { margin: -4px 0 0; color: var(--hl-muted); font-size: 13px; }
 .hl-food-why { margin: 0; color: var(--hl-ink); font-size: 15px; font-weight: 600; line-height: 1.6; }
 .hl-food-facts { display: grid; gap: 6px; width: 100%; margin: 0; padding: 0; list-style: none; }
