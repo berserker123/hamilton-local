@@ -793,7 +793,7 @@
     {
       "id": "garden-place-noodle-bar",
       "name": "Garden Place Noodle Bar",
-      "nameZh": null,
+      "nameZh": "里面",
       "cuisineZh": "中式手工面和米粉",
       "cuisineEn": "Chinese handmade noodles and rice noodles",
       "suburb": "Hamilton Central",
@@ -1932,7 +1932,7 @@
     {
       "id": "shanghai-skycity",
       "name": "Shanghai Restaurant — SkyCity Hamilton",
-      "nameZh": null,
+      "nameZh": "一品家常菜",
       "cuisineZh": "中餐及亚洲融合菜、饮茶点心",
       "cuisineEn": "Chinese and Asian fusion; yum cha",
       "suburb": "Hamilton Central",
@@ -2425,7 +2425,7 @@
     {
       "id": "the-chilli-house-hamilton",
       "name": "The Chilli House — Hamilton",
-      "nameZh": null,
+      "nameZh": "川妹子",
       "cuisineZh": "川菜、饺子、面食及锅类",
       "cuisineEn": "Sichuan Chinese; dumplings, noodles and hot pot",
       "suburb": "Hamilton Central",
