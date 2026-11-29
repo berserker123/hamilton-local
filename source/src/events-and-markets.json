@@ -559,7 +559,8 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "向导带队夜游河边，找蝙蝠、猫头鹰（ruru）和萤火虫；8 岁以上（R8），20:25 集合，名额有限需提前订。",
-      "http_status": 200
+      "http_status": 200,
+      "home": true
     },
     {
       "id": "sunset-market-2026-12-03",
@@ -827,7 +828,8 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "市政府主办，下午 4 点起：现场表演、合唱圣诞歌、餐车，最后放露天电影，可带野餐垫；当天 15:00 至午夜 Garden Place 停车场免费，坐 Busit 公交告诉司机去 Carols in the City 可免费。",
-      "http_status": 200
+      "http_status": 200,
+      "home": true
     },
     {
       "id": "circus-in-the-centre-2026-12-05",
@@ -907,7 +909,8 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "室内荧光迷宫，全年龄；本周每 30 分钟一场，时间为入场时间。票价：3 岁以上儿童 $15.50、成人或长者 $17.50、13–19 岁 $16.50、3 岁以下 $12.50、家庭票（2 大 2 小）每人 $15，背带里的婴儿免费（均另加手续费）。",
-      "http_status": 200
+      "http_status": 200,
+      "home": true
     },
     {
       "id": "gordonton-garden-ramble-2026-12-05",
@@ -1125,7 +1128,8 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "190 多个手作和美食摊位；圣诞老人工坊可拍照，有小马骑、充气城堡；现场购票，免费停车。",
-      "http_status": 200
+      "http_status": 200,
+      "home": true
     },
     {
       "id": "aromatherapy-potpourri-2026-12-06",
@@ -1144,7 +1148,8 @@
       "from_facebook": false,
       "family_friendly": false,
       "notes_zh": "图书馆官网写明中英双语进行；用干橙片、香料做圣诞香氛罐，面向成人；11/29 起报名。",
-      "http_status": 200
+      "http_status": 200,
+      "home": true
     },
     {
       "id": "cambridge-christmas-parade-2026-12-06",
@@ -1283,7 +1288,8 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "约 60 辆花车，圣诞老人压轴；13:15 起有游行前暖场和发糖果。Anglesea St 当天封路（12:30 起全封），建议坐公交；给小孩手臂写上电话号码。",
-      "http_status": 200
+      "http_status": 200,
+      "home": true
     },
     {
       "id": "hamilton-farmers-2026-12-06",

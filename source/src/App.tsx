@@ -34,6 +34,7 @@ import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
 import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta } from './site-routes.mjs';
 import { navigate } from './navigate';
 import { RiverTalkHome, RiverTalkPage } from './RiverTalk';
+import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
 import { FoodGuide } from './FoodGuide';
 import { BlackFriday, BlackFridayBanner } from './BlackFriday';
 import { servicePlaceholderLine } from './service-placeholders';
@@ -57,7 +58,8 @@ const SECTIONS = [
   { id: 'tools', zh: '实用工具', en: 'Daily Essentials', Icon: ShieldCheck },
   { id: 'services', zh: '便民黄页', en: 'Local Services', Icon: Wrench },
 ] .sort((a, b) => SECTION_ORDER.indexOf(a.id as Route) - SECTION_ORDER.indexOf(b.id as Route));
-const NAV_ITEMS = [SECTIONS[0], { id: 'talk', zh: '屯里二三事', en: 'Tron Talk', Icon: BookOpen }, ...SECTIONS.slice(1)];
+// 屯里二三事 left the top nav on 2026-11-29 (Frank); it is reached from its homepage section.
+const NAV_ITEMS = SECTIONS;
 const MARKET_CHECKED = SUPERMARKETS.filter(s => s.verificationStatus === 'verified').length;
 const MARKET_PENDING = SUPERMARKETS.length - MARKET_CHECKED;
 const PAGE = {
@@ -284,7 +286,7 @@ function Home({ lang, t, scene }: { lang: Lang; t: T; scene: number }) {
 
   }
   return <><section className="sb-hero"><HeroMedia scene={scene} /><div className="sb-hero-shade" />{readHeroMode() === "window" && <span className="v22-scene-label" aria-hidden="true">{lang === 'zh' ? SCENES[scene].zh + ' · ' + SCENES[scene].en : SCENES[scene].en}</span>}<div className="sb-hero-content"><div className="sb-sticker"><Sparkles size={14} />{t('Hamilton 与 Waikato 的日常生活指南', 'Your everyday guide to Hamilton & Waikato')}</div><h1 className="sb-h1" tabIndex={-1} key={lang}><BlurText className="sb-h1a" text={t('在汉密尔顿，', 'Life in Hamilton,')} /><BlurText className="sb-h1b" delay={120} text={t('把日子过得更顺手', 'made a little easier')} /></h1><p className="sb-lead">{t('从一日三餐到周末时光，从带娃出门到日常琐事。\n在这里，找到离生活近一点的信息。', 'From the weekly shop to a weekend outside. Find the local information that makes everyday life a little easier.')}</p><form className="sb-search ia-hero-search" onSubmit={search}><Search /><input type="search" aria-label={t('搜索本地信息', 'Search local information')} placeholder={t('搜亚超、地点、区域或工具…', 'Search grocers, places or tools…')} value={query} onChange={e => setQuery(e.target.value)} /><button className="sb-btn" type="submit">{t('搜索', 'Search')}</button></form><div className="ia-quick-links"><a href={href('tools', 'bins')}>{t('垃圾分类与收运', 'Rubbish & recycling')}</a><a href={href('tools', 'urgent', undefined, 'urgent-clinics')}>{t('急诊诊所查询', 'Urgent care')}</a><a href={href('tools', 'other', undefined, 'tool-school-terms')}>{t('学期与假期', 'Terms & holidays')}</a><a href={href('tools', 'other', undefined, 'tool-find-school')}>{t('学区查询', 'School zones')}</a><a href="https://www.gaspy.nz/stats.html" target="_blank" rel="noopener noreferrer">{t('油价查询', 'Fuel prices')}</a></div><a href="#overview" onClick={e => { e.preventDefault(); document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' }); }} className="sb-ghost ia-explore">{t('看看本地生活', 'Explore local life')}<ArrowDown /></a></div><div className="sb-hero-weather"><OutLink id="metservice-hamilton" className="sb-pill ia-weather"><Sun />{t('Hamilton 天气 · 查看预报', 'Hamilton weather · View forecast')}</OutLink></div><span className="sb-hero-location">Hamilton · Waikato · New Zealand</span></section>
-  <div id="overview"><BlackFridayBanner t={t} /></div><CommonTools t={t} /><RiverTalkHome t={t} /><Subscribe t={t} variant="full" /><GuideStats t={t} categories={SERVICE_CATS} /><GuideMarquee t={t} /></>;
+  <div id="overview"><BlackFridayBanner t={t} /></div><HomeWeek t={t} /><CommonTools t={t} /><HomeFood t={t} /><HomeLookup t={t} /><RiverTalkHome t={t} /><Subscribe t={t} variant="full" /><GuideStats t={t} categories={SERVICE_CATS} /><GuideMarquee t={t} /></>;
 }
 export default function App() {
   const [state, setState] = useState(readRoute);

@@ -19,7 +19,8 @@ function todayNZ(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 
-export function LookupTool({ t }: { t: T }) {
+/** `lazy`: on the homepage the address data downloads only when someone clicks into the box. */
+export function LookupTool({ t, lazy = false }: { t: T; lazy?: boolean }) {
   const chinese = t('中', 'en') !== 'en';
   const [status, setStatus] = useState<Status>('idle');
   const [index, setIndex] = useState<LookupIndex | null>(null);
@@ -34,7 +35,7 @@ export function LookupTool({ t }: { t: T }) {
     setStatus('loading');
     loadIndex().then(i => { setIndex(i); setStatus('ready'); }).catch(() => setStatus('error'));
   }
-  useEffect(() => { ensureLoaded(); }, []);
+  useEffect(() => { if (!lazy) ensureLoaded(); }, []);
 
   const hits = useMemo(() => index && query.trim() ? searchAddresses(index, query) : [], [index, query]);
   useEffect(() => { setActive(0); }, [query]);

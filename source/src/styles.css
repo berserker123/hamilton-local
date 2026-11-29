@@ -5160,3 +5160,39 @@ html body .ia-root .v25g-shortcut h3:last-child { grid-row: 1 / span 2; align-se
 .hl-lookup-sources > span { margin-bottom: 0; line-height: 1.7; }
 @media (max-width: 960px) { .hl-lookup-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .hl-lookup-card { padding: 20px 16px; } }
+
+/* 2026-11-29 homepage: this week's events, address lookup and Tron Eats (HomeSections.tsx). Both themes use the --hl-* tokens. */
+.ia-root .hl-home-band { padding: 72px 0 0; color: var(--hl-ink); }
+.hl-home-heading .ia-kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--hl-muted); }
+.hl-home-heading .ia-kicker svg { width: 14px; height: 14px; }
+.hl-home-week-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ia-root .hl-home-event { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 18px 18px 16px; background: var(--hl-surface); border: 1px solid var(--hl-line); border-radius: 14px; color: var(--hl-ink); text-decoration: none; transition: border-color .2s; }
+.ia-root .hl-home-event:hover { border-color: var(--hl-accent); }
+.ia-root .hl-home-event:focus-visible, .hl-home-food-chips a:focus-visible, .hl-home-more a:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; }
+.hl-home-event-day { color: var(--hl-fill); font-size: 13px; font-weight: 600; }
+.hl-home-event-title { font-size: 17px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.hl-home-event-meta { display: flex; align-items: center; gap: 5px; color: var(--hl-muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.hl-home-event-meta svg { flex: none; width: 13px; height: 13px; }
+.hl-home-price { align-self: flex-start; margin-top: auto; padding: 3px 11px; border-radius: 999px; font-size: 12px; line-height: 1.6; background: var(--hl-fill); color: var(--hl-on-fill); border: 1px solid var(--hl-fill); }
+.hl-home-event .hl-home-event-meta + .hl-home-price { margin-top: 8px; }
+.hl-home-price.is-free { background: #E6B84E; color: #2A211B; border-color: #C49A32; }
+.hl-home-price.is-tbc { background: #D5E0E8; color: #1B3344; border-color: #B7C6D2; }
+html[data-theme="night"] .hl-home-price.is-free { background: #E6C56A; color: #1E1D1A; border-color: #E6C56A; }
+html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3EFE6; border-color: #3E5A6E; }
+.hl-home-more { margin: 14px 0 0; font-size: 14px; }
+.ia-root .hl-home-more a { display: inline-flex; align-items: center; gap: 6px; color: var(--hl-accent); }
+.hl-home-more svg { width: 15px; height: 15px; }
+.hl-home-lookup .hl-lookup { margin: 0; }
+.hl-home-food .hl-food-dice { margin-bottom: 18px; }
+.hl-home-food-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ia-root .hl-home-food-chips a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 15px; border: 1px solid var(--hl-line); border-radius: 999px; background: var(--hl-surface); color: var(--hl-ink); font-size: 14px; text-decoration: none; }
+.ia-root .hl-home-food-chips a:hover { border-color: var(--hl-accent); }
+.hl-home-food-chips span { color: var(--hl-muted); font-size: 12px; }
+@media (max-width: 1000px) { .hl-home-week-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .ia-root .hl-home-band { padding-top: 48px; }
+  .hl-home-week-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scroll-padding-inline: 20px; scrollbar-width: thin; }
+  .ia-root .hl-home-event { flex: 0 0 78%; scroll-snap-align: start; }
+  .hl-home-event-title { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ia-root .hl-home-event { transition: none; } }

@@ -54,7 +54,7 @@ function PerkCard({ perk: p, t }: { perk: Perk; t: T }) {
 const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** 「摇一个」: picks one place at random from the whole guide. */
-function DicePick({ t }: { t: T }) {
+export function DicePick({ t }: { t: T }) {
   const [picked, setPicked] = useState<FoodPlace | null>(null);
   const [rolling, setRolling] = useState<string | null>(null);
   const timer = useRef<number | null>(null);

@@ -140,9 +140,11 @@ test('homepage shows six cards, led by the Christmas tree, and refills when item
   assert.ok(!later.some(c=>c.item.id==='christmas-tree'));
 });
 
-test('Tron Talk sits next to Home in both navigations and unit converter leaves the shortcuts',()=>{
+test('Tron Talk is reached from the homepage, not the top navigation (Frank 2026-11-29), and unit converter leaves the shortcuts',()=>{
   const app=fs.readFileSync('src/App.tsx','utf8');
-  assert.match(app,/NAV_ITEMS = \[SECTIONS\[0\], \{ id: 'talk', zh: '屯里二三事'/);
+  assert.match(app,/const NAV_ITEMS = SECTIONS;/);
+  assert.doesNotMatch(app,/NAV_ITEMS = \[[^\]]*'talk'/);
+  assert.ok(app.indexOf('<HomeLookup t={t} />') < app.indexOf('<RiverTalkHome t={t} />'), 'address lookup sits above Tron Talk on the homepage');
   assert.equal(app.split("{NAV_ITEMS.map(s =>").length-1,2);
   assert.doesNotMatch(fs.readFileSync('src/PracticalTools.tsx','utf8'),/at:'tool-units'/);
 });
