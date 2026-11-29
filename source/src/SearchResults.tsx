@@ -2,20 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { href } from './site-routes.mjs';
 import { navigate } from './navigate';
-import { POPULAR_SUGGESTIONS, resolveSearch, searchMatches } from './search';
+import { dealsSearchPlaceholder, popularSuggestions, resolveSearch, searchMatches } from './search';
 
 type T = (zh: string, en: string) => string;
 
-export function SearchResults({ query, t }: { query: string; t: T }) {
+export function SearchResults({ query, t, now, search, hostname }: { query: string; t: T; now?: number; search?: string; hostname?: string }) {
   const [input, setInput] = useState(query);
   useEffect(() => { setInput(query); }, [query]);
   const matches = searchMatches(query);
+  const opts = {
+    now,
+    search: search ?? (typeof location !== 'undefined' ? location.search : ''),
+    hostname: hostname ?? (typeof location !== 'undefined' ? location.hostname : ''),
+  };
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const q = input.trim();
     if (!q) return;
-    navigate(resolveSearch(q));
+    navigate(resolveSearch(q, opts));
   }
 
   return <section className="hl-search-page" aria-labelledby="hl-search-title">
@@ -27,7 +32,7 @@ export function SearchResults({ query, t }: { query: string; t: T }) {
           <input
             type="search"
             aria-label={t('搜索本地信息', 'Search local information')}
-            placeholder={t('搜亚超、游乐场、家庭医生、黑五商品或工具…', 'Search grocers, playgrounds, GP, Black Friday or tools…')}
+            placeholder={dealsSearchPlaceholder('search', t, opts)}
             value={input}
             onChange={e => setInput(e.target.value)}
           />
@@ -58,7 +63,7 @@ export function SearchResults({ query, t }: { query: string; t: T }) {
             }</p>
           </div>
           <div className="hl-search-cards">
-            {POPULAR_SUGGESTIONS.map(item => <a key={item.id} href={item.href} className="hl-search-card" data-search-suggestion={item.id}>
+            {popularSuggestions(opts).map(item => <a key={item.id} href={item.href} className="hl-search-card" data-search-suggestion={item.id}>
               <span className="hl-search-tag">{t(item.tagZh, item.tagEn)}</span>
               <h2>{t(item.titleZh, item.titleEn)}</h2>
               <p>{t(item.descZh, item.descEn)}</p>

@@ -5,7 +5,7 @@ export function navigate(url: string, replace = false) {
   const next = new URL(url, location.href);
   if (next.origin !== location.origin) return;
   const current = new URLSearchParams(location.search);
-  for (const key of ['cards', 'hero']) {
+  for (const key of ['cards', 'hero', 'preview']) {
     if (!next.searchParams.has(key) && current.has(key)) next.searchParams.set(key, current.get(key)!);
   }
   const dest = normalizeLocation(next);
