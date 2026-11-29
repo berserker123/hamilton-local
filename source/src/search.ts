@@ -1,5 +1,5 @@
 import { href } from './site-routes.mjs';
-import { showFestive } from './festive-window.mjs';
+import { showDealsTab, showFestive } from './festive-window.mjs';
 import { SUPERMARKETS } from './local-data';
 import PLACES from './places.json';
 import PLAYGROUNDS from './playgrounds.json';
@@ -22,7 +22,23 @@ export type SearchResultItem = {
   descEn: string;
 };
 
-export const POPULAR_SUGGESTIONS: readonly SearchResultItem[] = [
+export type DealsOpts = { now?: number; search?: string; hostname?: string; force?: 'festive' | 'blackfriday' };
+
+const FESTIVE_SUGGESTION: SearchResultItem = {
+    id: 'festive', href: href('living', 'festive'),
+    tagZh: '本地生活', tagEn: 'Local Living',
+    titleZh: '圣诞优惠 · 真假优惠对比', titleEn: 'Festive deals · Real savings check',
+    descZh: '用近 90 天平时价核对圣诞与节礼日商家优惠', descEn: 'Compare Christmas and Boxing Day retailer prices against 90-day typical prices',
+};
+
+const BLACKFRIDAY_SUGGESTION: SearchResultItem = {
+    id: 'blackfriday', href: href('living', 'blackfriday'),
+    tagZh: '本地生活', tagEn: 'Local Living',
+    titleZh: '黑五专区 · 真假优惠对比', titleEn: 'Black Friday · Real savings check',
+    descZh: '用近 90 天平时价核对商家黑五优惠', descEn: 'Compare retailer Black Friday prices against 90-day typical prices',
+};
+
+const POPULAR_HEAD: readonly SearchResultItem[] = [
   {
     id: 'bins', href: href('tools', 'bins'),
     tagZh: '实用工具', tagEn: 'Daily Essentials',
@@ -41,12 +57,9 @@ export const POPULAR_SUGGESTIONS: readonly SearchResultItem[] = [
     titleZh: '新移民办事清单（含登记家庭医生）', titleEn: 'New Arrival Checklist (incl. GP enrolment)',
     descZh: '税号 IRD、银行开户、海外驾照转换、登记家庭医生与社区服务卡', descEn: 'IRD number, bank account, licence conversion, GP enrolment & CSC',
   },
-  {
-    id: 'festive', href: href('living', 'festive'),
-    tagZh: '本地生活', tagEn: 'Local Living',
-    titleZh: '圣诞优惠 · 真假优惠对比', titleEn: 'Festive deals · Real savings check',
-    descZh: '用近 90 天平时价核对圣诞与节礼日商家优惠', descEn: 'Compare Christmas and Boxing Day retailer prices against 90-day typical prices',
-  },
+];
+
+const POPULAR_TAIL: readonly SearchResultItem[] = [
   {
     id: 'grocers', href: href('living', 'grocers'),
     tagZh: '本地生活', tagEn: 'Local Living',
@@ -72,6 +85,22 @@ export const POPULAR_SUGGESTIONS: readonly SearchResultItem[] = [
     descZh: '2026–27 新西兰税后工资、GST 15% 与日常单位换算', descEn: '2026–27 NZ take-home pay, GST 15% and everyday unit converters',
   },
 ];
+
+export function popularSuggestions(opts: DealsOpts = {}): SearchResultItem[] {
+  const deals = showFestive(opts) ? FESTIVE_SUGGESTION : showDealsTab(opts) ? BLACKFRIDAY_SUGGESTION : null;
+  return deals ? [...POPULAR_HEAD, deals, ...POPULAR_TAIL] : [...POPULAR_HEAD, ...POPULAR_TAIL];
+}
+
+export function dealsSearchPlaceholder(surface: 'home' | 'search', t: (zh: string, en: string) => string, opts: DealsOpts = {}) {
+  if (surface === 'home') {
+    if (showFestive(opts)) return t('搜亚超、地点、圣诞优惠或工具…', 'Search grocers, places, Festive deals or tools…');
+    return t('搜亚超、地点、区域或工具…', 'Search grocers, places or tools…');
+  }
+  if (showFestive(opts)) return t('搜亚超、游乐场、家庭医生、圣诞优惠或工具…', 'Search grocers, playgrounds, GP, Festive deals or tools…');
+  if (showDealsTab(opts)) return t('搜亚超、游乐场、家庭医生、黑五专区或工具…', 'Search grocers, playgrounds, GP, Black Friday or tools…');
+  return t('搜亚超、游乐场、家庭医生或工具…', 'Search grocers, playgrounds, GP or tools…');
+}
+
 
 const GP_PATTERN = /\b(?:gp|doctors?|family\s*doctor|general\s*practitioner)\b|家庭医生|全科医生|找医生|看医生|看病/i;
 const PLAYGROUND_PATTERN = /\bplaygrounds?\b|游乐场|儿童乐园|滑梯/i;

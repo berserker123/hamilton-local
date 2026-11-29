@@ -4646,8 +4646,11 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
   .bf-banner { padding: 16px; gap: 10px; border-radius: 16px; }
   .bf-banner-copy strong { font-size: 14px; }
   .bf-banner-copy > span { font-size: 12px; }
-  .bf-banner-date { display: none; }
-  .bf-banner-icon { width: 32px; height: 32px; }
+  .bf-banner { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "icon copy arrow" "icon date arrow"; align-items: center; }
+  .bf-banner-icon { grid-area: icon; width: 32px; height: 32px; }
+  .bf-banner-copy { grid-area: copy; }
+  .bf-banner-date { grid-area: date; display: block; }
+  .bf-banner > svg { grid-area: arrow; }
 }
 
 .ia-root .v25k-pet-card .ia-card-top { width: 100%; }

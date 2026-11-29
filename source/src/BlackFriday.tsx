@@ -94,16 +94,16 @@ function Gta6Kit({ t, slots = KIT_SLOTS }: { t: T; slots?: KitSlot[] }) {
 }
 export function BlackFridayBanner({ t, now, forceMode }: { t: T; now?: number; forceMode?: 'festive' | 'blackfriday' }) {
   const opts = festiveOpts(now, forceMode);
-  if (!showDealsTab(opts)) return null;
+  if (!showDealsTab(opts)) return null; // after 26 Dec the banner disappears; it must not revert to Black Friday
   const festive = showFestive(opts);
   const english = t('中', 'en') === 'en';
   return <div className="sb-container bf-banner-wrap"><a className="bf-banner" href={festive ? '/living/festive/' : '/living/blackfriday/'} data-testid="bf-home-banner"><span className="bf-banner-icon"><BadgePercent aria-hidden="true" /></span><span className="bf-banner-copy">{festive
     ? (english
-      ? <><strong lang="en-NZ">Festive deals · See what you’re really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
-      : <><strong lang="zh-CN">圣诞优惠 · 真假优惠一眼看清</strong><span lang="en-NZ">Festive deals · See what you’re really saving</span></>)
+      ? <><strong lang="en-NZ">Festive deals · See what you're really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
+      : <><strong lang="zh-CN">圣诞优惠 · 真假优惠一眼看清</strong><span lang="en-NZ">Festive deals · See what you're really saving</span></>)
     : (english
-      ? <><strong lang="en-NZ">Black Friday · See what you’re really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
-      : <><strong lang="zh-CN">黑五专区 · 真假优惠一眼看清</strong><span lang="en-NZ">Black Friday · See what you’re really saving</span></>)
+      ? <><strong lang="en-NZ">Black Friday · See what you're really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
+      : <><strong lang="zh-CN">黑五专区 · 真假优惠一眼看清</strong><span lang="en-NZ">Black Friday · See what you're really saving</span></>)
   }</span><span className="bf-banner-date">{festive ? '2–26 DEC 2026' : '27 NOV 2026'}</span><ArrowUpRight aria-label={festive ? t('查看圣诞优惠', 'Explore Festive deals') : t('查看黑五专区', 'Explore Black Friday')} /></a></div>;
 }
 type TodayItem = { zh: string; en: string; price: number; noteZh?: string; noteEn?: string; ends?: string | null };

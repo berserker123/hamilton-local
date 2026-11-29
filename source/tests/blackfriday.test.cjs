@@ -261,6 +261,7 @@ test('Local Living deals tab uses a single label matching the other tabs without
   assert.doesNotMatch(css, /\.bf-tab-label\b/, 'unused .bf-tab-label CSS must not exist');
   assert.doesNotMatch(css, /#tab-blackfriday\s*\{/, '#tab-blackfriday must not have custom height/padding overrides');
   assert.doesNotMatch(css, /#tab-festive\s*\{/, '#tab-festive must not have custom height/padding overrides');
+  assert.doesNotMatch(css, /\.bf-banner-date\s*\{\s*display:\s*none/, 'homepage banner date must stay visible on small screens');
   assert.match(css, /html body \.ia-root\[data-route="living"\] \.ia-tabs\.ia-tabs-compact:has\(> \.sb-tab:nth-child\(6\)\)\s*\{\s*grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\);\s*\}/);
   assert.match(css, /html body \.ia-root\[data-route="living"\] \.ia-tabs\.ia-tabs-compact:has\(> \.sb-tab:nth-child\(6\)\)\s*\{\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);\s*\}/);
 
@@ -292,8 +293,12 @@ test('festive mode uses approved names, current-price wording, and hides ended t
   assert.doesNotMatch(htmlEn, /Black Friday price|BF offer unconfirmed/);
   assert.match(bannerZh, /圣诞优惠/);
   assert.match(bannerEn, /Festive deals/);
-  assert.doesNotMatch(bannerEn, /黑五专区/);
+  assert.doesNotMatch(bannerZh, /黑五|Black Friday|27 NOV 2026/);
+  assert.doesNotMatch(bannerEn, /黑五|Black Friday|27 NOV 2026/);
+  assert.match(bannerZh, /2–26 DEC 2026/);
+  assert.match(bannerEn, /2–26 DEC 2026/);
   assert.match(bannerZh, /\/living\/festive\//);
+  assert.doesNotMatch(bannerZh, /\/living\/blackfriday\//);
   assert.match(htmlZh, /内容整理中|今日圣诞优惠/);
   assert.doesNotMatch(htmlZh, /待核实/);
   assert.doesNotMatch(htmlEn, /History unverified/);
@@ -310,5 +315,12 @@ test('the festive page is gated before 2 Dec and after 26 Dec unless localhost p
   const after = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { t: zh => zh, now: Date.parse('2026-12-27T12:00:00+13:00'), tab: 'festive' }));
   assert.match(after, /已经结束/);
   const bannerGone = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: zh => zh, now: Date.parse('2026-12-27T12:00:00+13:00') }));
+  const bannerGoneEn = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: (_zh, en) => en, now: Date.parse('2026-12-27T12:00:00+13:00') }));
   assert.equal(bannerGone, '');
+  assert.equal(bannerGoneEn, '');
+  assert.doesNotMatch(bannerGone, /黑五|Black Friday|27 NOV 2026/);
+  const bannerBf = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: zh => zh, forceMode: 'blackfriday', now: Date.parse('2026-11-29T12:00:00+13:00') }));
+  assert.match(bannerBf, /黑五专区/);
+  assert.match(bannerBf, /27 NOV 2026/);
+  assert.match(bannerBf, /\/living\/blackfriday\//);
 });
