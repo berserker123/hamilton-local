@@ -12,6 +12,12 @@ English names: Home, Daily Essentials, Local Living, What's On, Kids & Family, L
 
 The section is 实用工具, never 实用工具箱. English stays Daily Essentials.
 
+屯里二三事 is not in the top nav (Frank, 2026-11-29). Readers reach /talk/ from its homepage section.
+
+## Homepage order
+
+Hero, Black Friday banner (while it runs), 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar), 常用工具, 屯里食堂 (dice and occasion links), 一键查 (directly above 屯里二三事; the address data loads only when someone clicks the box), 屯里二三事, subscribe form, stats, shortcuts.
+
 ## Titles
 
 Chinese is line one. English is line two. Do not swap them.
