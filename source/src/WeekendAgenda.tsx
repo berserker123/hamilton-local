@@ -84,7 +84,7 @@ function marketPublicNote(item: Market, t: T) {
 }
 function MarketRow({ item, t }: { item: Market; t: T }) {
   const day = item.day.replace('Every Sunday', t('每周日', 'Every Sunday')).replace('2026-10-02', '10月2日');
-  const past = ['cambridge-trash-n-treasure', 'morrinsville-country-market'].includes(item.id);
+  const past = ['cambridge-trash-n-treasure'].includes(item.id);
   const priced = DATA.events_this_week.find(event => event.town === item.town && event.title_zh === item.title_zh);
   const raw = 'price_zh' in item ? { zh: item.price_zh!, en: item.price_en! } : priced ? { zh: priced.price_zh, en: priced.price_en } : { zh: '费用待确认', en: 'Price unconfirmed' };
   const price = displayPrice(raw.zh, raw.en);

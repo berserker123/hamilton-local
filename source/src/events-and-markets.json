@@ -80,13 +80,13 @@
       "time": "Daily 10:00–16:00",
       "venue": "The Gallery at The Old School, 5 Stewart Street",
       "town": "Raglan",
-      "price_zh": "入场费待确认",
-      "price_en": "Entry fee unconfirmed",
+      "price_zh": "入场费未标明",
+      "price_en": "Entry fee not stated",
       "source_url": "https://www.raglanartscentre.co.nz/mc-events/spirit-of-christmas-4/?mc_id=10424",
       "source_kind": "Official venue (Raglan Old School Arts Centre)",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "20 多位本地手作人的圣诞礼物和装饰；11/28–12/12 每天 10am–4pm。官网没写是否收费。",
+      "notes_zh": "20 多位本地手作人的圣诞礼物和装饰；11/28–12/12 每天 10am–4pm。",
       "http_status": 200
     },
     {
@@ -367,13 +367,13 @@
       "time": "17:00–19:00",
       "venue": "1–3 Stewart Street",
       "town": "Raglan",
-      "price_zh": "入场费待确认",
-      "price_en": "Entry fee unconfirmed",
+      "price_zh": "入场费未标明",
+      "price_en": "Entry fee not stated",
       "source_url": "https://www.whaingaroa.org.nz/raglan-growers-market/",
       "source_kind": "Official organiser (Whāingaroa Environment Centre)",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "官网：每周五 5–7pm；多数摊位只收现金，自带袋子和餐具。官网没写入场费。",
+      "notes_zh": "官网：每周五 5–7pm；多数摊位只收现金，自带袋子和餐具。",
       "http_status": 200
     },
     {
@@ -589,8 +589,8 @@
       "time": "08:30–12:30",
       "venue": "56 Canada Street",
       "town": "Morrinsville",
-      "price_zh": "入场费待确认",
-      "price_en": "Entry fee unconfirmed",
+      "price_zh": "入场费未标明",
+      "price_en": "Entry fee not stated",
       "source_url": "https://morrinsvillenz.co.nz/events-calendar/morrinsville-country-market/2026-12-05/",
       "source_kind": "Morrinsville Chamber of Commerce events calendar",
       "from_facebook": false,
@@ -905,16 +905,19 @@
       "dates": [
         "2026-12-06"
       ],
-      "time": "07:00–13:00",
+      "time": "07:00–12:20",
       "venue": "St Peter's Cambridge, 1716 Cambridge Road",
       "town": "Cambridge",
-      "price_zh": "观众免费；参赛需报名",
-      "price_en": "Free to watch; entrants register online",
-      "source_url": "https://www.eventfinda.co.nz/2026/cambridge-sanitarium-weet-bix-kids-tryathlon-2026/cambridge",
-      "source_kind": "Eventfinda",
+      "price_zh": "参赛 $60–$75（越早报越便宜）；观众免费",
+      "price_en": "Entry $60–$75 (cheaper if you enter early); free to watch",
+      "source_url": "https://tryathlon.co.nz/locations/cambridge/",
+      "also": [
+        "https://www.eventfinda.co.nz/2026/cambridge-sanitarium-weet-bix-kids-tryathlon-2026/cambridge"
+      ],
+      "source_kind": "Official organiser (Weet-Bix Kids TRYathlon) + Eventfinda",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "6–15 岁儿童游泳、骑车、跑步，可个人或两人组队；参赛费 Eventfinda 页没写，以活动官网为准。",
+      "notes_zh": "6–15 岁，游泳、骑车、跑步，可个人或两人组队；6 岁是「Splash & Dash」（$55–$70）。官网报名费分早鸟 $60、标准 $67.50、最终 $75，同一家庭报 3 个以上孩子每人 9 折；名额未满当天可现场报名。7:00 开场领包，9:00 开赛，约 12:20 结束。从汉密尔顿来的车停 1682 Cambridge Road 旁的草场。",
       "http_status": 200
     }
   ],
@@ -978,18 +981,6 @@
         "http_status": 200,
         "price_zh": "免费",
         "price_en": "Free"
-      },
-      {
-        "id": "all-saints-craft-market",
-        "title_zh": "All Saints 手作市集 CRAFT MARKET",
-        "title_en": "CRAFT MARKET",
-        "town": "Hamilton",
-        "day": "11月14日 周六（单场）",
-        "hours": "09:30–14:00",
-        "venue": "All Saints, 191 Sandwich Rd, St Andrews",
-        "source_url": "https://www.facebook.com/events/1020070631105735/",
-        "price_zh": "费用待确认",
-        "price_en": "Price unconfirmed"
       }
     ],
     "waikato_other": [
@@ -1066,7 +1057,7 @@
         "title_zh": "莫林斯维尔乡村市集 Morrinsville Country Market",
         "title_en": "Morrinsville Country Market",
         "town": "Morrinsville",
-        "day": "每月第一个周六（1 月除外；本周 12 月 5 日有）",
+        "day": "每月第一个周六（1 月除外）",
         "hours": "待确认（活动详情写 8:30–12:30，正文写 8:30 至正午）",
         "venue": "56 Canada Street, Morrinsville",
         "source_url": "https://morrinsvillenz.co.nz/events-calendar/morrinsville-country-market/2026-12-05/",

@@ -17,7 +17,7 @@ test('every weekend status gets exactly one colour class',()=>{
       const priced=data.events_this_week.find(event=>event.town===item.town && event.title_zh===item.title_zh);
       const zh=item.price_zh || (priced?priced.price_zh:'费用待确认');
       const en=item.price_en || (priced?priced.price_en:'Price unconfirmed');
-      return {zh,en,past:['cambridge-trash-n-treasure','morrinsville-country-market'].includes(item.id)};
+      return {zh,en,past:['cambridge-trash-n-treasure'].includes(item.id)};
     }),
   ];
   const counts={};
