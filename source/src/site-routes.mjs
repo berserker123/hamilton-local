@@ -46,7 +46,7 @@ export function canonicalHash(hash) {
 
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
 export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
-export const FESTIVE_TAB = ['festive', '圣诞优惠', 'Festive deals'];
+export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
 const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays']];
 const DEAL_TABS = new Set(['blackfriday', 'festive']);
 export const TABS = {

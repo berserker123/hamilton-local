@@ -15,7 +15,7 @@ export function feedItems(root = '.') {
   const festiveOn = isFestivePeriod();
   const dealsFile = festiveOn && fs.existsSync(path.join(root, 'src/data/festive.json')) ? 'src/data/festive.json' : 'src/data/blackfriday.json';
   const deals = readJson(root, dealsFile);
-  const dealsCategory = festiveOn ? '圣诞优惠' : '黑五优惠';
+  const dealsCategory = festiveOn ? '圣诞好价' : '黑五优惠';
   const dealsSource = festiveOn ? 'festive' : 'blackfriday';
   const items = [];
   for (const e of events.events_this_week || []) {
@@ -56,7 +56,7 @@ export function renderFeed(root = '.') {
   const dates = items.map(i => Date.parse(i.pubDate)).filter(Number.isFinite);
   const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">', '<channel>',
     '<title>Hamilton Local 汉密尔顿本地</title>', '<link>' + SITE + '/</link>',
-    '<description>' + xmlEsc(festiveOn ? '汉密尔顿本地活动、屯里二三事与圣诞优惠 · Hamilton events, Tron Talk and Festive deals' : '汉密尔顿本地活动、屯里二三事与黑五优惠 · Hamilton events, Tron Talk and Black Friday deals') + '</description>',
+    '<description>' + xmlEsc(festiveOn ? '汉密尔顿本地活动、屯里二三事与圣诞好价 · Hamilton events, Tron Talk and Festive deals' : '汉密尔顿本地活动、屯里二三事与黑五优惠 · Hamilton events, Tron Talk and Black Friday deals') + '</description>',
     '<language>zh-CN</language>', '<atom:link href="' + SITE + '/feed.xml" rel="self" type="application/rss+xml"/>'];
   if (dates.length) out.push('<lastBuildDate>' + new Date(Math.max(...dates)).toUTCString() + '</lastBuildDate>');
   for (const i of items) {

@@ -47,6 +47,7 @@ test('Dyson / 戴森 and other deal products/brands route to the active deals pa
   }
   assert.equal(search.resolveSearch('黑五'), '/living/blackfriday/');
   assert.equal(search.resolveSearch('Black Friday'), '/living/blackfriday/');
+  assert.equal(search.resolveSearch('圣诞好价', during), '/living/festive/');
   assert.equal(search.resolveSearch('圣诞优惠', during), '/living/festive/');
   assert.equal(search.resolveSearch('Festive deals', during), '/living/festive/');
   assert.equal(search.resolveSearch('Boxing Day', during), '/living/festive/');
@@ -98,23 +99,23 @@ test('popular suggestions and search placeholders follow the festive window', ()
   assert.ok(!afterIds.includes('festive') && !afterIds.includes('blackfriday'));
   assert.equal(search.popularSuggestions(during).find(item => item.id === 'festive').href, '/living/festive/');
 
-  assert.match(search.dealsSearchPlaceholder('home', tZh, during), /圣诞优惠/);
+  assert.match(search.dealsSearchPlaceholder('home', tZh, during), /圣诞好价/);
   assert.match(search.dealsSearchPlaceholder('home', tEn, during), /Festive deals/);
   assert.doesNotMatch(search.dealsSearchPlaceholder('home', tZh, during), /黑五/);
   assert.doesNotMatch(search.dealsSearchPlaceholder('home', tEn, during), /Black Friday/);
-  assert.doesNotMatch(search.dealsSearchPlaceholder('home', tZh, after), /黑五|圣诞优惠/);
+  assert.doesNotMatch(search.dealsSearchPlaceholder('home', tZh, after), /黑五|圣诞好价/);
   assert.doesNotMatch(search.dealsSearchPlaceholder('home', tEn, after), /Black Friday|Festive deals/);
-  assert.doesNotMatch(search.dealsSearchPlaceholder('home', tZh, before), /圣诞优惠/);
+  assert.doesNotMatch(search.dealsSearchPlaceholder('home', tZh, before), /圣诞好价/);
 
-  assert.match(search.dealsSearchPlaceholder('search', tZh, during), /圣诞优惠/);
+  assert.match(search.dealsSearchPlaceholder('search', tZh, during), /圣诞好价/);
   assert.doesNotMatch(search.dealsSearchPlaceholder('search', tZh, during), /黑五/);
   assert.match(search.dealsSearchPlaceholder('search', tZh, before), /黑五专区/);
-  assert.doesNotMatch(search.dealsSearchPlaceholder('search', tZh, after), /黑五|圣诞优惠/);
+  assert.doesNotMatch(search.dealsSearchPlaceholder('search', tZh, after), /黑五|圣诞好价/);
 
   const htmlAfter = renderToStaticMarkup(React.createElement(SearchResults, { query: 'asdfghjkl', t: tZh, now: after.now }));
-  assert.doesNotMatch(htmlAfter, /黑五|圣诞优惠|Black Friday|Festive deals|\/living\/festive\/|\/living\/blackfriday\//);
+  assert.doesNotMatch(htmlAfter, /黑五|圣诞好价|Black Friday|Festive deals|\/living\/festive\/|\/living\/blackfriday\//);
   const htmlDuring = renderToStaticMarkup(React.createElement(SearchResults, { query: 'asdfghjkl', t: tZh, now: during.now }));
-  assert.match(htmlDuring, /圣诞优惠/);
+  assert.match(htmlDuring, /圣诞好价/);
   assert.doesNotMatch(htmlDuring, /黑五/);
   assert.match(htmlDuring, /\/living\/festive\//);
 });

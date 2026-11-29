@@ -27,7 +27,7 @@ export type DealsOpts = { now?: number; search?: string; hostname?: string; forc
 const FESTIVE_SUGGESTION: SearchResultItem = {
     id: 'festive', href: href('living', 'festive'),
     tagZh: '本地生活', tagEn: 'Local Living',
-    titleZh: '圣诞优惠 · 真假优惠对比', titleEn: 'Festive deals · Real savings check',
+    titleZh: '圣诞好价 · 真假优惠对比', titleEn: 'Festive deals · Real savings check',
     descZh: '用近 90 天平时价核对圣诞与节礼日商家优惠', descEn: 'Compare Christmas and Boxing Day retailer prices against 90-day typical prices',
 };
 
@@ -93,10 +93,10 @@ export function popularSuggestions(opts: DealsOpts = {}): SearchResultItem[] {
 
 export function dealsSearchPlaceholder(surface: 'home' | 'search', t: (zh: string, en: string) => string, opts: DealsOpts = {}) {
   if (surface === 'home') {
-    if (showFestive(opts)) return t('搜亚超、地点、圣诞优惠或工具…', 'Search grocers, places, Festive deals or tools…');
+    if (showFestive(opts)) return t('搜亚超、地点、圣诞好价或工具…', 'Search grocers, places, Festive deals or tools…');
     return t('搜亚超、地点、区域或工具…', 'Search grocers, places or tools…');
   }
-  if (showFestive(opts)) return t('搜亚超、游乐场、家庭医生、圣诞优惠或工具…', 'Search grocers, playgrounds, GP, Festive deals or tools…');
+  if (showFestive(opts)) return t('搜亚超、游乐场、家庭医生、圣诞好价或工具…', 'Search grocers, playgrounds, GP, Festive deals or tools…');
   if (showDealsTab(opts)) return t('搜亚超、游乐场、家庭医生、黑五专区或工具…', 'Search grocers, playgrounds, GP, Black Friday or tools…');
   return t('搜亚超、游乐场、家庭医生或工具…', 'Search grocers, playgrounds, GP or tools…');
 }
@@ -105,7 +105,7 @@ export function dealsSearchPlaceholder(surface: 'home' | 'search', t: (zh: strin
 const GP_PATTERN = /\b(?:gp|doctors?|family\s*doctor|general\s*practitioner)\b|家庭医生|全科医生|找医生|看医生|看病/i;
 const PLAYGROUND_PATTERN = /\bplaygrounds?\b|游乐场|儿童乐园|滑梯/i;
 const BLACKFRIDAY_GENERIC = /黑五|black\s*friday/i;
-const FESTIVE_GENERIC = /圣诞优惠|节礼日|festive\s*deals?|boxing\s*day/i;
+const FESTIVE_GENERIC = /圣诞好价|圣诞优惠|节礼日|festive\s*deals?|boxing\s*day/i;
 const GROCER_GENERIC = /亚超|亚洲超市|华人超市|杂货|asian\s*grocer|grocers?|supermarkets?/i;
 
 const TALK_COLUMN = /屯里|二三事|tron\s*talk|市政大白话|人生通关|通关攻略|抠门研究所|喊一嗓子|^(?:每日)?快讯$|^新闻$|^news$|^daily\s*briefing$/i;

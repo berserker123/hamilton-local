@@ -55,8 +55,8 @@ export function isEnded(ends, now = Date.now()) {
 
 export const FESTIVE_META = {
   zh: {
-    title: '圣诞优惠 · 本地生活 · Hamilton Local',
-    description: 'Hamilton Local · 本地生活 · 圣诞优惠：对照近 90 天平时价，查看新西兰商家圣诞与节礼日优惠。价格来自商家页面，未核到的不收录。',
+    title: '圣诞好价 · 本地生活 · Hamilton Local',
+    description: 'Hamilton Local · 本地生活 · 圣诞好价：对照近 90 天平时价，查看新西兰商家圣诞与节礼日优惠。价格来自商家页面，未核到的不收录。',
   },
   en: {
     title: 'Festive deals · Local Living · Hamilton Local',

@@ -100,11 +100,11 @@ export function BlackFridayBanner({ t, now, forceMode }: { t: T; now?: number; f
   return <div className="sb-container bf-banner-wrap"><a className="bf-banner" href={festive ? '/living/festive/' : '/living/blackfriday/'} data-testid="bf-home-banner"><span className="bf-banner-icon"><BadgePercent aria-hidden="true" /></span><span className="bf-banner-copy">{festive
     ? (english
       ? <><strong lang="en-NZ">Festive deals · See what you're really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
-      : <><strong lang="zh-CN">圣诞优惠 · 真假优惠一眼看清</strong><span lang="en-NZ">Festive deals · See what you're really saving</span></>)
+      : <><strong lang="zh-CN">圣诞好价 · 真假优惠一眼看清</strong><span lang="en-NZ">Festive deals · See what you're really saving</span></>)
     : (english
       ? <><strong lang="en-NZ">Black Friday · See what you're really saving</strong><span lang="en-NZ">Compare retailer prices with 90-day typical prices</span></>
       : <><strong lang="zh-CN">黑五专区 · 真假优惠一眼看清</strong><span lang="en-NZ">Black Friday · See what you're really saving</span></>)
-  }</span><span className="bf-banner-date">{festive ? '2–26 DEC 2026' : '27 NOV 2026'}</span><ArrowUpRight aria-label={festive ? t('查看圣诞优惠', 'Explore Festive deals') : t('查看黑五专区', 'Explore Black Friday')} /></a></div>;
+  }</span><span className="bf-banner-date">{festive ? '2–26 DEC 2026' : '27 NOV 2026'}</span><ArrowUpRight aria-label={festive ? t('查看圣诞好价', 'Explore Festive deals') : t('查看黑五专区', 'Explore Black Friday')} /></a></div>;
 }
 type TodayItem = { zh: string; en: string; price: number; noteZh?: string; noteEn?: string; ends?: string | null };
 type TodayPick = { store: string; url: string; endsZh: string; endsEn: string; ends?: string | null; items: TodayItem[] };
@@ -121,7 +121,7 @@ function TodayDeals({ t, festive, now = Date.now() }: { t: T; festive: boolean; 
     <div className="bf-kit-head"><div>
       <p className="bf-kicker">{festive ? t('圣诞与节礼日', 'Christmas and Boxing Day') : t('11月27日 黑五当天', 'Black Friday, 27 November')}</p>
       {english ? <h3 id="bf-today-title" lang="en-NZ">New today</h3>
-        : <><h3 id="bf-today-title" lang="zh-CN">{festive ? '今日圣诞优惠' : '今天新上的黑五'}</h3><p className="bf-kit-en" lang="en-NZ">New today</p></>}
+        : <><h3 id="bf-today-title" lang="zh-CN">{festive ? '今日圣诞好价' : '今天新上的黑五'}</h3><p className="bf-kit-en" lang="en-NZ">New today</p></>}
     </div></div>
     {empty
       ? <p className="bf-today-note">{t(today.noteZh || '内容整理中', today.noteEn || 'Content being prepared')}</p>
@@ -200,11 +200,11 @@ export function BlackFriday({ t, query = '', pageSize, tab, now, forceMode }: { 
   const dates = [...new Set(deals.map(d => d.checkedAt.slice(0, 10)))].sort();
   function reset() { setCategory('all'); setStore('all'); setSort('discount'); setSearchQuery(''); setVisibleCount(batchSize); }
   const hasFilter = category !== 'all' || store !== 'all' || !!searchQuery.trim();
-  if (comingSoon) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞优惠</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('圣诞优惠从 12 月 2 日起上线，办到 12 月 26 日。', 'Festive deals start on 2 December and run until 26 December.')}</p></div></section>;
-  if (ended) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞优惠</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('本期圣诞与节礼日优惠已经结束。', 'This season’s Christmas and Boxing Day deals have ended.')}</p></div></section>;
+  if (comingSoon) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞好价</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('圣诞好价从 12 月 2 日起上线，办到 12 月 26 日。', 'Festive deals start on 2 December and run until 26 December.')}</p></div></section>;
+  if (ended) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞好价</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('本期圣诞与节礼日优惠已经结束。', 'This season’s Christmas and Boxing Day deals have ended.')}</p></div></section>;
   return <section className="bf-page" aria-labelledby="bf-title">
     <div className="bf-intro">
-      <div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">{festive ? 'Festive deals' : 'Black Friday'}</h2> : <><h2 id="bf-title" lang="zh-CN">{festive ? '圣诞优惠' : '黑五专区'}</h2><p className="bf-title-en" lang="en-NZ">{festive ? 'Festive deals' : 'Black Friday'}</p></>}</div><span className="bf-date"><Calendar aria-hidden="true" /><span>{festive ? t('圣诞与节礼日', 'Christmas and Boxing Day') : t('新西兰黑五', 'NZ Black Friday')}<strong>{festive ? t('12月2日–12月26日', '2–26 December') : t('11月27日 · 周五', 'Fri 27 November')}<small>2026</small></strong></span></span></div>
+      <div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">{festive ? 'Festive deals' : 'Black Friday'}</h2> : <><h2 id="bf-title" lang="zh-CN">{festive ? '圣诞好价' : '黑五专区'}</h2><p className="bf-title-en" lang="en-NZ">{festive ? 'Festive deals' : 'Black Friday'}</p></>}</div><span className="bf-date"><Calendar aria-hidden="true" /><span>{festive ? t('圣诞与节礼日', 'Christmas and Boxing Day') : t('新西兰黑五', 'NZ Black Friday')}<strong>{festive ? t('12月2日–12月26日', '2–26 December') : t('11月27日 · 周五', 'Fri 27 November')}<small>2026</small></strong></span></span></div>
       <p>{t('把商家现价与近三个月的平时价放在一起看，少一点冲动，多一点依据。', 'Compare retailer prices with the typical price over the last three months, for a more informed shop.')}</p>
       <p className="bf-checked"><ShieldCheck aria-hidden="true" />{t('价格核对', 'Prices checked')}：{dates.length ? (dates.length > 1 ? `${dates[0]} – ${dates[dates.length - 1]}` : dates[0]) : '—'} · NZD</p>
       <p className="bf-research-note">{festive ? t('本页为圣诞与节礼日优惠观察。只收录已在商家页面核对过的现价；历史不足的条目不计算折扣，也不作优惠判断。', 'This page watches Christmas and Boxing Day offers. Only prices checked on retailer pages are listed. Incomplete history means no calculated discount or deal verdict.') : t('本页为黑五前价格观察。未标明黑五活动的商品显示当前价；历史不足的条目不计算折扣，也不作优惠判断。', 'This is a pre-Black Friday price watch. Listings without an explicit Black Friday promotion show current prices. Incomplete history means no calculated discount or deal verdict.')}</p>
