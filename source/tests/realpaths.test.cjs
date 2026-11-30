@@ -6,7 +6,7 @@ const routes=()=>import('../src/site-routes.mjs');
 test('every current section and tab round-trips through a canonical trailing-slash URL',async()=>{
   const {PAGES,readRoute,href,legacyHashPath}=await routes();
   const tabs={tools:['bins','lookup','urgent','bus','pay','checklist','gst','units','seasonal','other'],living:['grocers','dining','places','upick','stays','festive'],weekend:['picks','markets'],kids:['map','places','parties'],services:['home','trades','daily','pets','advisors']};
-  const sectionPages=PAGES.filter(p=>!p.path.startsWith('/talk/'));
+  const sectionPages=PAGES.filter(p=>!p.path.startsWith('/talk/')&&!p.path.startsWith('/travel/'));
   assert.equal(sectionPages.length,35);
   assert.ok(!PAGES.some(p=>p.path.startsWith('/news/')));
   assert.deepEqual(readRoute('/news/'),{route:'talk',tab:'',q:'',at:''});

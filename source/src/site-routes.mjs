@@ -2,6 +2,7 @@
 import riverTalkData from './data/river-talk.json' with { type: 'json' };
 import { talkHref, talkIdFromPath } from './river-talk.mjs';
 import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
+import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
 export const TOOL_TABS = [
   ['bins','垃圾分类与收运','Rubbish & recycling'], ['lookup','一键查','Address lookup'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
@@ -83,6 +84,7 @@ export const NOINDEX_PATHS = new Set([
 const sectionPath = route => route === 'weekend' ? 'whatson' : route;
 
 export function href(route, tab, q, at) {
+  if (route === 'travel') return TRAVEL_PATH;
   const knownTab = TABS[route]?.some(item => item[0] === tab) || (route === 'living' && DEAL_TABS.has(tab));
   const path = route === 'home' || !Object.hasOwn(SECTIONS, route) ? '/' : '/' + sectionPath(route) + '/' + (knownTab ? tab + '/' : '');
   const params = new URLSearchParams();
@@ -148,13 +150,18 @@ export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
   path: talkHref(article.id), route: 'talk', tab: '', noindex: false,
   zh: { title: article.titleZh + ' · ' + SECTIONS.talk[0] + ' · Hamilton Local', description: clipChars(article.answerZh, 120) },
   en: { title: article.titleEn + ' · ' + SECTIONS.talk[1] + ' · Hamilton Local', description: clipChars(article.answerEn, 160) },
-}))];
+})), {
+  path: TRAVEL_PATH, route: 'travel', tab: '', noindex: false, ogImage: TRAVEL_OG_IMAGE,
+  zh: TRAVEL_META.zh, en: TRAVEL_META.en,
+}];
 
 function parse(pathname, search = '') {
   const parts = pathname.split('/').filter(Boolean);
   const params = new URLSearchParams(search);
   // The daily briefing was retired; its old links land on the column.
   if (parts[0] === 'news') return { route: 'talk', tab: '', params, explicitTab: false, talkId: '' };
+  // Only one travel guide so far; /travel/ itself lands on it.
+  if (parts[0] === 'travel') return { route: 'travel', tab: '', params, explicitTab: false, talkId: '' };
   if (parts[0] === 'talk') return { route: 'talk', tab: '', params, explicitTab: false, talkId: talkIdFromPath(pathname) };
   let route = parts[0] === 'whatson' ? 'weekend' : parts[0];
   if (parts[1]) params.set('tab', parts[1]);
@@ -179,7 +186,7 @@ export function readRoute(pathname = '/', search = '') {
 function pathWithParams(parsed) {
   const {route,tab,params,explicitTab} = parsed;
   params.delete('tab');
-  const base = route === 'talk' ? talkHref(parsed.talkId) : href(route, explicitTab ? tab : undefined);
+  const base = route === 'talk' ? talkHref(parsed.talkId) : route === 'travel' ? TRAVEL_PATH : href(route, explicitTab ? tab : undefined);
   return base + (params.size ? '?' + params : '');
 }
 
@@ -200,7 +207,7 @@ export function normalizeLocation({pathname = '/', search = '', hash = ''}) {
     for (const [key, value] of url.searchParams) params.set(key, value);
     return url.pathname + (params.size ? '?' + params : '');
   }
-  const knownSection = ['whatson','weekend','supermarkets','privacy','search','news','talk',...Object.keys(TABS)].includes(pathname.split('/').filter(Boolean)[0]);
+  const knownSection = ['whatson','weekend','supermarkets','privacy','search','news','talk','travel',...Object.keys(TABS)].includes(pathname.split('/').filter(Boolean)[0]);
   if (pathname !== '/' && !knownSection) return pathname + search + hash;
   return pathWithParams(parse(pathname, search)) + hash;
 }
@@ -209,13 +216,16 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<'
 export function renderDocument(template, page) {
   const {title,description} = page.zh;
   const url = SITE_ORIGIN + page.path;
+  const image = page.ogImage ? SITE_ORIGIN + page.ogImage : '';
   const baseTag = page.noindex ? '<base href="/"><meta name="robots" content="noindex">' : '<base href="/">';
   return template.replace(/\r\n/g, '\n').replace('<head>', '<head>' + baseTag)
     .replace(/<title>.*?<\/title>/, () => '<title>' + esc(title) + '</title>')
     .replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*(")/g, (_all,start,end) => start + esc(description) + end)
     .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]*(")/g, (_all,start,end) => start + esc(title) + end)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, (_all,start,end) => start + url + end)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, (_all,start,end) => start + url + end);
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, (_all,start,end) => start + url + end)
+    .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*(")/g, (all,start,end) => image ? start + image + end : all)
+    .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*(")/g, (all,start,end) => image ? start + esc(title) + end : all);
 }
 
 export function renderNotFound(template) {

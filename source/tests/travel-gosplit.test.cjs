@@ -1,0 +1,59 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const routes=()=>import('../src/site-routes.mjs');
+const gosplit=()=>import('../src/gosplit-config.mjs');
+const src=name=>fs.readFileSync(path.join(__dirname,'..','src',name),'utf8');
+const template=()=>fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+
+test('travel guide has a canonical page, share image and its own route',async()=>{
+  const {PAGES,readRoute,href,normalizeLocation,renderDocument}=await routes();
+  const page=PAGES.find(p=>p.path==='/travel/auckland/');
+  assert.ok(page&&!page.noindex);
+  assert.equal(href('travel'),'/travel/auckland/');
+  assert.equal(readRoute('/travel/auckland/').route,'travel');
+  assert.equal(normalizeLocation({pathname:'/travel/'}),'/travel/auckland/');
+  const html=renderDocument(template(),page);
+  assert.match(html,/<title>汉密尔顿去奥克兰怎么走？/);
+  assert.match(html,/property="og:title" content="汉密尔顿去奥克兰怎么走？/);
+  assert.match(html,/property="og:description" content="汉密尔顿去奥克兰：/);
+  assert.match(html,/property="og:image" content="https:\/\/hamiltonlocal\.nz\/og-travel-auckland\.jpg"/);
+  assert.match(html,/name="twitter:image" content="https:\/\/hamiltonlocal\.nz\/og-travel-auckland\.jpg"/);
+  assert.ok(fs.existsSync(path.join(__dirname,'..','public','og-travel-auckland.jpg')));
+  // Other pages keep the site-wide image.
+  assert.match(renderDocument(template(),PAGES[0]),/og-image\.jpg/);
+});
+
+test('the GoSplit counter page is outside the SPA and sitemap, loads analytics, then redirects with ref',async()=>{
+  const {PAGES,renderSitemap}=await routes();
+  const {renderGoPage,gosplitTarget,GOSPLIT_GO_PATH,hasInviteCode}=await gosplit();
+  assert.equal(GOSPLIT_GO_PATH,'/go/gosplit/');
+  assert.ok(!PAGES.some(p=>p.path===GOSPLIT_GO_PATH),'must be a full page load so the view is counted');
+  assert.ok(!renderSitemap().includes('/go/'));
+  const target=new URL(gosplitTarget());
+  assert.equal(target.searchParams.get('ref'),'hamiltonlocal');
+  if(!hasInviteCode())assert.ok(!target.href.includes('GOSPLIT_INVITE_CODE'),'placeholder never leaks into the link');
+  const html=renderGoPage(template());
+  assert.match(html,/static\.cloudflareinsights\.com\/beacon\.min\.js/);
+  assert.match(html,/noindex/);
+  assert.match(html,/正在跳转到 GoSplit/);
+  assert.match(html,/没反应？<a id="go-link" href="https:\/\/apps\.apple\.com\/app\/id6748665451\?ref=hamiltonlocal"/);
+  assert.match(html,/location\.replace/);
+});
+
+test('every GoSplit link on the site goes through /go/gosplit/ and the card is labelled as a partner pick',()=>{
+  const files=fs.readdirSync(path.join(__dirname,'..','src')).filter(n=>/\.(tsx?|mjs)$/.test(n)&&n!=='gosplit-config.mjs');
+  for(const name of files)assert.ok(!/apps\.apple\.com\/app\/id6748665451|gosplit\.co\.nz/.test(src(name)),name+' links to GoSplit directly');
+  const travel=src('TravelAuckland.tsx');
+  assert.match(travel,/href=\{GOSPLIT_GO_PATH\}/);
+  assert.match(travel,/合作推荐/);
+  assert.ok(!/最便宜|绝对安全/.test(travel));
+});
+
+test('entries to the guide sit on the homepage, 本地生活 and 周末活动',()=>{
+  const app=src('App.tsx');
+  assert.match(app,/<HomeLookup t=\{t\} \/><TravelLink t=\{t\} \/>/);
+  assert.match(app,/state\.route === 'living'[^}]*<TravelLink/);
+  assert.match(app,/state\.route === 'weekend' && <TravelLink t=\{t\} variant="events"/);
+});

@@ -1,0 +1,130 @@
+import React from 'react';
+import { ArrowRight, ArrowUpRight, Car, Bus, TrainFront, Plane, Users } from 'lucide-react';
+import { GOSPLIT_GO_PATH, GOSPLIT_ANDROID_URL } from './gosplit-config.mjs';
+import { TRAVEL_PATH, TRAVEL_CHECKED } from './travel-data.mjs';
+
+type T = (zh: string, en: string) => string;
+/** Language pick without the site's place-name expansion (the copy already names places). */
+const plain = (t: T): T => (zh, en) => (t('中', 'en') === 'en' ? en : zh);
+
+/** Marks a fact that still needs checking. Kept visible on purpose until Frank confirms each one. */
+function Todo({ t, note }: { t: T; note?: [string, string] }) {
+  return <span className="hl-travel-todo" data-todo="">{t('TODO: 待核实', 'TODO: to be checked')}{note ? ' · ' + t(note[0], note[1]) : ''}</span>;
+}
+
+/**
+ * Reusable GoSplit recommendation. Every link goes through /go/gosplit/ so clicks are counted.
+ * `compact` is for dropping into other articles (airport, international students…).
+ */
+export function GoSplitCard({ t, compact = false }: { t: T; compact?: boolean }) {
+  t = plain(t);
+  return <aside className={'hl-gosplit' + (compact ? ' hl-gosplit-compact' : '')} aria-label={t('GoSplit 拼车（合作推荐）', 'GoSplit carpooling (partner)')} data-testid="gosplit-card">
+    <p className="hl-gosplit-label">{t('合作推荐', 'Partner pick')}</p>
+    <h3>{t('GoSplit 拼车', 'GoSplit carpooling')}</h3>
+    <p>{t('新西兰的拼车 App，支持中文和英文。有车的人发布行程，顺路的人一起坐车、分摊油费。有汉密尔顿 ⇄ 奥克兰的线路。', 'A New Zealand carpooling app in Chinese and English. Drivers post trips; people heading the same way ride along and share fuel costs. Hamilton ⇄ Auckland trips are on it.')}</p>
+    {!compact && <ul>
+      <li>{t('适合：没车、一个人出行、想和别人分摊路费的人。', 'Good for: no car, travelling alone, or happy to share costs.')}</li>
+      <li>{t('怎么用：下载 App → 搜出发地和目的地 → 选行程预订，在 App 里和司机约好上车地点。', 'How: download the app, search your route, book a trip and agree the pick-up spot in the app.')}</li>
+      <li>{t('目前 App Store 上是 iPhone 版。', 'The App Store listing is for iPhone.')}{!GOSPLIT_ANDROID_URL && <> <Todo t={t} note={['安卓版链接', 'Android link']} /></>}</li>
+    </ul>}
+    <a className="hl-gosplit-cta" href={GOSPLIT_GO_PATH} data-gosplit-link="">{t('下载 GoSplit', 'Get GoSplit')}<ArrowUpRight aria-hidden="true" /></a>
+    {compact && <a className="hl-gosplit-more" href={TRAVEL_PATH}>{t('对比各种去奥克兰的方式', 'Compare ways to get to Auckland')}<ArrowRight aria-hidden="true" /></a>}
+  </aside>;
+}
+
+/** Small, plain entry link used on the homepage, 本地生活 and 周末活动. */
+export function TravelLink({ t, variant = 'default' }: { t: T; variant?: 'default' | 'events' }) {
+  t = plain(t);
+  return <p className="hl-travel-link" data-testid="travel-link"><a href={TRAVEL_PATH}><Car aria-hidden="true" />{variant === 'events'
+    ? t('去奥克兰看活动？开车、拼车、大巴、火车怎么选', 'Going to an Auckland event? Driving, carpool, bus or train')
+    : t('去奥克兰怎么走？开车、拼车、大巴、火车对比', 'Getting to Auckland: driving, carpool, bus and train compared')}<ArrowRight aria-hidden="true" /></a></p>;
+}
+
+type Row = { id: string; Icon: typeof Car; name: [string, string]; cost: React.ReactNode; time: React.ReactNode; ease: [string, string]; who: [string, string] };
+
+export function TravelAuckland({ t }: { t: T }) {
+  t = plain(t);
+  const rows: Row[] = [
+    { id: 'drive', Icon: Car, name: ['自己开车', 'Drive yourself'],
+      cost: <>{t('油费 + 停车费（奥克兰市中心和机场停车不便宜）', 'Fuel + parking (Auckland city and airport parking add up)')} <Todo t={t} note={['具体金额', 'amounts']} /></>,
+      time: <>{t('到机场约 1 小时 45 分–2 小时，看路况', 'About 1 h 45 min–2 h to the airport, traffic permitting')} <Todo t={t} /></>,
+      ease: ['最自由，时间自己定；高峰期容易堵', 'Most flexible; peak traffic can be slow'],
+      who: ['有车、一家人出行、要拉很多东西', 'Families, big shops, anyone with a car'] },
+    { id: 'carpool', Icon: Users, name: ['拼车（GoSplit）', 'Carpool (GoSplit)'],
+      cost: <>{t('和司机分摊油费，按行程定', 'Share fuel costs with the driver, set per trip')} <Todo t={t} note={['常见价格请 GoSplit 提供', 'typical price from GoSplit']} /></>,
+      time: <>{t('和开车差不多', 'About the same as driving')}</>,
+      ease: ['时间、上车地点和司机约；要提前预订', 'Time and pick-up agreed with the driver; book ahead'],
+      who: ['没车、一个人出行、想省路费', 'No car, solo trips, sharing costs'] },
+    { id: 'bus', Icon: Bus, name: ['InterCity 大巴', 'InterCity coach'],
+      cost: <>{t('官网 fare finder 查当天票价', 'Check the fare finder on the InterCity site')} <Todo t={t} note={['常见票价', 'typical fare']} /></>,
+      time: <>{t('到奥克兰市区约 2 小时；直达机场约 1 小时 45 分（官网）', 'About 2 h to Auckland city; about 1 h 45 min direct to the airport (InterCity)')}</>,
+      ease: ['每天多班；汉密尔顿 Transport Centre 上车；市区终点 SkyCity（102 Hobson St）', 'Several a day; board at Hamilton Transport Centre; city stop is SkyCity, 102 Hobson St'],
+      who: ['一个人赶飞机、进城，行李不多不少', 'Solo trips to the airport or city'] },
+    { id: 'train', Icon: TrainFront, name: ['Te Huia 火车', 'Te Huia train'],
+      cost: <>{t('官网标单程 Bee Card 24.06 纽币；区议会 2026 年 6 月投票涨价 25%（约 32.50 纽币）', 'Site lists $24.06 one way on Bee Card; the regional council voted in June 2026 to raise fares 25% (about $32.50)')} <Todo t={t} note={['现行票价和生效日期', 'current fare and start date']} /></>,
+      time: <>{t('约 2 个半小时', 'About 2.5 hours')} <Todo t={t} /></>,
+      ease: ['不是每天都很多班；汉密尔顿在 Frankton、Rotokauri 上车，奥克兰到 Puhinui、The Strand', 'Limited services; board at Frankton or Rotokauri, arrive Puhinui or The Strand'],
+      who: ['不赶时间、想在车上坐得舒服、去市区', 'Unhurried trips into the city'] },
+    { id: 'shuttle', Icon: Plane, name: ['机场接送 shuttle', 'Airport shuttle'],
+      cost: <>{t('按距离、车型、时间定，预订时显示总价', 'Fixed by distance, vehicle and time; shown when you book')} <Todo t={t} note={['大概价格', 'typical price']} /></>,
+      time: <>{t('门到门，和开车差不多', 'Door to door, about the same as driving')}</>,
+      ease: ['在家门口上车，不用自己停车', 'Picked up at your door; no parking'],
+      who: ['早班机、一家人行李多、长辈出行', 'Early flights, families with luggage, older travellers'] },
+  ];
+  const scenes: Array<[string, string, string, string]> = [
+    ['赶飞机（奥克兰机场）', 'Catching a flight', 'InterCity 建议到机场的时间比值机时间至少早 90 分钟。早班机可以考虑机场接送或拼车。', 'InterCity suggests arriving at least 90 minutes before check-in. For early flights consider a shuttle or carpool.'],
+    ['去中国驻奥克兰总领馆办证件', 'Chinese Consulate-General', '护照、旅行证要先在「中国领事」App 提交并预约，本人到场办理。领侨处在 630 Great South Road, Ellerslie。', 'Passports and travel documents need an application and booking in the 中国领事 app first, then an in-person visit. The office is at 630 Great South Road, Ellerslie.'],
+    ['逛大型华人超市、购物', 'Big shops and Asian supermarkets', '东西多就开车或拼车，后备箱放得下。拼车要提前和司机说清楚会带多少东西回来。', 'Lots to carry? Drive or carpool, and tell the driver how much you will bring back.'],
+    ['看专科医生', 'Specialist appointments', '预约时间是死的，按最慢的路况留出余量。', 'Appointment times are fixed, so allow for slow traffic.'],
+    ['看演唱会和球赛', 'Concerts and games', '散场晚，回程先确认还有没有车。拼车同去同回比较省心。', 'Events finish late: check your ride home first. A shared car both ways is easiest.'],
+    ['接送留学生', 'International students', '开学和放假时行李多，选能放大箱子的方式，提前说好件数。', 'Term start and end mean big suitcases: choose a ride with room, and say how many bags.'],
+  ];
+  const tips: Array<[string, string]> = [
+    ['约在好找、能停车的公共地方上车，比如商场或加油站，把时间和地点在 App 里写清楚。', 'Meet somewhere public and easy to stop, such as a mall or petrol station, and confirm the time and place in the app.'],
+    ['几件行李、多大，提前告诉司机。', 'Tell the driver how many bags and how big, in advance.'],
+    ['上车前核对车牌和司机信息，和 App 里的一致再上车。', 'Check the number plate and driver details match the app before you get in.'],
+    ['把行程（车牌、出发时间、预计到达时间）发给家人或朋友。', 'Send your trip (plate, departure and arrival time) to family or a friend.'],
+    ['预订前看清费用和取消规则。', 'Read the cost and cancellation rules before you book.'],
+  ];
+  const sources: Array<[string, string, string]> = [
+    ['InterCity · 汉密尔顿到奥克兰机场', 'InterCity · Hamilton to Auckland Airport', 'https://www.intercity.co.nz/north-island-buses/bus-hamilton-to-auckland-airport'],
+    ['InterCity · 奥克兰到汉密尔顿', 'InterCity · Auckland to Hamilton', 'https://www.intercity.co.nz/north-island-buses/bus-auckland-to-hamilton'],
+    ['Te Huia 火车（Auckland Transport）', 'Te Huia train (Auckland Transport)', 'https://at.govt.nz/bus-train-ferry/train-services/te-huia-regional-train-service'],
+    ['Te Huia 官网 · 票价', 'Te Huia · Fares', 'https://tehuiatrain.co.nz/fares'],
+    ['中国驻奥克兰总领馆 · 护照与旅行证', 'Chinese Consulate-General in Auckland · Passports', 'http://auckland.china-consulate.gov.cn/lsfw/zjfw/hzlxz_1/'],
+    ['Luxury Airport Shuttles · 机场接送', 'Luxury Airport Shuttles · Airport transfers', 'https://www.luxuryairportshuttles.co.nz/services/airport-shuttles'],
+  ];
+  return <section className="hl-news-page hl-travel-page" aria-labelledby="hl-travel-title" data-testid="travel-page">
+    <div className="sb-container"><article className="hl-brief-card hl-news-card hl-travel">
+      <div className="hl-news-crumb"><a href="/">{t('首页', 'Home')}</a><span>/</span><span>{t('出行', 'Travel')}</span></div>
+      <h1 id="hl-travel-title" className="hl-news-title" tabIndex={-1}>{t('汉密尔顿去奥克兰怎么走？交通方式全攻略', 'Hamilton to Auckland: every way to get there')}</h1>
+      <p className="hl-news-date">{t('资料核对于 ', 'Checked ')}{TRAVEL_CHECKED}{t('。班次、票价会变，出发前请以官网为准。', '. Timetables and fares change; check the operator before you go.')}</p>
+      <p className="hl-travel-lead">{t('一句话：一个人去机场或市区，大巴最省心；不赶时间、想舒服点，坐火车；没车又想灵活，拼车；一家人行李多，开车或叫机场接送。', 'In short: solo to the airport or city, take the coach; unhurried, the train; no car but flexible, carpool; family with luggage, drive or book a shuttle.')}</p>
+
+      <h2>{t('交通方式对比', 'Compare the options')}</h2>
+      <div className="hl-travel-table-wrap"><table className="hl-travel-table">
+        <thead><tr><th scope="col">{t('方式', 'Option')}</th><th scope="col">{t('大概花费', 'Cost')}</th><th scope="col">{t('时间', 'Time')}</th><th scope="col">{t('方便程度', 'Convenience')}</th><th scope="col">{t('适合谁', 'Best for')}</th></tr></thead>
+        <tbody>{rows.map(row => <tr key={row.id} data-travel-row={row.id}>
+          <th scope="row"><row.Icon aria-hidden="true" />{t(...row.name)}</th>
+          <td data-label={t('大概花费', 'Cost')}>{row.cost}</td>
+          <td data-label={t('时间', 'Time')}>{row.time}</td>
+          <td data-label={t('方便程度', 'Convenience')}>{t(...row.ease)}</td>
+          <td data-label={t('适合谁', 'Best for')}>{t(...row.who)}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <p className="hl-travel-note">{t('InterCity 去机场的车停国内和国际航站楼；也可以在 Manukau 换 AT 380 Airporter 机场巴士（官网说换乘费用含在车票里）。Te Huia 在 Puhinui 可以换乘奥克兰的火车。', 'InterCity airport coaches stop at both terminals; you can also change at Manukau to the AT 380 Airporter (InterCity says the transfer is included). Te Huia connects with Auckland trains at Puhinui.')} <Todo t={t} note={['Puhinui 去机场的换乘', 'Puhinui to airport connection']} /></p>
+
+      <h2>{t('常见出行场景', 'Common trips')}</h2>
+      <div className="hl-travel-scenes">{scenes.map(([zh, en, tipZh, tipEn]) => <div className="hl-travel-scene" key={en}><h3>{t(zh, en)}</h3><p>{t(tipZh, tipEn)}</p></div>)}</div>
+      <p className="hl-travel-note">{t('总领馆领侨处收件时间：工作日上午 9:00–11:30，取证下午 2:00–4:00。', 'Consulate passport office: applications weekdays 9:00–11:30 am, collection 2:00–4:00 pm.')} <Todo t={t} note={['官网联系页为 2023 年版本', 'contact page dated 2023']} /></p>
+
+      <h2>{t('拼车', 'Carpooling')}</h2>
+      <GoSplitCard t={t} />
+
+      <h2>{t('拼车小贴士', 'Carpool tips')}</h2>
+      <ul className="hl-travel-tips">{tips.map(([zh, en]) => <li key={en}>{t(zh, en)}</li>)}</ul>
+
+      <div className="hl-talk-source"><p>{t('资料来源', 'Sources')}</p>{sources.map(([zh, en, url]) => <p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{t(zh, en)}</a></p>)}<p>{t('Hamilton Local 与 GoSplit 有推广合作，GoSplit 区块标为「合作推荐」。其他交通方式没有合作关系。', 'Hamilton Local has a promotional partnership with GoSplit, marked “Partner pick”. We have no partnership with the other options.')}</p></div>
+    </article></div>
+  </section>;
+}

@@ -5207,3 +5207,48 @@ html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3
   .hl-home-event-title { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ia-root .hl-home-event { transition: none; } }
+
+/* Hamilton to Auckland travel guide + GoSplit partner card (2026-11-30). */
+.hl-travel { max-width: 920px; margin: 0 auto; }
+.hl-travel h2 { margin: 18px 0 0; font-family: var(--serif); font-size: 22px; color: var(--hl-ink); }
+.hl-travel-lead { margin: 0; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--hl-accent) 10%, transparent); color: var(--hl-ink); font-size: 16px; font-weight: 600; line-height: 1.75; }
+.hl-travel-note { margin: 0; color: var(--hl-muted); font-size: 14px; line-height: 1.7; }
+.hl-travel-todo { display: inline-block; padding: 0 8px; border: 1px dashed var(--hl-fill); border-radius: 999px; color: var(--hl-fill); font-size: 12px; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+html[data-theme="night"] .hl-travel-todo { border-color: var(--hl-clay); color: var(--hl-clay); }
+.hl-travel-table-wrap { overflow-x: auto; }
+.hl-travel-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.65; color: var(--hl-ink); }
+.hl-travel-table th, .hl-travel-table td { padding: 12px 10px; border-bottom: 1px solid var(--hl-line); text-align: left; vertical-align: top; }
+.hl-travel-table td { min-width: 8.5em; }
+.hl-travel-table thead th { color: var(--hl-muted); font-size: 13px; font-weight: 700; }
+.hl-travel-table tbody th { min-width: 120px; font-weight: 700; white-space: nowrap; }
+.hl-travel-table tbody th svg { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; color: var(--hl-clay); }
+.hl-travel-table tr[data-travel-row="carpool"] { background: color-mix(in srgb, var(--hl-accent) 6%, transparent); }
+.hl-travel-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hl-travel-scene { padding: 14px 16px; border: 1px solid var(--hl-line); border-radius: 14px; }
+.hl-travel-scene h3 { margin: 0 0 4px; font-size: 16px; color: var(--hl-ink); }
+.hl-travel-scene p { margin: 0; color: var(--hl-muted); font-size: 14px; line-height: 1.7; }
+.hl-travel-tips { margin: 0; padding-left: 1.4em; list-style: disc; color: var(--hl-ink); font-size: 16px; line-height: 1.8; }
+.hl-gosplit { position: relative; display: grid; gap: 8px; justify-items: start; padding: 18px 20px; border: 1px solid var(--hl-line); border-left: 4px solid var(--hl-accent); border-radius: 14px; background: var(--hl-surface); color: var(--hl-ink); }
+.hl-gosplit h3 { margin: 0; font-family: var(--serif); font-size: 20px; }
+.hl-gosplit p, .hl-gosplit li { margin: 0; color: var(--hl-ink); font-size: 15px; line-height: 1.7; }
+.hl-gosplit ul { margin: 0; padding-left: 1.3em; list-style: disc; display: grid; gap: 4px; }
+.hl-gosplit .hl-gosplit-label { color: var(--hl-muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.hl-gosplit-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 9px 20px; border-radius: 999px; background: var(--hl-fill); color: var(--hl-on-fill); font-size: 14px; font-weight: 600; text-decoration: none; }
+.hl-gosplit-cta:hover { background: var(--hl-fill-hover); }
+.hl-gosplit-cta svg, .hl-gosplit-more svg { width: 15px; height: 15px; }
+.hl-gosplit-more { display: inline-flex; align-items: center; gap: 4px; color: var(--hl-clay); font-size: 14px; font-weight: 600; }
+.hl-gosplit a:focus-visible, .hl-travel a:focus-visible, .hl-travel-link a:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-travel-link { margin: 12px 0 0; font-size: 14px; }
+.hl-travel-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--hl-clay); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hl-line); text-underline-offset: 3px; }
+.hl-travel-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
+@media (max-width: 700px) {
+  .hl-travel-scenes { grid-template-columns: 1fr; }
+  .hl-travel-table-wrap { overflow: visible; }
+  .hl-travel-table, .hl-travel-table tbody, .hl-travel-table tr, .hl-travel-table th, .hl-travel-table td { display: block; width: auto; }
+  .hl-travel-table thead { display: none; }
+  .hl-travel-table tr { margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--hl-line); border-radius: 14px; }
+  .hl-travel-table tbody th { padding: 0 0 6px; border: 0; font-size: 16px; }
+  .hl-travel-table td { min-width: 0; padding: 4px 0; border: 0; }
+  .hl-travel-table td::before { content: attr(data-label); display: block; color: var(--hl-muted); font-size: 12px; font-weight: 700; }
+  .hl-travel-todo { white-space: normal; }
+}

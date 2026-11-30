@@ -5,7 +5,7 @@ function load(){const result=esbuild.buildSync({entryPoints:['src/HomeSections.t
 
 test('homepage has six blocks without repeats: lookup inside everyday tools, no stats or scrolling shortcuts (Frank 2026-11-30)',()=>{
   const app=require('fs').readFileSync('src/App.tsx','utf8');
-  assert.match(app,/<CommonTools t=\{t\}><HomeLookup t=\{t\} \/><\/CommonTools><HomeWeek t=\{t\} \/><HomeFood t=\{t\} \/><RiverTalkHome t=\{t\} \/><Subscribe t=\{t\} variant="full" \/>/);
+  assert.match(app,/<CommonTools t=\{t\}><HomeLookup t=\{t\} \/><TravelLink t=\{t\} \/><\/CommonTools><HomeWeek t=\{t\} \/><HomeFood t=\{t\} \/><RiverTalkHome t=\{t\} \/><Subscribe t=\{t\} variant="full" \/>/);
   assert.doesNotMatch(app,/<GuideStats|<GuideMarquee/);
 });
 
