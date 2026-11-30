@@ -46,8 +46,8 @@ export function TravelAuckland({ t }: { t: T }) {
   t = plain(t);
   const rows: Row[] = [
     { id: 'drive', Icon: Car, name: ['自己开车', 'Drive yourself'],
-      cost: <>{t('油费 + 停车费（奥克兰市中心和机场停车不便宜）', 'Fuel + parking (Auckland city and airport parking add up)')} <Todo t={t} note={['具体金额', 'amounts']} /></>,
-      time: <>{t('到机场约 1 小时 45 分–2 小时，看路况', 'About 1 h 45 min–2 h to the airport, traffic permitting')} <Todo t={t} /></>,
+      cost: <>{t('单程油费约 29 纽币（按 112 公里、百公里 8 升、全国平均 91 号汽油 3.24 纽币/升估算，油价为 MBIE 11 月 20 日当周数据），另加停车费：机场停车按天数和停车场不同收费，在机场官网 ParkAKL 输入日期查价', 'About $29 fuel one way (112 km at 8 L/100 km and the national average regular petrol price of $3.24/L, MBIE week to 20 Nov), plus parking: airport parking depends on days and car park; check prices on ParkAKL')}</>,
+      time: <>{t('到机场约 112 公里，Google 地图估算一般 1 小时 15 分–1 小时 40 分，堵车会更久', 'About 112 km to the airport; Google Maps usually estimates 1 h 15 min–1 h 40 min, longer in heavy traffic')}</>,
       ease: ['最自由，时间自己定；高峰期容易堵', 'Most flexible; peak traffic can be slow'],
       who: ['有车、一家人出行、要拉很多东西', 'Families, big shops, anyone with a car'] },
     { id: 'carpool', Icon: Users, name: ['拼车（GoSplit）', 'Carpool (GoSplit)'],
@@ -66,7 +66,7 @@ export function TravelAuckland({ t }: { t: T }) {
       ease: ['每天都开，但班次少：以 12 月第一周为例，北上周一至周三 2 班（Frankton 6:05、14:05 开），周四周五 3 班（加 9:35），周六 2 班（7:35、9:05），周日 1 班（14:35）。回程最晚一班傍晚就开（例：周五、周六 17:40，周日 18:10 从 The Strand 开）。汉密尔顿在 Frankton、Rotokauri 上车。12-25 至 1-10 停运检修', 'Runs daily but few services: e.g. first week of December northbound Mon–Wed 2 (Frankton 6:05 am, 2:05 pm), Thu–Fri 3 (adds 9:35 am), Sat 2 (7:35, 9:05 am), Sun 1 (2:35 pm). Last train back leaves early evening (e.g. Fri and Sat 5:40 pm, Sun 6:10 pm from The Strand). Board at Frankton or Rotokauri. No service 25 Dec–10 Jan for maintenance'],
       who: ['不赶时间、想在车上坐得舒服、去市区', 'Unhurried trips into the city'] },
     { id: 'shuttle', Icon: Plane, name: ['机场接送 shuttle', 'Airport shuttle'],
-      cost: <>{t('按距离、车型、时间定，预订时显示总价', 'Fixed by distance, vehicle and time; shown when you book')} <Todo t={t} note={['大概价格', 'typical price']} /></>,
+      cost: <>{t('官网不公开标价，按距离、车型、时间报价；汉密尔顿到机场要在官网填表询价', 'No published price; quoted by distance, vehicle and time. For Hamilton to the airport, request a quote on their site')}</>,
       time: <>{t('门到门，和开车差不多', 'Door to door, about the same as driving')}</>,
       ease: ['在家门口上车，不用自己停车', 'Picked up at your door; no parking'],
       who: ['早班机、一家人行李多、长辈出行', 'Early flights, families with luggage, older travellers'] },
@@ -96,6 +96,11 @@ export function TravelAuckland({ t }: { t: T }) {
     ['Te Huia 官网 · 时刻表与停运日期', 'Te Huia · Timetable and closures', 'https://www.tehuiatrain.co.nz/timetables/'],
     ['中国驻奥克兰总领馆 · 护照与旅行证', 'Chinese Consulate-General in Auckland · Passports', 'http://auckland.china-consulate.gov.cn/lsfw/zjfw/hzlxz_1/'],
     ['Luxury Airport Shuttles · 机场接送', 'Luxury Airport Shuttles · Airport transfers', 'https://www.luxuryairportshuttles.co.nz/services/airport-shuttles'],
+    ['中国驻奥克兰总领馆 · 联系我们（地址与办公时间）', 'Chinese Consulate-General in Auckland · Contact and hours', 'https://auckland.china-consulate.gov.cn/lxwm/'],
+    ['中国驻奥克兰总领馆 · 2026 年假期安排', 'Chinese Consulate-General in Auckland · 2026 closures', 'https://auckland.china-consulate.gov.cn/zytz/202512/t20251229_11788815.htm'],
+    ['中国驻奥克兰总领馆 · 汉密尔顿现场办公通知（2026-10-27）', 'Chinese Consulate-General in Auckland · Hamilton service day notice', 'https://auckland.china-consulate.gov.cn/zytz/202610/t20261027_12047482.htm'],
+    ['MBIE · 每周油价监测', 'MBIE · Weekly fuel price monitoring', 'https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-statistics/weekly-fuel-price-monitoring'],
+    ['ParkAKL · 奥克兰机场官方停车', 'ParkAKL · Auckland Airport parking', 'https://www.aucklandairport.co.nz/parking'],
   ];
   return <section className="hl-news-page hl-travel-page" aria-labelledby="hl-travel-title" data-testid="travel-page">
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-travel">
@@ -119,7 +124,7 @@ export function TravelAuckland({ t }: { t: T }) {
 
       <h2>{t('常见出行场景', 'Common trips')}</h2>
       <div className="hl-travel-scenes">{scenes.map(([zh, en, tipZh, tipEn]) => <div className="hl-travel-scene" key={en}><h3>{t(zh, en)}</h3><p>{t(tipZh, tipEn)}</p></div>)}</div>
-      <p className="hl-travel-note">{t('总领馆领侨处收件时间：工作日上午 9:00–11:30，取证下午 2:00–4:00。', 'Consulate passport office: applications weekdays 9:00–11:30 am, collection 2:00–4:00 pm.')} <Todo t={t} note={['官网联系页为 2023 年版本', 'contact page dated 2023']} /></p>
+      <p className="hl-travel-note">{t('总领馆领侨处（护照、签证、公证）：工作日上午 9:00–11:30 只收件，下午 2:00–4:00 只取证；2026 年 12 月 25 日、28 日闭馆。总领馆有时会来汉密尔顿现场办公（最近一次是 2026 年 11 月 21 日，在 Claudelands 的 The Settlement Centre Waikato），出发前先看官网「重要通知」，也许不用跑奥克兰。', 'Consulate passport, visa and notary office: weekdays 9:00–11:30 am applications only, 2:00–4:00 pm collection only; closed 25 and 28 December 2026. The consulate sometimes holds service days in Hamilton (most recently 21 November 2026 at The Settlement Centre Waikato, Claudelands), so check its notices before driving up.')}</p>
 
       <h2>{t('拼车', 'Carpooling')}</h2>
       <GoSplitCard t={t} />
