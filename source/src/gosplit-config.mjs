@@ -8,8 +8,8 @@ export const GOSPLIT_INVITE_CODE = 'GOSPLIT_INVITE_CODE';
 export const GOSPLIT_INVITE_PARAM = 'invite';
 /** App Store listing (iPhone). Use GoSplit's own landing page instead if they provide one. */
 export const GOSPLIT_IOS_URL = 'https://apps.apple.com/app/id6748665451';
-/** Placeholder GOSPLIT_ANDROID_URL: empty until GoSplit confirms an Android download link. */
-export const GOSPLIT_ANDROID_URL = '';
+/** Google Play listing, as linked from GoSplit's own site (gosplit.co.nz, checked 2026-12-01). */
+export const GOSPLIT_ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.rykj.xxlsfc';
 export const GOSPLIT_GO_PATH = '/go/gosplit/';
 export const GOSPLIT_REF = 'hamiltonlocal';
 

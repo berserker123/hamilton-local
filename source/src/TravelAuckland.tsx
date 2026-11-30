@@ -24,8 +24,10 @@ export function GoSplitCard({ t, compact = false }: { t: T; compact?: boolean })
     <p>{t('新西兰的拼车 App，支持中文和英文。有车的人发布行程，顺路的人一起坐车、分摊油费。有汉密尔顿 ⇄ 奥克兰的线路。', 'A New Zealand carpooling app in Chinese and English. Drivers post trips; people heading the same way ride along and share fuel costs. Hamilton ⇄ Auckland trips are on it.')}</p>
     {!compact && <ul>
       <li>{t('适合：没车、一个人出行、想和别人分摊路费的人。', 'Good for: no car, travelling alone, or happy to share costs.')}</li>
-      <li>{t('怎么用：下载 App → 搜出发地和目的地 → 选行程预订，在 App 里和司机约好上车地点。', 'How: download the app, search your route, book a trip and agree the pick-up spot in the app.')}</li>
-      <li>{t('目前 App Store 上是 iPhone 版。', 'The App Store listing is for iPhone.')}{!GOSPLIT_ANDROID_URL && <> <Todo t={t} note={['安卓版链接', 'Android link']} /></>}</li>
+      <li>{t('怎么用：下载 App → 搜出发地和目的地 → 选行程预订，在 App 里和司机约好上车地点。车费在 App 里用信用卡付，不收现金。', 'How: download the app, search your route, book a trip and agree the pick-up spot in the app. You pay by card in the app, no cash.')}</li>
+      <li>{t('价格：只分摊成本，不是商业载客。GoSplit 规定司机每公里最多收 0.73 纽币，由同车乘客分摊，另可能有预订费；App 会按距离和油价给建议价。', 'Price: cost sharing, not a commercial ride. GoSplit caps driver payments at $0.73 per km, shared by the passengers, and a booking fee may apply; the app suggests a fare from distance and fuel cost.')}</li>
+      <li>{t('安全：司机要上传驾照和车辆信息，乘客也要验证身份；上车前可以看对方的评分和评价。', 'Safety: drivers upload their licence and vehicle details and passengers verify their identity; you can see ratings and reviews before you accept a ride.')}</li>
+      <li>{GOSPLIT_ANDROID_URL ? t('iPhone 和安卓都能下载。', 'Available for iPhone and Android.') : t('App Store 上是 iPhone 版。', 'The App Store listing is for iPhone.')}</li>
     </ul>}
     <a className="hl-gosplit-cta" href={GOSPLIT_GO_PATH} data-gosplit-link="">{t('下载 GoSplit', 'Get GoSplit')}<ArrowUpRight aria-hidden="true" /></a>
     {compact && <a className="hl-gosplit-more" href={TRAVEL_PATH}>{t('对比各种去奥克兰的方式', 'Compare ways to get to Auckland')}<ArrowRight aria-hidden="true" /></a>}
@@ -51,7 +53,7 @@ export function TravelAuckland({ t }: { t: T }) {
       ease: ['最自由，时间自己定；高峰期容易堵', 'Most flexible; peak traffic can be slow'],
       who: ['有车、一家人出行、要拉很多东西', 'Families, big shops, anyone with a car'] },
     { id: 'carpool', Icon: Users, name: ['拼车（GoSplit）', 'Carpool (GoSplit)'],
-      cost: <>{t('和司机分摊油费，按行程定', 'Share fuel costs with the driver, set per trip')} <Todo t={t} note={['常见价格请 GoSplit 提供', 'typical price from GoSplit']} /></>,
+      cost: <>{t('和司机分摊成本，按行程定；司机每公里最多收 0.73 纽币，由同车乘客分摊，另可能有预订费', 'Share costs with the driver, set per trip; drivers can take at most $0.73 per km, shared by the passengers, plus a possible booking fee')}</>,
       time: <>{t('和开车差不多', 'About the same as driving')}</>,
       ease: ['时间、上车地点和司机约；要提前预订', 'Time and pick-up agreed with the driver; book ahead'],
       who: ['没车、一个人出行、想省路费', 'No car, solo trips, sharing costs'] },
@@ -132,7 +134,7 @@ export function TravelAuckland({ t }: { t: T }) {
       <h2>{t('拼车小贴士', 'Carpool tips')}</h2>
       <ul className="hl-travel-tips">{tips.map(([zh, en]) => <li key={en}>{t(zh, en)}</li>)}</ul>
 
-      <div className="hl-talk-source"><p>{t('资料来源', 'Sources')}</p>{sources.map(([zh, en, url]) => <p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{t(zh, en)}</a></p>)}<p>{t('Hamilton Local 与 GoSplit 有推广合作，GoSplit 区块标为「合作推荐」。其他交通方式没有合作关系。', 'Hamilton Local has a promotional partnership with GoSplit, marked “Partner pick”. We have no partnership with the other options.')}</p></div>
+      <div className="hl-talk-source"><p>{t('资料来源', 'Sources')}</p>{sources.map(([zh, en, url]) => <p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{t(zh, en)}</a></p>)}<p>{t('Hamilton Local 与 GoSplit 有推广合作，GoSplit 区块标为「合作推荐」。其他交通方式没有合作关系。', 'Hamilton Local has a promotional partnership with GoSplit, marked “Partner pick”. We have no partnership with the other options.')}</p><p>{t('GoSplit 的价格、安全和下载信息来自 GoSplit 官网的介绍和常见问题（2026-12-01 查看）。', 'GoSplit pricing, safety and download details are from the GoSplit website and FAQ (checked 1 Dec 2026).')}</p></div>
     </article></div>
   </section>;
 }
