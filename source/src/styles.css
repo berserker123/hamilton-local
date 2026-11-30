@@ -5037,12 +5037,55 @@ html body .ia-root .v25g-shortcut .ia-secondary-name { margin: 1px 0 0; font-siz
   html body .ia-root .v25g-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Seven navigation items on phones */
-@media (max-width: 639px) {
-  /* 4 items on the first row, 3 equal items on the second, no empty slot (2026-11-25). */
-  html body .ia-root .sb-mobile-nav { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; padding: 5px; }
-  html body .ia-root .sb-mnav { grid-column: span 3; padding-inline: 2px; font-size: 12px; }
-  html body .ia-root .sb-mnav:nth-child(n+5), html body .ia-root .sb-mnav:last-child { grid-column: span 4; }
+/* Phone and tablet header, option A (Frank 2026-11-30): the header shares the page colour,
+   the sections sit on one scrolling row with an underline on the current one. About 100px tall instead of 175px. */
+@media (max-width: 1199px) {
+  html body .ia-root .sb-header {
+    padding: 10px 16px 0;
+    background: var(--hl-canvas);
+    border-bottom: 1px solid var(--hl-line);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html body .ia-root :is(.sb-brand, .sb-brand-name, .sb-logo, .sb-header .v20-cord) { color: var(--hl-ink); }
+  html body .ia-root :is(.sb-brand-sub, .ia-preview) { color: var(--hl-muted); }
+  html body .ia-root .sb-header :is(.sb-pill, .sb-language) { background: transparent; border-color: var(--hl-line); color: var(--hl-ink); }
+  html body .ia-root .sb-mobile-nav {
+    display: flex;
+    grid-template-columns: none;
+    width: auto;
+    max-width: none;
+    margin: 4px -16px 0;
+    padding: 0 16px;
+    gap: 20px;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scrollbar-width: none;
+  }
+  html body .ia-root .sb-mobile-nav::-webkit-scrollbar { display: none; }
+  html body .ia-root .sb-mobile-nav .sb-mnav {
+    display: block;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 10px 0 9px;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--hl-muted);
+    font-size: 15px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  html body .ia-root .sb-mobile-nav .sb-mnav:hover { background: transparent; color: var(--hl-ink); }
+  html body .ia-root .sb-mobile-nav .sb-mnav.sb-nav-on,
+  html body .ia-root .sb-mobile-nav .sb-mnav.sb-nav-on:hover { background: transparent; color: var(--hl-ink); font-weight: 700; border-bottom-color: var(--hl-fill); }
+  html body .ia-root .sb-mobile-nav .sb-mnav:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: -2px; }
+  /* Content starts below the shorter header. */
+  html body .ia-root .ia-page-intro { padding-top: 124px; }
+  html body .ia-root .hl-news-page { padding-top: 124px; }
+  html body .ia-root .sb-hero { padding-top: 150px; }
 }
 
 /* Homepage news cards and links into the column */
@@ -5238,7 +5281,7 @@ html[data-theme="night"] .hl-travel-todo { border-color: var(--hl-clay); color: 
 .hl-gosplit-cta svg, .hl-gosplit-more svg { width: 15px; height: 15px; }
 .hl-gosplit-more { display: inline-flex; align-items: center; gap: 4px; color: var(--hl-clay); font-size: 14px; font-weight: 600; }
 .hl-gosplit a:focus-visible, .hl-travel a:focus-visible, .hl-travel-link a:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
-.hl-travel-link { margin: 12px 0 0; font-size: 14px; }
+.hl-travel-link { margin: 12px 0 14px; font-size: 14px; }
 .hl-travel-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--hl-clay); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hl-line); text-underline-offset: 3px; }
 .hl-travel-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
 @media (max-width: 700px) {

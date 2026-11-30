@@ -14,6 +14,8 @@ The section is 实用工具, never 实用工具箱. English stays Daily Essentia
 
 屯里二三事 is not in the top nav (Frank, 2026-11-29). Readers reach /talk/ from its homepage section.
 
+Phone and tablet header (below 1200px), option A, Frank 2026-11-30: the header uses the page colour (--hl-canvas, so it follows day and night), not a dark band. The six sections sit on one row that scrolls sideways, plain text, the current one bold with a 3px underline in --hl-fill. No boxed two-row grid. The header is about 100px tall, and page content starts at 124px. The desktop header (1200px and up) is unchanged.
+
 ## Homepage order
 
 Frank, 2026-11-30: six blocks below the hero, nothing repeated. Deals banner (Black Friday, then Festive deals 2–26 Dec); 常用工具 with the 一键查 address bar inside it, above the tool tiles (the address data loads only when someone clicks the box); 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar); 屯里食堂 (dice and occasion links); 屯里二三事; subscribe form. The stats block and the scrolling shortcuts were removed as duplicates.
