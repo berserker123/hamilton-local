@@ -61,9 +61,9 @@ export function TravelAuckland({ t }: { t: T }) {
       ease: ['每天多班（例：12-08 共 9 个出发时间，最早 4:20，最晚 19:20）；汉密尔顿 Transport Centre（Bryce St 与 Anglesea St 路口）上车；市区终点 SkyCity（102 Hobson St）', 'Many a day (e.g. 9 departures on 8 Dec, 4:20 am to 7:20 pm); board at Hamilton Transport Centre (Bryce & Anglesea St); city stop SkyCity, 102 Hobson St'],
       who: ['一个人赶飞机、进城，行李不多不少', 'Solo trips to the airport or city'] },
     { id: 'train', Icon: TrainFront, name: ['Te Huia 火车', 'Te Huia train'],
-      cost: <>{t('成人单程 Frankton 到 The Strand：Bee Card 原价 24.06 纽币；区议会 2026 年 6 月决定涨 25%，约 30 纽币', 'Adult one way Frankton to The Strand: $24.06 on Bee Card; the regional council voted in June 2026 to raise fares 25%, to about $30')} <Todo t={t} note={['涨价生效日期', 'date the rise starts']} /></>,
-      time: <>{t('约 2 个半小时', 'About 2.5 hours')} <Todo t={t} /></>,
-      ease: ['不是每天都很多班；汉密尔顿在 Frankton、Rotokauri 上车，奥克兰到 Puhinui、The Strand。试运行到 2027 年 6 月', 'Limited services; board at Frankton or Rotokauri, arrive Puhinui or The Strand. Trial runs to June 2027'],
+      cost: <>{t('成人单程汉密尔顿到 The Strand：Bee Card 30 纽币，车上付现金或刷卡 50 纽币；到 Puhinui 分别是 25 / 41.50 纽币。不能提前订座，不能用 AT HOP 卡', 'Adult one way Hamilton to The Strand: $30 on Bee Card, $50 paid on board; to Puhinui $25 / $41.50. No advance seat booking; AT HOP not accepted')}</>,
+      time: <>{t('Frankton 到 The Strand 约 2 小时 30 分（官网）', 'About 2 h 30 min Frankton to The Strand (Te Huia)')}</>,
+      ease: ['每天都开，但班次少：以 12 月第一周为例，北上周一至周三 2 班（Frankton 6:05、14:05 开），周四周五 3 班（加 9:35），周六 2 班（7:35、9:05），周日 1 班（14:35）。回程最晚一班傍晚就开（例：周五、周六 17:40，周日 18:10 从 The Strand 开）。汉密尔顿在 Frankton、Rotokauri 上车。12-25 至 1-10 停运检修', 'Runs daily but few services: e.g. first week of December northbound Mon–Wed 2 (Frankton 6:05 am, 2:05 pm), Thu–Fri 3 (adds 9:35 am), Sat 2 (7:35, 9:05 am), Sun 1 (2:35 pm). Last train back leaves early evening (e.g. Fri and Sat 5:40 pm, Sun 6:10 pm from The Strand). Board at Frankton or Rotokauri. No service 25 Dec–10 Jan for maintenance'],
       who: ['不赶时间、想在车上坐得舒服、去市区', 'Unhurried trips into the city'] },
     { id: 'shuttle', Icon: Plane, name: ['机场接送 shuttle', 'Airport shuttle'],
       cost: <>{t('按距离、车型、时间定，预订时显示总价', 'Fixed by distance, vehicle and time; shown when you book')} <Todo t={t} note={['大概价格', 'typical price']} /></>,
@@ -76,7 +76,7 @@ export function TravelAuckland({ t }: { t: T }) {
     ['去中国驻奥克兰总领馆办证件', 'Chinese Consulate-General', '护照、旅行证要先在「中国领事」App 提交并预约，本人到场办理。领侨处在 630 Great South Road, Ellerslie。', 'Passports and travel documents need an application and booking in the 中国领事 app first, then an in-person visit. The office is at 630 Great South Road, Ellerslie.'],
     ['逛大型华人超市、购物', 'Big shops and Asian supermarkets', '东西多就开车或拼车，后备箱放得下。拼车要提前和司机说清楚会带多少东西回来。', 'Lots to carry? Drive or carpool, and tell the driver how much you will bring back.'],
     ['看专科医生', 'Specialist appointments', '预约时间是死的，按最慢的路况留出余量。', 'Appointment times are fixed, so allow for slow traffic.'],
-    ['看演唱会和球赛', 'Concerts and games', '散场晚，回程先确认还有没有车。拼车同去同回比较省心。', 'Events finish late: check your ride home first. A shared car both ways is easiest.'],
+    ['看演唱会和球赛', 'Concerts and games', '散场晚，回程先确认还有没有车：Te Huia 回程傍晚就收车，InterCity 最晚的班次也要看当天。拼车同去同回比较省心。', 'Events finish late, so check your ride home first: the last Te Huia back leaves early evening, and late InterCity services vary by day. A shared car both ways is easiest.'],
     ['接送留学生', 'International students', '开学和放假时行李多，选能放大箱子的方式，提前说好件数。', 'Term start and end mean big suitcases: choose a ride with room, and say how many bags.'],
   ];
   const tips: Array<[string, string]> = [
@@ -92,7 +92,8 @@ export function TravelAuckland({ t }: { t: T }) {
     ['InterCity · 查班次和票价', 'InterCity · Timetables and fares', 'https://www.intercity.co.nz/book-a-trip'],
     ['怀卡托区议会 · Te Huia 涨价 25%（2026-06-03）', 'Waikato Regional Council · Te Huia fares up 25% (3 June 2026)', 'https://waikatoregion.govt.nz/community/whats-happening/news/regional-council-increases-te-huia-fares-25-per-cent-amid-surge-in-passenger-numbers/'],
     ['Te Huia 火车（Auckland Transport）', 'Te Huia train (Auckland Transport)', 'https://at.govt.nz/bus-train-ferry/train-services/te-huia-regional-train-service'],
-    ['Te Huia 官网 · 票价', 'Te Huia · Fares', 'https://tehuiatrain.co.nz/fares'],
+    ['Te Huia 官网 · 票价', 'Te Huia · Fares', 'https://www.tehuiatrain.co.nz/fares/'],
+    ['Te Huia 官网 · 时刻表与停运日期', 'Te Huia · Timetable and closures', 'https://www.tehuiatrain.co.nz/timetables/'],
     ['中国驻奥克兰总领馆 · 护照与旅行证', 'Chinese Consulate-General in Auckland · Passports', 'http://auckland.china-consulate.gov.cn/lsfw/zjfw/hzlxz_1/'],
     ['Luxury Airport Shuttles · 机场接送', 'Luxury Airport Shuttles · Airport transfers', 'https://www.luxuryairportshuttles.co.nz/services/airport-shuttles'],
   ];
@@ -114,7 +115,7 @@ export function TravelAuckland({ t }: { t: T }) {
           <td data-label={t('适合谁', 'Best for')}>{t(...row.who)}</td>
         </tr>)}</tbody>
       </table></div>
-      <p className="hl-travel-note">{t('InterCity 去机场的车停国内和国际航站楼；也可以在 Manukau 换 AT 380 Airporter 机场巴士（官网说换乘费用含在车票里）。Te Huia 在 Puhinui 可以换乘奥克兰的火车。', 'InterCity airport coaches stop at both terminals; you can also change at Manukau to the AT 380 Airporter (InterCity says the transfer is included). Te Huia connects with Auckland trains at Puhinui.')} <Todo t={t} note={['Puhinui 去机场的换乘', 'Puhinui to airport connection']} /></p>
+      <p className="hl-travel-note">{t('InterCity 去机场的车停国内和国际航站楼；也可以在 Manukau 换 AT 380 Airporter 机场巴士（官网说换乘费用含在车票里）。坐 Te Huia 的话，在 Puhinui 下车可以换 AirportLink 巴士去机场，也可以换奥克兰的火车（奥克兰这段用 AT HOP 卡或银行卡感应付款）。', 'InterCity airport coaches stop at both terminals; you can also change at Manukau to the AT 380 Airporter (InterCity says the transfer is included). On Te Huia, change at Puhinui for the AirportLink bus to the airport or for Auckland trains (pay with AT HOP or contactless there).')}</p>
 
       <h2>{t('常见出行场景', 'Common trips')}</h2>
       <div className="hl-travel-scenes">{scenes.map(([zh, en, tipZh, tipEn]) => <div className="hl-travel-scene" key={en}><h3>{t(zh, en)}</h3><p>{t(tipZh, tipEn)}</p></div>)}</div>
