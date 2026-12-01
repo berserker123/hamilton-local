@@ -5260,11 +5260,11 @@ html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3
 
 /* Homepage section spacing only (2026-12-02): tighten gaps between bands, not cards or other pages. */
 .ia-root[data-route="home"] #common-tools.v25g-common {
-  padding-top: 44px;
+  padding-top: 24px;
   padding-bottom: 44px;
 }
 .ia-root[data-route="home"] .hl-home-band {
-  padding-top: 44px;
+  padding-top: 24px;
 }
 .ia-root[data-route="home"] .v25g-common-heading,
 .ia-root[data-route="home"] .hl-home-heading {
@@ -5272,13 +5272,13 @@ html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3
 }
 @media (max-width: 700px) {
   .ia-root[data-route="home"] #common-tools.v25g-common {
-    padding-top: 28px;
+    padding-top: 16px;
     padding-bottom: 28px;
   }
 }
 @media (max-width: 640px) {
   .ia-root[data-route="home"] .hl-home-band {
-    padding-top: 32px;
+    padding-top: 16px;
   }
 }
 
