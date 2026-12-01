@@ -5487,3 +5487,54 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
   .hl-table-tools input { grid-column: 1 / -1; }
   .hl-table-tools select { min-width: 0; width: 100%; }
 }
+
+/* Homepage hero scaled down ~18% (2026-12-02). Homepage only. Search/button stay at 44px; type stays at or above 12px. */
+html body .ia-root[data-route="home"] .sb-hero {
+  --window-top: 92px;
+  --window-bottom: 92px;
+  --window-side: clamp(18px, 3.4vw, 59px);
+  --window-radius: clamp(30px, 4.1vw, 62px);
+  --window-border: 11px;
+  --window-inner-ring: 6px;
+  min-height: max(640px, 82svh);
+  padding: 123px 23px 98px;
+}
+html body .ia-root[data-route="home"] .sb-window-sill { height: 66px; }
+html body .ia-root[data-route="home"] .sb-hero-content {
+  max-width: 820px;
+  padding: 23px 30px 13px;
+  border-radius: 23px;
+}
+html body .ia-root[data-route="home"] .sb-h1 { font-size: clamp(36px, 4.2vw, 62px); }
+html body .ia-root[data-route="home"] .sb-sticker { font-size: 12px; padding: 8px 13px; margin-bottom: 20px; }
+html body .ia-root[data-route="home"] .sb-lead { font-size: 13px; line-height: 1.9; margin-block: 20px 25px; max-width: 480px; }
+html body .ia-root[data-route="home"] .ia-hero-search { max-width: 484px; padding: 6px 6px 6px 18px; gap: 10px; }
+html body .ia-root[data-route="home"] .ia-hero-search input { font-size: 13px; }
+html body .ia-root[data-route="home"] .ia-hero-search .sb-btn { font-size: 13px; padding: 10px 20px; }
+html body .ia-root[data-route="home"] .ia-quick-links { margin: 8px 0 15px; }
+html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
+
+@media (max-width: 700px) {
+  html body .ia-root[data-route="home"] .sb-hero {
+    --window-top: 148px;
+    --window-bottom: 74px;
+    --window-side: 10px;
+    --window-radius: 31px;
+    --window-border: 7px;
+    --window-inner-ring: 4px;
+  }
+  html body .ia-root[data-route="home"] .sb-window-sill { height: 51px; }
+}
+
+@media (max-width: 639px) {
+  html body .ia-root[data-route="home"] .sb-hero {
+    min-height: max(670px, 82svh);
+    padding: 123px 16px 134px;
+  }
+  html body .ia-root[data-route="home"] .sb-hero-content { padding: 23px 20px 13px; }
+  html body .ia-root[data-route="home"] .sb-h1 { font-size: 28px; line-height: 1.4; }
+  html body .ia-root[data-route="home"] .sb-sticker { font-size: 12px; padding: 7px 8px; margin-bottom: 16px; }
+  html body .ia-root[data-route="home"] .sb-lead { font-size: 13px; margin-block: 16px 20px; }
+  html body .ia-root[data-route="home"] .ia-hero-search { padding: 4px 4px 4px 12px; gap: 8px; }
+  html body .ia-root[data-route="home"] .ia-hero-search input { font-size: 12px; }
+}
