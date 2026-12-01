@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
+import { INTERACTIVE_MIN_ROWS, applyTable, filterColumns, nextSort, sortableColumns } from './table-model.mjs';
 
 /**
  * Renders the small Markdown subset used by long-form Tron Talk articles:
@@ -75,7 +76,45 @@ export function Inline({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-export function LongRead({ source, tableLabel }: { source: string; tableLabel: string }) {
+export type TableLabels = {
+  table: string; search: string; all: string; note: string; shown: (n: number, total: number) => string;
+  sortBy: (name: string) => string; empty: string;
+};
+
+function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; labels: TableLabels }) {
+  const interactive = rows.length >= INTERACTIVE_MIN_ROWS;
+  const sortable = useMemo(() => sortableColumns(head, rows), [head, rows]);
+  const filters = useMemo(() => filterColumns(head, rows), [head, rows]);
+  const [query, setQuery] = useState('');
+  const [picked, setPicked] = useState<Record<number, string>>({});
+  const [sort, setSort] = useState<{ sortCol: number | null; sortDir: string }>({ sortCol: null, sortDir: 'desc' });
+  const shown = interactive ? applyTable(rows, { query, filters: picked, ...sort }) : rows;
+  const table = <div className="hl-longread-table" role="region" aria-label={labels.table} tabIndex={0}>
+    <table><thead><tr>{head.map((cell, j) => {
+      const on = sort.sortCol === j;
+      const ariaSort = on ? (sort.sortDir === 'asc' ? 'ascending' : 'descending') : undefined;
+      return <th key={j} scope="col" aria-sort={ariaSort}>{interactive && sortable[j]
+        ? <button type="button" className="hl-th-sort" onClick={() => setSort(nextSort(sort, j))} aria-label={labels.sortBy(cell.replace(/\*\*/g, ''))}><Inline text={cell} /><span aria-hidden="true">{on ? (sort.sortDir === 'asc' ? ' ▲' : ' ▼') : ' ↕'}</span></button>
+        : <Inline text={cell} />}</th>;
+    })}</tr></thead>
+      <tbody>{shown.map((row, r) => <tr key={row[0] + r}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table>
+    {interactive && !shown.length && <p className="hl-table-empty">{labels.empty}</p>}
+  </div>;
+  if (!interactive) return table;
+  return <div className="hl-datatable">
+    <div className="hl-table-tools" role="group" aria-label={labels.table}>
+      <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={labels.search} aria-label={labels.search} />
+      {filters.map((options, col) => options && <select key={col} value={picked[col] || ''} aria-label={head[col]} onChange={e => setPicked({ ...picked, [col]: e.target.value })}>
+        <option value="">{head[col]}：{labels.all}</option>
+        {options.map(value => <option key={value} value={value}>{head[col]}：{value}</option>)}
+      </select>)}
+    </div>
+    <p className="hl-table-note">{labels.note}<span aria-live="polite"> {labels.shown(shown.length, rows.length)}</span></p>
+    {table}
+  </div>;
+}
+
+export function LongRead({ source, labels }: { source: string; labels: TableLabels }) {
   const blocks = parseLongRead(source);
   return <div className="hl-longread">{blocks.map((block, index) => {
     switch (block.kind) {
@@ -84,10 +123,7 @@ export function LongRead({ source, tableLabel }: { source: string; tableLabel: s
       case 'ul': return <ul key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>;
       case 'ol': return <ol key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ol>;
       case 'hr': return <hr key={index} />;
-      case 'table': return <div key={index} className="hl-longread-table" role="region" aria-label={tableLabel} tabIndex={0}>
-        <table><thead><tr>{block.head.map((cell, j) => <th key={j} scope="col"><Inline text={cell} /></th>)}</tr></thead>
-          <tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table>
-      </div>;
+      case 'table': return <DataTable key={index} head={block.head} rows={block.rows} labels={labels} />;
     }
   })}</div>;
 }

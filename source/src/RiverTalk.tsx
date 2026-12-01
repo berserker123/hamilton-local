@@ -180,7 +180,15 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
       {!isCurrent(article.validUntil, now) && <p className="hl-talk-expired" role="status">{t('这篇已过有效期，数据可能更新了，请以官方信息为准。', 'This article has passed its review date. Check official sources.')}</p>}
       {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English; the tables use school names as they appear in official records.</p>}
       <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
-      <div lang="zh-CN"><LongRead source={body} tableLabel={t('数据表，可左右滑动', 'Data table, scrolls sideways')} /></div>
+      <div lang="zh-CN"><LongRead source={body} labels={{
+        table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),
+        search: t('搜学校名', 'Search schools'),
+        all: t('全部', 'All'),
+        note: t('点表头可排序，再点一次反向，第三次恢复默认顺序。这不是官方排名，数字请结合学生背景（EQI）等因素看。', 'Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking: read the numbers alongside each school\'s context, such as its Equity Index.'),
+        shown: (n: number, total: number) => t(`显示 ${n} / ${total} 所`, `Showing ${n} of ${total}`),
+        sortBy: (name: string) => t('按' + name + '排序', 'Sort by ' + name),
+        empty: t('没有符合条件的学校', 'No schools match'),
+      }} /></div>
       <footer className="hl-talk-source">
         <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>
         <p>{t('来源：', 'Sources: ')}{article.sources.map((source, index) => <React.Fragment key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></React.Fragment>)}</p>

@@ -38,36 +38,25 @@ NZQA 在公布学校数据时明确表示，不支持用这些数据给学校做
 - **EQI（公平指数）**：教育部按学生家庭社会经济情况给学校的指数，范围约 344–569，数字越高，学生面临的社会经济困难越多。私立学校没有 EQI。
 - **学区**：教育部名录登记该校是否有学区（Enrolment Zone）。
 - 带 * 的学校离校生不到 100 人，人数少，每年数字波动较大，看多年趋势更有意义。
+- 表格默认按学校类型、英文字母顺序排列。可以按类型、学区筛选，也可以点表头自己排序。
 
-### 公立学校（State）
-
-| 学校 | 2025 离校生 | NCEA 三级+ 2023 | 2024 | 2025 | NCEA 二级+ 2025 | EQI | 学区 |
-|---|---|---|---|---|---|---|---|
-| Fairfield College | 207 | 18.3% | 20.4% | 29.0% | 43.0% | 527 | 有 |
-| Fraser High School | 375 | 25.2% | 26.1% | 33.9% | 61.6% | 508 | 有 |
-| Hamilton Boys' High School | 459 | 58.6% | 57.2% | 58.0% | 84.3% | 429 | 有 |
-| Hamilton Girls' High School | 352 | 52.8% | 63.8% | 67.0% | 89.5% | 463 | 有 |
-| Hillcrest High School | 341 | 49.0% | 49.8% | 56.0% | 79.2% | 451 | 有 |
-| Mangakōtukutuku College | 137 | — | 26.3% | 25.5% | 59.1% | 529 | 无 |
-| Ngā Taiātea Wharekura * | 54 | 52.5% | 74.5% | 63.0% | 72.2% | 504 | 无 |
-| Rototuna Senior High School | 346 | 53.9% | 56.2% | 61.6% | 84.1% | 451 | 有 |
-| Tai Wānanga * | 35 | 46.2% | 65.0% | 54.3% | 68.6% | 526 | 无 |
-| Te Kōpuku High * | 60 | 42.3% | 26.7% | 35.0% | 76.7% | 525 | 无 |
-
-### 整合学校（State-integrated）
-
-| 学校 | 2025 离校生 | NCEA 三级+ 2023 | 2024 | 2025 | NCEA 二级+ 2025 | EQI | 学区 |
-|---|---|---|---|---|---|---|---|
-| Hamilton Christian School * | 77 | 47.0% | 41.5% | 41.6% | 77.9% | 413 | 无 |
-| Sacred Heart Girls' College | 185 | 60.4% | 64.8% | 75.1% | 90.3% | 439 | 无 |
-| St John's College (Hillcrest) | 179 | 61.7% | 58.5% | 68.7% | 93.9% | 428 | 无 |
-| Waikato Diocesan School For Girls | 116 | 86.4% | 91.9% | 90.5% | 96.6% | 391 | 无 |
-
-### 私立学校（Private）
-
-| 学校 | 2025 离校生 | NCEA 三级+ 2023 | 2024 | 2025 | NCEA 二级+ 2025 | EQI | 学区 |
-|---|---|---|---|---|---|---|---|
-| St Paul's Collegiate (Hamilton) | 177 | 75.0% | 83.9% | 85.3% | 97.7% | — | 无 |
+| 学校 | 类型 | 2025 离校生 | NCEA 三级+ 2023 | 2024 | 2025 | NCEA 二级+ 2025 | EQI | 学区 |
+|---|---|---|---|---|---|---|---|---|
+| Fairfield College | 公立 | 207 | 18.3% | 20.4% | 29.0% | 43.0% | 527 | 有 |
+| Fraser High School | 公立 | 375 | 25.2% | 26.1% | 33.9% | 61.6% | 508 | 有 |
+| Hamilton Boys' High School | 公立 | 459 | 58.6% | 57.2% | 58.0% | 84.3% | 429 | 有 |
+| Hamilton Girls' High School | 公立 | 352 | 52.8% | 63.8% | 67.0% | 89.5% | 463 | 有 |
+| Hillcrest High School | 公立 | 341 | 49.0% | 49.8% | 56.0% | 79.2% | 451 | 有 |
+| Mangakōtukutuku College | 公立 | 137 | — | 26.3% | 25.5% | 59.1% | 529 | 无 |
+| Ngā Taiātea Wharekura * | 公立 | 54 | 52.5% | 74.5% | 63.0% | 72.2% | 504 | 无 |
+| Rototuna Senior High School | 公立 | 346 | 53.9% | 56.2% | 61.6% | 84.1% | 451 | 有 |
+| Tai Wānanga * | 公立 | 35 | 46.2% | 65.0% | 54.3% | 68.6% | 526 | 无 |
+| Te Kōpuku High * | 公立 | 60 | 42.3% | 26.7% | 35.0% | 76.7% | 525 | 无 |
+| Hamilton Christian School * | 整合 | 77 | 47.0% | 41.5% | 41.6% | 77.9% | 413 | 无 |
+| Sacred Heart Girls' College | 整合 | 185 | 60.4% | 64.8% | 75.1% | 90.3% | 439 | 无 |
+| St John's College (Hillcrest) | 整合 | 179 | 61.7% | 58.5% | 68.7% | 93.9% | 428 | 无 |
+| Waikato Diocesan School For Girls | 整合 | 116 | 86.4% | 91.9% | 90.5% | 96.6% | 391 | 无 |
+| St Paul's Collegiate (Hamilton) | 私立 | 177 | 75.0% | 83.9% | 85.3% | 97.7% | — | 无 |
 
 15 所学校中，2025 年有 7 所高于全国平均（59.0%），8 所低于全国平均。与 2024 年相比，多数学校的数字有所上升，这和全国的整体趋势一致。
 
@@ -75,35 +64,23 @@ NZQA 在公布学校数据时明确表示，不支持用这些数据给学校做
 
 教育部没有按学校公布 2025 年离校生的 UE 数据。下面是 NZQA 官方公布的 **2024 年**数据，统计的是读到 13 年级的在读学生，和上面的离校生口径不同，两组数字不能直接对比。带 * 的学校被 NZQA 标注为"小样本"。
 
-### 公立学校（State）
-
-| 学校 | 13 年级人数 | NCEA 三级 | UE |
-|---|---|---|---|
-| Fairfield College | 95 | 40.0% | 22.1% |
-| Fraser High School | 174 | 43.7% | 16.7% |
-| Hamilton Boys' High School | 316 | 77.8% | 57.3% |
-| Hamilton Girls' High School | 249 | 80.3% | 63.9% |
-| Hillcrest High School | 246 | 63.0% | 50.4% |
-| Mangakōtukutuku College | 61 | 44.3% | 6.6% |
-| Ngā Taiātea Wharekura | 41 | 95.1% | 65.9% |
-| Rototuna Senior High School | 229 | 72.1% | 58.1% |
-| Tai Wānanga * | 29 | 86.2% | 51.7% |
-| Te Kōpuku High * | 25 | 36.0% | 24.0% |
-
-### 整合学校（State-integrated）
-
-| 学校 | 13 年级人数 | NCEA 三级 | UE |
-|---|---|---|---|
-| Hamilton Christian School | 35 | 80.0% | 71.4% |
-| Sacred Heart Girls' College | 137 | 75.9% | 61.3% |
-| St John's College (Hillcrest) | 133 | 83.5% | 56.4% |
-| Waikato Diocesan School For Girls | 106 | 98.1% | 93.4% |
-
-### 私立学校（Private）
-
-| 学校 | 13 年级人数 | NCEA 三级 | UE |
-|---|---|---|---|
-| St Paul's Collegiate (Hamilton) | 169 | 95.3% | 84.6% |
+| 学校 | 类型 | 13 年级人数 | NCEA 三级 | UE |
+|---|---|---|---|---|
+| Fairfield College | 公立 | 95 | 40.0% | 22.1% |
+| Fraser High School | 公立 | 174 | 43.7% | 16.7% |
+| Hamilton Boys' High School | 公立 | 316 | 77.8% | 57.3% |
+| Hamilton Girls' High School | 公立 | 249 | 80.3% | 63.9% |
+| Hillcrest High School | 公立 | 246 | 63.0% | 50.4% |
+| Mangakōtukutuku College | 公立 | 61 | 44.3% | 6.6% |
+| Ngā Taiātea Wharekura | 公立 | 41 | 95.1% | 65.9% |
+| Rototuna Senior High School | 公立 | 229 | 72.1% | 58.1% |
+| Tai Wānanga * | 公立 | 29 | 86.2% | 51.7% |
+| Te Kōpuku High * | 公立 | 25 | 36.0% | 24.0% |
+| Hamilton Christian School | 整合 | 35 | 80.0% | 71.4% |
+| Sacred Heart Girls' College | 整合 | 137 | 75.9% | 61.3% |
+| St John's College (Hillcrest) | 整合 | 133 | 83.5% | 56.4% |
+| Waikato Diocesan School For Girls | 整合 | 106 | 98.1% | 93.4% |
+| St Paul's Collegiate (Hamilton) | 私立 | 169 | 95.3% | 84.6% |
 
 UE 只是大学入学的基本门槛，医学、工程、法学等专业还会看具体科目成绩或排名分数。
 
@@ -130,7 +107,7 @@ UE 只是大学入学的基本门槛，医学、工程、法学等专业还会�
 本文由 Hamilton Local 根据公开数据整理，**仅供参考**，不构成择校、移民、买房、租房或其他任何专业建议。
 
 - 文中数据来自新西兰教育部（Education Counts）、NZQA 等公开资料。我们尽力核对，但不保证完全准确、完整或及时，请以官方最新发布为准。
-- 本文**不是排名**。学校按类型分组、按英文名字母顺序排列。NZQA 明确表示不支持用这类数据给学校排行。
+- 本文**不是排名**。表格默认按学校类型和英文字母顺序排列，读者可以自行筛选和排序。NZQA 明确表示不支持用这类数据给学校排行。
 - 学区和入学资格以教育部和学校公布的为准，入学前请直接向学校核实。
 - 本站与文中提及的任何学校都没有关联，也没有收取任何费用。
 - 学校或读者发现错误、有不同意见，欢迎写信到 adminhamiltonlocal@gmail.com，我们核实后会及时更正。
