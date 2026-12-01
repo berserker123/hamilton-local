@@ -5318,3 +5318,68 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
 @media (max-width: 720px) {
   html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(#tab-stays):has(> .sb-tab:nth-child(7)):not(:has(> .sb-tab:nth-child(8))) > .sb-tab:last-child { grid-column: span 2; }
 }
+
+/* ── Featured long reads (homepage banner + /talk/) and long-form articles ── */
+.hl-feature-band { display: grid; gap: 14px; margin-top: 28px; margin-bottom: 8px; color: var(--hl-ink); }
+.hl-feature-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hl-feature-eyebrow { margin: 0; color: var(--hl-clay); font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+.hl-feature-grid { display: grid; gap: 16px; }
+.hl-feature-grid.hl-feature-n2 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.hl-feature { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--hl-line); border-radius: 18px; background: var(--hl-surface); }
+.hl-feature-lead { border: 2px solid var(--hl-fill); box-shadow: 0 10px 30px color-mix(in srgb, var(--hl-ink) 14%, transparent); }
+.hl-feature-media { display: block; aspect-ratio: 1200 / 630; overflow: hidden; background: var(--hl-line); }
+.hl-feature-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.hl-feature:hover .hl-feature-media img { transform: scale(1.02); }
+.hl-feature-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px 20px; }
+.hl-feature-kicker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--hl-clay); font-size: 13px; font-weight: 700; }
+.hl-feature-kicker > span { padding: 2px 10px; border-radius: 999px; background: var(--hl-fill); color: var(--hl-on-fill); font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.hl-feature h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.hl-feature-lead h3 { font-size: clamp(22px, 2.4vw, 28px); }
+.hl-feature h3 a { color: var(--hl-ink); text-decoration: none; }
+.hl-feature h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hl-feature-answer { flex: 1; margin: 0; color: var(--hl-muted); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.hl-feature-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 0; }
+.hl-feature-stats div { display: grid; gap: 2px; padding: 8px 14px; border: 1px solid var(--hl-line); border-radius: 12px; }
+.hl-feature-stats dt { color: var(--hl-muted); font-size: 12px; font-weight: 700; }
+.hl-feature-stats dd { display: grid; margin: 0; }
+.hl-feature-stats strong { color: var(--hl-ink); font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+.hl-feature-stats span { color: var(--hl-muted); font-size: 12px; }
+.hl-feature-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 22px; border-radius: 999px; background: var(--hl-fill); color: var(--hl-on-fill); font-size: 15px; font-weight: 700; text-decoration: none; }
+.hl-feature-cta:hover { background: var(--hl-fill-hover); }
+.hl-feature a:focus-visible, .hl-feature-band a:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-feature-stats div:nth-child(n+2) { display: none; }
+.hl-feature-lead .hl-feature-stats div:nth-child(n+2) { display: grid; }
+@media (min-width: 1000px) {
+  .hl-feature-grid.hl-feature-n1 .hl-feature { flex-direction: row; }
+  .hl-feature-grid.hl-feature-n1 .hl-feature-media { flex: 0 0 55%; aspect-ratio: auto; }
+}
+@media (max-width: 900px) { .hl-feature-grid.hl-feature-n2 { grid-template-columns: 1fr; } }
+.hl-talk-page .hl-feature-band, .hl-talk-featured .hl-feature-grid { margin: 0; }
+
+.hl-talk-item-cover { padding-top: 0; overflow: hidden; }
+.hl-talk-thumb { display: block; width: calc(100% + 36px); margin: 0 -18px 4px; aspect-ratio: 1200 / 630; overflow: hidden; background: var(--hl-line); }
+.hl-talk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hl-talk-all .hl-talk-board { display: inline; }
+
+.hl-talk-long { max-width: 880px; }
+.hl-talk-cover { margin: 4px 0 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--hl-line); }
+.hl-talk-cover img { display: block; width: 100%; height: auto; }
+.hl-talk-meta { margin: 0; color: var(--hl-muted); font-size: 13px; }
+.hl-longread { display: grid; gap: 14px; min-width: 0; color: var(--hl-ink); }
+.hl-longread h2 { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--hl-line); font-family: var(--serif); font-size: 23px; line-height: 1.4; }
+.hl-longread h3 { margin: 8px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.45; }
+.hl-longread p, .hl-longread li { margin: 0; font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }
+.hl-longread ul, .hl-longread ol { display: grid; gap: 6px; margin: 0; padding-left: 1.4em; }
+.hl-longread ul { list-style: disc; }
+.hl-longread ol { list-style: decimal; }
+.hl-longread strong { font-weight: 800; }
+.hl-longread a { color: var(--hl-clay); text-decoration: underline; text-underline-offset: 3px; }
+.hl-longread hr { margin: 8px 0; border: 0; border-top: 1px solid var(--hl-line); }
+.hl-longread-table { max-width: 100%; overflow-x: auto; border: 1px solid var(--hl-line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.hl-longread-table:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-longread table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.hl-longread th, .hl-longread td { padding: 9px 12px; border-bottom: 1px solid var(--hl-line); text-align: left; vertical-align: top; white-space: nowrap; }
+.hl-longread th { position: sticky; top: 0; background: color-mix(in srgb, var(--hl-accent) 12%, var(--hl-surface)); color: var(--hl-ink); font-weight: 800; }
+.hl-longread tbody tr:last-child td { border-bottom: 0; }
+.hl-longread tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--hl-ink) 3%, transparent); }
+.hl-longread td strong { color: var(--hl-clay); }

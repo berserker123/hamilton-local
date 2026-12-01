@@ -15,6 +15,7 @@ test('every article follows the template and cites an https source',()=>{
   for(const a of data.articles){
     assert.ok(boards.has(a.board),a.id);
     for(const key of required)assert.ok(a[key],a.id+' '+key);
+    if(a.format==='long')continue; // long reads are checked in their own test below
     assert.equal(a.factsZh.length,a.factsEn.length,a.id);
     assert.equal(a.actionsZh.length,a.actionsEn.length,a.id);
     assert.ok(a.sources.length>0&&a.sources.every(s=>s.url.startsWith('https://')),a.id);
@@ -43,7 +44,7 @@ test('talk pages are real routes and old news links still work',async()=>{
   const {PAGES,readRoute}=await import('../src/site-routes.mjs');
   const {talkHref}=await model();
   assert.deepEqual(readRoute('/talk/'),{route:'talk',tab:'',q:'',at:''});
-  for(const a of data.articles){
+  for(const a of data.articles.filter(a=>!a.draft)){
     assert.ok(PAGES.some(p=>p.path===talkHref(a.id)),a.id);
     assert.equal(readRoute(talkHref(a.id)).route,'talk');
   }
@@ -147,4 +148,61 @@ test('Tron Talk is reached from the homepage, not the top navigation (Frank 2026
   assert.ok(app.indexOf('<HomeLookup t={t} />') < app.indexOf('<RiverTalkHome t={t} />'), 'address lookup sits above Tron Talk on the homepage');
   assert.equal(app.split("{NAV_ITEMS.map(s =>").length-1,2);
   assert.doesNotMatch(fs.readFileSync('src/PracticalTools.tsx','utf8'),/at:'tool-units'/);
+});
+
+test('long reads have a body, a cover on disk and sources, and the packed JSON is current',async()=>{
+  const {packLongReads,LONG_JSON}=await import('../src/talk-long.mjs');
+  assert.equal(fs.readFileSync(LONG_JSON,'utf8'),packLongReads(),'run node src/talk-long.mjs');
+  const bodies=JSON.parse(fs.readFileSync(LONG_JSON,'utf8'));
+  for(const a of data.articles.filter(a=>a.format==='long')){
+    assert.ok(bodies[a.id]&&bodies[a.id].length>500,a.id+' body');
+    assert.ok(a.cover&&fs.existsSync(require('node:path').join(__dirname,'..','public',a.cover)),a.id+' cover');
+    assert.ok(a.sources.length>0&&a.sources.every(s=>s.url.startsWith('https://')),a.id);
+    assert.ok(a.validUntil>=a.checked,a.id);
+  }
+});
+
+test('internal links inside long reads point at real pages',async()=>{
+  const {PAGES}=await import('../src/site-routes.mjs');
+  const bodies=require('../src/data/talk-long.json');
+  for(const [id,body] of Object.entries(bodies)){
+    for(const m of body.matchAll(/\]\((\/[^)\s]*)\)/g))assert.ok(PAGES.some(p=>p.path===m[1]),id+' -> '+m[1]);
+  }
+});
+
+test('featured long reads lead, then stay out of the homepage cards',async()=>{
+  const {featuredArticles,homeFeed,FEATURED_LIMIT}=await model();
+  const now=at('2026-12-02');
+  const featured=featuredArticles(data,now);
+  assert.ok(featured.length>0&&featured.length<=FEATURED_LIMIT);
+  assert.deepEqual(featured.map(a=>a.featured),[...featured.map(a=>a.featured)].sort((x,y)=>x-y));
+  const ids=new Set(featured.map(a=>a.id));
+  assert.ok(homeFeed(data,now).every(card=>!ids.has(card.item.id)));
+  assert.equal(featuredArticles(data,at('2028-01-01')).length,0,'expired features drop out');
+});
+
+test('long reads share their own cover image',async()=>{
+  const {PAGES}=await import('../src/site-routes.mjs');
+  const {talkHref}=await model();
+  for(const a of data.articles.filter(a=>a.cover&&!a.draft)){
+    assert.equal(PAGES.find(p=>p.path===talkHref(a.id)).ogImage,a.cover,a.id);
+  }
+});
+
+test('drafts get no page, card, search hit or feed entry',async()=>{
+  const {activeArticles,featuredArticles,homeFeed,talkHref}=await model();
+  const {PAGES}=await import('../src/site-routes.mjs');
+  const fake={...data,articles:[{...data.articles[0],id:'secret-draft',draft:true,featured:1,validUntil:'2099-01-01'},...data.articles]};
+  const now=at('2026-12-02');
+  assert.ok(!activeArticles(fake,now).some(a=>a.id==='secret-draft'));
+  assert.ok(!featuredArticles(fake,now).some(a=>a.id==='secret-draft'));
+  assert.ok(!homeFeed(fake,now).some(c=>c.item.id==='secret-draft'));
+  const drafts=require('../src/data/river-talk-drafts.json').articles;
+  const bodies=require('../src/data/talk-long.json');
+  for(const a of drafts){
+    assert.ok(a.draft,a.id+' is marked draft');
+    assert.ok(!data.articles.some(x=>x.id===a.id),a.id+' not in the released list');
+    assert.ok(!PAGES.some(p=>p.path===talkHref(a.id)),a.id+' has no page');
+    assert.ok(!(a.id in bodies),a.id+' text stays out of the bundle');
+  }
 });

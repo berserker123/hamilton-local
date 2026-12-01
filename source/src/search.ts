@@ -7,6 +7,7 @@ import BLACKFRIDAY from './data/blackfriday.json';
 import FESTIVE from './data/festive.json';
 import { Deal, matchesDealQuery } from './blackfriday-model';
 import TALK from './data/river-talk.json';
+import TALK_LONG from './data/talk-long.json';
 import { activeArticles, activeNews, talkHref } from './river-talk.mjs';
 import FOOD from './data/food-guide.json';
 import { FOOD_OCCASIONS } from './food-guide.mjs';
@@ -124,7 +125,9 @@ function talkMatches(q: string, now = Date.now()): SearchResultItem[] {
   const lower = q.toLowerCase();
   return activeArticles(TALK, now).filter(a => {
     const board = TALK.boards.find(b => b.id === a.board);
-    return [a.titleZh, a.titleEn, a.answerZh, a.answerEn, a.whoZh, a.whoEn, ...a.factsZh, ...a.factsEn, ...a.actionsZh, ...a.actionsEn, board?.zh, board?.en]
+    const entry = a as typeof a & { factsZh?: string[]; factsEn?: string[]; actionsZh?: string[]; actionsEn?: string[] };
+    const longBody = (TALK_LONG as Record<string, string>)[a.id] || '';
+    return [a.titleZh, a.titleEn, a.answerZh, a.answerEn, a.whoZh, a.whoEn, ...(entry.factsZh || []), ...(entry.factsEn || []), ...(entry.actionsZh || []), ...(entry.actionsEn || []), longBody, board?.zh, board?.en]
       .join(' ').toLowerCase().includes(lower);
   }).map(a => {
     const board = TALK.boards.find(b => b.id === a.board);

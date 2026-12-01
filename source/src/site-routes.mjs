@@ -1,6 +1,6 @@
 // Shared by the SPA and the static GitHub Pages build.
 import riverTalkData from './data/river-talk.json' with { type: 'json' };
-import { talkHref, talkIdFromPath } from './river-talk.mjs';
+import { liveArticles, talkHref, talkIdFromPath } from './river-talk.mjs';
 import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
@@ -146,8 +146,8 @@ export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
   path: '/talk/', route: 'talk', tab: '', noindex: false,
   zh: { title: SECTIONS.talk[0] + ' · Hamilton Local', description: SECTIONS.talk[2] },
   en: { title: SECTIONS.talk[1] + ' · Hamilton Local', description: SECTIONS.talk[3] },
-}, ...riverTalkData.articles.map(article => ({
-  path: talkHref(article.id), route: 'talk', tab: '', noindex: false,
+}, ...liveArticles(riverTalkData).map(article => ({
+  path: talkHref(article.id), route: 'talk', tab: '', noindex: false, ...(article.cover ? { ogImage: article.cover } : {}),
   zh: { title: article.titleZh + ' · ' + SECTIONS.talk[0] + ' · Hamilton Local', description: clipChars(article.answerZh, 120) },
   en: { title: article.titleEn + ' · ' + SECTIONS.talk[1] + ' · Hamilton Local', description: clipChars(article.answerEn, 160) },
 })), {

@@ -6,8 +6,11 @@ import {execFileSync} from 'node:child_process';
 import {renderFeed} from './src/feed.mjs';
 import {PAGES,renderDocument,renderNotFound,renderSitemap} from './src/site-routes.mjs';
 import {renderGoPage,GOSPLIT_GO_PATH} from './src/gosplit-config.mjs';
+import {writeLongReads} from './src/talk-long.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
+// Pack long-form Tron Talk Markdown into src/data/talk-long.json before bundling.
+writeLongReads();
 const dist=path.resolve(root,'dist');
 if(path.dirname(dist)!==root || path.basename(dist)!=='dist')throw new Error('Unsafe build target');
 fs.rmSync(dist,{recursive:true,force:true});
@@ -18,6 +21,12 @@ for (const name of ['favicon-32.png','apple-touch-icon.png','icon-512.png','icon
 fs.cpSync('public/brand',path.join(dist,'brand'),{recursive:true});
 for(const name of ['robots.txt','og-image.jpg','og-travel-auckland.jpg','manifest.webmanifest','sw.js'])fs.copyFileSync(path.join('public',name),path.join(dist,name));
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
+// Article cover images (also used as share images).
+// Drafts (src/data/river-talk-drafts.json) keep their cover private until release.
+const draftIds=new Set(JSON.parse(fs.readFileSync('src/data/river-talk-drafts.json','utf8')).articles.map(a=>a.id));
+const coverFiles=fs.readdirSync('public/covers').filter(name=>/\.(png|jpe?g|webp)$/.test(name)&&!draftIds.has(name.replace(/\.[a-z]+$/,''))).map(name=>'covers/'+name);
+fs.mkdirSync(path.join(dist,'covers'),{recursive:true});
+for(const name of coverFiles)fs.copyFileSync(path.join('public',name),path.join(dist,name));
 // 一键查 address data, fetched only when the lookup tool opens.
 const lookupFiles=fs.readdirSync('public/lookup').filter(name=>name.endsWith('.json')).map(name=>'lookup/'+name);
 fs.mkdirSync(path.join(dist,'lookup'),{recursive:true});
@@ -31,7 +40,7 @@ fs.cpSync('public/licenses',path.join(dist,'licenses'),{recursive:true});
 fs.copyFileSync('node_modules/leaflet/LICENSE',path.join(dist,'licenses/Leaflet.txt'));
 const template=fs.readFileSync('index.html','utf8');
 const repoRoot=path.resolve(root,'..');
-const generated=['app.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...lookupFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
+const generated=['app.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...lookupFiles,...coverFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
 for(const page of PAGES){
   const file=path.join(dist,page.path.slice(1),'index.html');
   fs.mkdirSync(path.dirname(file),{recursive:true});

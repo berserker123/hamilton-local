@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import DATA from './data/river-talk.json';
+import LONG from './data/talk-long.json';
+import { LongRead } from './LongRead';
 import { BilingualTitle } from './BilingualTitle';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, activeNews, formatTalkDate, hasTopic, homeFeed, isCurrent, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, activeNews, featuredArticles, formatTalkDate, hasTopic, homeFeed, isCurrent, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -18,7 +20,13 @@ type Article = (typeof DATA.articles)[number] & {
   actionsTitleZh?: string; actionsTitleEn?: string;
   noteZh?: string; noteEn?: string;
   prompts?: PromptBlock[];
+  format?: 'long';
+  featured?: number;
+  cover?: string; coverAltZh?: string; coverAltEn?: string;
+  kickerZh?: string; kickerEn?: string;
+  statsZh?: string[][]; statsEn?: string[][];
 };
+const LONG_BODIES = LONG as Record<string, string>;
 
 const uiLang = (t: T) => (t('中', 'en') === 'en' ? 'en' : 'zh');
 const boardOf = (id: string) => DATA.boards.find(board => board.id === id) as Board;
@@ -49,7 +57,8 @@ function Shout({ alerts, t }: { alerts: Alert[]; t: T }) {
 }
 
 function ArticleCard({ article, t }: { article: Article; t: T }) {
-  return <article className="hl-talk-item">
+  return <article className={'hl-talk-item' + (article.cover ? ' hl-talk-item-cover' : '')}>
+    {article.cover && <a className="hl-talk-thumb" href={talkHref(article.id)} tabIndex={-1} aria-hidden="true"><img src={article.cover} alt="" loading="lazy" width={1200} height={630} /></a>}
     <BoardLabel id={article.board} t={t} />
     <h3><a href={talkHref(article.id)}>{t(article.titleZh, article.titleEn)}</a></h3>
     <p>{t(article.answerZh, article.answerEn)}</p>
@@ -81,6 +90,39 @@ function NewsItem({ item, t, lang }: { item: News; t: T; lang: string }) {
   </li>;
 }
 
+
+/** Big cover cards for featured long reads: the homepage banner and the top of /talk/. */
+function FeatureCard({ article, t, lead }: { article: Article; t: T; lead?: boolean }) {
+  const lang = uiLang(t);
+  // Titles already name places the way they should read, so skip t()'s automatic bilingual place names.
+  const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
+  const stats = (lang === 'en' ? article.statsEn : article.statsZh) || [];
+  return <article className={'hl-feature' + (lead ? ' hl-feature-lead' : '')} data-feature={article.id}>
+    <a className="hl-feature-media" href={talkHref(article.id)} tabIndex={-1} aria-hidden="true">
+      {article.cover && <img src={article.cover} alt="" width={1200} height={630} loading={lead ? 'eager' : 'lazy'} />}
+    </a>
+    <div className="hl-feature-body">
+      <p className="hl-feature-kicker"><span>{t('专题', 'Feature')}</span>{text(article.kickerZh || '', article.kickerEn || '')}</p>
+      <h3><a href={talkHref(article.id)}>{text(article.titleZh, article.titleEn)}</a></h3>
+      <p className="hl-feature-answer">{text(article.answerZh, article.answerEn)}</p>
+      {stats.length > 0 && <dl className="hl-feature-stats">{stats.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>)}</dl>}
+      <a className="hl-feature-cta" href={talkHref(article.id)}>{t('读全文', 'Read the guide')}<span aria-hidden="true"> →</span></a>
+    </div>
+  </article>;
+}
+
+export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
+  const items = featuredArticles(DATA, now ?? Date.now()) as Article[];
+  if (!items.length) return null;
+  return <section className="sb-container hl-feature-band" aria-label={t('本期专题', 'Featured')} data-testid="talk-feature">
+    <div className="hl-feature-head">
+      <p className="hl-feature-eyebrow">{t('本期专题 · 屯里二三事', 'Featured · Tron Talk')}</p>
+      <a className="hl-brief-more" href={talkHref()}>{t('更多文章', 'More articles')}</a>
+    </div>
+    <div className={'hl-feature-grid hl-feature-n' + items.length}>{items.map((article, index) => <FeatureCard key={article.id} article={article} t={t} lead={index === 0} />)}</div>
+  </section>;
+}
+
 export function RiverTalkHome({ t, now }: { t: T; now?: number }) {
   const clock = now ?? Date.now();
   const alerts = activeAlerts(DATA, clock) as Alert[];
@@ -106,26 +148,31 @@ function TalkIndex({ t, now }: { t: T; now: number }) {
   const [topic, setTopic] = useState('all');
   const lang = uiLang(t);
   const news = (activeNews(DATA, now) as News[]).filter(item => hasTopic(item, topic));
-  const articles = (activeArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic));
-  const boards = DATA.boards.map(board => ({ board, items: articles.filter(item => item.board === board.id) })).filter(group => group.items.length);
+  const featured = (featuredArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic));
+  const featuredIds = new Set(featured.map(item => item.id));
+  const articles = (activeArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic) && !featuredIds.has(item.id));
   return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-index">
     <div className="sb-container"><div className="hl-brief-card hl-news-card">
       <Crumb t={t} />
       <h1 id="hl-talk-title" className="hl-news-title" tabIndex={-1}>{t('屯里二三事', 'Tron Talk')}</h1>
-      <p className="hl-talk-slogan">{t('屯里大事小事，给你唠明白。', 'Big and small news from The Tron, made clear.')}</p>
+      <p className="hl-talk-slogan">{t('屯里大事小事，给你唠明白。本地专题、实用攻略和省钱心得，一篇讲清一件事。', 'Big and small news from The Tron, made clear. Local guides, practical how-tos and money-saving notes, one topic at a time.')}</p>
       <Shout alerts={activeAlerts(DATA, now) as Alert[]} t={t} />
       <div className="hl-talk-filter" role="group" aria-label={t('按主题看', 'Filter by topic')}>
         {[{ id: 'all', zh: '全部', en: 'All' }, ...TALK_TOPICS].map(item => <button type="button" key={item.id} aria-pressed={topic === item.id} onClick={() => setTopic(item.id)}>{t(item.zh, item.en)}</button>)}
       </div>
+      {featured.length > 0 && <section className="hl-talk-section hl-talk-featured" aria-labelledby="talk-featured">
+        <div className="hl-talk-section-head"><h2 id="talk-featured">{t('本期专题', 'Featured')}</h2><p>{t('数据整理好了，拿去就能用', 'The numbers, sorted for you')}</p></div>
+        <div className={'hl-feature-grid hl-feature-n' + featured.length}>{featured.map((article, index) => <FeatureCard key={article.id} article={article} t={t} lead={index === 0} />)}</div>
+      </section>}
+      {articles.length > 0 && <section className="hl-talk-section hl-talk-all" aria-labelledby="talk-articles">
+        <div className="hl-talk-section-head"><h2 id="talk-articles">{t('全部文章', 'All articles')}</h2><p>{t('新的在前', 'Newest first')}</p></div>
+        <div className="hl-talk-grid">{articles.map(article => <ArticleCard key={article.id} article={article} t={t} />)}</div>
+      </section>}
       {news.length > 0 && <section className="hl-talk-section" aria-labelledby="talk-news">
         <div className="hl-talk-section-head"><h2 id="talk-news">{t('屯里这阵子', 'Lately in The Tron')}</h2><p>{t('发生了什么，跟你有啥关系', 'What happened, and why it matters to you')}</p></div>
         <ul className="hl-talk-news">{news.map(item => <NewsItem key={item.id} item={item} t={t} lang={lang} />)}</ul>
       </section>}
-      {boards.map(({ board, items }) => <section key={board.id} className="hl-talk-section" aria-labelledby={'talk-' + board.id}>
-        <div className="hl-talk-section-head"><h2 id={'talk-' + board.id}>{t(board.zh, board.en)}</h2><p>{t(board.taglineZh, board.taglineEn)}</p></div>
-        <div className="hl-talk-grid">{items.map(article => <ArticleCard key={article.id} article={article} t={t} />)}</div>
-      </section>)}
-      {!news.length && !boards.length && <p className="hl-talk-soon">{t('这事还在打听，下一篇很快来。', 'Still asking around. Next one soon.')}</p>}
+      {!news.length && !articles.length && !featured.length && <p className="hl-talk-soon">{t('这事还在打听，下一篇很快来。', 'Still asking around. Next one soon.')}</p>}
     </div></div>
   </section>;
 }
@@ -146,6 +193,30 @@ function PromptCard({ prompt, t }: { prompt: PromptBlock; t: T }) {
     <div className="hl-talk-prompt-head"><strong>{t(prompt.titleZh, prompt.titleEn)}</strong><button type="button" onClick={copy}>{copied ? t('已复制', 'Copied') : t('复制', 'Copy')}</button></div>
     <pre tabIndex={0}><code>{prompt.text}</code></pre>
   </div>;
+}
+
+function LongArticle({ article, t, now }: { article: Article; t: T; now: number }) {
+  const lang = uiLang(t);
+  const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
+  const body = LONG_BODIES[article.id] || '';
+  return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-article">
+    <div className="sb-container"><article className="hl-brief-card hl-news-card hl-talk-article hl-talk-long">
+      <Crumb t={t} title={t(boardOf(article.board).zh, boardOf(article.board).en)} />
+      {article.cover && <figure className="hl-talk-cover"><img src={article.cover} alt={text(article.coverAltZh || article.titleZh, article.coverAltEn || article.titleEn)} width={1200} height={630} /></figure>}
+      <div className="hl-talk-article-labels"><span className="hl-feature-kicker"><span>{t('专题', 'Feature')}</span></span><BoardLabel id={article.board} t={t} /><TopicTags topics={article.topics} t={t} /></div>
+      <h1 id="hl-talk-title" className="hl-news-title" tabIndex={-1}>{text(article.titleZh, article.titleEn)}</h1>
+      <p className="hl-talk-meta">{t('发布于 ', 'Published ')}{formatTalkDate(article.published, lang)}{t(' · 数据核对于 ', ' · Data checked ')}{formatTalkDate(article.checked, lang)}</p>
+      {!isCurrent(article.validUntil, now) && <p className="hl-talk-expired" role="status">{t('这篇已过有效期，数据可能更新了，请以官方信息为准。', 'This article has passed its review date. Check official sources.')}</p>}
+      {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English; the tables use school names as they appear in official records.</p>}
+      <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
+      <div lang="zh-CN"><LongRead source={body} tableLabel={t('数据表，可左右滑动', 'Data table, scrolls sideways')} /></div>
+      <footer className="hl-talk-source">
+        <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>
+        <p>{t('来源：', 'Sources: ')}{article.sources.map((source, index) => <React.Fragment key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></React.Fragment>)}</p>
+      </footer>
+      <a className="hl-brief-more hl-talk-back" href={talkHref()}>{t('回屯里', 'Back to Tron Talk')}</a>
+    </article></div>
+  </section>;
 }
 
 function TalkArticle({ article, t, now }: { article: Article; t: T; now: number }) {
@@ -199,6 +270,7 @@ export function RiverTalkPage({ t, now, pathname }: { t: T; now?: number; pathna
     return () => window.clearTimeout(timer);
   }, [id]);
   if (!id) return <TalkIndex t={t} now={clock} />;
-  const article = DATA.articles.find(entry => entry.id === id) as Article | undefined;
-  return article ? <TalkArticle article={article} t={t} now={clock} /> : <TalkMissing t={t} />;
+  const article = (DATA.articles as Article[]).find(entry => entry.id === id && !(entry as { draft?: boolean }).draft);
+  if (!article) return <TalkMissing t={t} />;
+  return article.format === 'long' ? <LongArticle article={article} t={t} now={clock} /> : <TalkArticle article={article} t={t} now={clock} />;
 }

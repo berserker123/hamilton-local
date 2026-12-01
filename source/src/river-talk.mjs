@@ -32,8 +32,11 @@ export function activeAlerts(data, now = Date.now()) {
     .slice(0, ALERT_LIMIT);
 }
 
+/** Drafts (`"draft": true`) are written but not released: no page, no card, no search, no feed. */
+export const liveArticles = data => (data.articles || []).filter(article => !article.draft);
+
 export function activeArticles(data, now = Date.now()) {
-  return (data.articles || [])
+  return liveArticles(data)
     .filter(article => isCurrent(article.validUntil, now))
     .sort((a, b) => b.published.localeCompare(a.published));
 }
@@ -44,10 +47,21 @@ export function activeNews(data, now = Date.now()) {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically. */
+/** Featured long reads (the homepage banner and the top of /talk/), lowest `featured` first. */
+export const FEATURED_LIMIT = 2;
+export function featuredArticles(data, now = Date.now()) {
+  return activeArticles(data, now)
+    .filter(article => article.featured)
+    .sort((a, b) => a.featured - b.featured)
+    .slice(0, FEATURED_LIMIT);
+}
+
+/** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.
+ *  Featured articles already sit in the banner, so they are left out here. */
 export function homeFeed(data, now = Date.now()) {
+  const featured = new Set(featuredArticles(data, now).map(article => article.id));
   const news = activeNews(data, now).map(item => ({ kind: 'news', item, date: item.date }));
-  const articles = activeArticles(data, now).map(item => ({ kind: 'article', item, date: item.published }));
+  const articles = activeArticles(data, now).filter(item => !featured.has(item.id)).map(item => ({ kind: 'article', item, date: item.published }));
   const rank = entry => entry.item.home ?? Number.MAX_SAFE_INTEGER;
   return [...news, ...articles]
     .sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date))
