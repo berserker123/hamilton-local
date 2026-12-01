@@ -121,10 +121,10 @@ test('bed guide finds close sizes and flags fitted sheets that will be tight',as
   assert.equal(beddingFit(NZ_BEDS.find(b=>b.id==='nz-king'),CN_BEDS.find(b=>b.id==='cn-180-200')).level,'different');
 });
 
-test('home shortcuts include school finder and bed sizes',async()=>{
+test('home shortcuts are the four Frank kept (2026-12-01); bed sizes stay on the tools page',async()=>{
   const tools=fs.readFileSync('src/PracticalTools.tsx','utf8');
-  assert.match(tools,/at:'tool-find-school'/);
-  assert.match(tools,/at:'tool-beds'/);
+  const block=tools.slice(tools.indexOf('const SHORTCUTS'),tools.indexOf('] as const;',tools.indexOf('const SHORTCUTS')));
+  assert.deepEqual([...block.matchAll(/at:'([^']+)'/g)].map(m=>m[1]),['tool-pay','tool-checklist','urgent-clinics','tool-find-school']);
   const {AT_IDS}=await import('../src/site-routes.mjs');
   assert.ok(AT_IDS.has('tool-beds'));
 });

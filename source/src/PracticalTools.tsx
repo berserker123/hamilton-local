@@ -204,12 +204,9 @@ export function SeasonalReminders({ t }: {t:T}) {
 }
 const SHORTCUTS = [
   {tab:'pay',at:'tool-pay',zh:'税后收入计算',en:'Take-home pay',noteZh:'工资与扣款，一眼看清',noteEn:'See your pay after deductions',Icon:Calculator},
-  {tab:'gst',at:'tool-gst',zh:'消费税计算',en:'GST calculator',noteZh:'含税与不含税双向换算',noteEn:'Add or remove GST',Icon:Calculator},
   {tab:'checklist',at:'tool-checklist',zh:'新移民办事清单',en:'Arrival checklist',noteZh:'从税号到家庭医生',noteEn:'From tax numbers to a GP',Icon:CheckSquare},
-  {tab:'seasonal',at:'tool-fishing',zh:'钓鱼采集限量',en:'Fishing rules',noteZh:'先查海区，再出发',noteEn:'Check your area before you go',Icon:Fish},
   {tab:'urgent',at:'urgent-clinics',zh:'急诊与健康热线',en:'Urgent care',noteZh:'需要时，快速找到帮助',noteEn:'Find help when you need it',Icon:HeartPulse},
   {tab:'other',at:'tool-find-school',zh:'学区查询',en:'Find a school',noteZh:'输入地址，查学校和学区',noteEn:'Check schools and zones',Icon:BookOpen},
-  {tab:'units',at:'tool-beds',zh:'床和床垫尺寸',en:'Bed sizes',noteZh:'新西兰和国内对照',noteEn:'NZ and China compared',Icon:BedDouble},
 ] as const;
 /** `children` sit between the heading and the shortcut tiles (homepage: the address lookup bar). */
 export function CommonTools({t,children}:{t:T;children?:React.ReactNode}) {

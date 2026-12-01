@@ -39,7 +39,24 @@ export function TravelLink({ t, variant = 'default' }: { t: T; variant?: 'defaul
   t = plain(t);
   return <p className="hl-travel-link" data-testid="travel-link"><a href={TRAVEL_PATH}><Car aria-hidden="true" />{variant === 'events'
     ? t('去奥克兰看活动？开车、拼车、大巴、火车怎么选', 'Going to an Auckland event? Driving, carpool, bus or train')
-    : t('去奥克兰怎么走？开车、拼车、大巴、火车对比', 'Getting to Auckland: driving, carpool, bus and train compared')}<ArrowRight aria-hidden="true" /></a></p>;
+    : t('去奥克兰怎么走？大巴、火车、拼车对比', 'Getting to Auckland: coach, train and carpool compared')}<ArrowRight aria-hidden="true" /></a></p>;
+}
+
+/**
+ * 本地生活 › 出行 (Frank 2026-12-01). One card per destination guide; Auckland is the lead.
+ * Add Rotorua, Tauranga, Taupō here as their guides are written. No "coming soon" cards.
+ */
+export function TravelHub({ t }: { t: T }) {
+  t = plain(t);
+  return <div data-testid="travel-hub">
+    <div className="v25-directory-heading"><h2>{t('出行', 'Getting around')}</h2><p>{t('从汉密尔顿出发，去周边城市怎么走、花多少钱。', 'Getting from Hamilton to nearby cities: how to go and what it costs.')}</p></div>
+    <a className="sb-card hl-travel-hub-lead" href={TRAVEL_PATH} data-testid="travel-hub-auckland">
+      <span className="hl-travel-hub-kicker">{t('汉密尔顿 → 奥克兰', 'Hamilton → Auckland')}</span>
+      <h3>{t('去奥克兰怎么走？交通方式全攻略', 'Hamilton to Auckland: every way to get there')}</h3>
+      <p>{t('开车、拼车、大巴、火车、机场接送，花费和时间放在一张表里比；赶飞机、去领馆、看演出各怎么走。', 'Driving, carpool, coach, train and airport shuttles compared on cost and time, plus what suits flights, the consulate and late events.')}</p>
+      <span className="hl-travel-hub-more">{t('看攻略', 'Read the guide')}<ArrowRight aria-hidden="true" /></span>
+    </a>
+  </div>;
 }
 
 type Row = { id: string; Icon: typeof Car; name: [string, string]; cost: React.ReactNode; time: React.ReactNode; ease: [string, string]; who: [string, string] };
@@ -106,7 +123,7 @@ export function TravelAuckland({ t }: { t: T }) {
   ];
   return <section className="hl-news-page hl-travel-page" aria-labelledby="hl-travel-title" data-testid="travel-page">
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-travel">
-      <div className="hl-news-crumb"><a href="/">{t('首页', 'Home')}</a><span>/</span><span>{t('出行', 'Travel')}</span></div>
+      <div className="hl-news-crumb"><a href="/">{t('首页', 'Home')}</a><span>/</span><a href="/living/travel/">{t('本地生活 · 出行', 'Local Living · Getting around')}</a></div>
       <h1 id="hl-travel-title" className="hl-news-title" tabIndex={-1}>{t('汉密尔顿去奥克兰怎么走？交通方式全攻略', 'Hamilton to Auckland: every way to get there')}</h1>
       <p className="hl-news-date">{t('资料核对于 ', 'Checked ')}{TRAVEL_CHECKED}{t('。班次、票价会变，出发前请以官网为准。', '. Timetables and fares change; check the operator before you go.')}</p>
       <p className="hl-travel-lead">{t('一句话：一个人去机场或市区，大巴最省心；不赶时间、想舒服点，坐火车；没车又想灵活，拼车；一家人行李多，开车或叫机场接送。', 'In short: solo to the airport or city, take the coach; unhurried, the train; no car but flexible, carpool; family with luggage, drive or book a shuttle.')}</p>
@@ -124,15 +141,15 @@ export function TravelAuckland({ t }: { t: T }) {
       </table></div>
       <p className="hl-travel-note">{t('InterCity 去机场的车停国内和国际航站楼；也可以在 Manukau 换 AT 380 Airporter 机场巴士（官网说换乘费用含在车票里）。坐 Te Huia 的话，在 Puhinui 下车可以换 AirportLink 巴士去机场，也可以换奥克兰的火车（奥克兰这段用 AT HOP 卡或银行卡感应付款）。', 'InterCity airport coaches stop at both terminals; you can also change at Manukau to the AT 380 Airporter (InterCity says the transfer is included). On Te Huia, change at Puhinui for the AirportLink bus to the airport or for Auckland trains (pay with AT HOP or contactless there).')}</p>
 
-      <h2>{t('常见出行场景', 'Common trips')}</h2>
-      <div className="hl-travel-scenes">{scenes.map(([zh, en, tipZh, tipEn]) => <div className="hl-travel-scene" key={en}><h3>{t(zh, en)}</h3><p>{t(tipZh, tipEn)}</p></div>)}</div>
-      <p className="hl-travel-note">{t('总领馆领侨处（护照、签证、公证）：工作日上午 9:00–11:30 只收件，下午 2:00–4:00 只取证；2026 年 12 月 25 日、28 日闭馆。总领馆有时会来汉密尔顿现场办公（最近一次是 2026 年 11 月 21 日，在 Claudelands 的 The Settlement Centre Waikato），出发前先看官网「重要通知」，也许不用跑奥克兰。', 'Consulate passport, visa and notary office: weekdays 9:00–11:30 am applications only, 2:00–4:00 pm collection only; closed 25 and 28 December 2026. The consulate sometimes holds service days in Hamilton (most recently 21 November 2026 at The Settlement Centre Waikato, Claudelands), so check its notices before driving up.')}</p>
-
       <h2>{t('拼车', 'Carpooling')}</h2>
       <GoSplitCard t={t} />
 
       <h2>{t('拼车小贴士', 'Carpool tips')}</h2>
       <ul className="hl-travel-tips">{tips.map(([zh, en]) => <li key={en}>{t(zh, en)}</li>)}</ul>
+
+      <h2>{t('常见出行场景', 'Common trips')}</h2>
+      <div className="hl-travel-scenes">{scenes.map(([zh, en, tipZh, tipEn]) => <div className="hl-travel-scene" key={en}><h3>{t(zh, en)}</h3><p>{t(tipZh, tipEn)}</p></div>)}</div>
+      <p className="hl-travel-note">{t('总领馆领侨处（护照、签证、公证）：工作日上午 9:00–11:30 只收件，下午 2:00–4:00 只取证；2026 年 12 月 25 日、28 日闭馆。总领馆有时会来汉密尔顿现场办公（最近一次是 2026 年 11 月 21 日，在 Claudelands 的 The Settlement Centre Waikato），出发前先看官网「重要通知」，也许不用跑奥克兰。', 'Consulate passport, visa and notary office: weekdays 9:00–11:30 am applications only, 2:00–4:00 pm collection only; closed 25 and 28 December 2026. The consulate sometimes holds service days in Hamilton (most recently 21 November 2026 at The Settlement Centre Waikato, Claudelands), so check its notices before driving up.')}</p>
 
       <div className="hl-talk-source"><p>{t('资料来源', 'Sources')}</p>{sources.map(([zh, en, url]) => <p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{t(zh, en)}</a></p>)}<p>{t('Hamilton Local 与 GoSplit 有推广合作，GoSplit 区块标为「合作推荐」。其他交通方式没有合作关系。', 'Hamilton Local has a promotional partnership with GoSplit, marked “Partner pick”. We have no partnership with the other options.')}</p><p>{t('GoSplit 的价格、安全和下载信息来自 GoSplit 官网的介绍和常见问题（2026-12-01 查看）。', 'GoSplit pricing, safety and download details are from the GoSplit website and FAQ (checked 1 Dec 2026).')}</p></div>
     </article></div>

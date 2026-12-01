@@ -54,6 +54,12 @@ test('every GoSplit link on the site goes through /go/gosplit/ and the card is l
 test('entries to the guide sit on the homepage, 本地生活 and 周末活动',()=>{
   const app=src('App.tsx');
   assert.match(app,/<HomeLookup t=\{t\} \/><TravelLink t=\{t\} \/>/);
-  assert.match(app,/state\.route === 'living'[^}]*<TravelLink/);
+  // 本地生活 has its own 出行 tab now (Frank 2026-12-01), so no extra link above the other tabs.
+  assert.doesNotMatch(app,/state\.route === 'living'[^}]*<TravelLink/);
+  assert.match(app,/if \(tab === 'travel'\) return <TravelHub t=\{t\} \/>/);
+  assert.match(src('TravelAuckland.tsx'),/data-testid="travel-hub-auckland"/);
+  const travel=src('TravelAuckland.tsx');
+  const order=['交通方式对比','拼车','拼车小贴士','常见出行场景'].map(h=>travel.indexOf("<h2>{t('"+h+"'"));
+  assert.ok(order.every((at,i)=>at>0&&(i===0||at>order[i-1])),'table, GoSplit, tips, then common trips last');
   assert.match(app,/state\.route === 'weekend' && <TravelLink t=\{t\} variant="events"/);
 });

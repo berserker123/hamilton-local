@@ -5,7 +5,7 @@ import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festi
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
 export const TOOL_TABS = [
-  ['bins','垃圾分类与收运','Rubbish & recycling'], ['lookup','一键查','Address lookup'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
+  ['lookup','一键查','Address lookup'], ['bins','垃圾分类与收运','Rubbish & recycling'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
   ['pay','税后收入','Pay calculator'], ['checklist','新移民清单','Arrival checklist'],
   ['gst','GST计算','GST calculator'], ['units','单位换算','Unit converter'],
   ['seasonal','季节提醒','Seasonal'], ['other','其他工具','Other tools'],
@@ -48,7 +48,7 @@ export function canonicalHash(hash) {
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
 export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
 export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
-const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays']];
+const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays'], ['travel', '出行', 'Getting around']];
 const DEAL_TABS = new Set(['blackfriday', 'festive']);
 export const TABS = {
   living: [...LIVING_CORE, FESTIVE_TAB],
