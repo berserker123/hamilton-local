@@ -184,10 +184,13 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),
         search: t('搜学校名', 'Search schools'),
         all: t('全部', 'All'),
-        note: t('点表头可排序，再点一次反向，第三次恢复默认顺序。这不是官方排名，数字请结合学生背景（EQI）等因素看。', 'Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking: read the numbers alongside each school\'s context, such as its Equity Index.'),
+        note: t('可以自己排序（电脑上点表头）。这不是官方排名，数字请结合学生背景（EQI）等因素看。', 'You can sort the list yourself (on a computer, click a column heading). This is not an official ranking: read the numbers alongside each school\'s context, such as its Equity Index.'),
         shown: (n: number, total: number) => t(`显示 ${n} / ${total} 所`, `Showing ${n} of ${total}`),
         sortBy: (name: string) => t('按' + name + '排序', 'Sort by ' + name),
         empty: t('没有符合条件的学校', 'No schools match'),
+        sort: t('排序', 'Sort'), defaultOrder: t('默认顺序', 'Article order'),
+        high: t('从高到低', 'high to low'), low: t('从低到高', 'low to high'),
+        az: t('A→Z', 'A to Z'), za: t('Z→A', 'Z to A'),
       }} /></div>
       <footer className="hl-talk-source">
         <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>

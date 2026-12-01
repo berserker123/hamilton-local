@@ -5401,3 +5401,22 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
 .hl-datatable tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--hl-ink) 3%, var(--hl-surface)); }
 .hl-datatable th:first-child { z-index: 2; box-shadow: 1px 0 0 var(--hl-line); }
 @media (max-width: 640px) { .hl-datatable td:first-child { max-width: 46vw; white-space: normal; } }
+/* Phones: one card per row instead of a wide table; computers keep the table. */
+.hl-longread ul.hl-cards { display: none; }
+.hl-sort-select { display: none; }
+@media (max-width: 640px) {
+  .hl-longread-table.hl-has-cards { display: none; }
+  .hl-longread ul.hl-cards { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .hl-card { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--hl-line); border-radius: 12px; background: var(--hl-surface); }
+  .hl-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .hl-card-head strong { flex: 1 1 100%; color: var(--hl-ink); font-size: 16px; font-weight: 800; line-height: 1.4; }
+  .hl-card-tag { padding: 1px 9px; border: 1px solid var(--hl-line); border-radius: 999px; color: var(--hl-clay); font-size: 12px; font-weight: 700; }
+  .hl-card dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0; }
+  .hl-card dl div { min-width: 0; }
+  .hl-card dt { color: var(--hl-muted); font-size: 11px; line-height: 1.3; }
+  .hl-card dd { margin: 0; color: var(--hl-ink); font-size: 15px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .hl-table-tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .hl-table-tools input { grid-column: 1 / -1; }
+  .hl-table-tools .hl-sort-select { display: block; grid-column: 1 / -1; }
+  .hl-table-tools select { min-width: 0; width: 100%; }
+}

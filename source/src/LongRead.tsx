@@ -79,38 +79,64 @@ export function Inline({ text }: { text: string }) {
 export type TableLabels = {
   table: string; search: string; all: string; note: string; shown: (n: number, total: number) => string;
   sortBy: (name: string) => string; empty: string;
+  sort: string; defaultOrder: string; high: string; low: string; az: string; za: string;
 };
+
+/** Tables this wide read badly on a phone, so small screens get one card per row instead. */
+export const CARD_MIN_COLUMNS = 6;
 
 function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; labels: TableLabels }) {
   const interactive = rows.length >= INTERACTIVE_MIN_ROWS;
+  const cards = interactive || head.length >= CARD_MIN_COLUMNS;
   const sortable = useMemo(() => sortableColumns(head, rows), [head, rows]);
   const filters = useMemo(() => filterColumns(head, rows), [head, rows]);
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState<Record<number, string>>({});
   const [sort, setSort] = useState<{ sortCol: number | null; sortDir: string }>({ sortCol: null, sortDir: 'desc' });
   const shown = interactive ? applyTable(rows, { query, filters: picked, ...sort }) : rows;
-  const table = <div className="hl-longread-table" role="region" aria-label={labels.table} tabIndex={0}>
+  const plainHead = head.map(cell => cell.replace(/\*\*/g, ''));
+  // Columns shown as small tags on a card (type, area...) rather than as label/value pairs.
+  const tagCols = filters.map(options => !!options);
+  const table = <div className={'hl-longread-table' + (cards ? ' hl-has-cards' : '')} role="region" aria-label={labels.table} tabIndex={0}>
     <table><thead><tr>{head.map((cell, j) => {
       const on = sort.sortCol === j;
       const ariaSort = on ? (sort.sortDir === 'asc' ? 'ascending' : 'descending') : undefined;
       return <th key={j} scope="col" aria-sort={ariaSort}>{interactive && sortable[j]
-        ? <button type="button" className="hl-th-sort" onClick={() => setSort(nextSort(sort, j))} aria-label={labels.sortBy(cell.replace(/\*\*/g, ''))}><Inline text={cell} /><span aria-hidden="true">{on ? (sort.sortDir === 'asc' ? ' ▲' : ' ▼') : ' ↕'}</span></button>
+        ? <button type="button" className="hl-th-sort" onClick={() => setSort(nextSort(sort, j))} aria-label={labels.sortBy(plainHead[j])}><Inline text={cell} /><span aria-hidden="true">{on ? (sort.sortDir === 'asc' ? ' ▲' : ' ▼') : ' ↕'}</span></button>
         : <Inline text={cell} />}</th>;
     })}</tr></thead>
       <tbody>{shown.map((row, r) => <tr key={row[0] + r}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table>
     {interactive && !shown.length && <p className="hl-table-empty">{labels.empty}</p>}
   </div>;
-  if (!interactive) return table;
+  const cardList = cards && <ul className="hl-cards">{shown.map((row, r) => <li key={row[0] + r} className="hl-card">
+    <div className="hl-card-head"><strong><Inline text={row[0]} /></strong>
+      {row.map((cell, j) => j > 0 && tagCols[j] && cell ? <span key={j} className="hl-card-tag">{/^(有|无|Yes|No)$/.test(cell) ? plainHead[j] + '：' + cell : cell}</span> : null)}</div>
+    <dl>{row.map((cell, j) => j > 0 && !tagCols[j] ? <div key={j}><dt>{plainHead[j]}</dt><dd><Inline text={cell} /></dd></div> : null)}</dl>
+  </li>)}{interactive && !shown.length && <li className="hl-table-empty">{labels.empty}</li>}</ul>;
+  // Phones have no column headings to tap, so sorting is a dropdown there.
+  const sortValue = sort.sortCol === null ? '' : sort.sortCol + ':' + sort.sortDir;
+  const sortSelect = <select className="hl-sort-select" value={sortValue} aria-label={labels.sort} onChange={e => {
+    const [col, dir] = e.target.value.split(':');
+    setSort(e.target.value ? { sortCol: Number(col), sortDir: dir } : { sortCol: null, sortDir: 'desc' });
+  }}>
+    <option value="">{labels.sort}：{labels.defaultOrder}</option>
+    {head.map((_, j) => sortable[j] ? (j === 0
+      ? [<option key={j + 'a'} value={j + ':asc'}>{plainHead[j]} {labels.az}</option>, <option key={j + 'd'} value={j + ':desc'}>{plainHead[j]} {labels.za}</option>]
+      : [<option key={j + 'd'} value={j + ':desc'}>{plainHead[j]} {labels.high}</option>, <option key={j + 'a'} value={j + ':asc'}>{plainHead[j]} {labels.low}</option>]) : null)}
+  </select>;
+  if (!interactive) return cards ? <div className="hl-datatable">{table}{cardList}</div> : table;
   return <div className="hl-datatable">
     <div className="hl-table-tools" role="group" aria-label={labels.table}>
       <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={labels.search} aria-label={labels.search} />
-      {filters.map((options, col) => options && <select key={col} value={picked[col] || ''} aria-label={head[col]} onChange={e => setPicked({ ...picked, [col]: e.target.value })}>
-        <option value="">{head[col]}：{labels.all}</option>
-        {options.map(value => <option key={value} value={value}>{head[col]}：{value}</option>)}
+      {filters.map((options, col) => options && <select key={col} value={picked[col] || ''} aria-label={plainHead[col]} onChange={e => setPicked({ ...picked, [col]: e.target.value })}>
+        <option value="">{plainHead[col]}：{labels.all}</option>
+        {options.map(value => <option key={value} value={value}>{plainHead[col]}：{value}</option>)}
       </select>)}
+      {sortSelect}
     </div>
     <p className="hl-table-note">{labels.note}<span aria-live="polite"> {labels.shown(shown.length, rows.length)}</span></p>
     {table}
+    {cardList}
   </div>;
 }
 
