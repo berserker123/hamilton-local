@@ -145,7 +145,7 @@ test('Tron Talk is reached from the homepage, not the top navigation (Frank 2026
   const app=fs.readFileSync('src/App.tsx','utf8');
   assert.match(app,/const NAV_ITEMS = SECTIONS;/);
   assert.doesNotMatch(app,/NAV_ITEMS = \[[^\]]*'talk'/);
-  assert.ok(app.indexOf('<HomeLookup t={t} />') < app.indexOf('<RiverTalkHome t={t} />'), 'address lookup sits above Tron Talk on the homepage');
+  assert.ok(app.includes('<TalkFeatureBanner t={t} />'), 'the feature banner is the homepage way into Tron Talk (Frank 2026-12-01)');
   assert.equal(app.split("{NAV_ITEMS.map(s =>").length-1,2);
   assert.doesNotMatch(fs.readFileSync('src/PracticalTools.tsx','utf8'),/at:'tool-units'/);
 });
@@ -205,4 +205,12 @@ test('drafts get no page, card, search hit or feed entry',async()=>{
     assert.ok(!PAGES.some(p=>p.path===talkHref(a.id)),a.id+' has no page');
     assert.ok(!(a.id in bodies),a.id+' text stays out of the bundle');
   }
+});
+
+test('the homepage banner always has something to show while any article is current',async()=>{
+  const {bannerArticles,featuredArticles}=await model();
+  const now=at('2026-12-02');
+  assert.deepEqual(bannerArticles(data,now),featuredArticles(data,now));
+  const noFeature={...data,articles:data.articles.map(({featured,...a})=>a)};
+  assert.equal(bannerArticles(noFeature,now).length,1,'falls back to the newest article');
 });

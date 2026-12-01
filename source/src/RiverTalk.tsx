@@ -4,7 +4,7 @@ import LONG from './data/talk-long.json';
 import { LongRead } from './LongRead';
 import { BilingualTitle } from './BilingualTitle';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, activeNews, featuredArticles, formatTalkDate, hasTopic, homeFeed, isCurrent, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, activeNews, bannerArticles, featuredArticles, formatTalkDate, hasTopic, isCurrent, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -66,18 +66,6 @@ function ArticleCard({ article, t }: { article: Article; t: T }) {
   </article>;
 }
 
-function NewsHomeCard({ item, t }: { item: News; t: T }) {
-  const lang = uiLang(t);
-  const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
-  const link = talkHref() + '#news-' + item.id;
-  return <article className="hl-talk-item hl-talk-home-news">
-    <TopicTags topics={item.topics} t={t} />
-    <h3><a href={link}>{text(item.titleZh, item.titleEn)}</a></h3>
-    <p className="hl-talk-take"><strong>{t('唠一句', 'Our take')}</strong>{text(item.takeZh, item.takeEn)}</p>
-    <a className="hl-talk-read" href={link} aria-label={text('看详情：' + item.titleZh, 'More: ' + item.titleEn)}>{t('看详情', 'More')}</a>
-  </article>;
-}
-
 function NewsItem({ item, t, lang }: { item: News; t: T; lang: string }) {
   // News copy already names places the way it should read, so skip the automatic bilingual place names.
   const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
@@ -102,7 +90,7 @@ function FeatureCard({ article, t, lead }: { article: Article; t: T; lead?: bool
       {article.cover && <img src={article.cover} alt="" width={1200} height={630} loading={lead ? 'eager' : 'lazy'} />}
     </a>
     <div className="hl-feature-body">
-      <p className="hl-feature-kicker"><span>{t('专题', 'Feature')}</span>{text(article.kickerZh || '', article.kickerEn || '')}</p>
+      <p className="hl-feature-kicker"><span>{article.featured ? t('专题', 'Feature') : t('新文章', 'New')}</span>{text(article.kickerZh || '', article.kickerEn || '')}</p>
       <h3><a href={talkHref(article.id)}>{text(article.titleZh, article.titleEn)}</a></h3>
       <p className="hl-feature-answer">{text(article.answerZh, article.answerEn)}</p>
       {stats.length > 0 && <dl className="hl-feature-stats">{stats.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>)}</dl>}
@@ -112,7 +100,7 @@ function FeatureCard({ article, t, lead }: { article: Article; t: T; lead?: bool
 }
 
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
-  const items = featuredArticles(DATA, now ?? Date.now()) as Article[];
+  const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
   if (!items.length) return null;
   return <section className="sb-container hl-feature-band" aria-label={t('本期专题', 'Featured')} data-testid="talk-feature">
     <div className="hl-feature-head">
@@ -120,23 +108,6 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
       <a className="hl-brief-more" href={talkHref()}>{t('更多文章', 'More articles')}</a>
     </div>
     <div className={'hl-feature-grid hl-feature-n' + items.length}>{items.map((article, index) => <FeatureCard key={article.id} article={article} t={t} lead={index === 0} />)}</div>
-  </section>;
-}
-
-export function RiverTalkHome({ t, now }: { t: T; now?: number }) {
-  const clock = now ?? Date.now();
-  const alerts = activeAlerts(DATA, clock) as Alert[];
-  const cards = homeFeed(DATA, clock) as Array<{ kind: string; item: News | Article }>;
-  if (!alerts.length && !cards.length) return null;
-  return <section className="sb-container hl-talk" aria-label={t('屯里二三事', 'Tron Talk')} data-testid="river-talk">
-    <div className="hl-brief-card hl-talk-card">
-      <div className="hl-talk-head">
-        <div><BilingualTitle as="h2" zh="屯里二三事" en="Tron Talk" t={t} /><p>{t('屯里大事小事，给你唠明白。', 'Big and small news from The Tron, made clear.')}</p></div>
-        <a className="hl-brief-more" href={talkHref()}>{t('进屯看看', 'Come on in')}</a>
-      </div>
-      <Shout alerts={alerts} t={t} />
-      <div className="hl-talk-grid">{cards.map(card => card.kind === 'news' ? <NewsHomeCard key={card.item.id} item={card.item as News} t={t} /> : <ArticleCard key={card.item.id} article={card.item as Article} t={t} />)}</div>
-    </div>
   </section>;
 }
 

@@ -56,6 +56,13 @@ export function featuredArticles(data, now = Date.now()) {
     .slice(0, FEATURED_LIMIT);
 }
 
+/** The homepage banner: featured long reads, or the newest article when none is featured,
+ *  so the homepage always links into Tron Talk (it left the top nav on 2026-11-29). */
+export function bannerArticles(data, now = Date.now()) {
+  const featured = featuredArticles(data, now);
+  return featured.length ? featured : activeArticles(data, now).slice(0, 1);
+}
+
 /** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.
  *  Featured articles already sit in the banner, so they are left out here. */
 export function homeFeed(data, now = Date.now()) {
