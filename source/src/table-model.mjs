@@ -65,3 +65,18 @@ export function nextSort(current, col) {
   if (current.sortDir === first) return { sortCol: col, sortDir: second };
   return { sortCol: null, sortDir: 'desc' };
 }
+
+/** Columns a phone reader can pick to compare (not the name, not tag-like filter columns). */
+export function metricColumns(head, rows) {
+  const filters = filterColumns(head, rows);
+  return head.map((_, col) => col > 0 && !filters[col]).map((ok, col) => (ok ? col : -1)).filter(col => col > 0);
+}
+
+/** The column a phone shows first: this year's Level 3 rate, else UE, else ERO wording, else the first metric. */
+export function defaultMetric(head, rows) {
+  const cols = metricColumns(head, rows);
+  const find = re => cols.find(col => re.test(head[col]));
+  return find(/三级\s*2025|2025.*三级/) ?? find(/UE/) ?? find(/ERO|阅读/) ?? cols[0] ?? 0;
+}
+
+export const eqiColumn = head => head.findIndex(cell => /^EQI$/.test(String(cell).trim()));

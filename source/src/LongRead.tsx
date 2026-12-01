@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { INTERACTIVE_MIN_ROWS, applyTable, filterColumns, nextSort, sortableColumns } from './table-model.mjs';
+import { INTERACTIVE_MIN_ROWS, applyTable, defaultMetric, eqiColumn, filterColumns, metricColumns, nextSort, sortableColumns } from './table-model.mjs';
 
 /**
  * Renders the small Markdown subset used by long-form Tron Talk articles:
@@ -79,15 +79,15 @@ export function Inline({ text }: { text: string }) {
 export type TableLabels = {
   table: string; search: string; all: string; note: string; shown: (n: number, total: number) => string;
   sortBy: (name: string) => string; empty: string;
-  sort: string; defaultOrder: string; high: string; low: string; az: string; za: string;
+  show: string; details: string;
 };
 
-/** Tables this wide read badly on a phone, so small screens get one card per row instead. */
-export const CARD_MIN_COLUMNS = 6;
+/** Tables this wide read badly on a phone, so small screens get a compact three-column table instead. */
+export const COMPACT_MIN_COLUMNS = 6;
 
 function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; labels: TableLabels }) {
   const interactive = rows.length >= INTERACTIVE_MIN_ROWS;
-  const cards = interactive || head.length >= CARD_MIN_COLUMNS;
+  const compact = interactive || head.length >= COMPACT_MIN_COLUMNS;
   const sortable = useMemo(() => sortableColumns(head, rows), [head, rows]);
   const filters = useMemo(() => filterColumns(head, rows), [head, rows]);
   const [query, setQuery] = useState('');
@@ -95,36 +95,47 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
   const [sort, setSort] = useState<{ sortCol: number | null; sortDir: string }>({ sortCol: null, sortDir: 'desc' });
   const shown = interactive ? applyTable(rows, { query, filters: picked, ...sort }) : rows;
   const plainHead = head.map(cell => cell.replace(/\*\*/g, ''));
-  // Columns shown as small tags on a card (type, area...) rather than as label/value pairs.
+  // Short label columns (type, area, zone) show under the name on phones.
   const tagCols = filters.map(options => !!options);
-  const table = <div className={'hl-longread-table' + (cards ? ' hl-has-cards' : '')} role="region" aria-label={labels.table} tabIndex={0}>
-    <table><thead><tr>{head.map((cell, j) => {
-      const on = sort.sortCol === j;
-      const ariaSort = on ? (sort.sortDir === 'asc' ? 'ascending' : 'descending') : undefined;
-      return <th key={j} scope="col" aria-sort={ariaSort}>{interactive && sortable[j]
-        ? <button type="button" className="hl-th-sort" onClick={() => setSort(nextSort(sort, j))} aria-label={labels.sortBy(plainHead[j])}><Inline text={cell} /><span aria-hidden="true">{on ? (sort.sortDir === 'asc' ? ' ▲' : ' ▼') : ' ↕'}</span></button>
-        : <Inline text={cell} />}</th>;
-    })}</tr></thead>
+  const metrics = useMemo(() => metricColumns(head, rows), [head, rows]);
+  const [metric, setMetric] = useState(() => defaultMetric(head, rows));
+  const eqi = eqiColumn(head);
+  const [open, setOpen] = useState<string | null>(null);
+  const tagText = (row: string[]) => row.map((cell, j) => j > 0 && tagCols[j] && cell ? (/^(有|无|Yes|No)$/.test(cell) ? plainHead[j] + '：' + cell : cell) : '').filter(Boolean).join(' · ');
+  const sortHead = (j: number) => {
+    const on = sort.sortCol === j;
+    return interactive && sortable[j]
+      ? <button type="button" className="hl-th-sort" onClick={() => setSort(nextSort(sort, j))} aria-label={labels.sortBy(plainHead[j])}><Inline text={head[j]} /><span aria-hidden="true">{on ? (sort.sortDir === 'asc' ? ' ▲' : ' ▼') : ' ↕'}</span></button>
+      : <Inline text={head[j]} />;
+  };
+  const ariaSort = (j: number) => sort.sortCol === j ? (sort.sortDir === 'asc' ? 'ascending' : 'descending') : undefined;
+  const table = <div className={'hl-longread-table' + (compact ? ' hl-has-compact' : '')} role="region" aria-label={labels.table} tabIndex={0}>
+    <table><thead><tr>{head.map((_, j) => <th key={j} scope="col" aria-sort={ariaSort(j)}>{sortHead(j)}</th>)}</tr></thead>
       <tbody>{shown.map((row, r) => <tr key={row[0] + r}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table>
     {interactive && !shown.length && <p className="hl-table-empty">{labels.empty}</p>}
   </div>;
-  const cardList = cards && <ul className="hl-cards">{shown.map((row, r) => <li key={row[0] + r} className="hl-card">
-    <div className="hl-card-head"><strong><Inline text={row[0]} /></strong>
-      {row.map((cell, j) => j > 0 && tagCols[j] && cell ? <span key={j} className="hl-card-tag">{/^(有|无|Yes|No)$/.test(cell) ? plainHead[j] + '：' + cell : cell}</span> : null)}</div>
-    <dl>{row.map((cell, j) => j > 0 && !tagCols[j] ? <div key={j}><dt>{plainHead[j]}</dt><dd><Inline text={cell} /></dd></div> : null)}</dl>
-  </li>)}{interactive && !shown.length && <li className="hl-table-empty">{labels.empty}</li>}</ul>;
-  // Phones have no column headings to tap, so sorting is a dropdown there.
-  const sortValue = sort.sortCol === null ? '' : sort.sortCol + ':' + sort.sortDir;
-  const sortSelect = <select className="hl-sort-select" value={sortValue} aria-label={labels.sort} onChange={e => {
-    const [col, dir] = e.target.value.split(':');
-    setSort(e.target.value ? { sortCol: Number(col), sortDir: dir } : { sortCol: null, sortDir: 'desc' });
-  }}>
-    <option value="">{labels.sort}：{labels.defaultOrder}</option>
-    {head.map((_, j) => sortable[j] ? (j === 0
-      ? [<option key={j + 'a'} value={j + ':asc'}>{plainHead[j]} {labels.az}</option>, <option key={j + 'd'} value={j + ':desc'}>{plainHead[j]} {labels.za}</option>]
-      : [<option key={j + 'd'} value={j + ':desc'}>{plainHead[j]} {labels.high}</option>, <option key={j + 'a'} value={j + ':asc'}>{plainHead[j]} {labels.low}</option>]) : null)}
-  </select>;
-  if (!interactive) return cards ? <div className="hl-datatable">{table}{cardList}</div> : table;
+  // Phones: school | one chosen measure | EQI, so a column of numbers can be compared at a glance.
+  const showEqi = eqi > 0 && eqi !== metric;
+  const compactView = compact && <div className="hl-compact">
+    {metrics.length > 1 && <label className="hl-compact-pick"><span>{labels.show}</span>
+      <select value={metric} onChange={e => setMetric(Number(e.target.value))}>{metrics.map(col => <option key={col} value={col}>{plainHead[col]}</option>)}</select></label>}
+    <table><thead><tr><th scope="col" aria-sort={ariaSort(0)}>{sortHead(0)}</th><th scope="col" aria-sort={ariaSort(metric)}>{sortHead(metric)}</th>{showEqi && <th scope="col" aria-sort={ariaSort(eqi)}>{sortHead(eqi)}</th>}</tr></thead>
+      <tbody>{shown.map((row, r) => {
+        const key = row[0] + r;
+        const isOpen = open === key;
+        return <React.Fragment key={key}>
+          <tr className={isOpen ? 'hl-compact-open' : undefined}>
+            <td><button type="button" className="hl-compact-name" aria-expanded={isOpen} aria-label={labels.details + '：' + row[0]} onClick={() => setOpen(isOpen ? null : key)}>
+              <strong><Inline text={row[0]} /></strong>{tagText(row) && <small>{tagText(row)}</small>}</button></td>
+            <td className="hl-compact-num"><Inline text={row[metric]} /></td>
+            {showEqi && <td className="hl-compact-num">{row[eqi]}</td>}
+          </tr>
+          {isOpen && <tr className="hl-compact-detail"><td colSpan={showEqi ? 3 : 2}><dl>{row.map((cell, j) => j > 0 && !tagCols[j] ? <div key={j}><dt>{plainHead[j]}</dt><dd><Inline text={cell} /></dd></div> : null)}</dl></td></tr>}
+        </React.Fragment>;
+      })}</tbody></table>
+    {interactive && !shown.length && <p className="hl-table-empty">{labels.empty}</p>}
+  </div>;
+  if (!interactive) return compact ? <div className="hl-datatable">{table}{compactView}</div> : table;
   return <div className="hl-datatable">
     <div className="hl-table-tools" role="group" aria-label={labels.table}>
       <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={labels.search} aria-label={labels.search} />
@@ -132,11 +143,10 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
         <option value="">{plainHead[col]}：{labels.all}</option>
         {options.map(value => <option key={value} value={value}>{plainHead[col]}：{value}</option>)}
       </select>)}
-      {sortSelect}
     </div>
     <p className="hl-table-note">{labels.note}<span aria-live="polite"> {labels.shown(shown.length, rows.length)}</span></p>
     {table}
-    {cardList}
+    {compactView}
   </div>;
 }
 
