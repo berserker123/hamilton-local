@@ -5258,6 +5258,30 @@ html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3
 }
 @media (prefers-reduced-motion: reduce) { .ia-root .hl-home-event { transition: none; } }
 
+/* Homepage section spacing only (2026-12-02): tighten gaps between bands, not cards or other pages. */
+.ia-root[data-route="home"] #common-tools.v25g-common {
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+.ia-root[data-route="home"] .hl-home-band {
+  padding-top: 44px;
+}
+.ia-root[data-route="home"] .v25g-common-heading,
+.ia-root[data-route="home"] .hl-home-heading {
+  margin-bottom: 20px;
+}
+@media (max-width: 700px) {
+  .ia-root[data-route="home"] #common-tools.v25g-common {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .ia-root[data-route="home"] .hl-home-band {
+    padding-top: 32px;
+  }
+}
+
 /* Hamilton to Auckland travel guide + GoSplit partner card (2026-11-30). */
 .hl-travel { max-width: 920px; margin: 0 auto; }
 .hl-travel h2 { margin: 18px 0 0; font-family: var(--serif); font-size: 22px; color: var(--hl-ink); }
