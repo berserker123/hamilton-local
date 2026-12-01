@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, Car, Bus, TrainFront, Plane, Users } from 'lucide-react';
-import { GOSPLIT_GO_PATH, GOSPLIT_ANDROID_URL } from './gosplit-config.mjs';
+import { GOSPLIT_GO_PATH } from './gosplit-config.mjs';
 import { TRAVEL_PATH, TRAVEL_CHECKED } from './travel-data.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -24,12 +24,12 @@ export function GoSplitCard({ t, compact = false }: { t: T; compact?: boolean })
     <p>{t('新西兰的拼车 App，支持中文和英文。有车的人发布行程，顺路的人一起坐车、分摊油费。有汉密尔顿 ⇄ 奥克兰的线路。', 'A New Zealand carpooling app in Chinese and English. Drivers post trips; people heading the same way ride along and share fuel costs. Hamilton ⇄ Auckland trips are on it.')}</p>
     {!compact && <ul>
       <li>{t('适合：没车、一个人出行、想和别人分摊路费的人。', 'Good for: no car, travelling alone, or happy to share costs.')}</li>
-      <li>{t('怎么用：下载 App → 搜出发地和目的地 → 选行程预订，在 App 里和司机约好上车地点。车费在 App 里用信用卡付，不收现金。', 'How: download the app, search your route, book a trip and agree the pick-up spot in the app. You pay by card in the app, no cash.')}</li>
+      <li>{t('怎么用：点下面的按钮打开 GoSplit 网页版（手机、电脑都能用）→ 搜出发地和目的地 → 注册后选行程预订，和司机约好上车地点。车费在线上用信用卡付，不收现金。', 'How: tap the button below to open GoSplit on the web (phone or computer), search your route, sign up, book a trip and agree the pick-up spot with the driver. You pay by card online, no cash.')}</li>
       <li>{t('价格：只分摊成本，不是商业载客。GoSplit 规定司机每公里最多收 0.73 纽币，由同车乘客分摊，另可能有预订费；App 会按距离和油价给建议价。', 'Price: cost sharing, not a commercial ride. GoSplit caps driver payments at $0.73 per km, shared by the passengers, and a booking fee may apply; the app suggests a fare from distance and fuel cost.')}</li>
       <li>{t('安全：司机要上传驾照和车辆信息，乘客也要验证身份；上车前可以看对方的评分和评价。', 'Safety: drivers upload their licence and vehicle details and passengers verify their identity; you can see ratings and reviews before you accept a ride.')}</li>
-      <li>{GOSPLIT_ANDROID_URL ? t('iPhone 和安卓都能下载。', 'Available for iPhone and Android.') : t('App Store 上是 iPhone 版。', 'The App Store listing is for iPhone.')}</li>
+      <li>{t('也有 iPhone 和安卓 App，在 App Store 或 Google Play 搜 GoSplit。', 'There are also iPhone and Android apps: search GoSplit in the App Store or Google Play.')}</li>
     </ul>}
-    <a className="hl-gosplit-cta" href={GOSPLIT_GO_PATH} data-gosplit-link="">{t('下载 GoSplit', 'Get GoSplit')}<ArrowUpRight aria-hidden="true" /></a>
+    <a className="hl-gosplit-cta" href={GOSPLIT_GO_PATH} data-gosplit-link="">{t('打开 GoSplit', 'Open GoSplit')}<ArrowUpRight aria-hidden="true" /></a>
     {compact && <a className="hl-gosplit-more" href={TRAVEL_PATH}>{t('对比各种去奥克兰的方式', 'Compare ways to get to Auckland')}<ArrowRight aria-hidden="true" /></a>}
   </aside>;
 }

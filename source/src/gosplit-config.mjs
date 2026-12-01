@@ -2,10 +2,15 @@
 // a static page that loads Cloudflare Web Analytics before it redirects, so clicks are counted.
 // Placeholders below are listed in the handover; replace them once GoSplit confirms.
 
-/** Placeholder until GoSplit sends the Hamilton Local invite code. */
-export const GOSPLIT_INVITE_CODE = 'GOSPLIT_INVITE_CODE';
-/** Query parameter name GoSplit reads the invite code from. TODO: 待核实 with GoSplit. */
-export const GOSPLIT_INVITE_PARAM = 'invite';
+/** Hamilton Local invite code, from the QR code GoSplit sent (2026-12-01). */
+export const GOSPLIT_INVITE_CODE = 'Dq2mhT';
+/** Query parameter GoSplit reads the invite code from (as in their QR link). */
+export const GOSPLIT_INVITE_PARAM = 'inviteCode';
+/**
+ * GoSplit's web app. Their invite QR points here (app.gosplit.co.nz/h5/?inviteCode=…);
+ * it works in any browser, so with an invite code every visitor goes here instead of an app store.
+ */
+export const GOSPLIT_H5_URL = 'https://app.gosplit.co.nz/h5/';
 /** App Store listing (iPhone). Use GoSplit's own landing page instead if they provide one. */
 export const GOSPLIT_IOS_URL = 'https://apps.apple.com/app/id6748665451';
 /** Google Play listing, as linked from GoSplit's own site (gosplit.co.nz, checked 2026-12-01). */
@@ -16,7 +21,7 @@ export const GOSPLIT_REF = 'hamiltonlocal';
 export const hasInviteCode = () => GOSPLIT_INVITE_CODE !== 'GOSPLIT_INVITE_CODE' && GOSPLIT_INVITE_CODE.trim() !== '';
 
 /** Destination with the source tag (and the invite code once it is real). */
-export function gosplitTarget(base = GOSPLIT_IOS_URL) {
+export function gosplitTarget(base = hasInviteCode() ? GOSPLIT_H5_URL : GOSPLIT_IOS_URL) {
   const url = new URL(base);
   url.searchParams.set('ref', GOSPLIT_REF);
   if (hasInviteCode()) url.searchParams.set(GOSPLIT_INVITE_PARAM, GOSPLIT_INVITE_CODE);
@@ -31,8 +36,10 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', 
  * A server-side 301/302 would skip the analytics script, so it is not used.
  */
 export function renderGoPage(template) {
-  const ios = gosplitTarget(GOSPLIT_IOS_URL);
-  const android = GOSPLIT_ANDROID_URL ? gosplitTarget(GOSPLIT_ANDROID_URL) : '';
+  // With an invite code everyone goes to the web app (the code only travels that way);
+  // without one, iPhone gets the App Store and Android gets Google Play.
+  const ios = gosplitTarget();
+  const android = !hasInviteCode() && GOSPLIT_ANDROID_URL ? gosplitTarget(GOSPLIT_ANDROID_URL) : '';
   // Reuse the site's own analytics snippet so the token stays in one place (index.html).
   const beacon = template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<!-- End Cloudflare Web Analytics -->/)?.[0];
   if (!beacon) throw new Error('Cloudflare Web Analytics snippet not found in index.html');

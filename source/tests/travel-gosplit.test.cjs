@@ -34,11 +34,15 @@ test('the GoSplit counter page is outside the SPA and sitemap, loads analytics, 
   const target=new URL(gosplitTarget());
   assert.equal(target.searchParams.get('ref'),'hamiltonlocal');
   if(!hasInviteCode())assert.ok(!target.href.includes('GOSPLIT_INVITE_CODE'),'placeholder never leaks into the link');
+  // Invite code from GoSplit's QR (2026-12-01): everyone goes to their web app with the code.
+  assert.equal(target.origin+target.pathname,'https://app.gosplit.co.nz/h5/');
+  assert.equal(target.searchParams.get('inviteCode'),'Dq2mhT');
   const html=renderGoPage(template());
   assert.match(html,/static\.cloudflareinsights\.com\/beacon\.min\.js/);
   assert.match(html,/noindex/);
   assert.match(html,/正在跳转到 GoSplit/);
-  assert.match(html,/没反应？<a id="go-link" href="https:\/\/apps\.apple\.com\/app\/id6748665451\?ref=hamiltonlocal"/);
+  assert.match(html,/没反应？<a id="go-link" href="https:\/\/app\.gosplit\.co\.nz\/h5\/\?ref=hamiltonlocal&amp;inviteCode=Dq2mhT"/);
+  assert.match(html,/android=""/,'no separate Android store link once the invite code is in use');
   assert.match(html,/location\.replace/);
 });
 
