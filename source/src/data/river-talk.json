@@ -62,41 +62,41 @@
       "format": "long",
       "featured": 1,
       "cover": "/covers/hamilton-high-schools-2025.png",
-      "coverAltZh": "汉密尔顿 15 所高中 2025 成绩榜封面：全市第一 Waikato Diocesan 90.5%，全国平均 59.0%",
-      "coverAltEn": "Cover: Hamilton's 15 high schools, 2025 results. Top school 90.5%, national average 59.0%",
+      "coverAltZh": "汉密尔顿 15 所高中 2025 NCEA 数据一览封面：汉密尔顿市离校生 NCEA 三级达标率 55.3%，全国 59.0%",
+      "coverAltEn": "Cover: Hamilton's 15 high schools, 2025 NCEA data. Hamilton City 55.3%, national average 59.0%",
       "published": "2026-12-01",
       "checked": "2026-12-01",
       "validUntil": "2027-08-31",
-      "kickerZh": "2025 高中成绩榜",
-      "kickerEn": "2025 high school results",
-      "titleZh": "2025 汉密尔顿高中成绩榜：15 所学校离校生 NCEA 三级达标率全解析",
-      "titleEn": "Hamilton high schools 2025: NCEA Level 3 results for school leavers at all 15 schools",
-      "answerZh": "汉密尔顿市离校生 NCEA 三级达标率 55.3%，略低于全国 59.0%。Waikato Diocesan（90.5%）和 St Paul's Collegiate（85.3%）领先，Sacred Heart 和 St John's 今年进步最大。",
-      "answerEn": "55.3% of Hamilton school leavers reached NCEA Level 3, a little under the national 59.0%. Waikato Diocesan (90.5%) and St Paul's Collegiate (85.3%) lead, and Sacred Heart and St John's improved the most this year.",
+      "kickerZh": "2025 高中数据一览",
+      "kickerEn": "2025 high school data",
+      "titleZh": "2025 汉密尔顿高中 NCEA 数据一览：15 所学校离校生成绩",
+      "titleEn": "Hamilton high schools 2025: NCEA results for school leavers at 15 schools",
+      "answerZh": "汉密尔顿市离校生 NCEA 三级及以上达标率 55.3%，全国 59.0%。本文按学校类型列出 15 所高中的离校生数据和近三年变化，不排名次，并说明这些数字该怎么看。",
+      "answerEn": "55.3% of Hamilton school leavers reached NCEA Level 3, against 59.0% nationally. This guide lists leaver results and three-year trends for 15 high schools by school type, without ranking them, and explains how to read the numbers.",
       "whoZh": "家里有孩子准备读高中、或正在汉密尔顿选学区买房租房的家庭。",
       "whoEn": "Families choosing a high school or a school zone in Hamilton.",
       "statsZh": [
         [
-          "全市第一",
-          "90.5%",
-          "Waikato Diocesan"
+          "汉密尔顿市",
+          "55.3%",
+          "离校生 NCEA 三级+"
         ],
         [
-          "全国平均",
+          "全国",
           "59.0%",
-          "汉密尔顿市 55.3%"
+          "离校生 NCEA 三级+"
         ]
       ],
       "statsEn": [
         [
-          "Top school",
-          "90.5%",
-          "Waikato Diocesan"
+          "Hamilton City",
+          "55.3%",
+          "Leavers with NCEA L3+"
         ],
         [
-          "NZ average",
+          "New Zealand",
           "59.0%",
-          "Hamilton City 55.3%"
+          "Leavers with NCEA L3+"
         ]
       ],
       "sources": [
@@ -109,8 +109,12 @@
           "url": "https://www2.nzqa.govt.nz/assets/About-us/Official-releases/2025/2024-NCEA-pass-rates-OC02028-PR.pdf"
         },
         {
-          "label": "Kiwiblog · UE for leavers 2025 (Alwyn Poole)",
-          "url": "https://www.kiwiblog.co.nz/2026/09/impressive_ue_for_leavers_school_2025.html"
+          "label": "Education Counts · Schools directory",
+          "url": "https://www.educationcounts.govt.nz/directories/list-of-nz-schools"
+        },
+        {
+          "label": "Ministry of Education · New qualification for Years 11–13",
+          "url": "https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/parent-portal/new-qualification-years-11-13"
         }
       ]
     },
