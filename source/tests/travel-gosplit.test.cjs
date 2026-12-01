@@ -66,4 +66,12 @@ test('entries to the guide sit on the homepage, 本地生活 and 周末活动',(
   const order=['交通方式对比','拼车','拼车小贴士','常见出行场景'].map(h=>travel.indexOf("<h2>{t('"+h+"'"));
   assert.ok(order.every((at,i)=>at>0&&(i===0||at>order[i-1])),'table, GoSplit, tips, then common trips last');
   assert.match(app,/state\.route === 'weekend' && <TravelLink t=\{t\} variant="events"/);
+  const linkFn=travel.slice(travel.indexOf('export function TravelLink'),travel.indexOf('export function TravelHub'));
+  assert.match(linkFn,/className="sb-card hl-travel-home"/);
+  assert.match(linkFn,/去奥克兰怎么走？/);
+  assert.match(linkFn,/大巴、火车、拼车怎么选/);
+  assert.match(linkFn,/Getting to Auckland\?/);
+  assert.doesNotMatch(linkFn,/GoSplit/);
+  assert.match(linkFn,/variant === 'events'/);
+  assert.match(linkFn,/hl-travel-link/);
 });

@@ -34,12 +34,20 @@ export function GoSplitCard({ t, compact = false }: { t: T; compact?: boolean })
   </aside>;
 }
 
-/** Small, plain entry link used on the homepage, 本地生活 and 周末活动. */
+/** Homepage: a full-width travel-guide card. Weekend events keeps the compact text link. */
 export function TravelLink({ t, variant = 'default' }: { t: T; variant?: 'default' | 'events' }) {
   t = plain(t);
-  return <p className="hl-travel-link" data-testid="travel-link"><a href={TRAVEL_PATH}><Car aria-hidden="true" />{variant === 'events'
-    ? t('去奥克兰看活动？开车、拼车、大巴、火车怎么选', 'Going to an Auckland event? Driving, carpool, bus or train')
-    : t('去奥克兰怎么走？大巴、火车、拼车对比', 'Getting to Auckland: coach, train and carpool compared')}<ArrowRight aria-hidden="true" /></a></p>;
+  if (variant === 'events') {
+    return <p className="hl-travel-link" data-testid="travel-link"><a href={TRAVEL_PATH}><Car aria-hidden="true" />{t('去奥克兰看活动？开车、拼车、大巴、火车怎么选', 'Going to an Auckland event? Driving, carpool, bus or train')}<ArrowRight aria-hidden="true" /></a></p>;
+  }
+  return <a className="sb-card hl-travel-home" href={TRAVEL_PATH} data-testid="travel-link">
+    <span className="hl-travel-home-icon" aria-hidden="true"><Bus /></span>
+    <span className="hl-travel-home-copy">
+      <strong>{t('去奥克兰怎么走？', 'Getting to Auckland?')}</strong>
+      <span>{t('大巴、火车、拼车怎么选', 'Coach, train or carpool — how to choose')}</span>
+    </span>
+    <ArrowRight aria-hidden="true" />
+  </a>;
 }
 
 /**
