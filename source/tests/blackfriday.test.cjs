@@ -226,8 +226,8 @@ test('batching, keyword search, EN homepage banner and >=12px font sizes', () =>
   assert.match(appleHtml, /data-testid="bf-taxfree-tip"/);
 
   const bannerEn = renderToStaticMarkup(React.createElement(BlackFridayBanner, { forceMode: 'blackfriday', t: (_zh, en) => en }));
-  assert.match(bannerEn, /<strong lang="en-NZ">Black Friday/);
-  assert.doesNotMatch(bannerEn, /黑五专区/);
+  assert.equal(bannerEn, '');
+  assert.doesNotMatch(bannerEn, /黑五专区|Black Friday/);
 
   const css = fs.readFileSync('src/styles.css', 'utf8');
   const bfBlock = css.slice(css.indexOf('/* Black Friday preview'), css.indexOf('.ia-root .v25k-pet-card'));
@@ -320,7 +320,8 @@ test('the festive page is gated before 2 Dec and after 26 Dec unless localhost p
   assert.equal(bannerGoneEn, '');
   assert.doesNotMatch(bannerGone, /黑五|Black Friday|27 NOV 2026/);
   const bannerBf = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: zh => zh, forceMode: 'blackfriday', now: Date.parse('2026-11-29T12:00:00+13:00') }));
-  assert.match(bannerBf, /黑五专区/);
-  assert.match(bannerBf, /27 NOV 2026/);
-  assert.match(bannerBf, /\/living\/blackfriday\//);
+  assert.equal(bannerBf, '');
+  assert.doesNotMatch(bannerBf, /黑五专区|27 NOV 2026|\/living\/blackfriday\//);
+  const bannerDec1 = renderToStaticMarkup(React.createElement(mod.exports.BlackFridayBanner, { t: zh => zh, now: Date.parse('2026-12-01T12:00:00+13:00') }));
+  assert.equal(bannerDec1, '');
 });

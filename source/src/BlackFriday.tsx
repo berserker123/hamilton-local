@@ -96,6 +96,7 @@ export function BlackFridayBanner({ t, now, forceMode }: { t: T; now?: number; f
   const opts = festiveOpts(now, forceMode);
   if (!showDealsTab(opts)) return null; // after 26 Dec the banner disappears; it must not revert to Black Friday
   const festive = showFestive(opts);
+  if (!festive) return null; // Black Friday has ended: hide the homepage row; the festive banner still appears from 2 Dec
   const english = t('中', 'en') === 'en';
   return <div className="sb-container bf-banner-wrap"><a className="bf-banner" href={festive ? '/living/festive/' : '/living/blackfriday/'} data-testid="bf-home-banner"><span className="bf-banner-icon"><BadgePercent aria-hidden="true" /></span><span className="bf-banner-copy">{festive
     ? (english
