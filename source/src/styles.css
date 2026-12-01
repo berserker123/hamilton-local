@@ -5350,8 +5350,8 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
 .hl-feature-stats div:nth-child(n+2) { display: none; }
 .hl-feature-lead .hl-feature-stats div:nth-child(n+2) { display: grid; }
 @media (min-width: 1000px) {
-  .hl-feature-grid.hl-feature-n1 .hl-feature { flex-direction: row; }
-  .hl-feature-grid.hl-feature-n1 .hl-feature-media { flex: 0 0 55%; aspect-ratio: auto; }
+  .hl-feature-grid.hl-feature-n1 .hl-feature { flex-direction: row; align-items: center; }
+  .hl-feature-grid.hl-feature-n1 .hl-feature-media { flex: 0 0 58%; aspect-ratio: 1200 / 630; }
 }
 @media (max-width: 900px) { .hl-feature-grid.hl-feature-n2 { grid-template-columns: 1fr; } }
 .hl-talk-page .hl-feature-band, .hl-talk-featured .hl-feature-grid { margin: 0; }
