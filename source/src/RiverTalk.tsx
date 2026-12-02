@@ -25,6 +25,11 @@ type Article = (typeof DATA.articles)[number] & {
   cover?: string; coverAltZh?: string; coverAltEn?: string;
   kickerZh?: string; kickerEn?: string;
   statsZh?: string[][]; statsEn?: string[][];
+  followUp?: {
+    titleZh: string; titleEn: string; textZh: string; textEn: string; hintZh: string; hintEn: string;
+    // A WeChat group code lasts 7 days; after groupQrUntil the box falls back to the personal code and textZh/En.
+    groupQr?: string; groupQrUntil?: string; groupTextZh?: string; groupTextEn?: string;
+  };
 };
 const LONG_BODIES = LONG as Record<string, string>;
 
@@ -190,6 +195,18 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         empty: t('没有符合条件的学校', 'No schools match'),
         show: t('看哪一项', 'Compare'), details: t('展开详情', 'Show details'),
       }} /></div>
+      {article.followUp && (() => {
+        const follow = article.followUp;
+        const group = !!follow.groupQr && isCurrent(follow.groupQrUntil, now);
+        return <aside className="hl-follow" aria-label={text(follow.titleZh, follow.titleEn)} data-testid="talk-follow" data-follow={group ? 'group' : 'personal'}>
+        <img src={group ? follow.groupQr : './brand/wechat-qr.jpg'} width={132} height={132} loading="lazy" alt={group ? t('Hamilton Local 微信群二维码', 'Hamilton Local WeChat group QR code') : t('Hamilton Local 微信二维码', 'Hamilton Local WeChat QR code')} />
+        <div>
+          <strong>{text(follow.titleZh, follow.titleEn)}</strong>
+          <p>{group ? text(follow.groupTextZh || follow.textZh, follow.groupTextEn || follow.textEn) : text(follow.textZh, follow.textEn)}</p>
+          <small>{text(follow.hintZh, follow.hintEn)}</small>
+        </div>
+      </aside>;
+      })()}
       <footer className="hl-talk-source">
         <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>
         <p>{t('来源：', 'Sources: ')}{article.sources.map((source, index) => <React.Fragment key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></React.Fragment>)}</p>

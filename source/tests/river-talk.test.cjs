@@ -214,3 +214,19 @@ test('the homepage banner always has something to show while any article is curr
   const noFeature={...data,articles:data.articles.map(({featured,...a})=>a)};
   assert.equal(bannerArticles(noFeature,now).length,1,'falls back to the newest article');
 });
+
+test('follow-up boxes use a real QR file, and a WeChat group code is dated (it lasts 7 days)',async()=>{
+  const {isCurrent}=await model();
+  const path=require('node:path');
+  for(const a of data.articles.filter(a=>a.followUp)){
+    const f=a.followUp;
+    assert.ok(f.titleZh&&f.textZh&&f.hintZh,a.id);
+    if(f.groupQr){
+      assert.match(f.groupQrUntil||'',/^\d{4}-\d{2}-\d{2}$/,a.id+' group code needs an end date');
+      assert.ok(fs.existsSync(path.join(__dirname,'..','public',f.groupQr.replace(/^\.\//,''))),a.id+' group QR file');
+      assert.ok(fs.existsSync(path.join(__dirname,'..','..',f.groupQr.replace(/^\.\//,''))),a.id+' group QR deployed at the site root');
+      assert.equal(isCurrent(f.groupQrUntil,at(f.groupQrUntil,'23:59:00')),true);
+      assert.equal(isCurrent(f.groupQrUntil,at('2026-12-09','00:01:00')),false,'falls back to the personal code after the end date');
+    }
+  }
+});
