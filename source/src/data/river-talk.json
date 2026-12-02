@@ -116,7 +116,15 @@
           "label": "Ministry of Education · New qualification for Years 11–13",
           "url": "https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/parent-portal/new-qualification-years-11-13"
         }
-      ]
+      ],
+      "followUp": {
+        "titleZh": "下一篇预告：汉密尔顿小学和初中怎么选",
+        "titleEn": "Coming next: Hamilton primary and intermediate schools",
+        "textZh": "我们正在按区域整理汉密尔顿 43 所小学和初中的公开信息，包括人数、EQI、学区和 ERO 评估描述，还有 7–8 年级的三种读法。想第一时间看到，扫码加我微信好友，备注「小学」，文章发布后第一时间发给你。",
+        "textEn": "We are putting together public information on 43 Hamilton primary and intermediate schools by area: roll, Equity Index, zone and ERO review wording, plus the options for Years 7–8. Add us on WeChat (note \"primary\") and we will send it to you as soon as it is out.",
+        "hintZh": "在微信里打开本页，可长按二维码识别；在电脑上看，用手机微信「扫一扫」即可。",
+        "hintEn": "Inside WeChat, long press the code. On a computer, scan it with WeChat on your phone."
+      }
     },
     {
       "id": "ai-storytelling-10-minutes",

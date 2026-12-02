@@ -5551,3 +5551,11 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
     overflow-wrap: break-word;
   }
 }
+/* "Coming next" box with the WeChat QR code at the end of a long read */
+.hl-follow { display: flex; align-items: center; gap: 18px; padding: 18px 20px; border: 2px solid var(--hl-fill); border-radius: 16px; background: color-mix(in srgb, var(--hl-fill) 8%, var(--hl-surface)); }
+.hl-follow img { flex: 0 0 auto; width: 132px; height: 132px; border-radius: 10px; background: #fff; padding: 6px; }
+.hl-follow div { display: grid; gap: 6px; min-width: 0; }
+.hl-follow strong { color: var(--hl-ink); font-family: var(--serif); font-size: 19px; line-height: 1.4; }
+.hl-follow p { margin: 0; color: var(--hl-ink); font-size: 15px; line-height: 1.7; }
+.hl-follow small { color: var(--hl-muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 560px) { .hl-follow { flex-direction: column; align-items: flex-start; } .hl-follow img { width: 150px; height: 150px; } }

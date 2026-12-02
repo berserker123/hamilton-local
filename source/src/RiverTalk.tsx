@@ -25,6 +25,7 @@ type Article = (typeof DATA.articles)[number] & {
   cover?: string; coverAltZh?: string; coverAltEn?: string;
   kickerZh?: string; kickerEn?: string;
   statsZh?: string[][]; statsEn?: string[][];
+  followUp?: { titleZh: string; titleEn: string; textZh: string; textEn: string; hintZh: string; hintEn: string };
 };
 const LONG_BODIES = LONG as Record<string, string>;
 
@@ -190,6 +191,14 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         empty: t('没有符合条件的学校', 'No schools match'),
         show: t('看哪一项', 'Compare'), details: t('展开详情', 'Show details'),
       }} /></div>
+      {article.followUp && <aside className="hl-follow" aria-label={text(article.followUp.titleZh, article.followUp.titleEn)} data-testid="talk-follow">
+        <img src="./brand/wechat-qr.jpg" width={132} height={132} loading="lazy" alt={t('Hamilton Local 微信二维码', 'Hamilton Local WeChat QR code')} />
+        <div>
+          <strong>{text(article.followUp.titleZh, article.followUp.titleEn)}</strong>
+          <p>{text(article.followUp.textZh, article.followUp.textEn)}</p>
+          <small>{text(article.followUp.hintZh, article.followUp.hintEn)}</small>
+        </div>
+      </aside>}
       <footer className="hl-talk-source">
         <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>
         <p>{t('来源：', 'Sources: ')}{article.sources.map((source, index) => <React.Fragment key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></React.Fragment>)}</p>
