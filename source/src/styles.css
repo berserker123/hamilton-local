@@ -5550,4 +5550,7 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
     text-align: right;
     overflow-wrap: break-word;
   }
-}
+}/* GoSplit card: official site and app store links under the main button (2026-12-02). */
+.hl-gosplit .hl-gosplit-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 2px 0 0; font-size: 14px; }
+.hl-gosplit-links a { display: inline-flex; align-items: center; gap: 4px; color: var(--hl-clay); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hl-line); text-underline-offset: 3px; }
+.hl-gosplit-links svg { width: 14px; height: 14px; }

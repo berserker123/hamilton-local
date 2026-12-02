@@ -15,8 +15,20 @@ export const GOSPLIT_H5_URL = 'https://app.gosplit.co.nz/h5/';
 export const GOSPLIT_IOS_URL = 'https://apps.apple.com/app/id6748665451';
 /** Google Play listing, as linked from GoSplit's own site (gosplit.co.nz, checked 2026-12-01). */
 export const GOSPLIT_ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.rykj.xxlsfc';
+/** GoSplit's official website. */
+export const GOSPLIT_SITE_URL = 'https://gosplit.co.nz/';
 export const GOSPLIT_GO_PATH = '/go/gosplit/';
 export const GOSPLIT_REF = 'hamiltonlocal';
+/**
+ * Extra counted links shown in the GoSplit card (Frank 2026-12-02): official site and the two app stores.
+ * Each is its own static page under /go/gosplit/, so Cloudflare counts them separately.
+ * These do not carry the invite code: only the main button (the web app) does.
+ */
+export const GOSPLIT_EXTRA = {
+  site: { path: GOSPLIT_GO_PATH + 'site/', url: GOSPLIT_SITE_URL },
+  ios: { path: GOSPLIT_GO_PATH + 'ios/', url: GOSPLIT_IOS_URL },
+  android: { path: GOSPLIT_GO_PATH + 'android/', url: GOSPLIT_ANDROID_URL },
+};
 
 export const hasInviteCode = () => GOSPLIT_INVITE_CODE !== 'GOSPLIT_INVITE_CODE' && GOSPLIT_INVITE_CODE.trim() !== '';
 
@@ -35,11 +47,20 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', 
  * records one Cloudflare page view, then the visitor is sent on.
  * A server-side 301/302 would skip the analytics script, so it is not used.
  */
-export function renderGoPage(template) {
-  // With an invite code everyone goes to the web app (the code only travels that way);
+export function renderGoPage(template, extra = '') {
+  // Main page: with an invite code everyone goes to the web app (the code only travels that way);
   // without one, iPhone gets the App Store and Android gets Google Play.
-  const ios = gosplitTarget();
-  const android = !hasInviteCode() && GOSPLIT_ANDROID_URL ? gosplitTarget(GOSPLIT_ANDROID_URL) : '';
+  // Extra pages (site / ios / android) go to that one place, tagged with ref only.
+  let ios, android;
+  if (extra) {
+    if (!GOSPLIT_EXTRA[extra]) throw new Error('Unknown GoSplit link: ' + extra);
+    const url = new URL(GOSPLIT_EXTRA[extra].url);
+    url.searchParams.set('ref', GOSPLIT_REF);
+    ios = url.href; android = '';
+  } else {
+    ios = gosplitTarget();
+    android = !hasInviteCode() && GOSPLIT_ANDROID_URL ? gosplitTarget(GOSPLIT_ANDROID_URL) : '';
+  }
   // Reuse the site's own analytics snippet so the token stays in one place (index.html).
   const beacon = template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<!-- End Cloudflare Web Analytics -->/)?.[0];
   if (!beacon) throw new Error('Cloudflare Web Analytics snippet not found in index.html');

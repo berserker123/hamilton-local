@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, Car, Bus, TrainFront, Plane, Users } from 'lucide-react';
-import { GOSPLIT_GO_PATH } from './gosplit-config.mjs';
+import { GOSPLIT_GO_PATH, GOSPLIT_EXTRA } from './gosplit-config.mjs';
 import { TRAVEL_PATH, TRAVEL_CHECKED } from './travel-data.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -27,9 +27,13 @@ export function GoSplitCard({ t, compact = false }: { t: T; compact?: boolean })
       <li>{t('怎么用：点下面的按钮打开 GoSplit 网页版（手机、电脑都能用）→ 搜出发地和目的地 → 注册后选行程预订，和司机约好上车地点。车费在线上用信用卡付，不收现金。', 'How: tap the button below to open GoSplit on the web (phone or computer), search your route, sign up, book a trip and agree the pick-up spot with the driver. You pay by card online, no cash.')}</li>
       <li>{t('价格：只分摊成本，不是商业载客。GoSplit 规定司机每公里最多收 0.73 纽币，由同车乘客分摊，另可能有预订费；App 会按距离和油价给建议价。', 'Price: cost sharing, not a commercial ride. GoSplit caps driver payments at $0.73 per km, shared by the passengers, and a booking fee may apply; the app suggests a fare from distance and fuel cost.')}</li>
       <li>{t('安全：司机要上传驾照和车辆信息，乘客也要验证身份；上车前可以看对方的评分和评价。', 'Safety: drivers upload their licence and vehicle details and passengers verify their identity; you can see ratings and reviews before you accept a ride.')}</li>
-      <li>{t('也有 iPhone 和安卓 App，在 App Store 或 Google Play 搜 GoSplit。', 'There are also iPhone and Android apps: search GoSplit in the App Store or Google Play.')}</li>
     </ul>}
     <a className="hl-gosplit-cta" href={GOSPLIT_GO_PATH} data-gosplit-link="">{t('打开 GoSplit', 'Open GoSplit')}<ArrowUpRight aria-hidden="true" /></a>
+    {!compact && <p className="hl-gosplit-links" data-testid="gosplit-links">
+      <a href={GOSPLIT_EXTRA.site.path} data-gosplit-link="site">{t('GoSplit 官网', 'GoSplit website')}<ArrowUpRight aria-hidden="true" /></a>
+      <a href={GOSPLIT_EXTRA.ios.path} data-gosplit-link="ios">{t('iPhone 下载（App Store）', 'iPhone (App Store)')}<ArrowUpRight aria-hidden="true" /></a>
+      <a href={GOSPLIT_EXTRA.android.path} data-gosplit-link="android">{t('安卓下载（Google Play）', 'Android (Google Play)')}<ArrowUpRight aria-hidden="true" /></a>
+    </p>}
     {compact && <a className="hl-gosplit-more" href={TRAVEL_PATH}>{t('对比各种去奥克兰的方式', 'Compare ways to get to Auckland')}<ArrowRight aria-hidden="true" /></a>}
   </aside>;
 }

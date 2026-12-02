@@ -46,6 +46,21 @@ test('the GoSplit counter page is outside the SPA and sitemap, loads analytics, 
   assert.match(html,/location\.replace/);
 });
 
+test('official site and app store links are counted on their own pages, without the invite code',async()=>{
+  const {renderGoPage,GOSPLIT_EXTRA}=await gosplit();
+  const want={site:['/go/gosplit/site/','https://gosplit.co.nz/?ref=hamiltonlocal'],ios:['/go/gosplit/ios/','https://apps.apple.com/app/id6748665451?ref=hamiltonlocal'],android:['/go/gosplit/android/','https://play.google.com/store/apps/details?id=com.rykj.xxlsfc&ref=hamiltonlocal']};
+  for(const [key,[p,dest]] of Object.entries(want)){
+    assert.equal(GOSPLIT_EXTRA[key].path,p);
+    const html=renderGoPage(template(),key);
+    assert.ok(html.includes('var ios='+JSON.stringify(dest)+',android="";'),key+' goes to '+dest);
+    assert.match(html,/static\.cloudflareinsights\.com\/beacon\.min\.js/);
+    assert.ok(!html.includes('inviteCode'),key+' carries no invite code');
+    assert.ok(fs.existsSync(path.join(__dirname,'..','..',p.slice(1),'index.html')),p+' is built');
+  }
+  const travel=src('TravelAuckland.tsx');
+  for(const key of ['site','ios','android'])assert.match(travel,new RegExp('href=\\{GOSPLIT_EXTRA\\.'+key+'\\.path\\}'));
+});
+
 test('every GoSplit link on the site goes through /go/gosplit/ and the card is labelled as a partner pick',()=>{
   const files=fs.readdirSync(path.join(__dirname,'..','src')).filter(n=>/\.(tsx?|mjs)$/.test(n)&&n!=='gosplit-config.mjs');
   for(const name of files)assert.ok(!/apps\.apple\.com\/app\/id6748665451|gosplit\.co\.nz/.test(src(name)),name+' links to GoSplit directly');
