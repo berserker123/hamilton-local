@@ -113,7 +113,11 @@ const TALK_COLUMN = /屯里|二三事|tron\s*talk|市政大白话|人生通关|�
 
 const DAILY_EXTRA_IDS = ['zealong', 'te-awa', 'sanctuary-mountain', 'wairere-falls'];
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && ((p.km != null && p.km <= 10 && !p.indoor) || DAILY_EXTRA_IDS.includes(p.id)));
-const DEALS = [...(BLACKFRIDAY as Deal[]), ...(FESTIVE as Deal[])].filter((d, i, all) => all.findIndex(x => x.id === d.id) === i);
+/** Deals a search can point to: the festive list while it runs, nothing after it ends (Black Friday retired 2026-12-02). */
+function currentDeals(opts: DealsOpts = {}): Deal[] {
+  if (showFestive(opts)) return FESTIVE as Deal[];
+  return showDealsTab(opts) ? (BLACKFRIDAY as Deal[]) : [];
+}
 
 function isMeaningfulToken(q: string): boolean {
   return q.length >= 2 || /[\u3400-\u9fff]/.test(q);
@@ -220,8 +224,8 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
   }
 
   if (FESTIVE_GENERIC.test(q)) return dealsPath(opts);
-  if (BLACKFRIDAY_GENERIC.test(q)) return href('living', 'blackfriday');
-  if (isMeaningfulToken(q) && DEALS.some(d => matchesDealQuery(d, q))) {
+  if (BLACKFRIDAY_GENERIC.test(q) && showDealsTab(opts)) return dealsPath(opts);
+  if (isMeaningfulToken(q) && currentDeals(opts).some(d => matchesDealQuery(d, q))) {
     return dealsPath(opts, q);
   }
 

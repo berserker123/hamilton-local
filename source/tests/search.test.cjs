@@ -39,14 +39,21 @@ test('GP / 家庭医生 / doctor route to search results linking both urgent car
 test('Dyson / 戴森 and other deal products/brands route to the active deals page', () => {
   const before = { now: Date.parse('2026-11-29T12:00:00+13:00') };
   const during = { now: Date.parse('2026-12-02T12:00:00+13:00') };
-  for (const q of ['Dyson', '戴森', 'iPhone', 'AirPods', 'Sony', '乐高', 'MacBook', 'Weber']) {
+  for (const q of ['Dyson', '戴森', 'iPhone', 'AirPods', 'Sony', '乐高', 'MacBook']) {
     const target = search.resolveSearch(q, before);
     assert.equal(target, '/living/blackfriday/?q=' + encodeURIComponent(q), `${q} -> ${target}`);
     const festive = search.resolveSearch(q, during);
     assert.equal(festive, '/living/festive/?q=' + encodeURIComponent(q), `${q} festive -> ${festive}`);
   }
-  assert.equal(search.resolveSearch('黑五'), '/living/blackfriday/');
-  assert.equal(search.resolveSearch('Black Friday'), '/living/blackfriday/');
+  // Weber was only a Black Friday deal: it no longer leads to an empty festive page.
+  assert.equal(search.resolveSearch('Weber', before), '/living/blackfriday/?q=Weber');
+  assert.notEqual(search.resolveSearch('Weber', during), '/living/festive/?q=Weber');
+  assert.equal(search.resolveSearch('黑五', before), '/living/blackfriday/');
+  assert.equal(search.resolveSearch('黑五', during), '/living/festive/', 'Black Friday retired: festive deals instead');
+  assert.equal(search.resolveSearch('Black Friday', during), '/living/festive/');
+  const after = { now: Date.parse('2026-12-28T12:00:00+13:00') };
+  assert.notEqual(search.resolveSearch('黑五', after), '/living/blackfriday/');
+  assert.notEqual(search.resolveSearch('Dyson', after), '/living/blackfriday/?q=Dyson', 'no stale Black Friday deals after the festive window');
   assert.equal(search.resolveSearch('圣诞好价', during), '/living/festive/');
   assert.equal(search.resolveSearch('圣诞优惠', during), '/living/festive/');
   assert.equal(search.resolveSearch('Festive deals', during), '/living/festive/');

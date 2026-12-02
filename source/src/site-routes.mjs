@@ -138,9 +138,12 @@ if (festivePage) {
   festivePage.zh = { title: FESTIVE_META.zh.title, description: FESTIVE_META.zh.description };
   festivePage.en = { title: FESTIVE_META.en.title, description: FESTIVE_META.en.description };
 }
+// Black Friday was retired on 2026-12-02 (Frank): the old URL still opens, shows festive deals,
+// points search engines at /living/festive/ and stays out of the sitemap.
 const BLACKFRIDAY_PAGE = {
-  path: '/living/blackfriday/', route: 'living', tab: 'blackfriday', noindex: false,
-  zh: BF_META.zh, en: BF_META.en,
+  path: '/living/blackfriday/', route: 'living', tab: 'blackfriday', noindex: true, canonical: '/living/festive/',
+  zh: { title: FESTIVE_META.zh.title, description: FESTIVE_META.zh.description },
+  en: { title: FESTIVE_META.en.title, description: FESTIVE_META.en.description },
 };
 export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
   path: '/talk/', route: 'talk', tab: '', noindex: false,
@@ -215,7 +218,7 @@ export function normalizeLocation({pathname = '/', search = '', hash = ''}) {
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function renderDocument(template, page) {
   const {title,description} = page.zh;
-  const url = SITE_ORIGIN + page.path;
+  const url = SITE_ORIGIN + (page.canonical || page.path);
   const image = page.ogImage ? SITE_ORIGIN + page.ogImage : '';
   const baseTag = page.noindex ? '<base href="/"><meta name="robots" content="noindex">' : '<base href="/">';
   return template.replace(/\r\n/g, '\n').replace('<head>', '<head>' + baseTag)

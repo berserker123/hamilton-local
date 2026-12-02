@@ -116,13 +116,16 @@ test('feed.xml is well-formed RSS 2.0 whose item count matches the data',async()
   assert.ok(xml.includes('<link>https://hamiltonlocal.nz/</link>'));
   const items=parseXml(xml);
   const events=JSON.parse(fs.readFileSync('src/events-and-markets.json','utf8')).events_this_week.length;
-  const deals=Math.min(20,JSON.parse(fs.readFileSync('src/data/blackfriday.json','utf8')).length);
+  const {isFestivePeriod,isAfterFestive}=await import('../src/festive-window.mjs');
+  const dealsFile=isFestivePeriod()?'src/data/festive.json':isAfterFestive()?null:'src/data/blackfriday.json';
+  const dealsSource=isFestivePeriod()?'festive':'blackfriday';
+  const deals=dealsFile?Math.min(20,JSON.parse(fs.readFileSync(dealsFile,'utf8')).length):0;
   const talk=feed.feedItems('.').filter(i=>i.source==='river-talk').length;
   assert.equal(items.length,events+deals+talk);
   const by=s=>feed.feedItems('.').filter(i=>i.source===s).length;
   assert.equal(by('events'),events);
   assert.equal(by('briefing'),0);
-  assert.equal(by('blackfriday'),deals);
+  assert.equal(by(dealsSource),deals);
   const guids=new Set();
   for(const it of items){
     assert.ok(it.title&&it.title.trim(),'title');

@@ -92,7 +92,8 @@ test('the rendered kit section lists every slot with derived prices, in both lan
   const resolved = kitModel.resolveKit(KIT.slots, DEALS);
   const summary = kitModel.kitSummary(resolved);
   for (const [lang, t] of [['zh', zh => zh], ['en', (_zh, en) => en]]) {
-    const html = renderToStaticMarkup(React.createElement(page.BlackFriday, { t }));
+    // Black Friday is retired (2026-12-02); the kit only renders in the archived Black Friday mode.
+    const html = renderToStaticMarkup(React.createElement(page.BlackFriday, { t, forceMode: 'blackfriday', now: Date.parse('2026-11-27T12:00:00+13:00') }));
     assert.equal((html.match(/data-testid="bf-gta6-kit"/g) || []).length, 1, lang);
     assert.equal((html.match(/data-kit-slot="/g) || []).length, SLOT_IDS.length, lang);
     const totalBlock = html.match(/data-testid="bf-kit-total"[\s\S]*?<\/div>/)[0];
@@ -108,11 +109,11 @@ test('the rendered kit section lists every slot with derived prices, in both lan
     assert.ok(html.indexOf('class="bf-kit"') < html.indexOf('class="bf-filters"'));
     assert.ok(html.includes(`${DEALS.length} ${lang === 'zh' ? '件商品 / 共' : 'of'} ${DEALS.length}`) || html.includes(`${DEALS.length} of ${DEALS.length} listings`), `${lang} listing count follows the data`);
   }
-  const zh = renderToStaticMarkup(React.createElement(page.BlackFriday, { t: zh => zh }));
+  const zh = renderToStaticMarkup(React.createElement(page.BlackFriday, { t: zh => zh, forceMode: 'blackfriday', now: Date.parse('2026-11-27T12:00:00+13:00') }));
   assert.ok(zh.includes('GTA6 装备清单'));
   assert.ok(zh.includes(`${summary.slotCount} 项推荐款合计`));
   assert.ok(zh.includes(`其中 ${summary.goodCount} 项为真优惠`));
-  const en = renderToStaticMarkup(React.createElement(page.BlackFriday, { t: (_zh, en) => en }));
+  const en = renderToStaticMarkup(React.createElement(page.BlackFriday, { t: (_zh, en) => en, forceMode: 'blackfriday', now: Date.parse('2026-11-27T12:00:00+13:00') }));
   assert.ok(en.includes('GTA6 Gear List'));
   assert.doesNotMatch(en.match(/<section class="bf-kit"[\s\S]*?<\/section>/)[0], /[\u4e00-\u9fff]/, 'English kit has no Chinese text');
 });
