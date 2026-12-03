@@ -153,8 +153,9 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
 }
 // Family picks are derived from explicit child/family wording in the existing records.
 const FAMILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && p.km != null && p.km <= 10 && /kids|children|family|toddler|all ages/i.test(p.en.description + ' ' + p.en.tag));
-const DAILY_EXTRA_IDS = ['zealong', 'te-awa', 'sanctuary-mountain', 'wairere-falls'];
-const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && ((p.km != null && p.km <= 10 && !p.indoor) || DAILY_EXTRA_IDS.includes(p.id)));
+// Everyday outings: every outdoor place, plus out-of-town day trips (km > 10) even when indoor.
+// City indoor spots (museum, library, Waterworld) and Magical Bridge stay in Kids & Family.
+const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
 function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
