@@ -3315,7 +3315,8 @@ html[data-theme="night"] .ia-root[data-route="tools"] { --sec: #b7cce0; }
 .v23-steps li > a, .v23-steps li > button { margin-top: auto; align-self: flex-start; }
 @media (max-width: 800px) { .v23-steps { grid-template-columns: 1fr; } .v23-preview-open { margin-left: 0; } }
 
-.hl-contact { display: grid; gap: 16px; margin-bottom: 28px; }
+.hl-contact { display: grid; gap: 32px; margin-bottom: 28px; }
+@media (max-width: 600px) { .hl-contact { gap: 24px; } }
 .hl-contact :is(.v17-contact, .fb-footer) {
   margin: 0;
   border-radius: 20px;
