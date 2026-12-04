@@ -597,6 +597,98 @@
     }
   },
   {
+    "id": "woodlands",
+    "name": "Woodlands Estate",
+    "zh": "Woodlands 历史庄园",
+    "area": "Gordonton",
+    "address": "42 Whitikahu Road, Gordonton",
+    "indoor": false,
+    "free": false,
+    "hours": "花园每天 10:00–16:00（圣诞节闭园）；老宅周一至周五 9:00–15:00，公众假期关闭；咖啡馆周一至周五 9:00–15:00，周末 9:00–16:00",
+    "price": "花园随意捐款；老宅门票 3 纽币",
+    "tag": "历史庄园与花园",
+    "description": "1872 年建成的老宅和获奖花园，有紫藤桥和百年山茶，狗可牵绳入园；离 Zealong 茶园不远，可以连着去。",
+    "url": "https://woodlands.co.nz/",
+    "source": "https://woodlands.co.nz/",
+    "km": 15,
+    "en": {
+      "tag": "Heritage homestead & gardens",
+      "area": "Gordonton",
+      "description": "An 1872 homestead and award-winning garden with wisteria-covered bridges and century-old camellias; dogs welcome on a lead. Close to Zealong, so easy to pair the two.",
+      "hours": "Gardens daily 10am–4pm (closed Christmas Day); homestead Mon–Fri 9am–3pm, closed public holidays; café Mon–Fri 9am–3pm, weekends 9am–4pm",
+      "price": "Gardens by donation; homestead entry $3"
+    }
+  },
+  {
+    "id": "rotopiko",
+    "name": "Rotopiko / Lake Serpentine (National Wetland Centre)",
+    "zh": "Rotopiko 湿地保护区",
+    "area": "Ōhaupō",
+    "address": "State Highway 3, between McFall Road and Jary Road, Ōhaupō（只能左转进出）",
+    "indoor": false,
+    "free": null,
+    "hours": "对公众开放，具体时间官网未写",
+    "price": "官网未写收费",
+    "tag": "湿地步道",
+    "description": "防虫害围栏里的泥炭湖湿地，两条约 15 分钟的平缓环线，还有 1.5 公里亲子发现步道；不能带狗。",
+    "url": "https://www.wetlandtrust.org.nz/what-we-do/national-wetland-centre/",
+    "source": "https://www.wetlandtrust.org.nz/what-we-do/national-wetland-centre/",
+    "km": 18,
+    "en": {
+      "tag": "Wetland walks",
+      "area": "Ōhaupō",
+      "description": "Peat lakes and wetland inside a pest-proof fence, with two easy 15-minute loops and a 1.5 km family discovery trail. No dogs.",
+      "hours": "Open to the public; times not listed on the website",
+      "price": "No charge listed on the website"
+    }
+  },
+  {
+    "id": "te-awamutu-roses",
+    "name": "Te Awamutu Rose Garden",
+    "zh": "Te Awamutu 玫瑰园",
+    "area": "Te Awamutu",
+    "address": "Gorst Avenue, Te Awamutu（游客中心对面）",
+    "indoor": false,
+    "free": null,
+    "hours": "公共花园，开放时间待确认；花期约 11 月至次年 5 月",
+    "price": "公共花园，官网未写收费",
+    "tag": "玫瑰花园",
+    "description": "1969 年开放的市中心玫瑰园，50 多个品种、2500 多株，11 月到次年 5 月陆续开花。",
+    "url": "https://nzroses.org.nz/te-awamutu-rose-garden/",
+    "source": "https://nzroses.org.nz/te-awamutu-rose-garden/",
+    "km": 25,
+    "en": {
+      "tag": "Rose garden",
+      "area": "Te Awamutu",
+      "description": "A town-centre rose garden opened in 1969, with over 50 varieties and 2,500 plants flowering from November to May.",
+      "hours": "Public garden; opening hours to be confirmed. Flowering roughly November to May",
+      "price": "Public garden; no charge listed"
+    }
+  },
+  {
+    "id": "rangiriri",
+    "name": "Rangiriri Pā",
+    "zh": "Rangiriri 古战场遗址",
+    "area": "Rangiriri",
+    "address": "Rangiriri Road, Rangiriri（一号公路旁）",
+    "indoor": false,
+    "free": null,
+    "hours": "开放时间待确认",
+    "price": "待确认",
+    "tag": "历史遗址",
+    "description": "1863 年怀卡托战争 Rangiriri 战役的遗址；2022 年由 Ngāti Naho 与 Waikato-Tainui 重建了约 120 米战壕，讲述这段历史。",
+    "url": "https://www.growregions.govt.nz/regions/in-your-region/waikato/rangiriri-pa",
+    "source": "https://www.growregions.govt.nz/regions/in-your-region/waikato/rangiriri-pa",
+    "km": 42,
+    "en": {
+      "tag": "Historic site",
+      "area": "Rangiriri",
+      "description": "Site of the 1863 Battle of Rangiriri in the Waikato War. In 2022 Ngāti Naho and Waikato-Tainui rebuilt a 120-metre section of the trenches to tell its story.",
+      "hours": "Opening hours to be confirmed",
+      "price": "To be confirmed"
+    }
+  },
+  {
     "id": "zealong",
     "name": "Zealong Tea Estate",
     "zh": "Zealong 茶园",
