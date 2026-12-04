@@ -5501,7 +5501,12 @@ html body .ia-root[data-route="home"] .sb-hero {
   min-height: max(640px, 82svh);
   padding: 123px 23px 98px;
 }
-html body .ia-root[data-route="home"] .sb-window-sill { height: 66px; }
+html body .ia-root[data-route="home"] .sb-window-sill { height: var(--hl-sill); }
+/* Weather button and location line sit on the sill's middle line (2026-12-04). */
+html body .ia-root[data-route="home"] .sb-hero { --hl-sill: 66px; }
+html body .ia-root[data-route="home"] .sb-hero-weather { bottom: calc((var(--hl-sill) - 44px) / 2); }
+html body .ia-root[data-route="home"] .sb-hero-weather .ia-weather { height: 44px; min-height: 44px; }
+html body .ia-root[data-route="home"] .sb-hero-location { bottom: calc((var(--hl-sill) - 20px) / 2); line-height: 20px; }
 html body .ia-root[data-route="home"] .sb-hero-content {
   max-width: var(--hl-hero-panel);
   padding: 23px 30px 13px;
@@ -5525,7 +5530,7 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
     --window-border: 7px;
     --window-inner-ring: 4px;
   }
-  html body .ia-root[data-route="home"] .sb-window-sill { height: 51px; }
+  html body .ia-root[data-route="home"] .sb-hero { --hl-sill: 60px; }
 }
 
 @media (max-width: 639px) {
