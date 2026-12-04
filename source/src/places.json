@@ -641,12 +641,19 @@
     "url": "https://www.wetlandtrust.org.nz/what-we-do/national-wetland-centre/",
     "source": "https://www.wetlandtrust.org.nz/what-we-do/national-wetland-centre/",
     "km": 18,
+    "photo": "rotopiko.webp",
+    "photoAlt": "Rotopiko 湿地的木栈道与湖面",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Wetland walks",
       "area": "Ōhaupō",
       "description": "Peat lakes and wetland inside a pest-proof fence, with two easy 15-minute loops and a 1.5 km family discovery trail. No dogs.",
       "hours": "Open to the public; times not listed on the website",
-      "price": "No charge listed on the website"
+      "price": "No charge listed on the website",
+      "photoAlt": "Boardwalk and lake at Rotopiko wetland"
     }
   },
   {
