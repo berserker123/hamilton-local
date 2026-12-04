@@ -611,12 +611,19 @@
     "url": "https://woodlands.co.nz/",
     "source": "https://woodlands.co.nz/",
     "km": 15,
+    "photo": "woodlands.webp",
+    "photoAlt": "Woodlands 庄园的白色维多利亚式老宅",
+    "photoCredit": "Gadfium",
+    "photoLicense": "CC0",
+    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Woodlands_Homestead.jpg",
     "en": {
       "tag": "Heritage homestead & gardens",
       "area": "Gordonton",
       "description": "An 1872 homestead and award-winning garden with wisteria-covered bridges and century-old camellias; dogs welcome on a lead. Close to Zealong, so easy to pair the two.",
       "hours": "Gardens daily 10am–4pm (closed Christmas Day); homestead Mon–Fri 9am–3pm, closed public holidays; café Mon–Fri 9am–3pm, weekends 9am–4pm",
-      "price": "Gardens by donation; homestead entry $3"
+      "price": "Gardens by donation; homestead entry $3",
+      "photoAlt": "The white Victorian homestead at Woodlands Estate"
     }
   },
   {
@@ -657,12 +664,19 @@
     "url": "https://nzroses.org.nz/te-awamutu-rose-garden/",
     "source": "https://nzroses.org.nz/te-awamutu-rose-garden/",
     "km": 25,
+    "photo": "te-awamutu-roses.webp",
+    "photoAlt": "Te Awamutu 玫瑰园的喷泉与玫瑰花坛",
+    "photoCredit": "itravelNZ",
+    "photoLicense": "CC BY 2.0",
+    "photoLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "photoSource": "https://www.flickr.com/photos/65041041@N08/25813264380",
     "en": {
       "tag": "Rose garden",
       "area": "Te Awamutu",
       "description": "A town-centre rose garden opened in 1969, with over 50 varieties and 2,500 plants flowering from November to May.",
       "hours": "Public garden; opening hours to be confirmed. Flowering roughly November to May",
-      "price": "Public garden; no charge listed"
+      "price": "Public garden; no charge listed",
+      "photoAlt": "Fountain and rose beds at Te Awamutu Rose Garden"
     }
   },
   {
@@ -680,12 +694,19 @@
     "url": "https://www.growregions.govt.nz/regions/in-your-region/waikato/rangiriri-pa",
     "source": "https://www.growregions.govt.nz/regions/in-your-region/waikato/rangiriri-pa",
     "km": 42,
+    "photo": "rangiriri.webp",
+    "photoAlt": "Rangiriri 古战场遗址上长满青草的战壕",
+    "photoCredit": "Mosborne01",
+    "photoLicense": "CC0",
+    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rangiriri.jpg",
     "en": {
       "tag": "Historic site",
       "area": "Rangiriri",
       "description": "Site of the 1863 Battle of Rangiriri in the Waikato War. In 2022 Ngāti Naho and Waikato-Tainui rebuilt a 120-metre section of the trenches to tell its story.",
       "hours": "Opening hours to be confirmed",
-      "price": "To be confirmed"
+      "price": "To be confirmed",
+      "photoAlt": "Grass-covered trench at the Rangiriri pā site"
     }
   },
   {
