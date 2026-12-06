@@ -54,6 +54,71 @@
   ],
   "articles": [
     {
+      "id": "hamilton-primary-intermediate-guide",
+      "board": "levels",
+      "topics": [
+        "kids"
+      ],
+      "format": "long",
+      "featured": 2,
+      "cover": "/covers/hamilton-primary-intermediate-2026.png",
+      "coverAltZh": "汉密尔顿小学与初中选校指南封面：43 所学校，ERO 评估、EQI、学区",
+      "coverAltEn": "Cover: Hamilton primary and intermediate school guide, 43 schools, ERO reviews, Equity Index and zones",
+      "published": "2026-12-06",
+      "checked": "2026-12-06",
+      "validUntil": "2027-06-30",
+      "kickerZh": "小学初中选校指南",
+      "kickerEn": "Primary and intermediate guide",
+      "titleZh": "汉密尔顿小学与初中选校指南：43所学校全解析",
+      "titleEn": "Hamilton primary and intermediate school guide: 43 schools compared",
+      "answerZh": "新西兰小学和初中没有全国统一考试，也没有官方成绩排名。本文用 ERO 评估、EQI 公平指数和学区，把汉密尔顿 43 所小学和初中整理成综合表、初中篇和分区篇，并说明 7–8 年级的三种读法。",
+      "answerEn": "New Zealand has no national exams or official results ranking for primary and intermediate schools. This guide uses ERO reviews, the Equity Index and school zones to lay out Hamilton's 43 primary and intermediate schools in one overall table, an intermediate section and an area-by-area section, and explains the three ways to do Years 7–8.",
+      "whoZh": "家里有孩子准备读小学或初中、或正在汉密尔顿选学区买房租房的家庭。",
+      "whoEn": "Families choosing a primary or intermediate school, or a school zone, in Hamilton.",
+      "statsZh": [
+        [
+          "本文覆盖",
+          "43 所",
+          "汉密尔顿小学、初中和含小学阶段的学校"
+        ],
+        [
+          "有最新 ERO 学业结论",
+          "20 所",
+          "其余 23 所暂无可用结论"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Schools covered",
+          "43",
+          "Hamilton primary, intermediate and full-primary schools"
+        ],
+        [
+          "With a current ERO academic finding",
+          "20",
+          "The other 23 have none available yet"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Education Counts · Schools directory",
+          "url": "https://www.educationcounts.govt.nz/directories/list-of-nz-schools"
+        },
+        {
+          "label": "Education Counts · Attendance",
+          "url": "https://www.educationcounts.govt.nz/statistics/attendance"
+        },
+        {
+          "label": "Education Review Office (ERO)",
+          "url": "https://ero.govt.nz/"
+        },
+        {
+          "label": "Explore Hamilton · Hamilton schools",
+          "url": "https://explorehamilton.co.nz/hamilton-schools/"
+        }
+      ]
+    },
+    {
       "id": "hamilton-high-schools-2025",
       "board": "levels",
       "topics": [
