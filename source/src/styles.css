@@ -5589,3 +5589,13 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
 @media (hover: none) { .hl-rotator-arrow { display: none; } }
 @media (max-width: 640px) { .hl-rotator-title { font-size: 13px; } .hl-rotator-tabs { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .hl-rotator-track { transition: none; } }
+/* 一键查 第二期 (2026-12-07): GP links, bin-day actions */
+.hl-lookup-links { list-style: none; margin: 4px 0 12px; padding: 0; display: grid; gap: 4px; }
+.hl-lookup-links a, .hl-lookup-out { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; color: var(--hl-accent); text-decoration: underline; text-underline-offset: 3px; }
+.hl-lookup-links svg, .hl-lookup-out svg { width: 15px; height: 15px; flex: none; }
+.hl-lookup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 12px; }
+.hl-lookup-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: var(--hl-surface); color: var(--hl-ink); border: 1px solid var(--hl-control); border-radius: 9px; font: 500 15px/1 var(--sans); cursor: pointer; }
+.hl-lookup-copy svg { width: 16px; height: 16px; color: var(--hl-accent); }
+.hl-lookup-copy:hover { background: var(--hl-accent-soft); }
+.hl-lookup-copy:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-lookup-list span span { font-size: inherit; }

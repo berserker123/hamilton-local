@@ -50,7 +50,7 @@ const TIME_ZH: ReadonlyArray<readonly [string, string]> = [
   ['Sun', '周日'],
   [' & ', '、'],
 ];
-function eventTimeLabel(time: string, t: T) {
+export function eventTimeLabel(time: string, t: T) {
   if (t('中', 'en') === 'en') return time;
   return TIME_ZH.reduce((text, [from, to]) => text.replaceAll(from, to), time);
 }
