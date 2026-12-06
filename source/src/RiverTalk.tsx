@@ -104,15 +104,70 @@ function FeatureCard({ article, t, lead }: { article: Article; t: T; lead?: bool
   </article>;
 }
 
+const ROTATE_MS = 7000;
+
+/** Homepage banner. One article shows as a single card; two or more rotate like a news slider
+ *  (Frank 2026-12-06): advances every 7 s, pauses on hover, focus or touch, and stays still
+ *  for people who ask for reduced motion. The headline tabs underneath jump straight to an article. */
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
-  if (!items.length) return null;
-  return <section className="sb-container hl-feature-band" aria-label={t('本期专题', 'Featured')} data-testid="talk-feature">
-    <div className="hl-feature-head">
-      <p className="hl-feature-eyebrow">{t('本期专题 · 屯里二三事', 'Featured · Tron Talk')}</p>
-      <a className="hl-brief-more" href={talkHref()}>{t('更多文章', 'More articles')}</a>
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [still, setStill] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const touchX = useRef<number | null>(null);
+  const count = items.length;
+  useEffect(() => {
+    const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (!mq) return;
+    const sync = () => setStill(mq.matches);
+    sync(); mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
+  useEffect(() => {
+    if (count < 2 || paused || still || hidden) return;
+    const id = window.setTimeout(() => setIndex(i => (i + 1) % count), ROTATE_MS);
+    return () => window.clearTimeout(id);
+  }, [index, count, paused, still, hidden]);
+  useEffect(() => {
+    const sync = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
+  if (!count) return null;
+  const go = (next: number) => setIndex((next + count) % count);
+  const lang = uiLang(t);
+  const head = <div className="hl-feature-head">
+    <p className="hl-feature-eyebrow">{t('本期专题 · 屯里二三事', 'Featured · Tron Talk')}</p>
+    <a className="hl-brief-more" href={talkHref()}>{t('更多文章', 'More articles')}</a>
+  </div>;
+  if (count === 1) return <section className="sb-container hl-feature-band" aria-label={t('本期专题', 'Featured')} data-testid="talk-feature">
+    {head}
+    <div className="hl-feature-grid hl-feature-n1"><FeatureCard article={items[0]} t={t} lead /></div>
+  </section>;
+  const moving = !paused && !still;
+  return <section className="sb-container hl-feature-band hl-feature-rotator" aria-roledescription={t('轮播', 'carousel')} aria-label={t('本期专题', 'Featured')} data-testid="talk-feature"
+    onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+    onFocus={() => setPaused(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false); }}>
+    {head}
+    <div className="hl-rotator-viewport"
+      onTouchStart={e => { touchX.current = e.touches[0].clientX; setPaused(true); }}
+      onTouchEnd={e => { const start = touchX.current; touchX.current = null; if (start === null) return; const dx = e.changedTouches[0].clientX - start; if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1)); }}>
+      <div className="hl-rotator-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {items.map((article, i) => <div key={article.id} className="hl-rotator-slide hl-feature-grid hl-feature-n1" role="group" aria-roledescription={t('幻灯片', 'slide')} aria-label={`${i + 1} / ${count}`} aria-hidden={i !== index} {...(i !== index ? { inert: '' } : {})}>
+          <FeatureCard article={article} t={t} lead />
+        </div>)}
+      </div>
+      <button type="button" className="hl-rotator-arrow hl-rotator-prev" aria-label={t('上一篇', 'Previous article')} onClick={() => go(index - 1)}><span aria-hidden="true">‹</span></button>
+      <button type="button" className="hl-rotator-arrow hl-rotator-next" aria-label={t('下一篇', 'Next article')} onClick={() => go(index + 1)}><span aria-hidden="true">›</span></button>
     </div>
-    <div className={'hl-feature-grid hl-feature-n' + items.length}>{items.map((article, index) => <FeatureCard key={article.id} article={article} t={t} lead={index === 0} />)}</div>
+    <div className="hl-rotator-tabs" role="tablist" aria-label={t('选择文章', 'Choose an article')}>
+      {items.map((article, i) => <button type="button" role="tab" key={article.id} aria-selected={i === index} className={'hl-rotator-tab' + (i === index ? ' is-active' : '')} onClick={() => go(i)}>
+        <span className="hl-rotator-num">{String(i + 1).padStart(2, '0')}</span>
+        <span className="hl-rotator-title">{lang === 'en' ? article.kickerEn || article.titleEn : article.kickerZh || article.titleZh}</span>
+        <span className="hl-rotator-bar" aria-hidden="true"><i key={index + (moving ? 'm' : 's')} className={i === index && moving ? 'is-running' : i === index ? 'is-full' : ''} style={{ animationDuration: ROTATE_MS + 'ms' }} /></span>
+      </button>)}
+    </div>
   </section>;
 }
 
