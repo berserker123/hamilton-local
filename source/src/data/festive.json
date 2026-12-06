@@ -1,160 +1,105 @@
 [
   {
-    "id": "sony-xm5-pb",
-    "name": "Sony WH-1000XM5 Wireless Over-Ear Noise Cancelling Headphones - Black",
-    "nameZh": "索尼 WH-1000XM5 降噪耳机（黑色）",
-    "category": "数码",
-    "store": "PB Tech",
-    "salePrice": 398,
-    "productUrl": "https://www.pbtech.co.nz/product/HSTSNY010050/Sony-WH-1000XM5-Wireless-Over-Ear-Noise-Cancelling",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=6219512&a-116257=Black",
-    "evidence": "2026-11-27 retailer product page: NZ$399; Product JSON-LD offers.price / visible GST-inclusive price.; 2026-11-29 retailer recheck via pw-jsonld: NZ$398",
-    "nameEn": "Sony WH-1000XM5 Wireless Over-Ear Noise Cancelling Headphones - Black",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 439,
-    "lowestPrice90d": 417,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.pbtech.co.nz/product/HSTSNY010050/Sony-WH-1000XM5-Wireless-Over-Ear-Noise-Cancelling",
-      "https://pricespy.co.nz/product.php?p=6219512&a-116257=Black"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.pbtech.co.nz/product/HSTSNY010050/Sony-WH-1000XM5-Wireless-Over-Ear-Noise-Cancelling",
-      "https://pricespy.co.nz/product.php?p=6219512&a-116257=Black"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$439.00，同范围最低 NZ$417.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 6219512,
-      "variantIds": [
-        16796922
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 12,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "sony-xm5-pb-spy"
-    },
-    "discountPercent": 9.3,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$439.00，同范围最低 NZ$417.00。"
-  },
-  {
-    "id": "airpods-pro3-jb",
-    "name": "Apple AirPods Pro 3",
-    "nameZh": "苹果 AirPods Pro 3 无线耳机",
+    "id": "firetv-plus-jb",
+    "name": "Amazon Fire TV Stick 4K Plus [2025]",
+    "nameZh": "亚马逊 Fire TV Stick 4K Plus（2025）",
     "category": "数码",
     "store": "JB Hi-Fi",
-    "salePrice": 369,
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-airpods-pro-3",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15415649",
-    "evidence": "2026-11-27 retailer product page: NZ$369; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$369",
-    "nameEn": "Apple AirPods Pro 3",
+    "salePrice": 64,
+    "productUrl": "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-plus-2025",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15735943",
+    "evidence": "2026-11-27 retailer product page: NZ$64; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$64; 2026-12-07 retailer recheck via pw-jsonld: NZ$64",
+    "nameEn": "Amazon Fire TV Stick 4K Plus [2025]",
     "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 444,
-    "lowestPrice90d": 368.99,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-airpods-pro-3",
-      "https://pricespy.co.nz/product.php?p=15415649"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-airpods-pro-3",
-      "https://pricespy.co.nz/product.php?p=15415649"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$444.00，同范围最低 NZ$368.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15415649,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 34,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "airpods-pro3-jb-spy"
-    },
-    "discountPercent": 16.9,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$444.00，同范围最低 NZ$368.99。"
-  },
-  {
-    "id": "sony-xm6-jb",
-    "name": "Sony WH-1000XM6 Premium Noise Cancelling Wireless Over-Ear Headphones (Platinum Silver)",
-    "nameZh": "索尼 WH-1000XM6 降噪耳机（银色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 545,
-    "productUrl": "https://www.jbhifi.co.nz/products/sony-wh-1000xm6-premium-noise-cancelling-wireless-over-ear-headphones-platinum-silver",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13508897&a-116257=Platinum+Silver",
-    "evidence": "2026-11-27 retailer product page: NZ$545; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$545",
-    "nameEn": "Sony WH-1000XM6 Premium Noise Cancelling Wireless Over-Ear Headphones (Platinum Silver)",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 584,
-    "lowestPrice90d": 485,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
+    "typicalPrice": 99,
+    "lowestPrice90d": 60,
     "historyVerified": true,
     "verdict": "一般",
     "blackFridayConfirmed": false,
     "saleEnds": null,
     "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/sony-wh-1000xm6-premium-noise-cancelling-wireless-over-ear-headphones-platinum-silver",
-      "https://pricespy.co.nz/product.php?p=13508897&a-116257=Platinum+Silver"
+      "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-plus-2025",
+      "https://pricespy.co.nz/product.php?p=15735943"
     ],
     "addedAt": "2026-11-15",
     "sources": [
-      "https://www.jbhifi.co.nz/products/sony-wh-1000xm6-premium-noise-cancelling-wireless-over-ear-headphones-platinum-silver",
-      "https://pricespy.co.nz/product.php?p=13508897&a-116257=Platinum+Silver"
+      "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-plus-2025",
+      "https://pricespy.co.nz/product.php?p=15735943"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$584.00，同范围最低 NZ$485.00。",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$99.00，同范围最低 NZ$60.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
     "historyScope": "market",
     "historyEvidence": {
       "exactVariant": true,
-      "productId": 13508897,
-      "variantIds": [
-        16796921
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
+      "productId": 15735943,
+      "variantIds": [],
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
       "dayCount": 90,
-      "pointCount": 56,
+      "pointCount": 8,
       "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
       "selectedShop": null,
-      "evidence": "sony-xm6-jb-spy"
+      "evidence": "firetv-plus-jb-spy"
     },
-    "discountPercent": 6.7,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$584.00，同范围最低 NZ$485.00。"
+    "discountPercent": 35.4,
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$99.00，同范围最低 NZ$60.00。"
+  },
+  {
+    "id": "apple-airpods5-jb",
+    "name": "Apple AirPods 5 (USB-C Charging Case)",
+    "nameEn": "Apple AirPods 5 (USB-C Charging Case)",
+    "nameZh": "苹果 AirPods 5 蓝牙耳机（USB-C 充电盒版）",
+    "category": "数码",
+    "store": "JB Hi-Fi",
+    "salePrice": 229,
+    "currency": "NZD",
+    "typicalPrice": 249,
+    "lowestPrice90d": 175,
+    "verdict": "一般",
+    "discountPercent": 8,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
+    "addedAt": "2026-11-16",
+    "saleEnds": null,
+    "productUrl": "https://www.jbhifi.co.nz/products/apple-airpods-5",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17192188",
+    "blackFridayConfirmed": false,
+    "historyVerified": true,
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/apple-airpods-5",
+      "https://pricespy.co.nz/product.php?p=17192188"
+    ],
+    "sources": [
+      "https://www.jbhifi.co.nz/products/apple-airpods-5",
+      "https://pricespy.co.nz/product.php?p=17192188"
+    ],
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，88个 UTC 日终价格中位数 NZ$249.00，同范围最低 NZ$175.00。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，88个 UTC 日终价格中位数 NZ$249.00，同范围最低 NZ$175.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-06T21:41:00.000Z",
+      "evidence": "pw-jsonld",
+      "extraction": "pw-jsonld"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 17192188,
+      "variantIds": [],
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
+      "dayCount": 88,
+      "pointCount": 17,
+      "method": "Median of 90 (75 available since launch) UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
+      "selectedShop": null,
+      "evidence": "apple-airpods5-jb-spy"
+    },
+    "evidence": "2026-11-27 retailer product page: NZ$229; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$229; 2026-12-07 retailer recheck via pw-jsonld: NZ$229"
   },
   {
     "id": "bose-qc-jb",
@@ -165,10 +110,10 @@
     "salePrice": 228,
     "productUrl": "https://www.jbhifi.co.nz/products/bose-quietcomfort-earbuds-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13877830&a-116257=Black",
-    "evidence": "2026-11-27 retailer product page: NZ$228; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$228",
+    "evidence": "2026-11-27 retailer product page: NZ$228; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$228; 2026-12-07 retailer recheck via pw-jsonld: NZ$228",
     "nameEn": "Bose QuietComfort Earbuds (Black)",
     "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
+    "checkedAt": "2026-12-07T10:41:00+13:00",
     "typicalPrice": 281,
     "lowestPrice90d": 218,
     "historyVerified": true,
@@ -184,10 +129,10 @@
       "https://www.jbhifi.co.nz/products/bose-quietcomfort-earbuds-black",
       "https://pricespy.co.nz/product.php?p=13877830&a-116257=Black"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$281.00，同范围最低 NZ$218.00。",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$281.00，同范围最低 NZ$218.00。 价格历史窗口截至 2026-11-23；2026-12-07 已在商家页面重新核对现价。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
@@ -207,530 +152,60 @@
       "evidence": "bose-qc-jb-spy"
     },
     "discountPercent": 18.9,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$281.00，同范围最低 NZ$218.00。"
+    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$281.00，同范围最低 NZ$218.00。 价格历史窗口截至 2026-11-23；2026-12-07 已在商家页面重新核对现价。"
   },
   {
-    "id": "firetv-plus-jb",
-    "name": "Amazon Fire TV Stick 4K Plus [2025]",
-    "nameZh": "亚马逊 Fire TV Stick 4K Plus（2025）",
+    "id": "apple-mba13-m5-jb",
+    "name": "Apple MacBook Air 13-inch with M5 Chip, 16GB/512GB (Midnight)",
+    "nameEn": "Apple MacBook Air 13-inch with M5 Chip, 16GB/512GB (Midnight)",
+    "nameZh": "苹果 MacBook Air 13英寸 M5（16GB／512GB，午夜色）",
     "category": "数码",
     "store": "JB Hi-Fi",
-    "salePrice": 64,
-    "productUrl": "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-plus-2025",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15735943",
-    "evidence": "2026-11-27 retailer product page: NZ$64; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$64",
-    "nameEn": "Amazon Fire TV Stick 4K Plus [2025]",
+    "salePrice": 2208,
     "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 99,
-    "lowestPrice90d": 62,
+    "typicalPrice": 2471.86,
+    "lowestPrice90d": 2225,
     "historyVerified": true,
-    "verdict": "一般",
     "blackFridayConfirmed": false,
     "saleEnds": null,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
+    "addedAt": "2026-11-19",
+    "productUrl": "https://www.jbhifi.co.nz/products/apple-macbook-air-13-inch-with-m5-chip-512gb-16gb-midnight",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16257883",
     "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-plus-2025",
-      "https://pricespy.co.nz/product.php?p=15735943"
+      "https://www.jbhifi.co.nz/products/apple-macbook-air-13-inch-with-m5-chip-512gb-16gb-midnight",
+      "https://pricespy.co.nz/product.php?p=16257883",
+      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351351212/apple-macbook-air-13-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-silver.html"
     ],
-    "addedAt": "2026-11-15",
     "sources": [
-      "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-plus-2025",
-      "https://pricespy.co.nz/product.php?p=15735943"
+      "https://www.jbhifi.co.nz/products/apple-macbook-air-13-inch-with-m5-chip-512gb-16gb-midnight",
+      "https://pricespy.co.nz/product.php?p=16257883",
+      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351351212/apple-macbook-air-13-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-silver.html"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$99.00，同范围最低 NZ$62.00。",
+    "historyScope": "market",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$2471.86，同范围最低 NZ$2225.00。 价格历史窗口截至 2026-11-23；2026-12-07 已在商家页面重新核对现价。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$2471.86，同范围最低 NZ$2225.00。 价格历史窗口截至 2026-11-23；2026-12-07 已在商家页面重新核对现价。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
-    "historyScope": "market",
     "historyEvidence": {
       "exactVariant": true,
-      "productId": 15735943,
+      "productId": 16257883,
       "variantIds": [],
       "windowStart": "2026-08-26",
       "windowEnd": "2026-11-23",
       "dayCount": 90,
-      "pointCount": 10,
+      "pointCount": 22,
       "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
       "selectedShop": null,
-      "evidence": "firetv-plus-jb-spy"
+      "evidence": "apple-mba13-m5-jb-spy"
     },
-    "discountPercent": 35.4,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$99.00，同范围最低 NZ$62.00。"
-  },
-  {
-    "id": "jbl-charge6-jb",
-    "name": "JBL Charge 6 Portable Bluetooth Speaker (Black)",
-    "nameZh": "JBL Charge 6 蓝牙音箱（黑色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 174,
-    "productUrl": "https://www.jbhifi.co.nz/products/jbl-charge-6-portable-bluetooth-speaker-black",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14516826&a-116257=Black",
-    "evidence": "2026-11-27 retailer product page: NZ$174; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$174",
-    "nameEn": "JBL Charge 6 Portable Bluetooth Speaker (Black)",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 212,
-    "lowestPrice90d": 174,
-    "historyVerified": true,
+    "discountPercent": 10.7,
     "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/jbl-charge-6-portable-bluetooth-speaker-black",
-      "https://pricespy.co.nz/product.php?p=14516826&a-116257=Black"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/jbl-charge-6-portable-bluetooth-speaker-black",
-      "https://pricespy.co.nz/product.php?p=14516826&a-116257=Black"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$212.00，同范围最低 NZ$174.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 14516826,
-      "variantIds": [
-        16701645
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 44,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "jbl-charge6-jb-spy"
-    },
-    "discountPercent": 17.9,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$212.00，同范围最低 NZ$174.00。"
-  },
-  {
-    "id": "ninja-blendboss-jb",
-    "name": "Ninja BlendBOSS Tumbler Blender - Stone Mint",
-    "nameZh": "Ninja BlendBOSS DB351SDANZ 随行杯搅拌机（薄荷绿）",
-    "category": "家电",
-    "store": "JB Hi-Fi",
-    "salePrice": 158,
-    "productUrl": "https://www.jbhifi.co.nz/products/ninja-blendboss-tumbler-blender-stone-mint",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16133737&a-116257=Stone",
-    "saleEnds": null,
-    "evidence": "2026-11-27 retailer product page: NZ$158; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$158",
-    "nameEn": "Ninja BlendBOSS Tumbler Blender - Stone Mint",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 189,
-    "lowestPrice90d": 148,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/ninja-blendboss-tumbler-blender-stone-mint",
-      "https://pricespy.co.nz/product.php?p=16133737&a-116257=Stone"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/ninja-blendboss-tumbler-blender-stone-mint",
-      "https://pricespy.co.nz/product.php?p=16133737&a-116257=Stone"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$189.00，同范围最低 NZ$148.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16133737,
-      "variantIds": [
-        17058126
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 23,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "ninja-blendboss-jb-spy"
-    },
-    "discountPercent": 16.4,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$189.00，同范围最低 NZ$148.00。"
-  },
-  {
-    "id": "samsung-a11plus-silver-jb",
-    "name": "Samsung Galaxy Tab A11+ 11\" Wi-Fi 128GB (Silver)",
-    "nameZh": "三星 Galaxy Tab A11+ 11英寸 Wi-Fi 128GB（银色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 338,
-    "productUrl": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-a11-11-wi-fi-128gb-silver",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15795942&a-116257=Silver",
-    "saleEnds": null,
-    "evidence": "2026-11-27 retailer product page: NZ$338; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$338",
-    "nameEn": "Samsung Galaxy Tab A11+ 11\" Wi-Fi 128GB (Silver)",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 399,
-    "lowestPrice90d": 338,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-a11-11-wi-fi-128gb-silver",
-      "https://pricespy.co.nz/product.php?p=15795942&a-116257=Silver"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-a11-11-wi-fi-128gb-silver",
-      "https://pricespy.co.nz/product.php?p=15795942&a-116257=Silver"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$399.00，同范围最低 NZ$338.00。",
-    "priceLabel": "当前价",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15795942,
-      "variantIds": [
-        18216185
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 19,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "samsung-a11plus-silver-jb-spy"
-    },
-    "discountPercent": 15.3,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$399.00，同范围最低 NZ$338.00。"
-  },
-  {
-    "id": "oralb-ios3b-hn",
-    "name": "Oral-B iO Series 3 Electric Toothbrush with Travel Case - Matte Black (IOS3B)",
-    "nameZh": "欧乐B iO Series 3 电动牙刷（磨砂黑／旅行盒，IOS3B）",
-    "category": "美妆个护",
-    "store": "Harvey Norman",
-    "salePrice": 118,
-    "productUrl": "https://www.harveynorman.co.nz/personal-care-and-health/oral-hygiene/electric-toothbrushes-and-flossers/oral-b-io-series-3-electric-toothbrush-with-travel-case-matte-black-ios3b.html",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=12614525",
-    "saleEnds": "2026-12-02",
-    "evidence": "2026-11-27 retailer product page: NZ$118; Product JSON-LD offers.price / visible GST-inclusive price.; 2026-11-29 retailer recheck via pw-jsonld: NZ$118",
-    "nameEn": "Oral-B iO Series 3 Electric Toothbrush with Travel Case - Matte Black (IOS3B)",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 164,
-    "lowestPrice90d": 118,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "sourceUrls": [
-      "https://www.harveynorman.co.nz/personal-care-and-health/oral-hygiene/electric-toothbrushes-and-flossers/oral-b-io-series-3-electric-toothbrush-with-travel-case-matte-black-ios3b.html",
-      "https://pricespy.co.nz/product.php?p=12614525"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.harveynorman.co.nz/personal-care-and-health/oral-hygiene/electric-toothbrushes-and-flossers/oral-b-io-series-3-electric-toothbrush-with-travel-case-matte-black-ios3b.html",
-      "https://pricespy.co.nz/product.php?p=12614525"
-    ],
-    "historyNote": "PriceSpy Harvey Norman 商家同款；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$164.00，同范围最低 NZ$118.00。",
-    "priceLabel": "当前价",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "retailer",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 12614525,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 9,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; selected retailer series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": "Harvey Norman",
-      "evidence": "oralb-ios3b-hn-spy"
-    },
-    "discountPercent": 28,
-    "notes": "PriceSpy Harvey Norman 商家同款；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$164.00，同范围最低 NZ$118.00。"
-  },
-  {
-    "id": "garmin-vivoactive6-black-jb",
-    "name": "Garmin VivoActive 6 GPS Smartwatch (Slate/Black Band)",
-    "nameZh": "佳明 vívoactive 6 智能手表（Slate／黑色表带）",
-    "category": "户外运动",
-    "store": "JB Hi-Fi",
-    "salePrice": 463,
-    "productUrl": "https://www.jbhifi.co.nz/products/garmin-vivoactive-6-gps-smartwatch-slate-black-band",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14570488&a-116257=Black%2FSlate",
-    "saleEnds": null,
-    "evidence": "2026-11-27 retailer product page: NZ$518; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$463",
-    "nameEn": "Garmin VivoActive 6 GPS Smartwatch (Slate/Black Band)",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 534,
-    "lowestPrice90d": 449,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/garmin-vivoactive-6-gps-smartwatch-slate-black-band",
-      "https://pricespy.co.nz/product.php?p=14570488&a-116257=Black%2FSlate"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/garmin-vivoactive-6-gps-smartwatch-slate-black-band",
-      "https://pricespy.co.nz/product.php?p=14570488&a-116257=Black%2FSlate"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$534.00，同范围最低 NZ$449.00。",
-    "priceLabel": "当前价",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 14570488,
-      "variantIds": [
-        16700245
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 110,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "garmin-vivoactive6-black-jb-spy"
-    },
-    "discountPercent": 13.3,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$534.00，同范围最低 NZ$449.00。"
-  },
-  {
-    "id": "dyson-v16-jb",
-    "name": "Dyson Piston Animal Stick Vacuum",
-    "nameZh": "戴森 V16 Piston Animal 无线吸尘器",
-    "category": "家电",
-    "store": "JB Hi-Fi",
-    "salePrice": 948,
-    "productUrl": "https://www.jbhifi.co.nz/products/dyson-piston-animal-stick-vacuum",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15294446",
-    "saleEnds": null,
-    "evidence": "2026-11-27 retailer product page: NZ$948; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$948",
-    "nameEn": "Dyson Piston Animal Stick Vacuum",
-    "currency": "NZD",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "typicalPrice": 998,
-    "lowestPrice90d": 948,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/dyson-piston-animal-stick-vacuum",
-      "https://pricespy.co.nz/product.php?p=15294446"
-    ],
-    "addedAt": "2026-11-15",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/dyson-piston-animal-stick-vacuum",
-      "https://pricespy.co.nz/product.php?p=15294446"
-    ],
-    "historyNote": "PriceSpy JB Hi-Fi 商家同款；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$998.00，同范围最低 NZ$948.00。",
-    "priceLabel": "当前价",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "retailer",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15294446,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 7,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; selected retailer series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": "JB Hi-Fi",
-      "evidence": "dyson-v16-jb-spy"
-    },
-    "discountPercent": 5,
-    "notes": "PriceSpy JB Hi-Fi 商家同款；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$998.00，同范围最低 NZ$948.00。"
-  },
-  {
-    "id": "briscoes-go-travel-chill",
-    "name": "Go Travel Chill Zone Towel",
-    "nameEn": "Go Travel Chill Zone Towel",
-    "nameZh": "Go Travel Chill Zone 运动降温巾",
-    "category": "户外运动",
-    "store": "Briscoes",
-    "salePrice": 17.39,
-    "currency": "NZD",
-    "typicalPrice": 27,
-    "lowestPrice90d": 27,
-    "verdict": "真优惠",
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "saleEnds": null,
-    "productUrl": "https://www.briscoes.co.nz/product/1122078/go-travel-chill-zone-towel/",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=18645318",
-    "blackFridayConfirmed": false,
-    "priceLabel": "当前价",
-    "sourceUrls": [
-      "https://www.briscoes.co.nz/product/1122078/go-travel-chill-zone-towel/",
-      "https://pricespy.co.nz/product.php?p=18645318"
-    ],
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$27.00，同范围最低 NZ$27.00。",
-    "addedAt": "2026-11-15",
-    "historyVerified": true,
-    "sources": [
-      "https://www.briscoes.co.nz/product/1122078/go-travel-chill-zone-towel/",
-      "https://pricespy.co.nz/product.php?p=18645318"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$27.00，同范围最低 NZ$27.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "discountPercent": 35.6,
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 18645318,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 8,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "briscoes-go-travel-chill-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$17.39; Product JSON-LD offers.price / visible GST-inclusive price.; 2026-11-29 retailer recheck via json-ld: NZ$17.39"
-  },
-  {
-    "id": "lego-71490-toyworld",
-    "name": "LEGO 71490 DREAMZzz Izzie and Bunchurro the Gaming Bunny",
-    "nameEn": "LEGO 71490 DREAMZzz Izzie and Bunchurro the Gaming Bunny",
-    "nameZh": "乐高 71490 DREAMZzz 伊兹与游戏兔",
-    "category": "收藏潮玩",
-    "store": "Toyworld",
-    "salePrice": 19.97,
-    "currency": "NZD",
-    "typicalPrice": 36.97,
-    "lowestPrice90d": 21.99,
-    "verdict": "真优惠",
-    "discountPercent": 46,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.toyworld.co.nz/products/lego-71490-dreamzzz-izzie-and-bunchurro-the-gaming-bunny",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14289911",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/lego-71490-dreamzzz-izzie-and-bunchurro-the-gaming-bunny",
-      "https://pricespy.co.nz/product.php?p=14289911"
-    ],
-    "sources": [
-      "https://www.toyworld.co.nz/products/lego-71490-dreamzzz-izzie-and-bunchurro-the-gaming-bunny",
-      "https://pricespy.co.nz/product.php?p=14289911"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$36.97，同范围最低 NZ$21.99。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$36.97，同范围最低 NZ$21.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 14289911,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 11,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "lego-71490-toyworld-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$19.97; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$19.97"
-  },
-  {
-    "id": "lego-75358-toyworld",
-    "name": "LEGO 75358 Star Wars Tenoo Jedi Temple",
-    "nameEn": "LEGO 75358 Star Wars Tenoo Jedi Temple",
-    "nameZh": "乐高 75358 星球大战特努绝地圣殿",
-    "category": "收藏潮玩",
-    "store": "Toyworld",
-    "salePrice": 52.97,
-    "currency": "NZD",
-    "typicalPrice": 89.09,
-    "lowestPrice90d": 74.99,
-    "verdict": "真优惠",
-    "discountPercent": 40.5,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.toyworld.co.nz/products/lego-75358-star-wars-tenoo-jedi-temple",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=9844628",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/lego-75358-star-wars-tenoo-jedi-temple",
-      "https://pricespy.co.nz/product.php?p=9844628"
-    ],
-    "sources": [
-      "https://www.toyworld.co.nz/products/lego-75358-star-wars-tenoo-jedi-temple",
-      "https://pricespy.co.nz/product.php?p=9844628"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$89.09，同范围最低 NZ$74.99。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$89.09，同范围最低 NZ$74.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 9844628,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 16,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "lego-75358-toyworld-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$52.97; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$52.97"
+    "evidence": "2026-11-27 retailer product page: NZ$2208; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$2208; 2026-12-07 retailer recheck via pw-jsonld: NZ$2208"
   },
   {
     "id": "mtg-tmnt-tin-jb",
@@ -739,13 +214,13 @@
     "nameZh": "万智牌 忍者神龟补充包铁盒",
     "category": "收藏潮玩",
     "store": "JB Hi-Fi",
-    "salePrice": 30,
+    "salePrice": 28,
     "currency": "NZD",
     "typicalPrice": 39.99,
-    "lowestPrice90d": 30,
+    "lowestPrice90d": 28,
     "verdict": "真优惠",
-    "discountPercent": 25,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
+    "discountPercent": 30,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
     "addedAt": "2026-11-16",
     "saleEnds": null,
     "productUrl": "https://www.jbhifi.co.nz/products/card-game-magic-the-gathering-trading-card-game-teenage-mutant-ninja-turtles-booster-tin",
@@ -760,11 +235,11 @@
       "https://www.jbhifi.co.nz/products/card-game-magic-the-gathering-trading-card-game-teenage-mutant-ninja-turtles-booster-tin",
       "https://pricespy.co.nz/product.php?p=19261274"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$39.99，同范围最低 NZ$30.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$39.99，同范围最低 NZ$30.00。",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$39.99，同范围最低 NZ$30.00。 2026-12-07 JB 现价 NZ$28，低于窗口内最低价，按现价更新最低价。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$39.99，同范围最低 NZ$30.00。 2026-12-07 JB 现价 NZ$28，低于窗口内最低价，按现价更新最低价。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
@@ -781,1068 +256,163 @@
       "selectedShop": null,
       "evidence": "mtg-tmnt-tin-jb-spy"
     },
-    "evidence": "2026-11-27 retailer product page: NZ$30; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$30"
+    "evidence": "2026-11-27 retailer product page: NZ$30; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$30; 2026-12-07 retailer recheck via pw-jsonld: NZ$28"
   },
   {
-    "id": "lego-71491-toyworld",
-    "name": "LEGO 71491 DREAMZzz Mateo and the Z-Blob Action Race Car",
-    "nameEn": "LEGO 71491 DREAMZzz Mateo and the Z-Blob Action Race Car",
-    "nameZh": "乐高 71491 DREAMZzz 马特奥冒险赛车",
+    "id": "lego-71490-toyworld",
+    "name": "LEGO 71490 DREAMZzz Izzie and Bunchurro the Gaming Bunny",
+    "nameEn": "LEGO 71490 DREAMZzz Izzie and Bunchurro the Gaming Bunny",
+    "nameZh": "乐高 71490 DREAMZzz 伊兹与游戏兔",
     "category": "收藏潮玩",
     "store": "Toyworld",
-    "salePrice": 49.97,
+    "salePrice": 19.97,
     "currency": "NZD",
-    "typicalPrice": 65,
-    "lowestPrice90d": 65,
+    "typicalPrice": 37.38,
+    "lowestPrice90d": 21.99,
     "verdict": "真优惠",
-    "discountPercent": 23.1,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
+    "discountPercent": 46.6,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
     "addedAt": "2026-11-16",
     "saleEnds": null,
-    "productUrl": "https://www.toyworld.co.nz/products/lego-71491-dreamzzz-mateo-and-the-z-blob-action-race-car",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14289579",
+    "productUrl": "https://www.toyworld.co.nz/products/lego-71490-dreamzzz-izzie-and-bunchurro-the-gaming-bunny",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14289911",
     "blackFridayConfirmed": false,
     "historyVerified": true,
     "sourceUrls": [
-      "https://www.toyworld.co.nz/products/lego-71491-dreamzzz-mateo-and-the-z-blob-action-race-car",
-      "https://pricespy.co.nz/product.php?p=14289579"
+      "https://www.toyworld.co.nz/products/lego-71490-dreamzzz-izzie-and-bunchurro-the-gaming-bunny",
+      "https://pricespy.co.nz/product.php?p=14289911"
     ],
     "sources": [
-      "https://www.toyworld.co.nz/products/lego-71491-dreamzzz-mateo-and-the-z-blob-action-race-car",
-      "https://pricespy.co.nz/product.php?p=14289579"
+      "https://www.toyworld.co.nz/products/lego-71490-dreamzzz-izzie-and-bunchurro-the-gaming-bunny",
+      "https://pricespy.co.nz/product.php?p=14289911"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$65.00，同范围最低 NZ$65.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$65.00，同范围最低 NZ$65.00。",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，50个 UTC 日终价格中位数 NZ$37.38，同范围最低 NZ$21.99。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，50个 UTC 日终价格中位数 NZ$37.38，同范围最低 NZ$21.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
     "historyScope": "market",
     "historyEvidence": {
       "exactVariant": true,
-      "productId": 14289579,
+      "productId": 14289911,
       "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 1,
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
+      "dayCount": 50,
+      "pointCount": 12,
       "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
       "selectedShop": null,
-      "evidence": "lego-71491-toyworld-spy"
+      "evidence": "lego-71490-toyworld-spy"
     },
-    "evidence": "2026-11-27 retailer product page: NZ$49.97; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$49.97",
-    "offerNote": "Toyworld 网店显示缺货，去门店前先打电话问。",
-    "offerNoteEn": "Shown as out of stock online at Toyworld; call the store before you go."
+    "evidence": "2026-11-27 retailer product page: NZ$19.97; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$19.97; 2026-12-07 retailer recheck via pw-jsonld: NZ$19.97"
   },
   {
-    "id": "lego-42151-legonz",
-    "name": "LEGO Technic 42151 Bugatti Bolide",
-    "nameEn": "LEGO Technic 42151 Bugatti Bolide",
-    "nameZh": "乐高 42151 机械组布加迪 Bolide 跑车",
-    "category": "收藏潮玩",
-    "store": "LEGO NZ",
-    "salePrice": 62.99,
-    "currency": "NZD",
-    "typicalPrice": 79,
-    "lowestPrice90d": 79,
-    "verdict": "真优惠",
-    "discountPercent": 20.3,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.lego.com/en-nz/product/bugatti-bolide-42151",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=7280367",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.lego.com/en-nz/product/bugatti-bolide-42151",
-      "https://pricespy.co.nz/product.php?p=7280367"
-    ],
-    "sources": [
-      "https://www.lego.com/en-nz/product/bugatti-bolide-42151",
-      "https://pricespy.co.nz/product.php?p=7280367"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$79.00，同范围最低 NZ$79.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$79.00，同范围最低 NZ$79.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 7280367,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 2,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "lego-42151-legonz-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$62.99; Product JSON-LD offers.price / visible GST-inclusive price.; 2026-11-29 retailer recheck via pw-jsonld: NZ$62.99"
-  },
-  {
-    "id": "pkm-lucario-cm",
-    "name": "Pokemon TCG Mega Lucario ex League Battle Deck",
-    "nameEn": "Pokemon TCG Mega Lucario ex League Battle Deck",
-    "nameZh": "宝可梦 TCG 超级路卡利欧 ex 联赛战斗牌组",
-    "category": "收藏潮玩",
-    "store": "Card Merchant",
-    "salePrice": 69.99,
-    "currency": "NZD",
-    "typicalPrice": 72,
-    "lowestPrice90d": 66.99,
-    "verdict": "一般",
-    "discountPercent": 2.8,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://cardmerchant.co.nz/products/pkm-league-battle-deck-mega-lucario-ex",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16458242",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://cardmerchant.co.nz/products/pkm-league-battle-deck-mega-lucario-ex",
-      "https://pricespy.co.nz/product.php?p=16458242"
-    ],
-    "sources": [
-      "https://cardmerchant.co.nz/products/pkm-league-battle-deck-mega-lucario-ex",
-      "https://pricespy.co.nz/product.php?p=16458242"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$72.00，同范围最低 NZ$66.99。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$72.00，同范围最低 NZ$66.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16458242,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 2,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "pkm-lucario-cm-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$69.99; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$69.99"
-  },
-  {
-    "id": "lego-43262-toyworld",
-    "name": "LEGO 43262 Disney Villains Maleficent's & Cruella De Vil's Dresses",
-    "nameEn": "LEGO 43262 Disney Villains Maleficent's & Cruella De Vil's Dresses",
-    "nameZh": "乐高 43262 迪士尼反派经典礼服展示组",
+    "id": "lego-75358-toyworld",
+    "name": "LEGO 75358 Star Wars Tenoo Jedi Temple",
+    "nameEn": "LEGO 75358 Star Wars Tenoo Jedi Temple",
+    "nameZh": "乐高 75358 星球大战特努绝地圣殿",
     "category": "收藏潮玩",
     "store": "Toyworld",
-    "salePrice": 87.97,
+    "salePrice": 52.97,
     "currency": "NZD",
-    "typicalPrice": 89.98,
-    "lowestPrice90d": 86.99,
+    "typicalPrice": 89.09,
+    "lowestPrice90d": 74.99,
     "verdict": "真优惠",
-    "discountPercent": 2.2,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
+    "discountPercent": 40.5,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
     "addedAt": "2026-11-16",
     "saleEnds": null,
-    "productUrl": "https://www.toyworld.co.nz/products/lego-43262-disney-villains-maleficent-s-and-cruella-de-vil-s-dresses",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14361067",
+    "productUrl": "https://www.toyworld.co.nz/products/lego-75358-star-wars-tenoo-jedi-temple",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=9844628",
     "blackFridayConfirmed": false,
     "historyVerified": true,
     "sourceUrls": [
-      "https://www.toyworld.co.nz/products/lego-43262-disney-villains-maleficent-s-and-cruella-de-vil-s-dresses",
-      "https://pricespy.co.nz/product.php?p=14361067"
+      "https://www.toyworld.co.nz/products/lego-75358-star-wars-tenoo-jedi-temple",
+      "https://pricespy.co.nz/product.php?p=9844628"
     ],
     "sources": [
-      "https://www.toyworld.co.nz/products/lego-43262-disney-villains-maleficent-s-and-cruella-de-vil-s-dresses",
-      "https://pricespy.co.nz/product.php?p=14361067"
+      "https://www.toyworld.co.nz/products/lego-75358-star-wars-tenoo-jedi-temple",
+      "https://pricespy.co.nz/product.php?p=9844628"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$89.98，同范围最低 NZ$86.99。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$89.98，同范围最低 NZ$86.99。",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$89.09，同范围最低 NZ$74.99。 价格历史窗口截至 2026-11-23；2026-12-07 已在商家页面重新核对现价。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$89.09，同范围最低 NZ$74.99。 价格历史窗口截至 2026-11-23；2026-12-07 已在商家页面重新核对现价。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
     "historyScope": "market",
     "historyEvidence": {
       "exactVariant": true,
-      "productId": 14361067,
+      "productId": 9844628,
       "variantIds": [],
       "windowStart": "2026-08-26",
       "windowEnd": "2026-11-23",
       "dayCount": 90,
-      "pointCount": 2,
+      "pointCount": 16,
       "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
       "selectedShop": null,
-      "evidence": "lego-43262-toyworld-spy"
+      "evidence": "lego-75358-toyworld-spy"
     },
-    "evidence": "2026-11-27 retailer product page: NZ$87.97; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$87.97"
+    "evidence": "2026-11-27 retailer product page: NZ$52.97; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$52.97; 2026-12-07 retailer recheck via pw-jsonld: NZ$52.97"
   },
   {
-    "id": "jbl-go5-black-jb",
-    "name": "JBL Go 5 Mini Bluetooth Speaker (Black)",
-    "nameEn": "JBL Go 5 Mini Bluetooth Speaker (Black)",
-    "nameZh": "JBL Go 5 迷你便携蓝牙音箱（黑色）",
+    "id": "firetv-select-pb",
+    "name": "Amazon Fire TV Stick 4K Select",
+    "nameZh": "亚马逊 Fire TV Stick 4K Select",
     "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 54,
+    "store": "PB Tech",
+    "salePrice": 55,
+    "productUrl": "https://www.pbtech.co.nz/product/DVAAMZ13988",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15666643",
+    "evidence": "2026-12-07 retailer product page: NZ$55 (PB Tech page, Clearance); pw-jsonld. JB Hi-Fi same model NZ$59 on its page the same day.",
+    "nameEn": "Amazon Fire TV Stick 4K Select",
     "currency": "NZD",
-    "typicalPrice": 69,
-    "lowestPrice90d": 33,
-    "verdict": "一般",
-    "discountPercent": 21.7,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/jbl-go-5-mini-bluetooth-speaker-black",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16451546&a-116257=Black",
-    "blackFridayConfirmed": false,
+    "checkedAt": "2026-12-07T10:41:00+13:00",
+    "typicalPrice": 89,
+    "lowestPrice90d": 55,
     "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
     "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/jbl-go-5-mini-bluetooth-speaker-black",
-      "https://pricespy.co.nz/product.php?p=16451546&a-116257=Black"
+      "https://www.pbtech.co.nz/product/DVAAMZ13988",
+      "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-select",
+      "https://pricespy.co.nz/product.php?p=15666643"
     ],
+    "addedAt": "2026-12-07",
     "sources": [
-      "https://www.jbhifi.co.nz/products/jbl-go-5-mini-bluetooth-speaker-black",
-      "https://pricespy.co.nz/product.php?p=16451546&a-116257=Black"
+      "https://www.pbtech.co.nz/product/DVAAMZ13988",
+      "https://www.jbhifi.co.nz/products/amazon-fire-tv-stick-4k-select",
+      "https://pricespy.co.nz/product.php?p=15666643"
     ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$69.00，同范围最低 NZ$33.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$69.00，同范围最低 NZ$33.00。",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$89.00，同范围最低 NZ$55.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16451546,
-      "variantIds": [
-        16702133
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 8,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "jbl-go5-black-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$54; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$54"
-  },
-  {
-    "id": "tapo-c210-2pk-jb",
-    "name": "TP-Link Tapo C210 Indoor Pan & Tilt Wi-Fi Security Camera (2-Pack)",
-    "nameEn": "TP-Link Tapo C210 Indoor Pan & Tilt Wi-Fi Security Camera (2-Pack)",
-    "nameZh": "TP-Link Tapo C210 室内云台监控双只装",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 79,
-    "currency": "NZD",
-    "typicalPrice": 99,
-    "lowestPrice90d": 77,
-    "verdict": "一般",
-    "discountPercent": 20.2,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/tp-link-tapo-c210-indoor-pan-tilt-wi-fi-security-camera-2-pack",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=12435614",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/tp-link-tapo-c210-indoor-pan-tilt-wi-fi-security-camera-2-pack",
-      "https://pricespy.co.nz/product.php?p=12435614"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/tp-link-tapo-c210-indoor-pan-tilt-wi-fi-security-camera-2-pack",
-      "https://pricespy.co.nz/product.php?p=12435614"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$99.00，同范围最低 NZ$77.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$99.00，同范围最低 NZ$77.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
+      "at": "2026-12-06T21:41:00.000Z",
       "evidence": "pw-jsonld",
       "extraction": "pw-jsonld"
     },
     "historyScope": "market",
     "historyEvidence": {
       "exactVariant": true,
-      "productId": 12435614,
+      "productId": 15666643,
       "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
       "dayCount": 90,
-      "pointCount": 6,
+      "pointCount": 12,
       "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
       "selectedShop": null,
-      "evidence": "tapo-c210-2pk-jb-spy"
+      "evidence": "firetv-select-pb-spy"
     },
-    "evidence": "2026-11-27 retailer product page: NZ$79; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$79"
-  },
-  {
-    "id": "ps5-dualsense-black-jb",
-    "name": "Sony PS5 DualSense Wireless Controller - Midnight Black",
-    "nameEn": "Sony PS5 DualSense Wireless Controller - Midnight Black",
-    "nameZh": "索尼 PS5 DualSense 无线手柄（午夜黑）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 85,
-    "currency": "NZD",
-    "typicalPrice": 104,
-    "lowestPrice90d": 84.99,
-    "verdict": "真优惠",
-    "discountPercent": 18.3,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/ps5-playstation-5-dualsense-wireless-controller-midnight-black",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5334714&a-116257=Midnight+Black",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/ps5-playstation-5-dualsense-wireless-controller-midnight-black",
-      "https://pricespy.co.nz/product.php?p=5334714&a-116257=Midnight+Black"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/ps5-playstation-5-dualsense-wireless-controller-midnight-black",
-      "https://pricespy.co.nz/product.php?p=5334714&a-116257=Midnight+Black"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$104.00，同范围最低 NZ$84.99。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$104.00，同范围最低 NZ$84.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "shopify.js",
-      "extraction": "shopify.js"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 5334714,
-      "variantIds": [
-        16866610
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 36,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "ps5-dualsense-black-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$85; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via shopify.js: NZ$85"
-  },
-  {
-    "id": "apple-airpods5-jb",
-    "name": "Apple AirPods 5 (USB-C Charging Case)",
-    "nameEn": "Apple AirPods 5 (USB-C Charging Case)",
-    "nameZh": "苹果 AirPods 5 蓝牙耳机（USB-C 充电盒版）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 229,
-    "currency": "NZD",
-    "typicalPrice": 249,
-    "lowestPrice90d": 228.98,
-    "verdict": "真优惠",
-    "discountPercent": 8,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-airpods-5",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17192188",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-airpods-5",
-      "https://pricespy.co.nz/product.php?p=17192188"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-airpods-5",
-      "https://pricespy.co.nz/product.php?p=17192188"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-10 至 2026-11-23，75个 UTC 日终价格中位数 NZ$249.00，同范围最低 NZ$228.98。历史仅自上市起。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-09-10 至 2026-11-23，75个 UTC 日终价格中位数 NZ$249.00，同范围最低 NZ$228.98。历史仅自上市起。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 17192188,
-      "variantIds": [],
-      "windowStart": "2026-09-10",
-      "windowEnd": "2026-11-23",
-      "dayCount": 75,
-      "pointCount": 13,
-      "method": "Median of 90 (75 available since launch) UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "apple-airpods5-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$229; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$229"
-  },
-  {
-    "id": "dyson-v8-adv-jb",
-    "name": "Dyson V8 Advanced + Car Cleaning Kit",
-    "nameEn": "Dyson V8 Advanced + Car Cleaning Kit",
-    "nameZh": "戴森 V8 Advanced 无线吸尘器（含车载吸头套装）",
-    "category": "家电",
-    "store": "JB Hi-Fi",
-    "salePrice": 374,
-    "currency": "NZD",
-    "typicalPrice": 747,
-    "lowestPrice90d": 370,
-    "verdict": "一般",
-    "discountPercent": 49.9,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/dyson-v8-advanced-car-cleaning-kit",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13860590",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/dyson-v8-advanced-car-cleaning-kit",
-      "https://pricespy.co.nz/product.php?p=13860590"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/dyson-v8-advanced-car-cleaning-kit",
-      "https://pricespy.co.nz/product.php?p=13860590"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$747.00，同范围最低 NZ$370.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$747.00，同范围最低 NZ$370.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 13860590,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 9,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "dyson-v8-adv-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$374; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$374"
-  },
-  {
-    "id": "delonghi-magnifica-jb",
-    "name": "De'Longhi Magnifica Start Fully Automatic Coffee Machine (Silver)",
-    "nameEn": "De'Longhi Magnifica Start Fully Automatic Coffee Machine (Silver)",
-    "nameZh": "德龙 Magnifica Start 全自动咖啡机（银黑）",
-    "category": "家电",
-    "store": "JB Hi-Fi",
-    "salePrice": 598,
-    "currency": "NZD",
-    "typicalPrice": 648,
-    "lowestPrice90d": 597,
-    "verdict": "真优惠",
-    "discountPercent": 7.7,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/delonghi-magnifica-start-fully-automatic-coffee-machine-silver",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=12366506&a-116257=Silver+Black",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/delonghi-magnifica-start-fully-automatic-coffee-machine-silver",
-      "https://pricespy.co.nz/product.php?p=12366506&a-116257=Silver+Black"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/delonghi-magnifica-start-fully-automatic-coffee-machine-silver",
-      "https://pricespy.co.nz/product.php?p=12366506&a-116257=Silver+Black"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$648.00，同范围最低 NZ$597.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$648.00，同范围最低 NZ$597.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "shopify.js",
-      "extraction": "shopify.js"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 12366506,
-      "variantIds": [
-        16716732
-      ],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 33,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "delonghi-magnifica-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$598; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via shopify.js: NZ$598"
-  },
-  {
-    "id": "lg-neochef-25l-jb",
-    "name": "LG NeoChef 25L Smart Inverter Microwave Oven (MS2596OB)",
-    "nameEn": "LG NeoChef 25L Smart Inverter Microwave Oven (MS2596OB)",
-    "nameZh": "LG NeoChef 25L 智能变频微波炉（黑色 MS2596OB）",
-    "category": "家电",
-    "store": "JB Hi-Fi",
-    "salePrice": 198,
-    "currency": "NZD",
-    "typicalPrice": 219,
-    "lowestPrice90d": 198,
-    "verdict": "真优惠",
-    "discountPercent": 9.6,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/lg-neochef-25l-smart-inverter-microwave-oven",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=4312893",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/lg-neochef-25l-smart-inverter-microwave-oven",
-      "https://pricespy.co.nz/product.php?p=4312893"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/lg-neochef-25l-smart-inverter-microwave-oven",
-      "https://pricespy.co.nz/product.php?p=4312893"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$219.00，同范围最低 NZ$198.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$219.00，同范围最低 NZ$198.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 4312893,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 18,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "lg-neochef-25l-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$198; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$198"
-  },
-  {
-    "id": "bissell-spotclean-hn",
-    "name": "Bissell SpotClean Professional Carpet & Upholstery Shampooer (3861P)",
-    "nameEn": "Bissell SpotClean Professional Carpet & Upholstery Shampooer (3861P)",
-    "nameZh": "必胜 Bissell SpotClean 专业布艺清洗机（3861P）",
-    "category": "家电",
-    "store": "Harvey Norman",
-    "salePrice": 188,
-    "currency": "NZD",
-    "typicalPrice": 299,
-    "lowestPrice90d": 188,
-    "verdict": "真优惠",
-    "discountPercent": 37.1,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-16",
-    "saleEnds": "2026-12-02",
-    "productUrl": "https://www.harveynorman.co.nz/home-appliances/vacuums-and-floor-care/carpet-cleaners/bissell-spotclean-professional-carpet-and-upholstery-shampooer-black-3861p.html",
-    "priceSpyUrl": "https://www.priceme.co.nz/Bissell-3861P/p-927173256.aspx",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.harveynorman.co.nz/home-appliances/vacuums-and-floor-care/carpet-cleaners/bissell-spotclean-professional-carpet-and-upholstery-shampooer-black-3861p.html",
-      "https://www.priceme.co.nz/Bissell-3861P/p-927173256.aspx",
-      "https://pricespy.co.nz/product.php?p=16004716"
-    ],
-    "sources": [
-      "https://www.harveynorman.co.nz/home-appliances/vacuums-and-floor-care/carpet-cleaners/bissell-spotclean-professional-carpet-and-upholstery-shampooer-black-3861p.html",
-      "https://www.priceme.co.nz/Bissell-3861P/p-927173256.aspx",
-      "https://pricespy.co.nz/product.php?p=16004716"
-    ],
-    "historyNote": "PriceMe 精确同款 Bissell 3861P（Harvey Norman）；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$299.00，同范围最低 NZ$188.00。",
-    "notes": "PriceMe 精确同款 Bissell 3861P（Harvey Norman）；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$299.00，同范围最低 NZ$188.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-visible-primary",
-      "extraction": "pw-visible-primary"
-    },
-    "historyScope": "retailer",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 927173256,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 10,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceMe HTML price-history table; selected retailer series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": "Harvey Norman",
-      "evidence": "bissell-spotclean-hn-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$188; Product JSON-LD offers.price / visible GST-inclusive price.; 2026-11-29 retailer recheck via pw-visible-primary: NZ$188"
-  },
-  {
-    "id": "m10-traeger-pro22",
-    "name": "Traeger Pro 22 Wood Pellet Smoker (TFB57PUBA)",
-    "nameEn": "Traeger Pro 22 Wood Pellet Smoker (TFB57PUBA)",
-    "nameZh": "Traeger Pro 22 木颗粒烟熏烤炉",
-    "category": "户外运动",
-    "store": "Mitre 10",
-    "salePrice": 999,
-    "currency": "NZD",
-    "typicalPrice": 1299.99,
-    "lowestPrice90d": 1299.99,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-19",
-    "saleEnds": null,
-    "productUrl": "https://www.mitre10.co.nz/shop/traeger-pro-22-wood-pellet-smoker/p/336917",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=3475518",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.mitre10.co.nz/shop/traeger-pro-22-wood-pellet-smoker/p/336917",
-      "https://pricespy.co.nz/product.php?p=3475518"
-    ],
-    "sources": [
-      "https://www.mitre10.co.nz/shop/traeger-pro-22-wood-pellet-smoker/p/336917",
-      "https://pricespy.co.nz/product.php?p=3475518"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$1299.99，同范围最低 NZ$1299.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 3475518,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 1,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "m10-traeger-pro22-spy"
-    },
-    "verdict": "真优惠",
-    "discountPercent": 23.2,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$1299.99，同范围最低 NZ$1299.99。",
-    "evidence": "2026-11-27 retailer product page: NZ$999; Product JSON-LD offers.price / visible GST-inclusive price.; 2026-11-29 retailer recheck via json-ld: NZ$999"
-  },
-  {
-    "id": "apple-mba13-m5-jb",
-    "name": "Apple MacBook Air 13-inch with M5 Chip, 16GB/512GB (Midnight)",
-    "nameEn": "Apple MacBook Air 13-inch with M5 Chip, 16GB/512GB (Midnight)",
-    "nameZh": "苹果 MacBook Air 13英寸 M5（16GB／512GB，午夜色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 2208,
-    "currency": "NZD",
-    "typicalPrice": 2471.86,
-    "lowestPrice90d": 2225,
-    "historyVerified": true,
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-19",
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-macbook-air-13-inch-with-m5-chip-512gb-16gb-midnight",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16257883",
-    "taxFreeOffer": {
-      "price": 2021.84,
-      "storeZh": "The Mall 奥克兰机场（PB Tech 机场自提）",
-      "storeEn": "The Mall Auckland Airport (PB Tech airport pickup)",
-      "url": "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351351212/apple-macbook-air-13-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-silver.html",
-      "includesSurcharge": true,
-      "checkedAt": "2026-11-24T21:18:59.227Z"
-    },
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-macbook-air-13-inch-with-m5-chip-512gb-16gb-midnight",
-      "https://pricespy.co.nz/product.php?p=16257883",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351351212/apple-macbook-air-13-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-silver.html"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-macbook-air-13-inch-with-m5-chip-512gb-16gb-midnight",
-      "https://pricespy.co.nz/product.php?p=16257883",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351351212/apple-macbook-air-13-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-silver.html"
-    ],
-    "historyScope": "market",
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$2471.86，同范围最低 NZ$2225.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$2471.86，同范围最低 NZ$2225.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "json-ld",
-      "extraction": "json-ld"
-    },
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16257883,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 22,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "apple-mba13-m5-jb-spy"
-    },
-    "discountPercent": 10.7,
-    "verdict": "真优惠",
-    "evidence": "2026-11-27 retailer product page: NZ$2208; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via json-ld: NZ$2208"
-  },
-  {
-    "id": "apple-mba15-m5-jb",
-    "name": "Apple MacBook Air 15-inch with M5 Chip, 16GB/512GB (Starlight)",
-    "nameEn": "Apple MacBook Air 15-inch with M5 Chip, 16GB/512GB (Starlight)",
-    "nameZh": "苹果 MacBook Air 15英寸 M5（16GB／512GB，星光色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 2528,
-    "currency": "NZD",
-    "typicalPrice": 2835,
-    "lowestPrice90d": 2528,
-    "historyVerified": true,
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-19",
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-macbook-air-15-inch-with-m5-chip-512gb-16gb-starlight",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16258590",
-    "taxFreeOffer": {
-      "price": 2297.18,
-      "storeZh": "The Mall 奥克兰机场（PB Tech 机场自提）",
-      "storeEn": "The Mall Auckland Airport (PB Tech airport pickup)",
-      "url": "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351551213/apple-macbook-air-15-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-starlight.html",
-      "includesSurcharge": true,
-      "checkedAt": "2026-11-24T21:18:59.225Z"
-    },
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-macbook-air-15-inch-with-m5-chip-512gb-16gb-starlight",
-      "https://pricespy.co.nz/product.php?p=16258590",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351551213/apple-macbook-air-15-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-starlight.html"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-macbook-air-15-inch-with-m5-chip-512gb-16gb-starlight",
-      "https://pricespy.co.nz/product.php?p=16258590",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_NBKAPP351551213/apple-macbook-air-15-inch-laptop-with-m5-chip-16gb-ram-512gb-ssd-starlight.html"
-    ],
-    "historyScope": "market",
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$2835.00，同范围最低 NZ$2528.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$2835.00，同范围最低 NZ$2528.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16258590,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 10,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "apple-mba15-m5-jb-spy"
-    },
-    "discountPercent": 10.8,
-    "verdict": "真优惠",
-    "evidence": "2026-11-27 retailer product page: NZ$2528; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$2528"
-  },
-  {
-    "id": "apple-iphone18-pro-256-jb",
-    "name": "Apple iPhone 18 Pro 256GB (Black)",
-    "nameEn": "Apple iPhone 18 Pro 256GB (Black)",
-    "nameZh": "苹果 iPhone 18 Pro 256GB（黑色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 2409,
-    "currency": "NZD",
-    "typicalPrice": 2499,
-    "lowestPrice90d": 2389,
-    "historyVerified": true,
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-19",
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-iphone-18-pro-256gb-black",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17128235",
-    "taxFreeOffer": {
-      "price": 2188.93,
-      "storeZh": "The Mall 奥克兰机场（PB Tech 机场自提）",
-      "storeEn": "The Mall Auckland Airport (PB Tech airport pickup)",
-      "url": "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_MPHAPP818200/apple-iphone-18-pro-256gb-black.html",
-      "includesSurcharge": true,
-      "checkedAt": "2026-11-24T21:19:03.606Z"
-    },
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-18-pro-256gb-black",
-      "https://pricespy.co.nz/product.php?p=17128235",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_MPHAPP818200/apple-iphone-18-pro-256gb-black.html"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-18-pro-256gb-black",
-      "https://pricespy.co.nz/product.php?p=17128235",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_MPHAPP818200/apple-iphone-18-pro-256gb-black.html"
-    ],
-    "historyScope": "market",
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-10 至 2026-11-23，75个 UTC 日终价格中位数 NZ$2499.00，同范围最低 NZ$2389.00。历史仅自上市起。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-09-10 至 2026-11-23，75个 UTC 日终价格中位数 NZ$2499.00，同范围最低 NZ$2389.00。历史仅自上市起。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 17128235,
-      "variantIds": [],
-      "windowStart": "2026-09-10",
-      "windowEnd": "2026-11-23",
-      "dayCount": 75,
-      "pointCount": 10,
-      "method": "Median of 90 (75 available since launch) UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "apple-iphone18-pro-256-jb-spy"
-    },
-    "discountPercent": 3.6,
-    "verdict": "一般",
-    "evidence": "2026-11-27 retailer product page: NZ$2409; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$2409"
-  },
-  {
-    "id": "apple-iphone18-promax-256-jb",
-    "name": "Apple iPhone 18 Pro Max 256GB (Black)",
-    "nameEn": "Apple iPhone 18 Pro Max 256GB (Black)",
-    "nameZh": "苹果 iPhone 18 Pro Max 256GB（黑色）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 2598,
-    "currency": "NZD",
-    "typicalPrice": 2649,
-    "lowestPrice90d": 2549,
-    "historyVerified": true,
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-19",
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-iphone-18-pro-max-256gb-black",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15835075",
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-18-pro-max-256gb-black",
-      "https://pricespy.co.nz/product.php?p=15835075",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_MPHAPP818300/apple-iphone-18-pro-max-256gb-black.html"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-18-pro-max-256gb-black",
-      "https://pricespy.co.nz/product.php?p=15835075",
-      "https://themall.aucklandairport.co.nz/en/intl-duty-free/product/pb-tech-m_MPHAPP818300/apple-iphone-18-pro-max-256gb-black.html"
-    ],
-    "historyScope": "market",
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-10 至 2026-11-23，75个 UTC 日终价格中位数 NZ$2649.00，同范围最低 NZ$2549.00。历史仅自上市起。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-09-10 至 2026-11-23，75个 UTC 日终价格中位数 NZ$2649.00，同范围最低 NZ$2549.00。历史仅自上市起。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15835075,
-      "variantIds": [],
-      "windowStart": "2026-09-10",
-      "windowEnd": "2026-11-23",
-      "dayCount": 75,
-      "pointCount": 15,
-      "method": "Median of 90 (75 available since launch) UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "apple-iphone18-promax-256-jb-spy"
-    },
-    "discountPercent": 1.9,
-    "verdict": "一般",
-    "evidence": "2026-11-27 retailer product page: NZ$2598; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$2598"
-  },
-  {
-    "id": "lg-c6-65-oled-jb",
-    "name": "LG 65\" OLED EVO AI C6 4K Smart TV [2026] (OLED65C66LA)",
-    "nameEn": "LG 65\" OLED EVO AI C6 4K Smart TV [2026] (OLED65C66LA)",
-    "nameZh": "LG C6 65英寸 4K OLED EVO AI 智能电视（2026款）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 3185,
-    "currency": "NZD",
-    "typicalPrice": 3948,
-    "lowestPrice90d": 3184,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-21",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/lg-65-oled-evo-ai-c6-4k-smart-tv-2026",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16687063",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/lg-65-oled-evo-ai-c6-4k-smart-tv-2026",
-      "https://pricespy.co.nz/product.php?p=16687063"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/lg-65-oled-evo-ai-c6-4k-smart-tv-2026",
-      "https://pricespy.co.nz/product.php?p=16687063"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$3948.00，同范围最低 NZ$3184.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16687063,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 21,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "lg-c6-65-oled-jb-spy"
-    },
-    "verdict": "真优惠",
-    "discountPercent": 19.3,
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$3948.00，同范围最低 NZ$3184.00。",
-    "evidence": "2026-11-27 retailer product page: NZ$3185; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$3185"
-  },
-  {
-    "id": "ssd-wd-black-sn850p-1tb-jb",
-    "name": "WD_Black SN850P NVMe SSD with Heatsink for PS5 (1TB)",
-    "nameEn": "WD_Black SN850P NVMe SSD with Heatsink for PS5 (1TB)",
-    "nameZh": "西部数据 WD_Black SN850P 1TB 固态硬盘（带散热片，PS5 专用）",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 695,
-    "currency": "NZD",
-    "typicalPrice": 799,
-    "lowestPrice90d": 695,
-    "verdict": "真优惠",
-    "discountPercent": 13,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-22",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/wd_black-sn850p-nvme-ssd-with-heatsink-for-ps5-1tb",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13155342",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/wd_black-sn850p-nvme-ssd-with-heatsink-for-ps5-1tb",
-      "https://pricespy.co.nz/product.php?p=13155342"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/wd_black-sn850p-nvme-ssd-with-heatsink-for-ps5-1tb",
-      "https://pricespy.co.nz/product.php?p=13155342"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$799.00，同范围最低 NZ$695.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$799.00，同范围最低 NZ$695.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 13155342,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 2,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "ssd-wd-black-sn850p-1tb-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$695; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$695"
-  },
-  {
-    "id": "ps5-dualsense-charging-station-jb",
-    "name": "Sony PS5 DualSense Charging Station",
-    "nameEn": "Sony PS5 DualSense Charging Station",
-    "nameZh": "索尼 PS5 DualSense 手柄充电座",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 48,
-    "currency": "NZD",
-    "typicalPrice": 52.99,
-    "lowestPrice90d": 44,
-    "verdict": "一般",
-    "discountPercent": 9.4,
-    "checkedAt": "2026-11-29T23:20:00+13:00",
-    "addedAt": "2026-11-22",
-    "saleEnds": null,
-    "productUrl": "https://www.jbhifi.co.nz/products/ps5-playstation-5-dualsense-charging-station",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5532480",
-    "blackFridayConfirmed": false,
-    "historyVerified": true,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/ps5-playstation-5-dualsense-charging-station",
-      "https://pricespy.co.nz/product.php?p=5532480"
-    ],
-    "sources": [
-      "https://www.jbhifi.co.nz/products/ps5-playstation-5-dualsense-charging-station",
-      "https://pricespy.co.nz/product.php?p=5532480"
-    ],
-    "historyNote": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$52.99，同范围最低 NZ$44.00。",
-    "notes": "PriceSpy 精确同款全市场最低价；2026-08-26 至 2026-11-23，90个 UTC 日终价格中位数 NZ$52.99，同范围最低 NZ$44.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-11-29T10:20:00.000Z",
-      "evidence": "pw-jsonld",
-      "extraction": "pw-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 5532480,
-      "variantIds": [],
-      "windowStart": "2026-08-26",
-      "windowEnd": "2026-11-23",
-      "dayCount": 90,
-      "pointCount": 38,
-      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
-      "selectedShop": null,
-      "evidence": "ps5-dualsense-charging-station-jb-spy"
-    },
-    "evidence": "2026-11-27 retailer product page: NZ$48; Shopify product JSON (variant price).; 2026-11-29 retailer recheck via pw-jsonld: NZ$48"
+    "discountPercent": 38.2,
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$89.00，同范围最低 NZ$55.00。",
+    "offerNote": "JB Hi-Fi 同款现价 59 纽币。",
+    "offerNoteEn": "JB Hi-Fi has the same model at NZ$59."
   }
 ]

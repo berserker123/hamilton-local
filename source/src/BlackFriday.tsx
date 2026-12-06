@@ -128,7 +128,7 @@ function TodayDeals({ t, festive, now = Date.now() }: { t: T; festive: boolean; 
       ? <p className="bf-today-note">{t(today.noteZh || '内容整理中', today.noteEn || 'Content being prepared')}</p>
       : <>
     <p className="bf-today-note">{t(`${today.checkedAt} 在各家官网核对。「标省」「标价」是商家自己写的，没有用价格历史核过，以店内为准。`, `Checked on each retailer’s website on ${today.checkedAt}. “Save” and “ticket” figures are the retailer’s own and have not been checked against price history.`)}</p>
-    <div className="bf-today-grid">{picks.map(p => <article className="bf-today-card" key={p.store}>
+    <div className="bf-today-grid">{picks.map(p => <article className="bf-today-card" key={`${p.store}|${p.url}`}>
       <div className="bf-card-top"><span>{p.store}</span><span className="bf-today-ends">{t(p.endsZh, p.endsEn)}</span></div>
       <ul>{p.items.map(i => <li key={i.en}>
         <span className="bf-today-name">{t(i.zh, i.en)}{(english ? i.noteEn : i.noteZh) && <small>{t(i.noteZh ?? '', i.noteEn ?? '')}</small>}</span>
