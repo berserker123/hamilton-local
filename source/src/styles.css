@@ -5594,3 +5594,15 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
 .hl-lookup-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; color: var(--hl-accent); text-decoration: underline; text-underline-offset: 3px; }
 .hl-lookup-links svg { width: 15px; height: 15px; flex: none; }
 .hl-lookup-list span span { font-size: inherit; }
+
+/* Article follow-up box (WeChat code + next read) */
+.hl-follow { display: flex; align-items: center; gap: 20px; margin: 32px 0; padding: 20px; border: 1px solid var(--hl-line); border-radius: 16px; background: var(--hl-surface); }
+.hl-follow img { width: 132px; height: 132px; flex-shrink: 0; padding: 8px; border-radius: 12px; background: #fff; box-sizing: content-box; }
+.hl-follow strong { display: block; margin-bottom: 6px; font-size: 17px; }
+.hl-follow p { margin: 0 0 10px; line-height: 1.8; }
+.hl-follow small { display: block; opacity: .75; line-height: 1.7; }
+.hl-follow-link { display: inline-block; margin-bottom: 10px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .hl-follow { flex-direction: column; align-items: flex-start; } }
+/* 一键查 in the hero quick links (2026-12-07): first and highlighted */
+.ia-quick-links a.ia-quick-lookup { padding: 0 12px; border: 1px solid #e6cfa0; border-radius: 999px; color: #fff; font-weight: 600; }
+.ia-quick-links a.ia-quick-lookup:hover { background: rgba(230, 207, 160, .18); border-bottom-color: #e6cfa0; }

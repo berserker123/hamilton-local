@@ -28,7 +28,7 @@ type Article = (typeof DATA.articles)[number] & {
   followUp?: {
     titleZh: string; titleEn: string; textZh: string; textEn: string; hintZh: string; hintEn: string;
     // A WeChat group code lasts 7 days; after groupQrUntil the box falls back to the personal code and textZh/En.
-    groupQr?: string; groupQrUntil?: string; groupTextZh?: string; groupTextEn?: string;
+    groupQr?: string; groupQrUntil?: string; articleId?: string; linkZh?: string; linkEn?: string; groupTextZh?: string; groupTextEn?: string;
   };
 };
 const LONG_BODIES = LONG as Record<string, string>;
@@ -258,6 +258,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         <div>
           <strong>{text(follow.titleZh, follow.titleEn)}</strong>
           <p>{group ? text(follow.groupTextZh || follow.textZh, follow.groupTextEn || follow.textEn) : text(follow.textZh, follow.textEn)}</p>
+          {follow.articleId && <a className="hl-follow-link" href={talkHref(follow.articleId)}>{text(follow.linkZh || '读全文', follow.linkEn || 'Read the guide')}<span aria-hidden="true"> →</span></a>}
           <small>{text(follow.hintZh, follow.hintEn)}</small>
         </div>
       </aside>;
