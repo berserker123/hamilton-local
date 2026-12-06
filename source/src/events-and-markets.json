@@ -1265,13 +1265,13 @@
       "time": "11:00–18:30",
       "venue": "Te Rapa Racecourse, Te Rapa Rd",
       "town": "Hamilton",
-      "price_zh": "普通入场 35 纽币（可能另收手续费）",
-      "price_en": "General admission $35 (fees may apply)",
+      "price_zh": "35 纽币",
+      "price_en": "$35",
       "source_url": "https://www.eventfinda.co.nz/2026/skycity-hamilton-waikato-cup-day/hamilton",
       "source_kind": "Eventfinda",
       "from_facebook": false,
       "family_friendly": false,
-      "notes_zh": "怀卡托一年里最大的赛马日，有赛马、着装和场边派对。Eventfinda 标「All Ages」；包厢等餐饮套票已售完，只剩普通入场（General Admission Party Zone）。",
+      "notes_zh": "怀卡托一年里最大的赛马日，有赛马、着装和场边派对。Eventfinda 标「All Ages」；包厢等餐饮套票已售完，只剩普通入场（General Admission Party Zone），35 纽币，可能另收手续费。",
       "http_status": 200
     },
     {
