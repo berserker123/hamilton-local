@@ -847,6 +847,25 @@
       "home": true
     },
     {
+      "id": "beats-by-bingo-xmas-show-2026-12-10",
+      "title_zh": "音乐宾果圣诞秀 Beats By Bingo Xmas Show",
+      "title_en": "Beats By Bingo Xmas Show",
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "19:00",
+      "venue": "Good Union, 98 Victoria Street",
+      "town": "Cambridge",
+      "price_zh": "免费",
+      "price_en": "Free",
+      "source_url": "https://www.eventfinda.co.nz/2026/beats-by-bingo-xmas-show/cambridge",
+      "source_kind": "Eventfinda",
+      "from_facebook": false,
+      "family_friendly": false,
+      "notes_zh": "圣诞特别场音乐宾果：听歌对号、跟唱、有奖品，主持 MC Dan。Eventfinda 标「All Ages」，免费参加，主办方建议提前订位（goodunion.co.nz）。",
+      "http_status": 200
+    },
+    {
       "id": "capernwray-carols-by-candlelight-2026",
       "title_zh": "烛光颂歌会 Carols by Candlelight",
       "title_en": "Carols by Candlelight",
@@ -1237,6 +1256,25 @@
       "http_status": 200
     },
     {
+      "id": "skycity-hamilton-waikato-cup-day-2026-12-12",
+      "title_zh": "怀卡托杯赛马日 SkyCity Hamilton Waikato Cup Day",
+      "title_en": "SkyCity Hamilton Waikato Cup Day",
+      "dates": [
+        "2026-12-12"
+      ],
+      "time": "11:00–18:30",
+      "venue": "Te Rapa Racecourse, Te Rapa Rd",
+      "town": "Hamilton",
+      "price_zh": "普通入场 35 纽币（可能另收手续费）",
+      "price_en": "General admission $35 (fees may apply)",
+      "source_url": "https://www.eventfinda.co.nz/2026/skycity-hamilton-waikato-cup-day/hamilton",
+      "source_kind": "Eventfinda",
+      "from_facebook": false,
+      "family_friendly": false,
+      "notes_zh": "怀卡托一年里最大的赛马日，有赛马、着装和场边派对。Eventfinda 标「All Ages」；包厢等餐饮套票已售完，只剩普通入场（General Admission Party Zone）。",
+      "http_status": 200
+    },
+    {
       "id": "annual-christmas-market-glenview-2026-12-13",
       "title_zh": "圣诞市集 Glenview Club Annual Christmas Market",
       "title_en": "Annual Christmas Market",
@@ -1614,19 +1652,9 @@
       "url": "https://www.eventfinda.co.nz/2026/arahina-mai-tour-hine-jullekke/raglan"
     },
     {
-      "name": "Beats By Bingo Xmas Show (Good Union Cambridge, 12/10)",
-      "reason": "酒吧里的音乐宾果夜，免费但需预约，请 Frank 过目后再定。",
-      "url": "https://www.eventfinda.co.nz/2026/beats-by-bingo-xmas-show/cambridge"
-    },
-    {
       "name": "The Sweet Caroline Tour: A Tribute to Neil Diamond (Clarence St Theatre, 12/11)",
       "reason": "怀旧歌手致敬演唱会，官网没列票价，请 Frank 过目后再定。",
       "url": "https://www.clarencesttheatre.co.nz/events/the-sweet-caroline-tour-a-tribute-to-neil-diamond"
-    },
-    {
-      "name": "SkyCity Hamilton Waikato Cup Day (Te Rapa Racecourse, 12/12)",
-      "reason": "赛马日，现场派对和餐饮，$35；请 Frank 过目后再定。",
-      "url": "https://www.eventfinda.co.nz/2026/skycity-hamilton-waikato-cup-day/hamilton"
     },
     {
       "name": "Ūkaipō: Decolonising the Documentary Lens (Te Awamutu Museum)",
