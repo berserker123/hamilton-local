@@ -9,6 +9,16 @@ type T = (zh: string, en: string) => string;
 type FoodPlace = (typeof DATA.places)[number];
 type Perk = (typeof DATA.perks)[number];
 
+
+/** Label the restaurant link by what it actually is, so a map or delivery page is never called a website. */
+function siteLabel(url: string, t: T) {
+  if (/instagram\.com/.test(url)) return t('餐厅 Instagram', 'Restaurant Instagram');
+  if (/facebook\.com/.test(url)) return t('餐厅 Facebook', 'Restaurant Facebook');
+  if (/ubereats\.com/.test(url)) return t('Uber Eats 菜单', 'Menu on Uber Eats');
+  if (/google\.com\/maps/.test(url)) return t('Google 地图', 'Google Maps');
+  return t('餐厅官网', 'Restaurant website');
+}
+
 function readOccasion() {
   const value = new URLSearchParams(location.search).get('o') || '';
   return isOccasion(value) ? value : DEFAULT_OCCASION;
@@ -36,7 +46,7 @@ function PlaceCard({ place: p, occasion, t }: { place: FoodPlace; occasion: stri
       <ul className="hl-food-hours" lang="en-NZ">{p.hours.map((h, i) => <li key={i}>{h.text}</li>)}</ul>
       <Source url={p.hours[0].url} t={t} />
     </details>}
-    {p.website && <a className="sb-action hl-food-site" href={p.website} target="_blank" rel="noopener noreferrer">{/instagram\.com/.test(p.website) ? t('餐厅 Instagram', 'Restaurant Instagram') : t('餐厅官网', 'Restaurant website')}<ArrowUpRight aria-hidden="true" /></a>}
+    {p.website && <a className="sb-action hl-food-site" href={p.website} target="_blank" rel="noopener noreferrer">{siteLabel(p.website, t)}<ArrowUpRight aria-hidden="true" /></a>}
   </article>;
 }
 

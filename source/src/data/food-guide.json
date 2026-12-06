@@ -310,6 +310,60 @@
       ]
     },
     {
+      "id": "lai-lai-restaurant",
+      "name": "China Canteen",
+      "nameZh": "来来餐厅",
+      "cuisineZh": "中餐，家常炒菜、煲仔和面饭",
+      "cuisineEn": "Chinese home-style dishes, clay pots, noodles and rice",
+      "suburb": "Hamilton Central",
+      "address": "135 Ward Street, Hamilton Central, Hamilton 3204",
+      "website": "https://www.ubereats.com/nz/store/china-canteen/hkzddYyxTgGL7ZqNRYceew",
+      "hours": [
+        {
+          "text": "Tue–Fri 11:00 am–2:30 pm and 5:00 pm–11:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lai%20Lai%20Restaurant%2C%20135%20Ward%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Sat–Sun 12:00 pm–11:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lai%20Lai%20Restaurant%2C%20135%20Ward%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Mon closed",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lai%20Lai%20Restaurant%2C%20135%20Ward%20Street%2C%20Hamilton"
+        }
+      ],
+      "price": null,
+      "occasions": [
+        {
+          "id": "solo",
+          "whyZh": "黄焖牛肉面、秘制红烧肉饭这类一人份面饭可以单点。",
+          "whyEn": "One-person bowls such as braised beef noodle soup or braised pork belly on rice."
+        },
+        {
+          "id": "parents",
+          "whyZh": "有黄焖羊肉煲、水煮鱼片、回锅肉等热菜，一桌人点几样分着吃。",
+          "whyEn": "Braised lamb pot, Sichuan boiled fish and twice-cooked pork to share around the table."
+        }
+      ],
+      "facts": [
+        {
+          "zh": "Google 地图上的店名是「来来餐厅/来财餐厅」，英文名 China Canteen，在 Ward Street 135 号。",
+          "en": "Listed on Google Maps as 来来餐厅/来财餐厅 (China Canteen) at 135 Ward Street.",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lai%20Lai%20Restaurant%2C%20135%20Ward%20Street%2C%20Hamilton"
+        },
+        {
+          "zh": "菜单有黄焖牛肉面、红烧羊肉面、秘制红烧肉饭、扬州炒饭和干炒牛河。",
+          "en": "The menu has braised beef noodle soup, braised lamb noodle soup, braised pork belly on rice, Yangzhou fried rice and beef ho fun.",
+          "url": "https://www.ubereats.com/nz/store/china-canteen/hkzddYyxTgGL7ZqNRYceew"
+        },
+        {
+          "zh": "热菜有水煮鱼片、酸菜鱼、回锅肉、黄焖羊肉煲，也有 12 个一份的水饺。",
+          "en": "Mains include Sichuan boiled fish, fish with pickled mustard greens, twice-cooked pork and braised lamb pot; dumplings come 12 to a serve.",
+          "url": "https://www.ubereats.com/nz/store/china-canteen/hkzddYyxTgGL7ZqNRYceew"
+        }
+      ]
+    },
+    {
       "id": "cream-eatery",
       "name": "Cream Eatery",
       "nameZh": null,
@@ -535,7 +589,24 @@
       "suburb": "Hamilton Central",
       "address": "242 Victoria Street, Hamilton Central, Hamilton",
       "website": "https://www.instagram.com/duckychinese/",
-      "hours": [],
+      "hours": [
+        {
+          "text": "Mon closed",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ducky%20Chinese%20Restaurant%2C%20242%20Victoria%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Tue–Wed 11:00 am–2:30 pm and 4:30 pm–9:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ducky%20Chinese%20Restaurant%2C%20242%20Victoria%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Thu–Fri 11:00 am–2:30 pm and 4:30 pm–9:30 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ducky%20Chinese%20Restaurant%2C%20242%20Victoria%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Sat 11:30 am–9:30 pm; Sun 11:30 am–9:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ducky%20Chinese%20Restaurant%2C%20242%20Victoria%20Street%2C%20Hamilton"
+        }
+      ],
       "price": null,
       "occasions": [
         {
@@ -607,7 +678,12 @@
       "suburb": "Hamilton East",
       "address": "698 Grey St, Hamilton East, Hamilton 3216",
       "website": "https://www.dumplinghouse-online.co.nz/greystreet",
-      "hours": [],
+      "hours": [
+        {
+          "text": "Mon–Sun 11:00 am–9:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dumpling%20House%20Grey%20Street%2C%20698%20Grey%20Street%2C%20Hamilton"
+        }
+      ],
       "price": {
         "text": "Wonton noodle soup NZ$18.90; braised pork belly on rice NZ$21.90",
         "url": "https://www.dumplinghouse-online.co.nz/greystreet/menu"
@@ -1470,6 +1546,46 @@
       ]
     },
     {
+      "id": "mala-one-hamilton",
+      "name": "MALA ONE",
+      "nameZh": "一锅端",
+      "cuisineZh": "麻辣烫、麻辣香锅",
+      "cuisineEn": "Malatang and mala dry pot",
+      "suburb": "Hamilton Central",
+      "address": "27C Collingwood Street, Hamilton Central, Hamilton 3204",
+      "website": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton",
+      "hours": [
+        {
+          "text": "Mon, Wed–Sun 11:00 am–3:00 pm and 5:00 pm–10:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Tue closed",
+          "url": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton"
+        }
+      ],
+      "price": null,
+      "occasions": [
+        {
+          "id": "solo",
+          "whyZh": "自己挑食材，做一份麻辣烫或麻辣香锅，一个人吃正好。",
+          "whyEn": "Pick your ingredients for one bowl of malatang or a mala dry pot."
+        }
+      ],
+      "facts": [
+        {
+          "zh": "店家在 Google 地图上的介绍：自选食材，做成麻辣香锅（干锅）或麻辣烫。",
+          "en": "Its own Google Maps description: pick your own ingredients, made as a dry pot or malatang.",
+          "url": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton"
+        },
+        {
+          "zh": "店址在市中心 Collingwood Street 27C 号。",
+          "en": "It is at 27C Collingwood Street in the city centre.",
+          "url": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton"
+        }
+      ]
+    },
+    {
       "id": "master-house",
       "name": "Master House Chinese Restaurant",
       "nameZh": "美味居酒家",
@@ -1534,6 +1650,56 @@
       ]
     },
     {
+      "id": "mini-hotpot-hamilton",
+      "name": "Mini Hotpot",
+      "nameZh": null,
+      "cuisineZh": "麻辣烫",
+      "cuisineEn": "Malatang",
+      "suburb": "Hamilton Central",
+      "address": "575A Victoria Street, Hamilton Central, Hamilton 3204",
+      "website": "https://www.instagram.com/minihotpot888/",
+      "hours": [
+        {
+          "text": "Tue–Sun 11:30 am–2:30 pm and 5:00 pm–9:00 pm",
+          "url": "https://www.instagram.com/minihotpot888/"
+        },
+        {
+          "text": "Mon closed",
+          "url": "https://www.instagram.com/minihotpot888/"
+        }
+      ],
+      "price": null,
+      "occasions": [
+        {
+          "id": "solo",
+          "whyZh": "自己挑配料、按重量算钱，一个人做一碗正好。",
+          "whyEn": "Pick your own ingredients, priced by weight: just right for one bowl."
+        }
+      ],
+      "facts": [
+        {
+          "zh": "店家 Instagram 写明店址在 Victoria Street 575A 号，周一休息。",
+          "en": "Its own Instagram gives 575A Victoria Street and says it is closed on Mondays.",
+          "url": "https://www.instagram.com/minihotpot888/"
+        },
+        {
+          "zh": "市议会的新商家名单也把 Mini Hotpot 列在 Victoria Street 575a 号。",
+          "en": "Hamilton City Council’s new-business list also places Mini Hotpot at 575a Victoria Street.",
+          "url": "https://hamilton.govt.nz/assets/Uploads/Documents/Agendas-and-minutes/Agendas/Economic-Development-Committee-Open-Agenda-9-September-2025.pdf"
+        },
+        {
+          "zh": "近 50 种食材自选，按重量计价。",
+          "en": "Almost 50 ingredients to choose from, priced by weight.",
+          "url": "https://www.instagram.com/minihotpot888/p/DM2GHttSKeT/"
+        },
+        {
+          "zh": "店家 2025 年介绍过五种口味：胶原骨汤、干拌、酸汤骨汤、番茄和特色花椒。",
+          "en": "In 2025 it listed five flavours: collagen bone broth, dry mix, sour bone broth, tomato and special peppers.",
+          "url": "https://www.instagram.com/minihotpot888/p/DHwxqqWSIQq/"
+        }
+      ]
+    },
+    {
       "id": "mizzoni-hamilton",
       "name": "Mizzoni — Hamilton",
       "nameZh": null,
@@ -1566,6 +1732,56 @@
           "zh": "披萨接单后用柴火炉烘烤，也供应意面、前菜、配菜及甜点。",
           "en": "Pizza is made to order in a wood-fired oven; the menu also includes pasta, antipasti, sides and desserts.",
           "url": "https://www.terapamizzoni.co.nz/"
+        }
+      ]
+    },
+    {
+      "id": "nan-hotpot-hamilton",
+      "name": "Nan Hotpot Hamilton",
+      "nameZh": "楠火锅",
+      "cuisineZh": "中式火锅、冷锅鱼",
+      "cuisineEn": "Chinese hot pot and fish hot pot",
+      "suburb": "Hamilton Central",
+      "address": "232 Victoria Street, Hamilton Central, Hamilton 3204",
+      "website": "https://www.facebook.com/profile.php?id=61575673568927",
+      "hours": [
+        {
+          "text": "Mon–Thu 11:30 am–2:30 pm and 5:00 pm–9:30 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nan%20Hotpot%2C%20232%20Victoria%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Fri–Sun 11:30 am–9:30 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nan%20Hotpot%2C%20232%20Victoria%20Street%2C%20Hamilton"
+        }
+      ],
+      "price": null,
+      "occasions": [
+        {
+          "id": "parents",
+          "whyZh": "一桌人选好锅底和食材，围着一锅边煮边吃。",
+          "whyEn": "Pick a broth and ingredients and cook them together at the table."
+        },
+        {
+          "id": "solo",
+          "whyZh": "也有红烧肉饭、黑椒牛肉饭这类一人份盖饭。",
+          "whyEn": "There are one-person rice plates too, such as braised pork belly or black pepper beef."
+        }
+      ],
+      "facts": [
+        {
+          "zh": "奥克兰已有两家店，汉密尔顿店在 Victoria Street 232 号。",
+          "en": "After two Auckland restaurants, it opened at 232 Victoria Street, Hamilton.",
+          "url": "https://www.lovethecentre.co.nz/directory/nan-hotpot/"
+        },
+        {
+          "zh": "自选锅底和食材，在桌上的锅里边煮边吃。",
+          "en": "Choose a broth and ingredients and cook them in the pot at your table.",
+          "url": "https://www.lovethecentre.co.nz/directory/nan-hotpot/"
+        },
+        {
+          "zh": "菜单还有泡椒、酸菜、香辣三种冷锅鱼，以及手工水饺和锅贴。",
+          "en": "The menu also has pickled-chilli, pickled-mustard-green and spicy fish hot pots, plus handmade boiled and pan-fried dumplings.",
+          "url": "https://www.ubereats.com/nz/store/nan-hotpot-hamilton/H-Uf8YX1Va23HtAqm3pI1Q"
         }
       ]
     },
@@ -1727,6 +1943,57 @@
           "zh": "Kitchen Table 提供七道定制菜，接待 2–8 人，须电话预订，每人订金 70 纽币。",
           "en": "Kitchen Table: bespoke seven courses, 2–8 guests, essential phone booking and NZ$70 per person deposit.",
           "url": "https://palaterestaurant.co.nz/kitchen-table/"
+        }
+      ]
+    },
+    {
+      "id": "regal-chinese-restaurant",
+      "name": "Regal Chinese Restaurant",
+      "nameZh": "富豪酒楼",
+      "cuisineZh": "粤菜、饮茶点心及烧味",
+      "cuisineEn": "Cantonese, yum cha and roast meats",
+      "suburb": "Hamilton Central",
+      "address": "62 Bryce Street, Hamilton Central, Hamilton 3204",
+      "website": "https://regalchineserestaurant.booknorder.co.nz/",
+      "hours": [
+        {
+          "text": "Mon–Sun 11:00 am–3:00 pm and 5:00 pm–9:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Regal%20Chinese%20Restaurant%2C%2062%20Bryce%20Street%2C%20Hamilton"
+        }
+      ],
+      "price": null,
+      "occasions": [
+        {
+          "id": "parents",
+          "whyZh": "点心、烧味和片皮鸭，一家人点几样分着吃。",
+          "whyEn": "Dim sum, roast meats and Peking duck to share as a family."
+        },
+        {
+          "id": "solo",
+          "whyZh": "一碗牛腩面或烧鸭面，或一份盖饭配饮料的套餐。",
+          "whyEn": "A bowl of beef brisket or roast duck noodle soup, or a rice-and-drink set."
+        }
+      ],
+      "facts": [
+        {
+          "zh": "店家点餐页有虾饺、烧卖、叉烧包、凤爪、肠粉等点心。",
+          "en": "Its ordering page lists dim sum such as har gow, siu mai, BBQ pork buns, chicken feet and rice rolls.",
+          "url": "https://regalchineserestaurant.booknorder.co.nz/"
+        },
+        {
+          "zh": "烧味有叉烧、烧肉、烧鸭，片皮鸭可选一食或二食。",
+          "en": "Roast meats include BBQ pork, roast pork and roast duck; Peking duck comes as one or two courses.",
+          "url": "https://regalchineserestaurant.booknorder.co.nz/"
+        },
+        {
+          "zh": "汤面有牛腩面、烧鸭面、什锦海鲜面，粥有皮蛋粥、鱼片粥等。",
+          "en": "Noodle soups include beef brisket, roast duck and combination seafood; congees include century egg and fish.",
+          "url": "https://regalchineserestaurant.booknorder.co.nz/"
+        },
+        {
+          "zh": "Google 地图上的店名是「富豪酒楼 Regal Chinese Restaurant」，在 Bryce Street 62 号。",
+          "en": "Listed on Google Maps as 富豪酒楼 Regal Chinese Restaurant at 62 Bryce Street.",
+          "url": "https://www.google.com/maps/search/?api=1&query=Regal%20Chinese%20Restaurant%2C%2062%20Bryce%20Street%2C%20Hamilton"
         }
       ]
     },
@@ -2166,7 +2433,12 @@
       "suburb": null,
       "address": "83 Commerce Street, Hamilton, NI 3204",
       "website": "https://www.singhsweets.co.nz/",
-      "hours": [],
+      "hours": [
+        {
+          "text": "Mon–Sun 10:00 am–9:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Singh%20Sweets%2C%2083%20Commerce%20Street%2C%20Hamilton"
+        }
+      ],
       "price": null,
       "occasions": [
         {
@@ -2626,7 +2898,16 @@
       "suburb": "Hamilton Central",
       "address": "161 Victoria Street Hamilton Central 3204",
       "website": "https://tongkun.co.nz/",
-      "hours": [],
+      "hours": [
+        {
+          "text": "Mon 5:00 pm–10:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tongkun%2C%20161%20Victoria%20Street%2C%20Hamilton"
+        },
+        {
+          "text": "Tue–Sun 12:00 pm–3:00 pm and 5:00 pm–10:00 pm",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tongkun%2C%20161%20Victoria%20Street%2C%20Hamilton"
+        }
+      ],
       "price": {
         "text": "Buffet adult NZ$39; ages 8–12 NZ$28; ages 4–7 NZ$25",
         "url": "https://tongkun.co.nz/blog/price-update-notice/"
