@@ -84,6 +84,39 @@
           "ends": null
         }
       ]
+    },
+    {
+      "store": "The Warehouse",
+      "url": "https://www.thewarehouse.co.nz/c/toys-baby/top-brands/lego/all-lego",
+      "endsZh": "到 12/8",
+      "endsEn": "Until 8 Dec",
+      "ends": "2026-12-08",
+      "items": [
+        {
+          "ends": "2026-12-08",
+          "zh": "乐高 Botanicals Daisies 11508",
+          "en": "LEGO Botanicals Daisies 11508",
+          "price": 27.99,
+          "noteZh": "买一送半价：Technic、Ninjago、Botanicals、迪士尼系列任选两件，较便宜的那件半价（页面标 12 月 8 日截止）",
+          "noteEn": "Buy 1 get 1 half price across LEGO Technic, Ninjago, Botanicals and Disney; the cheaper item is half price (page says offer ends 8 Dec)"
+        },
+        {
+          "ends": "2026-12-08",
+          "zh": "乐高 Botanicals Rocking Plants 11506",
+          "en": "LEGO Botanicals Rocking Plants 11506",
+          "price": 31.99,
+          "noteZh": "同一个买一送半价活动，价格是单件标价",
+          "noteEn": "Same buy-1-get-1-half-price offer; price shown is the single-item price"
+        },
+        {
+          "ends": "2026-12-08",
+          "zh": "乐高 Technic Mighty Machines 42233",
+          "en": "LEGO Technic Mighty Machines 42233",
+          "price": 8.99,
+          "noteZh": "同一个买一送半价活动，价格是单件标价",
+          "noteEn": "Same buy-1-get-1-half-price offer; price shown is the single-item price"
+        }
+      ]
     }
   ],
   "chains": []

@@ -414,5 +414,107 @@
     "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$89.00，同范围最低 NZ$55.00。",
     "offerNote": "JB Hi-Fi 同款现价 59 纽币。",
     "offerNoteEn": "JB Hi-Fi has the same model at NZ$59."
+  },
+  {
+    "id": "apple-mbp14-m5-1tb-jb",
+    "name": "Apple MacBook Pro 14-inch with M5 Chip, 1TB/16GB (Silver)",
+    "nameEn": "Apple MacBook Pro 14-inch with M5 Chip, 1TB/16GB (Silver)",
+    "nameZh": "苹果 MacBook Pro 14英寸 M5（16GB／1TB，银色）",
+    "category": "数码",
+    "store": "JB Hi-Fi",
+    "salePrice": 3257,
+    "currency": "NZD",
+    "typicalPrice": 3560.11,
+    "lowestPrice90d": 3257.0,
+    "historyVerified": true,
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "checkedAt": "2026-12-07T11:26:00+13:00",
+    "addedAt": "2026-12-07",
+    "productUrl": "https://www.jbhifi.co.nz/products/apple-macbook-pro-14-inch-with-m5-chip-1tb-16gb-silver",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15639339",
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/apple-macbook-pro-14-inch-with-m5-chip-1tb-16gb-silver",
+      "https://pricespy.co.nz/product.php?p=15639339"
+    ],
+    "sources": [
+      "https://www.jbhifi.co.nz/products/apple-macbook-pro-14-inch-with-m5-chip-1tb-16gb-silver",
+      "https://pricespy.co.nz/product.php?p=15639339"
+    ],
+    "historyScope": "market",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$3560.11，同范围最低 NZ$3257.00。JB 页面标原价 3578，现 3257（立减 321）；JB 12-03 降到这个价。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$3560.11，同范围最低 NZ$3257.00。JB 页面标原价 3578，现 3257（立减 321）；JB 12-03 降到这个价。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-06T22:26:00.000Z",
+      "evidence": "pw-jsonld",
+      "extraction": "pw-jsonld"
+    },
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 15639339,
+      "variantIds": [],
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
+      "dayCount": 90,
+      "pointCount": 26,
+      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
+      "selectedShop": null,
+      "evidence": "apple-mbp14-m5-1tb-jb-spy"
+    },
+    "discountPercent": 8.5,
+    "verdict": "真优惠",
+    "evidence": "2026-12-07 retailer product page (JB, opened this run): NZ$3257 (was NZ$3578), InStock; JSON-LD price via Playwright."
+  },
+  {
+    "id": "apple-ipadair11-m3-1tb-jb",
+    "name": "Apple iPad Air 11-inch M3 1TB Wi-Fi (Space Grey)",
+    "nameEn": "Apple iPad Air 11-inch M3 1TB Wi-Fi (Space Grey)",
+    "nameZh": "苹果 iPad Air 11英寸 M3（1TB，Wi-Fi，深空灰）",
+    "category": "数码",
+    "store": "JB Hi-Fi",
+    "salePrice": 1647,
+    "currency": "NZD",
+    "typicalPrice": 2042.0,
+    "lowestPrice90d": 1647.0,
+    "historyVerified": true,
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "checkedAt": "2026-12-07T11:26:00+13:00",
+    "addedAt": "2026-12-07",
+    "productUrl": "https://www.jbhifi.co.nz/products/apple-ipad-air-11-inch-m3-1tb-wi-fi-space-grey",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14498357",
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/apple-ipad-air-11-inch-m3-1tb-wi-fi-space-grey",
+      "https://pricespy.co.nz/product.php?p=14498357"
+    ],
+    "sources": [
+      "https://www.jbhifi.co.nz/products/apple-ipad-air-11-inch-m3-1tb-wi-fi-space-grey",
+      "https://pricespy.co.nz/product.php?p=14498357"
+    ],
+    "historyScope": "market",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$2042.00，同范围最低 NZ$1647.00。这是上一代 M3 芯片的清仓价（现款是 M4），JB 12-03 才降到这个价。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$2042.00，同范围最低 NZ$1647.00。这是上一代 M3 芯片的清仓价（现款是 M4），JB 12-03 才降到这个价。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-06T22:26:00.000Z",
+      "evidence": "pw-jsonld",
+      "extraction": "pw-jsonld"
+    },
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 14498357,
+      "variantIds": [],
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
+      "dayCount": 90,
+      "pointCount": 8,
+      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
+      "selectedShop": null,
+      "evidence": "apple-ipadair11-m3-1tb-jb-spy"
+    },
+    "discountPercent": 19.3,
+    "verdict": "真优惠",
+    "evidence": "2026-12-07 retailer product page (JB, opened this run): NZ$1647, InStock; JSON-LD price via Playwright."
   }
 ]
