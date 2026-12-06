@@ -5589,3 +5589,12 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
 @media (hover: none) { .hl-rotator-arrow { display: none; } }
 @media (max-width: 640px) { .hl-rotator-title { font-size: 13px; } .hl-rotator-tabs { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .hl-rotator-track { transition: none; } }
+
+/* Article follow-up box (WeChat code + next read) */
+.hl-follow { display: flex; align-items: center; gap: 20px; margin: 32px 0; padding: 20px; border: 1px solid var(--hl-line); border-radius: 16px; background: var(--hl-surface); }
+.hl-follow img { width: 132px; height: 132px; flex-shrink: 0; padding: 8px; border-radius: 12px; background: #fff; box-sizing: content-box; }
+.hl-follow strong { display: block; margin-bottom: 6px; font-size: 17px; }
+.hl-follow p { margin: 0 0 10px; line-height: 1.8; }
+.hl-follow small { display: block; opacity: .75; line-height: 1.7; }
+.hl-follow-link { display: inline-block; margin-bottom: 10px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .hl-follow { flex-direction: column; align-items: flex-start; } }
