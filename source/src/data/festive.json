@@ -516,5 +516,56 @@
     "discountPercent": 19.3,
     "verdict": "真优惠",
     "evidence": "2026-12-07 retailer product page (JB, opened this run): NZ$1647, InStock; JSON-LD price via Playwright."
+  },
+  {
+    "id": "apple-iphone-air-1tb-jb",
+    "name": "Apple iPhone Air 1TB (Sky Blue)",
+    "nameEn": "Apple iPhone Air 1TB (Sky Blue)",
+    "nameZh": "苹果 iPhone Air 1TB（天蓝色）",
+    "category": "数码",
+    "store": "JB Hi-Fi",
+    "salePrice": 2197,
+    "currency": "NZD",
+    "typicalPrice": 2299.0,
+    "lowestPrice90d": 2197.0,
+    "historyVerified": true,
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "checkedAt": "2026-12-07T11:35:00+13:00",
+    "addedAt": "2026-12-07",
+    "productUrl": "https://www.jbhifi.co.nz/products/apple-iphone-air-1tb-sky-blue",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15415817",
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/apple-iphone-air-1tb-sky-blue",
+      "https://pricespy.co.nz/product.php?p=15415817"
+    ],
+    "sources": [
+      "https://www.jbhifi.co.nz/products/apple-iphone-air-1tb-sky-blue",
+      "https://pricespy.co.nz/product.php?p=15415817"
+    ],
+    "historyScope": "market",
+    "historyNote": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$2299.00，同范围最低 NZ$2197.00。现价等于 90 天最低，也明显低于 Apple NZ 官方价 3499；但只比中位数低 4.4%，因为 Mighty Ape 从 9 月起就在 2299 卖（拉低了中位数）。",
+    "notes": "PriceSpy 精确同款全市场最低价；2026-09-08 至 2026-12-06，90个 UTC 日终价格中位数 NZ$2299.00，同范围最低 NZ$2197.00。现价等于 90 天最低，也明显低于 Apple NZ 官方价 3499；但只比中位数低 4.4%，因为 Mighty Ape 从 9 月起就在 2299 卖（拉低了中位数）。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-06T22:35:00.000Z",
+      "evidence": "pw-jsonld",
+      "extraction": "pw-jsonld"
+    },
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 15415817,
+      "variantIds": [],
+      "windowStart": "2026-09-08",
+      "windowEnd": "2026-12-06",
+      "dayCount": 90,
+      "pointCount": 3,
+      "method": "Median of 90 UTC end-of-day observations from forward-filled PriceSpy chart steps; market-low series, exact variant. Lowest held/eligible point in the same window. No retailer list/was prices.",
+      "selectedShop": null,
+      "evidence": "apple-iphone-air-1tb-jb-spy"
+    },
+    "discountPercent": 4.4,
+    "verdict": "真优惠",
+    "evidence": "2026-12-07 retailer product page (JB, opened this run): NZ$2197, InStock; JSON-LD price via Playwright."
   }
 ]
