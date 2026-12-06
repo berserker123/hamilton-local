@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, Copy, HeartPulse, MapPin, Search, Smile, Stethoscope, Trash2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, HeartPulse, MapPin, Search, Smile, Stethoscope } from 'lucide-react';
 import { href } from './site-routes.mjs';
 import { BilingualTitle } from './BilingualTitle';
 import { URGENT } from './local-data';
@@ -64,8 +64,8 @@ export function LookupTool({ t, lazy = false, compact = false }: { t: T; lazy?: 
 
   return <section id="tool-lookup" className={'v25g-tools hl-lookup' + (compact ? ' hl-lookup-compact' : '')}>
     {compact
-      ? <p className="hl-lookup-compact-title"><strong>{t('一键查', 'Address lookup')}</strong><span>{t('输入 Hamilton 的地址，看学区、急诊、GP、收垃圾日和附近的活动', 'Enter a Hamilton address for school zones, urgent care, GPs, bin day and what’s on nearby')}</span></p>
-      : <div className="v25-directory-heading v25g-heading"><BilingualTitle as="h2" zh="一键查" en="Address lookup" t={t} /><p className="v25g-intro">{t('输入 Hamilton 的地址，一次看到：在哪些学校的学区内、最近的急诊、附近的 GP、哪天收垃圾、附近这周的活动和游乐场。', 'Enter a Hamilton address to see its school zones, the nearest urgent care, GPs nearby, bin day, what’s on nearby this week and playgrounds.')}</p></div>}
+      ? <p className="hl-lookup-compact-title"><strong>{t('一键查', 'Address lookup')}</strong><span>{t('输入 Hamilton 的地址，看学区、急诊、家庭医生和附近的活动', 'Enter a Hamilton address for school zones, urgent care, GPs and what’s on nearby')}</span></p>
+      : <div className="v25-directory-heading v25g-heading"><BilingualTitle as="h2" zh="一键查" en="Address lookup" t={t} /><p className="v25g-intro">{t('输入 Hamilton 的地址，一次看到：在哪些学校的学区内、最近的急诊、附近的家庭医生、这周附近的活动和游乐场。', 'Enter a Hamilton address to see its school zones, the nearest urgent care, GPs nearby, what’s on nearby this week and playgrounds.')}</p></div>}
     <div className="sb-card v25g-calculator">
       <label className="hl-lookup-label" htmlFor="lookup-input">{t('地址（英文，例如 12 Grey Street）', 'Address (e.g. 12 Grey Street)')}</label>
       <div className="hl-lookup-field">
@@ -124,7 +124,6 @@ function LookupResults({ address, index, chinese, t }: { address: LookupAddress;
         </ul>
         <p className="v25g-hint">{t('链接打开 Healthpoint（新西兰的医疗服务目录），按离这个地址的远近排好。点链接时 Healthpoint 只会收到大概位置（约 100 米范围），不会收到门牌地址。是否收新病人以诊所为准，打电话确认最稳妥。', 'Links open Healthpoint, New Zealand’s health service directory, sorted by distance. When you click, Healthpoint gets only a rough location (about 100 m), never the address. Call the practice to confirm it is enrolling.')}</p>
       </article>
-      <BinDayCard address={address} t={t} />
       <article className="sb-card hl-lookup-card" data-testid="lookup-events">
         <div className="hl-lookup-card-top"><CalendarDays aria-hidden="true" /><BilingualTitle zh="附近的活动" en="What’s on nearby" t={t} /></div>
         {events.length ? <ul className="hl-lookup-list">{events.map(g => {
@@ -142,29 +141,6 @@ function LookupResults({ address, index, chinese, t }: { address: LookupAddress;
       </article>
     </div>
   </div>;
-}
-
-const HCC_BINS_URL = 'https://hamilton.govt.nz/fight-the-landfill/kerbside-collection';
-// HCC publishes no open data for collection areas, so we link to its own lookup.
-// The copy button only uses the visitor's clipboard; nothing is sent.
-function BinDayCard({ address, t }: { address: LookupAddress; t: T }) {
-  const [copied, setCopied] = useState(false);
-  const text = address.number + ' ' + address.road;
-  useEffect(() => { setCopied(false); }, [text]);
-  function copy() {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(text).then(() => setCopied(true)).catch(() => setCopied(false));
-  }
-  return <article className="sb-card hl-lookup-card" data-testid="lookup-bins">
-    <div className="hl-lookup-card-top"><Trash2 aria-hidden="true" /><BilingualTitle zh="哪天收垃圾" en="Bin day" t={t} /></div>
-    <p>{t('市政府（HCC）没有公开各街区的收运日数据，这里查不到。复制地址，到 HCC 官网粘贴，就能看到哪天收、这周是红周还是黄周。', 'Hamilton City Council does not publish its collection areas, so we can’t show bin day here. Copy the address and paste it into the council’s lookup to see your day and whether it’s a red or yellow week.')}</p>
-    <div className="hl-lookup-actions">
-      <button type="button" className="hl-lookup-copy" onClick={copy} aria-live="polite">{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? t('已复制', 'Copied') : t('复制地址', 'Copy address')}</button>
-      <a className="hl-lookup-out" href={HCC_BINS_URL} target="_blank" rel="noopener noreferrer">{t('去 HCC 官网查', 'Check on the HCC site')}<ArrowUpRight aria-hidden="true" /></a>
-    </div>
-    <p className="v25g-hint">{t('收运日早上 7 点前把桶放到路边；最早前一天 17:00 后再放。', 'Bins out by 7am on collection day; not before 5pm the night before.')}</p>
-    <a className="hl-lookup-more" href={href('tools', 'bins')}>{t('垃圾分类与收运', 'Rubbish & recycling')}<ArrowRight aria-hidden="true" /></a>
-  </article>;
 }
 
 // Clinic positions come from LINZ address points for each clinic's listed address (built 2026-11-28).
