@@ -5471,6 +5471,8 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
   .hl-compact th, .hl-compact td { padding: 9px 10px; border-bottom: 1px solid var(--hl-line); text-align: left; vertical-align: middle; white-space: normal; }
   .hl-compact th { background: color-mix(in srgb, var(--hl-accent) 12%, var(--hl-surface)); font-size: 13px; }
   .hl-compact th:not(:first-child), .hl-compact td.hl-compact-num { width: 1%; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  /* Word ratings (e.g. ERO 读/写/数) are longer than numbers: let them wrap so the page never scrolls sideways. */
+  .hl-compact th:not(:first-child), .hl-compact td.hl-compact-num { white-space: normal; }
   .hl-compact td.hl-compact-num { color: var(--hl-ink); font-size: 15px; font-weight: 800; }
   .hl-compact tbody tr:last-child td { border-bottom: 0; }
   .hl-compact-name { display: grid; gap: 2px; width: 100%; padding: 0; border: 0; background: none; color: var(--hl-ink); font: inherit; text-align: left; cursor: pointer; }
