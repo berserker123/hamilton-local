@@ -54,6 +54,71 @@
   ],
   "articles": [
     {
+      "id": "hamilton-early-learning-guide",
+      "board": "levels",
+      "topics": [
+        "kids"
+      ],
+      "format": "long",
+      "featured": 3,
+      "cover": "/covers/hamilton-early-learning-guide.png",
+      "coverAltZh": "汉密尔顿幼儿园怎么选封面：167 家早教中心，126 家收两岁以下",
+      "coverAltEn": "Cover: choosing early learning in Hamilton, 167 centres, 126 take under-2s",
+      "published": "2026-12-08",
+      "checked": "2026-12-08",
+      "validUntil": "2027-06-30",
+      "kickerZh": "幼儿园选园指南",
+      "kickerEn": "Early learning guide",
+      "titleZh": "汉密尔顿幼儿园怎么选：167家早教中心按区整理",
+      "titleEn": "Choosing early learning in Hamilton: 167 centres by area",
+      "answerZh": "新西兰幼儿园没有官方排名，ERO 报告也不打分。本文用教育部早教名录，把汉密尔顿 167 家早教中心按 7 个区整理，列出类型、名额、收不收两岁以下，并说明 20 小时免费怎么用。",
+      "answerEn": "There is no official ranking of early learning services in New Zealand, and ERO reports do not give scores. Using the Ministry of Education directory, this guide lists Hamilton's 167 early learning centres across seven areas, with type, licensed places and under-2 places, and explains how 20 Hours ECE works.",
+      "whoZh": "孩子 0–5 岁、正在汉密尔顿找日托或幼儿园的家庭。",
+      "whoEn": "Families in Hamilton looking for childcare or kindergarten for children aged 0–5.",
+      "statsZh": [
+        [
+          "早教中心",
+          "167 家",
+          "不含 13 个家庭式网络"
+        ],
+        [
+          "收两岁以下",
+          "126 家",
+          "两岁以下名额共 2,480 个"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Centres",
+          "167",
+          "Not counting 13 home-based networks"
+        ],
+        [
+          "Take under-2s",
+          "126",
+          "2,480 under-2 places in total"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "data.govt.nz · Early childhood services directory (Ministry of Education)",
+          "url": "https://catalogue.data.govt.nz/dataset/directory-of-educational-institutions"
+        },
+        {
+          "label": "Education Counts · Early childhood services",
+          "url": "https://www.educationcounts.govt.nz/directories/early-childhood-services"
+        },
+        {
+          "label": "govt.nz · Help paying for early childhood education",
+          "url": "https://www.govt.nz/browse/education/help-paying-for-early-childhood-education/"
+        },
+        {
+          "label": "Education Review Office (ERO) · Early learning reports",
+          "url": "https://www.ero.govt.nz/review-reports"
+        }
+      ]
+    },
+    {
       "id": "hamilton-primary-intermediate-guide",
       "board": "levels",
       "topics": [
