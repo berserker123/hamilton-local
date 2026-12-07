@@ -16,11 +16,12 @@ const GROUPS = [
   { id: 'home', zh: '房屋维护', en: 'Home maintenance', Icon: House },
   { id: 'trades', zh: '专业工种', en: 'Skilled trades', Icon: Hammer },
   { id: 'daily', zh: '生活便民', en: 'Everyday services', Icon: Truck },
-  { id: 'pets', zh: '宠物', en: 'Pets', Icon: PawPrint },
+  { id: 'pets', zh: '宠物服务', en: 'Pet services', Icon: PawPrint },
   { id: 'advisors', zh: '专业顾问', en: 'Professional advice', Icon: Briefcase },
 ] as const;
 
-const petGroups = PETS as unknown as { id: string; zh: string; en: string; items: Item[] }[];
+// Pet shops are off the directory (Frank 2026-12-08); only pet services count.
+const petGroups = (PETS as unknown as { id: string; zh: string; en: string; items: Item[] }[]).filter(g => g.id !== 'shops');
 const PET_COUNT = petGroups.reduce((n, g) => n + g.items.length, 0);
 const SAMPLE_IDS = ['newstead-boarding', 'hounds-grooming', 'waikato-after-hours', 'paws-daycare'];
 const SAMPLES = SAMPLE_IDS.map(id => petGroups.flatMap(g => g.items).find(i => i.id === id)).filter(Boolean) as Item[];
@@ -59,7 +60,7 @@ function Tiles({ t, cats }: { t: T; cats: Cats }) {
 function Cards({ t }: { t: T }) {
   return <>
     <div className="hl-yp-cards">{SAMPLES.map(item => <a key={item.id} className="hl-yp-card" href={href('services', 'pets')} data-yp-card={item.id}>
-      <span className="hl-yp-card-tag">{t(item.zh, 'Pet care')}</span>
+      <span className="hl-yp-card-tag">{t(item.zh, 'Pet services')}</span>
       <strong>{item.name}</strong>
       <span className="hl-yp-card-intro">{t(item.introZh, item.introEn)}</span>
       <span className="hl-home-event-meta"><MapPin aria-hidden="true" />{item.area.split(',')[0]}</span>
@@ -91,9 +92,9 @@ function Book({ t, cats }: { t: T; cats: Cats }) {
 }
 
 export function homeDirectoryVariant(): 'a' | 'b' | 'c' {
-  if (typeof location === 'undefined') return 'a';
+  if (typeof location === 'undefined') return 'b';
   const v = new URLSearchParams(location.search).get('yp');
-  return v === 'b' || v === 'c' ? v : 'a';
+  return v === 'a' || v === 'c' ? v : 'b';
 }
 
 export function HomeDirectory({ t, cats }: { t: T; cats: Cats }) {
