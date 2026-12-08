@@ -116,7 +116,16 @@
           "label": "Education Review Office (ERO) · Early learning reports",
           "url": "https://www.ero.govt.nz/review-reports"
         }
-      ]
+      ],
+      "tableLabels": {
+        "searchZh": "搜园名",
+        "searchEn": "Search centres",
+        "noteZh": "点表头可以排序，再点反向，第三次恢复默认顺序。这不是官方排名，名额是执照上限，不等于现在有空位。",
+        "noteEn": "Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking; places are licence limits, not current vacancies.",
+        "unitZh": "家",
+        "emptyZh": "没有符合条件的园",
+        "emptyEn": "No centres match"
+      }
     },
     {
       "id": "hamilton-primary-intermediate-guide",

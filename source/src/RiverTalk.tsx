@@ -230,6 +230,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
   const lang = uiLang(t);
   const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const body = LONG_BODIES[article.id] || '';
+  const tl = (article as Article & { tableLabels?: { searchZh: string; searchEn: string; noteZh: string; noteEn: string; unitZh: string; emptyZh: string; emptyEn: string } }).tableLabels;
   return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-article">
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-talk-article hl-talk-long">
       <Crumb t={t} title={t(boardOf(article.board).zh, boardOf(article.board).en)} />
@@ -242,12 +243,12 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
       <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
       <div lang="zh-CN"><LongRead source={body} labels={{
         table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),
-        search: t('搜学校名', 'Search schools'),
+        search: tl ? t(tl.searchZh, tl.searchEn) : t('搜学校名', 'Search schools'),
         all: t('全部', 'All'),
-        note: t('点表头可以排序，再点反向，第三次恢复默认顺序。这不是官方排名，数字请结合学生背景（EQI）等因素看。', 'Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking: read the numbers alongside each school\'s context, such as its Equity Index.'),
-        shown: (n: number, total: number) => t(`显示 ${n} / ${total} 所`, `Showing ${n} of ${total}`),
+        note: tl ? t(tl.noteZh, tl.noteEn) : t('点表头可以排序，再点反向，第三次恢复默认顺序。这不是官方排名，数字请结合学生背景（EQI）等因素看。', 'Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking: read the numbers alongside each school\'s context, such as its Equity Index.'),
+        shown: (n: number, total: number) => t(`显示 ${n} / ${total} ${tl ? tl.unitZh : '所'}`, `Showing ${n} of ${total}`),
         sortBy: (name: string) => t('按' + name + '排序', 'Sort by ' + name),
-        empty: t('没有符合条件的学校', 'No schools match'),
+        empty: tl ? t(tl.emptyZh, tl.emptyEn) : t('没有符合条件的学校', 'No schools match'),
         show: t('看哪一项', 'Compare'), details: t('展开详情', 'Show details'),
       }} /></div>
       {article.followUp && (() => {
