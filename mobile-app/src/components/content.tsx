@@ -44,7 +44,8 @@ export function TabScreen({ title, en, subtitle, children, hideTitle }: PropsWit
 
 export function DetailScreen({ children }: PropsWithChildren) {
   const c = useColors();
-  return <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={[styles.scroll, { paddingBottom: 48 }]}>{children}</ScrollView>;
+  // iOS draws the stack header over the content; let the system inset the scroll view below it.
+  return <ScrollView contentInsetAdjustmentBehavior="automatic" style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={[styles.scroll, { paddingBottom: 48 }]}>{children}</ScrollView>;
 }
 
 export function Title({ children, kicker }: PropsWithChildren<{ kicker?: ReactNode }>) {
