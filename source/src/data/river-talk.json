@@ -124,7 +124,12 @@
         "noteEn": "Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking; places are licence limits, not current vacancies.",
         "unitZh": "家",
         "emptyZh": "没有符合条件的园",
-        "emptyEn": "No centres match"
+        "emptyEn": "No centres match",
+        "quick": [
+          { "zh": "有中文老师（含可能有）", "en": "Chinese-speaking teacher", "col": "中文老师", "has": true },
+          { "zh": "收两岁以下", "en": "Takes under-2s", "col": "两岁以下", "not": "不收" },
+          { "zh": "社区办园", "en": "Community-run", "col": "办园", "is": "社区" }
+        ]
       }
     },
     {

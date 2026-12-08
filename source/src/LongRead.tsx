@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { DirectoryTable } from './DirectoryTable';
 import { INTERACTIVE_MIN_ROWS, applyTable, defaultMetric, eqiColumn, filterColumns, metricColumns, nextSort, sortableColumns } from './table-model.mjs';
 
 /**
@@ -80,6 +81,9 @@ export type TableLabels = {
   table: string; search: string; all: string; note: string; shown: (n: number, total: number) => string;
   sortBy: (name: string) => string; empty: string;
   show: string; details: string;
+  // Directory tables (with an address column) only:
+  quick?: import('./DirectoryTable').QuickFilter[]; quickLabel?: string; reset?: string;
+  viewLabel?: string; viewTable?: string; viewCards?: string;
 };
 
 /** Tables this wide read badly on a phone, so small screens get a compact three-column table instead. */
@@ -161,7 +165,9 @@ export function LongRead({ source, labels }: { source: string; labels: TableLabe
       case 'ul': return <ul key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>;
       case 'ol': return <ol key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ol>;
       case 'hr': return <hr key={index} />;
-      case 'table': return <DataTable key={index} head={block.head} rows={block.rows} labels={labels} />;
+      case 'table': return block.head.some(h => h.replace(/\*\*/g, '') === '地址') && block.rows.length >= INTERACTIVE_MIN_ROWS
+        ? <DirectoryTable key={index} head={block.head} rows={block.rows} labels={labels} />
+        : <DataTable key={index} head={block.head} rows={block.rows} labels={labels} />;
     }
   })}</div>;
 }

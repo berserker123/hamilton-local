@@ -172,7 +172,7 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
 }
 
 function Crumb({ t, title }: { t: T; title?: string }) {
-  return <div className="hl-news-crumb"><a href="/">{t('首页', 'Home')}</a><span>/</span>{title ? <><a href={talkHref()}>{t('屯里二三事', 'Tron Talk')}</a><span>/</span><span>{title}</span></> : <span>{t('屯里二三事', 'Tron Talk')}</span>}</div>;
+  return <div className="hl-news-crumb"><a href="/">{t('首页', 'Home')}</a><span>/</span><a href="/living/">{t('本地生活', 'Local Living')}</a><span>/</span>{title ? <><a href={talkHref()}>{t('屯里二三事', 'Tron Talk')}</a><span>/</span><span>{title}</span></> : <span>{t('屯里二三事', 'Tron Talk')}</span>}</div>;
 }
 
 function TalkIndex({ t, now }: { t: T; now: number }) {
@@ -230,7 +230,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
   const lang = uiLang(t);
   const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const body = LONG_BODIES[article.id] || '';
-  const tl = (article as Article & { tableLabels?: { searchZh: string; searchEn: string; noteZh: string; noteEn: string; unitZh: string; emptyZh: string; emptyEn: string } }).tableLabels;
+  const tl = (article as Article & { tableLabels?: { searchZh: string; searchEn: string; noteZh: string; noteEn: string; unitZh: string; emptyZh: string; emptyEn: string; quick?: { zh: string; en: string; col: string; is?: string; not?: string; has?: boolean }[] } }).tableLabels;
   return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-article">
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-talk-article hl-talk-long">
       <Crumb t={t} title={t(boardOf(article.board).zh, boardOf(article.board).en)} />
@@ -250,6 +250,9 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         sortBy: (name: string) => t('按' + name + '排序', 'Sort by ' + name),
         empty: tl ? t(tl.emptyZh, tl.emptyEn) : t('没有符合条件的学校', 'No schools match'),
         show: t('看哪一项', 'Compare'), details: t('展开详情', 'Show details'),
+        quick: tl?.quick?.map(q => ({ label: t(q.zh, q.en), col: q.col, is: q.is, not: q.not, has: q.has })),
+        quickLabel: t('快捷筛选', 'Quick filters'), reset: t('重置', 'Reset'),
+        viewLabel: t('显示方式', 'View'), viewTable: t('表格', 'Table'), viewCards: t('卡片', 'Cards'),
       }} /></div>
       {article.followUp && (() => {
         const follow = article.followUp;
