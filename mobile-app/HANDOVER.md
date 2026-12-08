@@ -99,6 +99,8 @@ alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历�
 
 基线 main：`4cdf284`。当前工作区原 `.git` 是只读；实现文件在根目录 `mobile-app/`，提交使用工作区内独立 Git metadata `.app-git` 与检出 `.app-checkout`，仅将 mobile-app 加入指定分支，未改原 main。临时缓存和独立检出不进入提交。
 
+**远端推送尚未完成（环境阻碍）**：Git HTTPS 推送无法使用 Windows wincredman 凭据存储，并且无法交互读取用户名；备用已连接 GitHub 工具的 create_branch 写入要求审批，而环境审批策略为 never，因此也未执行。没有远端成功发布记录。恢复 Git 凭据权限后，在原工作区运行 `git -C .app-checkout push -u origin app/codex-scaffold:app/codex-scaffold`。不要推 main。`.app-checkout/.git` 指向工作区内 `.app-git`，可以直接用 git -C 操作；不要把临时目录当产品文件提交。
+
 最后实现提交：`8cde2549147ae6e3c5b46632c10498bebca14c3d`。记录哈希的交接补记本身会形成后续文档提交；分支最终 HEAD 请用 `git log -1 --oneline app/codex-scaffold` 或 GitHub 分支页面核对，Git 提交无法在自身内容中记录自己的哈希。
 
 2026-12-08 · Codex · Expo SDK 58 三栏骨架、正式数据导出/网络兜底、详情及中文交接，完成类型/lint/三平台导出和数据测试 · app/codex-scaffold
