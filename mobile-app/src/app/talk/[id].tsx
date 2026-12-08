@@ -2,10 +2,11 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import Markdown from 'react-native-markdown-display';
 import { Bullets, Button, Buttons, Callout, Card, Copy, Cover, DetailScreen, Meta, Section, Title } from '@/components/content';
-import { useColors, type Palette } from '@/constants/theme';
+import { Serif, useColors, type Palette } from '@/constants/theme';
 import { isCurrent, useData } from '@/data';
 import { monthDay } from '@/lib/dates';
 import { openExternal, share } from '@/lib/links';
+import { readingMinutes } from '@/lib/talk';
 
 export default function TalkDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -22,7 +23,7 @@ export default function TalkDetail() {
         <Stack.Screen options={{ title: board ?? '屯里二三事', headerRight: () => <ShareButton onPress={() => share(article.titleZh, path)} /> }} />
         <Cover uri={article.cover} label={article.coverAltZh || article.titleZh} />
         <Title kicker={article.kickerZh || board}>{article.titleZh}</Title>
-        <Meta>{monthDay(article.published)}发布 · {monthDay(article.checked)}核对</Meta>
+        <Meta>{monthDay(article.published)}发布 · {monthDay(article.checked)}核对 · {readingMinutes(article)}分钟阅读</Meta>
         {!isCurrent(article.validUntil) && <Callout title="注意"><Copy>这篇内容已过有效期，请以官方信息为准。</Copy></Callout>}
         <Callout title="先说结论"><Copy>{article.answerZh}</Copy></Callout>
         {!!article.whoZh && <Meta>适合谁看：{article.whoZh}</Meta>}
@@ -48,7 +49,7 @@ export default function TalkDetail() {
             {!!article.actionsZh?.length && <Section title={article.actionsTitleZh || '怎么做'}><Bullets items={article.actionsZh} /></Section>}
           </>
         )}
-        {!!article.noteZh && <Callout title="提示"><Copy>{article.noteZh}</Copy></Callout>}
+        {!!article.noteZh && <Callout tone="kowhai" title="提示"><Copy>{article.noteZh}</Copy></Callout>}
         {article.prompts?.map((p, i) => (
           <Section key={i} title={p.titleZh} note="长按文字可以复制">
             <Card><Text selectable style={{ color: c.text, fontSize: 14, lineHeight: 21, fontFamily: 'monospace' }}>{p.text}</Text></Card>
@@ -93,7 +94,7 @@ const stripTitle = (md: string) => md.replace(/^#\s+.*\n+/, '');
 
 const markdownStyles = (c: Palette) => ({
   body: { color: c.text, fontSize: 16, lineHeight: 27 },
-  heading2: { color: c.text, fontSize: 21, fontWeight: '800' as const, marginTop: 22, marginBottom: 8 },
+  heading2: { color: c.text, fontFamily: Serif, fontSize: 21, fontWeight: '700' as const, marginTop: 22, marginBottom: 8 },
   heading3: { color: c.text, fontSize: 18, fontWeight: '700' as const, marginTop: 16, marginBottom: 6 },
   strong: { fontWeight: '700' as const },
   link: { color: c.tint },

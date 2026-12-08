@@ -1,4 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { CalendarDays, Clock, MapPin, Ticket } from 'lucide-react-native';
+import { useColors } from '@/constants/theme';
 import { Button, Buttons, Callout, Card, Copy, DetailScreen, InfoRow, Tag, Tags, Title } from '@/components/content';
 import { useData } from '@/data';
 import { describeDates } from '@/lib/dates';
@@ -7,6 +9,7 @@ import { openExternal, openMap } from '@/lib/links';
 export default function EventDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const data = useData('events');
+  const c = useColors();
   const item = [...data.picks, ...data.markets].find(e => e.id === id);
   if (!item) return <DetailScreen><Title>没找到这个活动</Title><Copy muted>可能已经下架了，请返回列表。</Copy></DetailScreen>;
 
@@ -18,12 +21,12 @@ export default function EventDetail() {
     <DetailScreen>
       <Stack.Screen options={{ title: isMarket ? '市集' : '活动' }} />
       <Title kicker={isMarket ? '市集' : data.week_label_zh}>{title}</Title>
-      {item.family_friendly && <Tags><Tag tone="green">适合带娃</Tag></Tags>}
+      {item.family_friendly && <Tags><Tag tone="kowhai">适合带娃</Tag></Tags>}
       <Card>
-        {!!item.dates?.length && <InfoRow icon="📅" label="日期">{describeDates(item.dates, data.window)}</InfoRow>}
-        {!!item.time && <InfoRow icon="🕒" label="时间">{item.time}</InfoRow>}
-        {!!where && <InfoRow icon="📍" label="地点（点开地图）" onPress={() => openMap(where)}>{where}</InfoRow>}
-        {!!(item.price_zh || item.price_en) && <InfoRow icon="🎟️" label="价格">{item.price_zh || item.price_en}</InfoRow>}
+        {!!item.dates?.length && <InfoRow icon={<CalendarDays size={18} color={c.tint} />} label="日期">{describeDates(item.dates, data.window)}</InfoRow>}
+        {!!item.time && <InfoRow icon={<Clock size={18} color={c.tint} />} label="时间">{item.time}</InfoRow>}
+        {!!where && <InfoRow icon={<MapPin size={18} color={c.tint} />} label="地点 · 点开地图" onPress={() => openMap(where)}>{where}</InfoRow>}
+        {!!(item.price_zh || item.price_en) && <InfoRow icon={<Ticket size={18} color={c.tint} />} label="价格">{item.price_zh || item.price_en}</InfoRow>}
       </Card>
       {!!note && <Callout title="要知道的"><Copy>{note}</Copy></Callout>}
       <Buttons>

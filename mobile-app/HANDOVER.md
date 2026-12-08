@@ -114,3 +114,12 @@ alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历�
 - 屯里二三事：提醒、按栏目筛选、文章卡片带封面、短讯；文章详情有封面、先说结论、数据卡、Markdown 正文（表格可横向滑动）、分享（分享网站链接 /talk/<id>/）。
 - 导出脚本多导出 `kickerZh`。
 - 预览截图：用 `npx expo export --platform web` 后用 Playwright 按 iPhone 尺寸截图。云端容器访问不了 hamiltonlocal.nz，截图时把封面请求指到仓库里的 covers/。
+
+## 改版（2026-12-08 · Claude · 分支 claude/project-thread-1n2vww）
+
+- 按 Frank 给的设计（hamilton_local_mobile_app_ui.html）改风格：米色底、深绿 + 琥珀橙、标题衬线字体（系统字体：iOS Songti SC，安卓 serif）、悬浮圆角底栏、lucide 图标。设计里的示例内容（餐厅、新闻、GST 等）没有照搬，内容仍全部来自网站数据。
+- 底部四栏，顺序按 Frank 原话：首页 / 二三事 / 活动 / 食堂。底栏在 `src/components/app-tabs.tsx`，三个平台同一套（不再用 NativeTabs）。
+- 首页 `src/app/(tabs)/index.tsx`：拉绳换窗景大图（`src/components/window-hero.tsx`，用网站 7 张有授权的窗景照片，`assets/scenes/` + credits.json；CC0 不写署名，CC BY/BY-SA 写一行小字）、提醒、今天的活动（横滑）、摇一个、最新 3 篇文章。
+- 活动 tab 路由改成 `/events`（文件 `(tabs)/events.tsx`）。
+- 新依赖：lucide-react-native、react-native-svg、expo-linear-gradient（都在 Expo Go 里可用）。云端装依赖时 Expo API 被拦，用 `EXPO_OFFLINE=1 npx expo install ...`。
+- 阅读时长按正文字数估算（约 400 字/分钟，表格行不算），见 `src/lib/talk.ts`。

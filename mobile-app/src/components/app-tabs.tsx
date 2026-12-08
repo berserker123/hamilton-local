@@ -1,10 +1,43 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColors } from '@/constants/theme';
+import { Tabs, TabList, TabTrigger, TabSlot, type TabTriggerSlotProps } from 'expo-router/ui';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CalendarDays, House, Newspaper, UtensilsCrossed, type LucideIcon } from 'lucide-react-native';
+import { shadow, useColors } from '@/constants/theme';
+
+const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk'; label: string; Icon: LucideIcon }[] = [
+  { name: 'index', href: '/', label: '首页', Icon: House },
+  { name: 'talk', href: '/talk', label: '二三事', Icon: Newspaper },
+  { name: 'events', href: '/events', label: '活动', Icon: CalendarDays },
+  { name: 'food', href: '/food', label: '食堂', Icon: UtensilsCrossed },
+];
+
+/** Floating pill tab bar (same on iOS, Android and web). */
 export default function AppTabs() {
-    const c = useColors();
-    return <NativeTabs backgroundColor={c.background} tintColor={c.tint}>
-    <NativeTabs.Trigger name="index"><NativeTabs.Trigger.Label>本周活动</NativeTabs.Trigger.Label><NativeTabs.Trigger.Icon sf="calendar" md="event"/></NativeTabs.Trigger>
-    <NativeTabs.Trigger name="food"><NativeTabs.Trigger.Label>屯里食堂</NativeTabs.Trigger.Label><NativeTabs.Trigger.Icon sf="fork.knife" md="restaurant"/></NativeTabs.Trigger>
-    <NativeTabs.Trigger name="talk"><NativeTabs.Trigger.Label>屯里二三事</NativeTabs.Trigger.Label><NativeTabs.Trigger.Icon sf="newspaper" md="article"/></NativeTabs.Trigger>
-  </NativeTabs>;
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <Tabs style={{ flex: 1, backgroundColor: c.background }}>
+      <TabSlot style={{ flex: 1 }} />
+      <TabList asChild>
+        <View style={StyleSheet.flatten([{ position: 'absolute', left: 16, right: 16, bottom: Math.max(insets.bottom, 12), flexDirection: 'row', backgroundColor: c.tabBar, borderRadius: 30, padding: 6, borderWidth: 1, borderColor: c.border }, shadow(c, 1.4)])}>
+          {TABS.map(t => (
+            <TabTrigger key={t.name} name={t.name} href={t.href} asChild>
+              <TabButton Icon={t.Icon}>{t.label}</TabButton>
+            </TabTrigger>
+          ))}
+        </View>
+      </TabList>
+    </Tabs>
+  );
+}
+
+function TabButton({ children, isFocused, Icon, onPress, onLongPress }: TabTriggerSlotProps & { Icon: LucideIcon }) {
+  const c = useColors();
+  return (
+    <Pressable accessibilityRole="tab" accessibilityState={{ selected: !!isFocused }} onPress={onPress} onLongPress={onLongPress}
+      style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 8, borderRadius: 24, backgroundColor: isFocused ? c.tint : 'transparent' }}>
+      <Icon size={19} color={isFocused ? c.onTint : c.secondary} strokeWidth={isFocused ? 2.4 : 2} />
+      <Text style={{ fontSize: 11, fontWeight: '700', color: isFocused ? c.onTint : c.secondary }}>{children}</Text>
+    </Pressable>
+  );
 }

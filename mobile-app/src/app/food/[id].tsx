@@ -1,5 +1,7 @@
 import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
+import { Clock, DollarSign, MapPin } from 'lucide-react-native';
+import { useColors } from '@/constants/theme';
 import { Button, Buttons, Card, Copy, DetailScreen, InfoRow, Meta, Section, SourceLink, Tag, Tags, Title } from '@/components/content';
 import { useData } from '@/data';
 import { occasionLabel } from '@/lib/food';
@@ -8,6 +10,7 @@ import { openExternal, openMap } from '@/lib/links';
 export default function FoodDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const data = useData('food');
+  const c = useColors();
   const p = data.places.find(x => x.id === id);
   if (!p) return <DetailScreen><Title>没找到这家店</Title><Copy muted>请返回列表。</Copy></DetailScreen>;
 
@@ -19,9 +22,9 @@ export default function FoodDetail() {
       </View>
       {!!p.occasions.length && <Tags>{p.occasions.map(o => <Tag key={o.id} tone="green">{occasionLabel(o.id)}</Tag>)}</Tags>}
       <Card>
-        <InfoRow icon="📍" label="地址（点开地图）" onPress={() => openMap(`${p.name}, ${p.address}`)}>{p.address}</InfoRow>
-        {p.hours.map((h, i) => <InfoRow key={i} icon={i === 0 ? '🕒' : ' '} label={i === 0 ? '营业时间' : ''} onPress={() => void openExternal(h.url)}>{h.text}</InfoRow>)}
-        {!!p.price && <InfoRow icon="💲" label="价格" onPress={() => void openExternal(p.price!.url)}>{p.price.text}</InfoRow>}
+        <InfoRow icon={<MapPin size={18} color={c.tint} />} label="地址 · 点开地图" onPress={() => openMap(`${p.name}, ${p.address}`)}>{p.address}</InfoRow>
+        {p.hours.map((h, i) => <InfoRow key={i} icon={i === 0 ? <Clock size={18} color={c.tint} /> : null} label={i === 0 ? '营业时间' : ''} onPress={() => void openExternal(h.url)}>{h.text}</InfoRow>)}
+        {!!p.price && <InfoRow icon={<DollarSign size={18} color={c.tint} />} label="价格" onPress={() => void openExternal(p.price!.url)}>{p.price.text}</InfoRow>}
       </Card>
       <Buttons>
         <Button label="餐厅官网" onPress={() => void openExternal(p.website)} />
