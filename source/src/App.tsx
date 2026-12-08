@@ -89,7 +89,7 @@ function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 's
     if (next < 0) return;
     e.preventDefault(); navigate(href(route, tabs[next][0]));
     requestAnimationFrame(() => document.getElementById('tab-' + tabs[next][0])?.focus());
-  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}{route === 'living' && <a id="tab-talk" data-testid="tab-talk" role="tab" aria-selected={false} tabIndex={-1} href={talkHref()} className="sb-tab">{t('屯里二三事', 'Tron Talk')}</a>}</div>;
+  }}>{route === 'living' && <a id="tab-talk" data-testid="tab-talk" role="tab" aria-selected={false} tabIndex={-1} href={talkHref()} className="sb-tab">{t('屯里二三事', 'Tron Talk')}</a>}{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
 }
 type Place = typeof PLACES[number];
 function placeHref(p: Place) {

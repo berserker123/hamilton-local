@@ -50,8 +50,10 @@ export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
 export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
 const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays'], ['travel', '出行', 'Getting around']];
 const DEAL_TABS = new Set(['blackfriday', 'festive']);
+// Seasonal deals sit before 精选住宿 (Frank 2026-12-08).
+const withDeal = deal => { const at = LIVING_CORE.findIndex(([id]) => id === 'stays'); return [...LIVING_CORE.slice(0, at), deal, ...LIVING_CORE.slice(at)]; };
 export const TABS = {
-  living: [...LIVING_CORE, FESTIVE_TAB],
+  living: withDeal(FESTIVE_TAB),
   weekend: [['picks', '活动日历', 'Events Calendar'], ['markets', '周末集市', 'Weekend markets']],
   kids: [['map', 'Playground 地图', 'Playground map'], ['places', '遛娃好去处', 'Family outings'], ['parties', '派对与场地', 'Parties & venues']],
   services: [['daily', '生活便民', 'Everyday services'], ['home', '房屋维护', 'Home maintenance'], ['trades', '专业工种', 'Skilled trades'], ['pets', '宠物指南', 'Pet Guide'], ['advisors', '专业顾问', 'Professional Advice']],
@@ -94,8 +96,8 @@ export function href(route, tab, q, at) {
 }
 
 export function livingNavTabs(opts = {}) {
-  if (showFestive(opts)) return [...LIVING_CORE, FESTIVE_TAB];
-  if (showDealsTab(opts)) return [...LIVING_CORE, BLACKFRIDAY_TAB];
+  if (showFestive(opts)) return withDeal(FESTIVE_TAB);
+  if (showDealsTab(opts)) return withDeal(BLACKFRIDAY_TAB);
   return LIVING_CORE;
 }
 

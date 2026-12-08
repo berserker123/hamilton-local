@@ -50,19 +50,27 @@
 
 ## 四、全部 167 家一览
 
-表格上方可以按区、类型、办园性质、中文老师筛选，点「名额」「两岁以下」表头可以排序。
+表格默认把官网写明有中文老师的园排在前面，其次是可能有的，其余按区排列。上方可以按区、类型、办园性质、中文老师筛选，点「名额」「两岁以下」表头可以排序。
 
 | 名称 | 区 | 类型 | 办园 | 名额 | 两岁以下 | 中文老师 | 地址 |
 |---|---|---|---|---|---|---|---|
+| Chapel Hill Kindergarten | 北区 | 日托 | 社区 | 40 | 不收 | 有 | 2 Cate Road |
+| Campus Creche Trust | 东区 | 日托 | 社区 | 143 | 42 | 有 | 186 Hillcrest Road |
+| Wondernauts | 东区 | 日托 | 社区 | 60 | 18 | 有 | 10 Bisley Road (Ruakura) |
+| Future Kids Preschool Te Rapa | 西北区 | 日托 | 私立 | 120 | 45 | 有 | 75 Church Road |
+| Campus Creche at Fraser | 西区 | 日托 | 社区 | 50 | 25 | 有 | 72 Ellicott Road |
+| Early Learners Cate Rd | 北区 | 日托 | 私立 | 55 | 25 | 可能有 | 41 Cate Road |
+| Growing Wings Early Learning Centre | 东北区 | 日托 | 私立 | 44 | 10 | 可能有 | 128 Bankwood Road |
+| Kidz @ Wintec | 市中心 | 日托 | — | 59 | 20 | 可能有 | Gate 4 Tristram St |
+| Sunny Side Early Educare | 市中心 | 日托 | 私立 | 42 | 12 | 可能有 | 2 Horne Street |
+| Villa Aroha Preschool & Childcare | 市中心 | 日托 | 私立 | 48 | 18 | 可能有 | 729 Grey Street |
 | BestStart Borman Road | 北区 | 日托 | 社区 | 58 | 13 |  | 272 Borman Road |
 | BestStart Huntington | 北区 | 日托 | 社区 | 100 | 25 |  | 28 Borman Road |
 | BestStart Montessori Flagstaff | 北区 | 日托 | 社区 | 40 | 8 |  | 3 Admiral Crescent |
 | BestStart Rototuna | 北区 | 日托 | 社区 | 50 | 14 |  | 23 Saxon Woods Drive |
 | Borman Village Kids | 北区 | 日托 | 私立 | 80 | 20 |  | 70 Hare Puke Drive |
 | Canopy Early Learning Limited | 北区 | 日托 | 私立 | 100 | 25 |  | 267 Borman Road |
-| Chapel Hill Kindergarten | 北区 | 日托 | 社区 | 40 | 不收 | 有 | 2 Cate Road |
 | Cumberland Early Education Centre | 北区 | 日托 | 社区 | 120 | 50 |  | 341 Borman Road |
-| Early Learners Cate Rd | 北区 | 日托 | 私立 | 55 | 25 | 可能有 | 41 Cate Road |
 | Endeavours Kindergarten | 北区 | 日托 | 私立 | 20 | 不收 |  | 2 Halyard Close |
 | Flagstaff Childcare Ltd | 北区 | 日托 | 私立 | 40 | 10 |  | 9 Halcione Close |
 | Kay Road Early Education Centre | 北区 | 日托 | 社区 | 120 | 50 |  | 100 Kay Road |
@@ -81,7 +89,6 @@
 | Fairfield Early Education Centre | 东北区 | 日托 | 社区 | 70 | 25 |  | 55 Bankwood Road |
 | Fairfield Kindergarten | 东北区 | Kindergarten | 社区 | 45 | 不收 |  | 29 Kenney Crescent |
 | Go Bananas Childcare Enderley | 东北区 | 日托 | 私立 | 80 | 20 |  | 18 Shakespeare Avenue |
-| Growing Wings Early Learning Centre | 东北区 | 日托 | 私立 | 44 | 10 | 可能有 | 128 Bankwood Road |
 | Hand and Hand Early Learning Centre, Hamilton | 东北区 | 日托 | 私立 | 91 | 30 |  | 281 Clarkin Road |
 | House of Wonder Chartwell by Busy Bees | 东北区 | 日托 | 私立 | 80 | 24 |  | 33-41 Rutherford Street |
 | Hukanui Kindergarten | 东北区 | Kindergarten | 社区 | 40 | 不收 |  | 52 Rutherford Street |
@@ -105,7 +112,6 @@
 | BestStart Peachgrove Road | 东区 | 日托 | 社区 | 36 | 10 |  | 205 Peachgrove Road |
 | Big Hugz Early Learning Centre Limited | 东区 | 日托 | 私立 | 39 | 23 |  | 3 Fenwick Crescent |
 | Busy Bees Hamilton East | 东区 | 日托 | 私立 | 110 | 25 |  | 48 Peachgrove Rd |
-| Campus Creche Trust | 东区 | 日托 | 社区 | 143 | 42 | 有 | 186 Hillcrest Road |
 | Growing Wings on Grey | 东区 | 日托 | 私立 | 40 | 10 |  | 185 Grey St |
 | Hamilton East Playcentre | 东区 | Playcentre | 社区 | 30 | 17 |  | 46 Graham Street |
 | Happy Little Learners | 东区 | 日托 | 私立 | 42 | 14 |  | 12 Fenwick Crescent |
@@ -121,7 +127,6 @@
 | Te Kōhanga Reo o Te Kohao o Te Ngira | 东区 | 毛利语园 | 社区 | 35 | 12 |  | 951 Wairere Drive |
 | The Busy Hands Montessori Ltd | 东区 | 日托 | 私立 | 30 | 不收 |  | 56 Cameron Road |
 | The Park Early Education Centre | 东区 | 日托 | 社区 | 82 | 35 |  | 89 Naylor St |
-| Wondernauts | 东区 | 日托 | 社区 | 60 | 18 | 有 | 10 Bisley Road (Ruakura) |
 | Argyle Preschool | 市中心 | 日托 | 私立 | 45 | 15 |  | 5 Argyle Street |
 | BestStart Clarence Street | 市中心 | 日托 | 社区 | 43 | 15 |  | 128 Clarence Street |
 | BestStart Claudelands | 市中心 | 日托 | 社区 | 44 | 11 |  | 2 E Brooklyn Road |
@@ -132,7 +137,6 @@
 | Hamilton West Kindergarten | 市中心 | Kindergarten | 社区 | 40 | 不收 |  | 35 Horne Street |
 | Iqra Educare | 市中心 | 日托 | 社区 | 30 | 不收 |  | 921 Heaphy Terrace |
 | Junior Junction | 市中心 | 日托 | 私立 | 50 | 20 |  | 9-11 Richmond Street |
-| Kidz @ Wintec | 市中心 | 日托 | — | 59 | 20 | 可能有 | Gate 4 Tristram St |
 | Little Waikato Scholars Prep School | 市中心 | 日托 | 私立 | 34 | 5 |  | 644 Grey Street |
 | Lollipops Waikato Hospital | 市中心 | 日托 | 私立 | 50 | 20 |  | 230 Pembroke Street |
 | McKenzie Centre | 市中心 | 日托 | 社区 | 35 | 5 |  | 30 Hammond Street |
@@ -141,8 +145,6 @@
 | New Shoots Children's Centre - Hamilton Central | 市中心 | 日托 | 私立 | 97 | 36 |  | 109-117 Tristram Street |
 | Peachgrove Road Educare Ltd | 市中心 | 日托 | 私立 | 95 | 18 |  | 93a Peachgrove Road |
 | Rainbow Kids Childcare | 市中心 | 日托 | 私立 | 124 | 45 |  | 191 Angelsea Street |
-| Sunny Side Early Educare | 市中心 | 日托 | 私立 | 42 | 12 | 可能有 | 2 Horne Street |
-| Villa Aroha Preschool & Childcare | 市中心 | 日托 | 私立 | 48 | 18 | 可能有 | 729 Grey Street |
 | Waikids Early Childhood Centre | 市中心 | 医院附设 | 社区 | 31 | 20 |  | Waikato Hospital, Pembroke Street |
 | Whitiora Kindergarten | 市中心 | Kindergarten | 社区 | 45 | 不收 |  | 45 Abbotsford Street |
 | YMCA Early Learning Centre | 市中心 | 日托 | 社区 | 58 | 20 |  | 36 Pembroke Street |
@@ -154,7 +156,6 @@
 | BestStart Vardon Road | 西北区 | 日托 | 社区 | 65 | 15 |  | 2 Hampton Place |
 | Busy Bees Te Rapa | 西北区 | 日托 | 私立 | 105 | 27 |  | 562 Te Rapa Road |
 | Early Years - Rotokauri LTD | 西北区 | 日托 | 私立 | 110 | 30 |  | 29 Gilchrist Street |
-| Future Kids Preschool Te Rapa | 西北区 | 日托 | 私立 | 120 | 45 | 有 | 75 Church Road |
 | Go Bananas Childcare Te Rapa | 西北区 | 日托 | 私立 | 90 | 30 |  | 41 Karewa Place |
 | KIDS CAVE | 西北区 | 日托 | 私立 | 75 | 25 |  | 19 Kahu Crescent |
 | Little Legends Pukete Ltd | 西北区 | 日托 | 私立 | 96 | 25 |  | 1 Cullimore Street |
@@ -179,7 +180,6 @@
 | Brightlands Childcare Hamilton Lake | 西区 | 日托 | 私立 | 80 | 20 |  | 1 Quail Place |
 | Busy Bees Dinsdale | 西区 | 日托 | 私立 | 95 | 25 |  | 30 Tuhikaramea Road |
 | Busy Bees Grandview Road | 西区 | 日托 | 私立 | 60 | 15 |  | 162 Grandview Road |
-| Campus Creche at Fraser | 西区 | 日托 | 社区 | 50 | 25 | 有 | 72 Ellicott Road |
 | Central Kids Kindergartens – Dinsdale | 西区 | Kindergarten | 社区 | 45 | 15 |  | 24 Dinsdale Road |
 | Crawshaw Kindergarten | 西区 | Kindergarten | 社区 | 40 | 不收 |  | Crawshaw Drive |
 | Dinsdale Kindergarten | 西区 | Kindergarten | 社区 | 40 | 不收 |  | 84 Bremworth Avenue |
