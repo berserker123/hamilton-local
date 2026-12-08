@@ -119,13 +119,17 @@ const BF_META = {
   en: { title: 'Black Friday · Local Living · Hamilton Local', description: 'Hamilton Local · Local Living · Black Friday: compare NZ retailer Black Friday offers with typical prices from the last 90 days. Prices come from retailer pages; unverified offers are left out.' },
 };
 
+// Landing tab when a section URL names none. 便民黄页 opens on 生活便民 (Frank 2026-12-08).
+const DEFAULT_TAB = { services: 'daily' };
+export const defaultTab = route => DEFAULT_TAB[route] || TABS[route]?.[0][0] || '';
+
 const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
   const section = SECTIONS[route];
   const make = (tab = '') => {
     const labels = TABS[route]?.find(item => item[0] === tab);
     const path = href(route, tab);
     return {
-      path, route, tab: tab || TABS[route]?.[0][0] || '',
+      path, route, tab: tab || defaultTab(route),
       noindex: NOINDEX_PATHS.has(path),
       zh: { title: (labels ? labels[1] + ' · ' + section[0] : section[0]) + ' · Hamilton Local', description: labels ? 'Hamilton Local · ' + section[0] + ' · ' + labels[1] + '：' + section[2] : section[2] },
       en: { title: (labels ? labels[2] + ' · ' + section[1] : section[1]) + ' · Hamilton Local', description: labels ? 'Hamilton Local · ' + section[1] + ' · ' + labels[2] + ': ' + section[3] : section[3] },
@@ -177,7 +181,7 @@ function parse(pathname, search = '') {
   const next = new URLSearchParams(query);
   if (route === 'living' && next.get('tab') === 'places' && next.get('at') === 'upick') next.set('tab', 'upick');
   const requested = next.get('tab');
-  const tab = TABS[route]?.find(item => item[0] === requested)?.[0] || (route === 'living' && DEAL_TABS.has(requested) ? requested : null) || TABS[route]?.[0][0] || '';
+  const tab = TABS[route]?.find(item => item[0] === requested)?.[0] || (route === 'living' && DEAL_TABS.has(requested) ? requested : null) || defaultTab(route);
   return { route, tab, params: next, explicitTab: next.has('tab') };
 }
 

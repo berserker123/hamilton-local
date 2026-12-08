@@ -5675,3 +5675,18 @@ html[data-theme="night"] .ia-root .hl-yp-row-join { border-color: var(--hl-clay)
 
 /* 2026-12-08: subscribe box moved to the very bottom of every page, above the copyright line. */
 .ia-footer .hl-footer-subscribe { margin: 28px 0 0; }
+/* 2026-12-08: homepage 黄页 category chips act as tabs; GoSplit partner card. */
+.hl-yp-b .hl-yp-chips { margin: 0 0 14px; }
+.ia-root .hl-yp-chips button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 15px; border: 1px solid var(--hl-line); border-radius: 999px; background: var(--hl-surface); color: var(--hl-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.ia-root .hl-yp-chips button:hover { border-color: var(--hl-accent); }
+.ia-root .hl-yp-chips button.is-on { background: var(--hl-fill); border-color: var(--hl-fill); color: var(--hl-on-fill); }
+.ia-root .hl-yp-chips button.is-on span { color: var(--hl-on-fill); }
+.ia-root .hl-yp-chips button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; }
+.hl-yp-b .hl-yp-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ia-root .hl-yp-card-partner { border: 2px solid var(--hl-fill); }
+.hl-yp-card-go { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; color: var(--hl-fill); font-size: 14px; font-weight: 700; }
+html[data-theme="night"] .hl-yp-card-go { color: var(--hl-clay); }
+.hl-yp-card-go svg { width: 15px; height: 15px; }
+@media (max-width: 1000px) { .hl-yp-b .hl-yp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hl-yp-b .hl-yp-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 12px; padding: 0 20px 4px; } .ia-root .hl-yp-chips button { flex: none; } }
+.hl-yp-daily-partner { margin: 0 0 18px; }

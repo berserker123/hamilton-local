@@ -40,7 +40,7 @@ import { servicePlaceholderLine } from './service-placeholders';
 import { HomeDirectory } from './HomeDirectory';
 import { servicesJoinHref, servicesJoinIsExternal } from './services-config';
 import { Privacy } from './Privacy';
-import { TravelAuckland, TravelLink, TravelHub } from './TravelAuckland';
+import { TravelAuckland, TravelLink, TravelHub, GoSplitCard } from './TravelAuckland';
 import { Subscribe } from './Subscribe';
 import { SearchResults } from './SearchResults';
 import { dealsSearchPlaceholder, resolveSearch } from './search';
@@ -227,8 +227,8 @@ function ServicesJoinButton({ t, className = 'sb-action', testId }: { t: T; clas
 export function Services({ tab, t }: { tab: string; t: T; toast?: (text: string) => void }) {
   if (tab === 'pets') return <Pets t={t} />;
   const chinese = t('中', 'en') !== 'en';
-  const categories = SERVICE_CATS[tab as keyof typeof SERVICE_CATS] || SERVICE_CATS.home;
-  return <><div className="ia-category-grid">{categories.map(([zh, en], index) => {
+  const categories = SERVICE_CATS[tab as keyof typeof SERVICE_CATS] || SERVICE_CATS.daily;
+  return <>{tab === 'daily' && <div className="hl-yp-daily-partner"><GoSplitCard t={t} compact /></div>}<div className="ia-category-grid">{categories.map(([zh, en], index) => {
     const line = servicePlaceholderLine(tab, index);
     return <div id={"service-" + tab + "-" + index} className="sb-card ia-category" key={en}><div className="ia-card-top"><Wrench aria-hidden="true" /><span className="sb-tag">{t('招商中', 'Open for listings')}</span></div><BilingualTitle as="h2" zh={zh} en={en} t={t} /><span lang={chinese ? 'zh-CN' : 'en-NZ'}>{t(line.zh, line.en)}</span><ServicesJoinButton t={t} /></div>;
   })}</div><div className="sb-card ia-join"><div><p className="ia-kicker">{t('一起完善本地指南', 'Build a better local guide')}</p><h2>{t('在 Hamilton 提供服务？', 'Work with the Hamilton community?')}</h2><p>{t('免费入驻已开放：填表提交，我们核实后上线。', "Free listings are open: submit the form and we'll list you once verified.")}</p></div><ServicesJoinButton t={t} className="sb-action ia-primary" testId="join" /></div></>;

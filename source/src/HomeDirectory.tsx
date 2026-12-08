@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight, Briefcase, Hammer, House, MapPin, PawPrint, Phone, Plus, Truck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, Car, Hammer, House, MapPin, PawPrint, Phone, Plus, Truck } from 'lucide-react';
+import { GOSPLIT_GO_PATH } from './gosplit-config.mjs';
 import PETS from './pets-v25.json';
 import { BilingualTitle } from './BilingualTitle';
 import { href } from './site-routes.mjs';
@@ -35,7 +36,7 @@ function Join({ t, className = 'sb-action' }: { t: T; className?: string }) {
 function Heading({ t }: { t: T }) {
   return <div className="v25g-common-heading hl-home-heading">
     <div><p className="ia-kicker">{t('找师傅、找小店、找宠物服务', 'Trades, shops and pet care')}</p><BilingualTitle as="h2" zh="便民黄页" en="Local Services" t={t} /></div>
-    <a href={href('services', 'pets')} className="sb-action">{t('翻黄页', 'Open the directory')}<ArrowRight aria-hidden="true" /></a>
+    <a href={href('services', 'daily')} className="sb-action">{t('翻黄页', 'Open the directory')}<ArrowRight aria-hidden="true" /></a>
   </div>;
 }
 
@@ -56,19 +57,38 @@ function Tiles({ t, cats }: { t: T; cats: Cats }) {
   </>;
 }
 
-/** B: business cards, like a small ad wall. The last card is the sign-up slot. */
+/** B: business cards, like a small ad wall, one category at a time (default 生活便民, Frank 2026-12-08).
+ * The last card is always the sign-up slot. */
+function GoSplitTile({ t }: { t: T }) {
+  // Partner listing: same facts as the GoSplit card on the Auckland travel page; clicks counted via /go/gosplit/.
+  return <a className="hl-yp-card hl-yp-card-partner" href={GOSPLIT_GO_PATH} data-gosplit-link="" data-yp-card="gosplit">
+    <span className="hl-yp-card-tag">{t('合作推荐 · 拼车', 'Partner · Carpool')}</span>
+    <strong>{t('GoSplit 拼车', 'GoSplit carpooling')}</strong>
+    <span className="hl-yp-card-intro">{t('新西兰的拼车 App，支持中文。顺路一起坐车、分摊油费，有汉密尔顿 ⇄ 奥克兰的线路。', 'A NZ carpooling app in Chinese and English. Share a ride and the fuel cost; Hamilton ⇄ Auckland trips are on it.')}</span>
+    <span className="hl-home-event-meta"><Car aria-hidden="true" />{t('网页版和 App 都能用', 'Web and app')}</span>
+    <span className="hl-yp-card-go">{t('打开 GoSplit', 'Open GoSplit')}<ArrowUpRight aria-hidden="true" /></span>
+  </a>;
+}
+function JoinCard({ t, empty }: { t: T; empty?: boolean }) {
+  return <div className="hl-yp-card hl-yp-card-join"><strong>{t('你的店，可以放这里', 'Your business here')}</strong><span className="hl-yp-card-intro">{empty ? t('这一类还没有商家。免费登记，核实后上线。', 'No listings here yet. Free to list; we check details first.') : t('免费登记，核实后上线。', 'Free to list. We check details before it goes up.')}</span><Join t={t} className="hl-feature-cta" /></div>;
+}
 function Cards({ t }: { t: T }) {
+  const [tab, setTab] = useState('daily');
   return <>
-    <div className="hl-yp-cards">{SAMPLES.map(item => <a key={item.id} className="hl-yp-card" href={href('services', 'pets')} data-yp-card={item.id}>
-      <span className="hl-yp-card-tag">{t(item.zh, 'Pet services')}</span>
-      <strong>{item.name}</strong>
-      <span className="hl-yp-card-intro">{t(item.introZh, item.introEn)}</span>
-      <span className="hl-home-event-meta"><MapPin aria-hidden="true" />{item.area.split(',')[0]}</span>
-      {item.phone && <span className="hl-home-event-meta"><Phone aria-hidden="true" />{item.phone}</span>}
-    </a>)}
-      <div className="hl-yp-card hl-yp-card-join"><strong>{t('你的店，可以放这里', 'Your business here')}</strong><span className="hl-yp-card-intro">{t('免费登记，核实后上线。', 'Free to list. We check details before it goes up.')}</span><Join t={t} className="hl-feature-cta" /></div>
+    <div className="hl-home-food-chips hl-yp-chips" role="tablist" aria-label={t('黄页分类', 'Directory categories')}>{GROUPS.map(g =>
+      <button key={g.id} type="button" role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'is-on' : ''} onClick={() => setTab(g.id)} data-yp-tab={g.id}>{t(g.zh, g.en)}{g.id === 'pets' && <span>{PET_COUNT}</span>}</button>)}</div>
+    <div className="hl-yp-cards" role="tabpanel">
+      {tab === 'daily' && <GoSplitTile t={t} />}
+      {tab === 'pets' && SAMPLES.map(item => <a key={item.id} className="hl-yp-card" href={href('services', 'pets')} data-yp-card={item.id}>
+        <span className="hl-yp-card-tag">{t(item.zh, 'Pet services')}</span>
+        <strong>{item.name}</strong>
+        <span className="hl-yp-card-intro">{t(item.introZh, item.introEn)}</span>
+        <span className="hl-home-event-meta"><MapPin aria-hidden="true" />{item.area.split(',')[0]}</span>
+        {item.phone && <span className="hl-home-event-meta"><Phone aria-hidden="true" />{item.phone}</span>}
+      </a>)}
+      <JoinCard t={t} empty={tab !== 'daily' && tab !== 'pets'} />
     </div>
-    <nav className="hl-home-food-chips hl-yp-chips" aria-label={t('黄页分类', 'Directory categories')}>{GROUPS.map(g => <a key={g.id} href={href('services', g.id)}>{t(g.zh, g.en)}{g.id === 'pets' && <span>{PET_COUNT}</span>}</a>)}</nav>
+    <p className="hl-home-more"><a href={href('services', tab)}>{t('看这一类的全部', 'See this category')}<ArrowRight aria-hidden="true" /></a></p>
   </>;
 }
 
