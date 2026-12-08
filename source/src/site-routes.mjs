@@ -54,7 +54,7 @@ export const TABS = {
   living: [...LIVING_CORE, FESTIVE_TAB],
   weekend: [['picks', '活动日历', 'Events Calendar'], ['markets', '周末集市', 'Weekend markets']],
   kids: [['map', 'Playground 地图', 'Playground map'], ['places', '遛娃好去处', 'Family outings'], ['parties', '派对与场地', 'Parties & venues']],
-  services: [['home', '房屋维护', 'Home maintenance'], ['trades', '专业工种', 'Skilled trades'], ['daily', '生活便民', 'Everyday services'], ['pets', '宠物指南', 'Pet Guide'], ['advisors', '专业顾问', 'Professional Advice']],
+  services: [['daily', '生活便民', 'Everyday services'], ['home', '房屋维护', 'Home maintenance'], ['trades', '专业工种', 'Skilled trades'], ['pets', '宠物指南', 'Pet Guide'], ['advisors', '专业顾问', 'Professional Advice']],
   tools: TOOL_TABS,
 };
 const SECTIONS = {

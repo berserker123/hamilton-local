@@ -14,9 +14,9 @@ type Cats = Record<string, string[][]>;
 type Item = { id: string; name: string; zh: string; area: string; phone?: string; introZh: string; introEn: string };
 
 const GROUPS = [
+  { id: 'daily', zh: '生活便民', en: 'Everyday services', Icon: Truck },
   { id: 'home', zh: '房屋维护', en: 'Home maintenance', Icon: House },
   { id: 'trades', zh: '专业工种', en: 'Skilled trades', Icon: Hammer },
-  { id: 'daily', zh: '生活便民', en: 'Everyday services', Icon: Truck },
   { id: 'pets', zh: '宠物服务', en: 'Pet services', Icon: PawPrint },
   { id: 'advisors', zh: '专业顾问', en: 'Professional advice', Icon: Briefcase },
 ] as const;
