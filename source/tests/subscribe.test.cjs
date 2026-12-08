@@ -66,13 +66,14 @@ test('configured formAction POSTs fields[email] and selected groups[] and report
   assert.equal(await model.submitSubscription(cfg,'a@b.co',['events'],async()=>({ok:false})),'error');
   assert.equal(await model.submitSubscription(cfg,'a@b.co',['events'],async()=>{throw new Error('x');}),'error');
 });
-test('home places the full form after the food section and omits the duplicate footer form; other pages keep footer compact form',()=>{
+test('subscribe sits once at the very bottom of every page, above the copyright line (Frank 2026-12-08)',()=>{
   const app=fs.readFileSync('src/App.tsx','utf8');
-  assert.ok(app.includes('<HomeFood t={t} /><Subscribe t={t} variant="full" />'));
+  assert.ok(!app.includes('variant="full"'),'no separate full form on the homepage');
   const start=app.indexOf('<footer className="sb-footer ia-footer">');
   assert.ok(start>0);
   const footer=app.slice(start,app.indexOf('</footer>',start));
-  assert.ok(footer.includes("{state.route !== 'home' && <Subscribe t={t} variant=\"compact\" />}"));
+  assert.ok(footer.includes('<div className="hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div><div className="ia-footer-bottom">'));
+  assert.equal(app.split('<Subscribe ').length-1,1,'one subscribe form for all routes');
   assert.equal(app.split('<footer ').length-1,1,'one shared footer for all routes');
 });
 test('privacy page has a bilingual newsletter section',()=>{
