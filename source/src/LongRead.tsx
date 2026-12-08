@@ -100,6 +100,8 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
   const metrics = useMemo(() => metricColumns(head, rows), [head, rows]);
   const [metric, setMetric] = useState(() => defaultMetric(head, rows));
   const eqi = eqiColumn(head);
+  // An address column reads under the name on wide screens, so the table needs no sideways scroll.
+  const addr = plainHead.indexOf('地址');
   const [open, setOpen] = useState<string | null>(null);
   const tagText = (row: string[]) => row.map((cell, j) => j > 0 && tagCols[j] && cell ? (/^(有|无|Yes|No)$/.test(cell) ? plainHead[j] + '：' + cell : cell) : '').filter(Boolean).join(' · ');
   const sortHead = (j: number) => {
@@ -110,8 +112,8 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
   };
   const ariaSort = (j: number) => sort.sortCol === j ? (sort.sortDir === 'asc' ? 'ascending' : 'descending') : undefined;
   const table = <div className={'hl-longread-table' + (compact ? ' hl-has-compact' : '')} role="region" aria-label={labels.table} tabIndex={0}>
-    <table><thead><tr>{head.map((_, j) => <th key={j} scope="col" aria-sort={ariaSort(j)}>{sortHead(j)}</th>)}</tr></thead>
-      <tbody>{shown.map((row, r) => <tr key={row[0] + r}>{row.map((cell, j) => <td key={j}><Inline text={cell} /></td>)}</tr>)}</tbody></table>
+    <table><thead><tr>{head.map((_, j) => j === addr ? null : <th key={j} scope="col" aria-sort={ariaSort(j)}>{sortHead(j)}</th>)}</tr></thead>
+      <tbody>{shown.map((row, r) => <tr key={row[0] + r}>{row.map((cell, j) => j === addr ? null : <td key={j}><Inline text={cell} />{j === 0 && addr > 0 && row[addr] && <small className="hl-cell-sub">{row[addr]}</small>}</td>)}</tr>)}</tbody></table>
     {interactive && !shown.length && <p className="hl-table-empty">{labels.empty}</p>}
   </div>;
   // Phones: school | one chosen measure | EQI, so a column of numbers can be compared at a glance.

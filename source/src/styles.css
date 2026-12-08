@@ -5435,6 +5435,7 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
 .hl-longread a { color: var(--hl-clay); text-decoration: underline; text-underline-offset: 3px; }
 .hl-longread hr { margin: 8px 0; border: 0; border-top: 1px solid var(--hl-line); }
 .hl-longread-table { max-width: 100%; overflow-x: auto; border: 1px solid var(--hl-line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.hl-longread-table .hl-cell-sub { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--hl-muted, inherit); opacity: 0.8; font-weight: 400; }
 .hl-longread-table:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
 .hl-longread table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .hl-longread th, .hl-longread td { padding: 9px 12px; border-bottom: 1px solid var(--hl-line); text-align: left; vertical-align: top; white-space: nowrap; }
