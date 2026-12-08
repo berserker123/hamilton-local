@@ -125,11 +125,9 @@ export function Tags({ children }: PropsWithChildren) {
   return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>{children}</View>;
 }
 
-export function Chips<T extends string>({ options, value, onChange }: { options: { id: T; label: string; sub?: string }[]; value: T; onChange: (id: T) => void }) {
+export function Chips<T extends string>({ options, value, onChange, wrap }: { options: { id: T; label: string; sub?: string }[]; value: T; onChange: (id: T) => void; wrap?: boolean }) {
   const c = useColors();
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
-      {options.map(o => {
+  const items = options.map(o => {
         const on = o.id === value;
         return (
           <Pressable key={o.id} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onChange(o.id)}
@@ -138,9 +136,10 @@ export function Chips<T extends string>({ options, value, onChange }: { options:
             {!!o.sub && <Text style={{ color: on ? c.onTint : c.secondary, fontSize: 12, fontWeight: '600', opacity: on ? 0.85 : 1 }}>{o.sub}</Text>}
           </Pressable>
         );
-      })}
-    </ScrollView>
-  );
+      });
+  // wrap: every option visible at once, no sideways scrolling.
+  if (wrap) return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{items}</View>;
+  return <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>{items}</ScrollView>;
 }
 
 export function InfoRow({ icon, label, children, onPress }: PropsWithChildren<{ icon: ReactNode; label: string; onPress?: () => void }>) {

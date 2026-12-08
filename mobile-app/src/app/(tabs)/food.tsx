@@ -37,7 +37,7 @@ export default function Food() {
           <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12 }}>从全部 {data.places.length} 家里随机挑一家</Text>
         </LinearGradient>
       </View>
-      <Chips options={options} value={occasion} onChange={setOccasion} />
+      <Chips wrap options={options} value={occasion} onChange={setOccasion} />
       {occasion === PERKS_ID ? (
         <Section title="生日福利" note="使用条件以商家说明为准">
           {data.perks.map(p => (

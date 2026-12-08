@@ -49,11 +49,11 @@ export default function Home() {
       <Section title={inWeek ? `今天 ${weekday(today)} 有什么活动` : `本周活动 · ${events.week_label_zh}`} action="看整周" href="/events">
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 12, paddingBottom: 6 }}>
           {featured.map(e => (
-            <Card key={e.id} href={{ pathname: '/events/[id]', params: { id: e.id } }} style={{ width: 230, minHeight: 150 }}>
-              <Tags>{!!e.price_zh && <Tag tone="green">{e.price_zh.length > 10 ? `${e.price_zh.slice(0, 10)}…` : e.price_zh}</Tag>}{e.family_friendly && <Tag tone="kowhai">适合带娃</Tag>}</Tags>
-              <CardTitle lines={2}>{e.title_zh || e.title_en}</CardTitle>
-              <Meta lines={1}>{[describeDates(e.dates, events.window), e.time].filter(Boolean).join(' · ')}</Meta>
-              <Meta lines={1}>{e.venue}</Meta>
+            <Card key={e.id} href={{ pathname: '/events/[id]', params: { id: e.id } }} style={{ width: 230, height: 172 }}>
+              <View style={{ height: 22, flexDirection: 'row', gap: 6, overflow: 'hidden' }}>{!!e.price_zh && <Tag tone="green">{e.price_zh.length > 10 ? `${e.price_zh.slice(0, 10)}…` : e.price_zh}</Tag>}{e.family_friendly && <Tag tone="kowhai">适合带娃</Tag>}</View>
+              <View style={{ height: 46, justifyContent: 'center' }}><CardTitle lines={2}>{e.title_zh || e.title_en}</CardTitle></View>
+              <Meta lines={1}>{[describeDates(e.dates, events.window), e.time].filter(Boolean).join(' · ') || ' '}</Meta>
+              <Meta lines={1}>{e.venue || ' '}</Meta>
             </Card>
           ))}
         </ScrollView>
