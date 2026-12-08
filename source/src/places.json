@@ -731,12 +731,19 @@
     "url": "https://cambridgemuseum.org.nz/",
     "source": "https://cambridgemuseum.org.nz/visit/",
     "km": 24,
+    "photo": "cambridge-museum.webp",
+    "photoAlt": "Cambridge 博物馆的白色旧法院建筑和花园",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Town museum",
       "area": "Cambridge",
       "description": "A two-room former courthouse in central Cambridge telling the area's story from Māori communities to military and European settlement and the dairy industry, with free kids' scavenger hunts.",
       "hours": "Mon–Fri 10am–4pm; Sat, Sun and public holidays 10am–2pm; closed Good Friday and Christmas Day",
-      "price": "Free"
+      "price": "Free",
+      "photoAlt": "The Cambridge Museum building and garden"
     }
   },
   {
@@ -754,12 +761,19 @@
     "url": "https://www.waipadc.govt.nz/your-waipa/parks-and-reserves/te-awamutu-parks-and-reserves/yarndleys-bush",
     "source": "https://www.waipadc.govt.nz/your-waipa/parks-and-reserves/te-awamutu-parks-and-reserves/yarndleys-bush",
     "km": 27,
+    "photo": "yarndleys-bush.webp",
+    "photoAlt": "Yarndley's Bush 林中的树蕨和盘根",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Swamp forest",
       "area": "Te Awamutu",
       "description": "A 14 ha kahikatea-dominant swamp forest. The trail includes a steep hill needing moderate fitness; dogs on a leash; no toilets.",
       "hours": "Opening hours to be confirmed",
-      "price": "To be confirmed"
+      "price": "To be confirmed",
+      "photoAlt": "Tree ferns and buttress roots in Yarndley's Bush"
     }
   },
   {
@@ -807,12 +821,19 @@
     "url": "https://www.pukemokemoke.nz/",
     "source": "https://www.pukemokemoke.nz/about/",
     "km": 30,
+    "photo": "pukemokemoke.webp",
+    "photoAlt": "Pukemokemoke 观景台的解说牌和远处的怀卡托田野",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Native bush walk",
       "area": "Tauhei",
       "description": "A 40 ha forest reserve at Tauhei with a kauri grove. The summit loop leads to a viewing platform; the old log-hauler site at the base is good for a picnic. No dogs.",
       "hours": "Opening hours to be confirmed",
-      "price": "To be confirmed"
+      "price": "To be confirmed",
+      "photoAlt": "Interpretation panel at the Pukemokemoke lookout, with Waikato farmland beyond"
     }
   },
   {
@@ -830,12 +851,19 @@
     "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/mangakara-nature-walk/",
     "source": "https://www.doc.govt.nz/api/alerts/guid/e27df736-6528-4335-b616-04f08630920b",
     "km": 31,
+    "photo": "mangakara.webp",
+    "photoAlt": "Mangakara 自然步道入口的指示牌",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Family forest walk",
       "area": "Pirongia Forest Park",
       "description": "DOC alert: two bridges are unavailable and the loop cannot be completed. A 1.5 km nature walk through ancient forest to Mangakara Stream, with numbered interpretation posts; good for children.",
       "hours": "DOC alert: two bridges on this track are unavailable; it is now a there-and-back walk and the loop cannot be completed. Inexperienced visitors should not cross streams while the bridges are unavailable (published 23 Mar 2026, last reviewed 6 Oct 2026). Opening hours to be confirmed; no dogs",
-      "price": "To be confirmed"
+      "price": "To be confirmed",
+      "photoAlt": "Signpost at the start of the Mangakara Nature Walk"
     }
   },
   {
@@ -853,12 +881,19 @@
     "url": "https://www.waipadc.govt.nz/your-waipa/parks-and-reserves/te-awamutu-parks-and-reserves/lake-nga-roto-te-awamutu",
     "source": "https://www.waipadc.govt.nz/our-services/environment/water-quality/ng-roto-algal-bloom-ongoing",
     "km": 32,
+    "photo": "nga-roto.webp",
+    "photoAlt": "Ngā Roto 湖边的步道和小码头",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Lakeside boardwalk",
       "area": "Te Awamutu",
       "description": "A wetland lake north of Te Awamutu with a 5.9 km boardwalk loop (about 60 min on foot) for walking, running and cycling. Toilets available; dogs on a lead.",
       "hours": "Opening hours to be confirmed. A cyanobacteria public health warning was lifted on 26 Feb 2026 per the council page; check LAWA before swimming",
-      "price": "To be confirmed; electric BBQ free"
+      "price": "To be confirmed; electric BBQ free",
+      "photoAlt": "The lakeside path and jetty at Lake Ngā Roto"
     }
   },
   {
@@ -876,12 +911,19 @@
     "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/nikau-walk/",
     "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/kaniwhaniwha-caves/",
     "km": 32,
+    "photo": "nikau-kaniwhaniwha.webp",
+    "photoAlt": "Nikau 步道起点的 DOC 指示牌和溪流",
+    "photoCredit": "Hamilton Local",
+    "photoLicense": "站长自有照片",
+    "photoLicenseUrl": "https://hamiltonlocal.nz/",
+    "photoSource": "https://hamiltonlocal.nz/",
     "en": {
       "tag": "Stream walk & caves",
       "area": "Pirongia Forest Park",
       "description": "From the Kaniwhaniwha car park, follow the stream through nikau palms and tree ferns, with swimming and picnic spots. Add the Kaniwhaniwha Caves (about 30 min more); bring a torch.",
       "hours": "DOC warning: the track runs along a stream and floods during orange and red heavy-rain warnings; avoid it in heavy rain. Tracks are muddy and slippery after rain. Opening hours to be confirmed; no dogs",
-      "price": "To be confirmed"
+      "price": "To be confirmed",
+      "photoAlt": "DOC sign at the start of the Nikau Walk, beside the stream"
     }
   },
   {
