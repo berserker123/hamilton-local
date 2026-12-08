@@ -9,7 +9,11 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "nz.hamiltonlocal.app",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "icon": "./assets/icon-ios-1024.png",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "nz.hamiltonlocal.app",

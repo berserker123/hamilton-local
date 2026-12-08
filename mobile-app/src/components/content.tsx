@@ -216,7 +216,8 @@ export function Bullets({ items }: { items: string[] }) {
 }
 
 const styles = StyleSheet.create({
-  scroll: { padding: 20, gap: 20 },
+  // Cap the reading width on iPad / wide screens and keep it centred.
+  scroll: { padding: 20, gap: 20, width: '100%', maxWidth: 820, alignSelf: 'center' },
   appBar: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 2 },
   pageTitle: { fontFamily: Serif, fontSize: 28, fontWeight: '700', lineHeight: 36 },
   title: { fontFamily: Serif, fontSize: 25, fontWeight: '700', lineHeight: 35 },

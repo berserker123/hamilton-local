@@ -123,3 +123,10 @@ alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历�
 - 活动 tab 路由改成 `/events`（文件 `(tabs)/events.tsx`）。
 - 新依赖：lucide-react-native、react-native-svg、expo-linear-gradient（都在 Expo Go 里可用）。云端装依赖时 Expo API 被拦，用 `EXPO_OFFLINE=1 npx expo install ...`。
 - 阅读时长按正文字数估算（约 400 字/分钟，表格行不算），见 `src/lib/talk.ts`。
+
+## iOS 送审准备（2026-12-09 · Claude · 分支 claude/project-thread-1n2vww，未提交）
+
+- 新增 `assets/icon-ios-1024.png`：用 `source/brand/logo-original.jpg` 抠出圆形徽标，放在 #f6f3ee 底上，1024×1024 不透明；app.json `ios.icon` 指向它（安卓图标不变）。
+- app.json 加 `ios.config.usesNonExemptEncryption: false`（只用标准 HTTPS），上传 App Store 时不再问出口合规。
+- iPad 支持保留（Frank 定的）。`content.tsx` 的 scroll 容器最大宽 820 居中；底栏在宽屏上限 600 宽居中。手机上无变化。
+- App Store 截图在 `F:\Claude Code\hamilton-app\app-store\`（iPhone 6.9 寸 1290×2796、iPad 13 寸 2064×2752 各 5 张），用 web 导出 + Playwright（系统 Chrome）截的，字体和真机略有不同。

@@ -1,5 +1,5 @@
 import { Tabs, TabList, TabTrigger, TabSlot, type TabTriggerSlotProps } from 'expo-router/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CalendarDays, House, Newspaper, UtensilsCrossed, type LucideIcon } from 'lucide-react-native';
 import { shadow, useColors } from '@/constants/theme';
@@ -15,11 +15,14 @@ const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk'; label: st
 export default function AppTabs() {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  // On iPad keep the pill bar phone-sized and centred instead of stretching edge to edge.
+  const side = Math.max(16, (width - 600) / 2);
   return (
     <Tabs style={{ flex: 1, backgroundColor: c.background }}>
       <TabSlot style={{ flex: 1 }} />
       <TabList asChild>
-        <View style={StyleSheet.flatten([{ position: 'absolute', left: 16, right: 16, bottom: Math.max(insets.bottom, 12), flexDirection: 'row', backgroundColor: c.tabBar, borderRadius: 30, padding: 6, borderWidth: 1, borderColor: c.border }, shadow(c, 1.4)])}>
+        <View style={StyleSheet.flatten([{ position: 'absolute', left: side, right: side, bottom: Math.max(insets.bottom, 12), flexDirection: 'row', backgroundColor: c.tabBar, borderRadius: 30, padding: 6, borderWidth: 1, borderColor: c.border }, shadow(c, 1.4)])}>
           {TABS.map(t => (
             <TabTrigger key={t.name} name={t.name} href={t.href} asChild>
               <TabButton Icon={t.Icon}>{t.label}</TabButton>
