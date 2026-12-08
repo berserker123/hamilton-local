@@ -139,10 +139,10 @@ function BannerSlide({ article, t, i, count }: { article: Article; t: T; i: numb
   </article>;
 }
 
-const ROTATE_MS = 7000;
+const ROTATE_MS = 5000;
 
 /** Homepage banner (Frank 2026-12-09 compact design): up to five articles in one short card that
- *  rotates every 7 s. It pauses on hover, focus or touch, and when the reader presses pause, and
+ *  rotates every 5 s (Frank 2026-12-09; was 7 s). It pauses on hover, focus or touch, and when the reader presses pause, and
  *  stays still for people who ask for reduced motion. The numbered rail jumps straight to an article. */
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
