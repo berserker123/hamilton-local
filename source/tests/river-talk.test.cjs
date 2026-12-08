@@ -136,7 +136,10 @@ test('homepage shows six cards, led by the Christmas tree, and refills when item
   const cards=homeFeed(data,at('2026-11-24'));
   assert.equal(cards.length,6);
   assert.equal(cards[0].item.id,'christmas-tree');
-  assert.ok(cards.some(c=>c.kind==='article')&&cards.some(c=>c.kind==='news'));
+  // Since 2026-12-09 the banner holds up to five articles, so the cards are mostly short news; none repeats the banner.
+  const {bannerArticles}=await model();
+  const inBanner=new Set(bannerArticles(data,at('2026-11-24')).map(a=>a.id));
+  assert.ok(cards.some(c=>c.kind==='news')&&cards.every(c=>!inBanner.has(c.item.id)));
   const later=homeFeed(data,at('2026-12-27'));
   assert.ok(!later.some(c=>c.item.id==='christmas-tree'));
 });
@@ -207,12 +210,20 @@ test('drafts get no page, card, search hit or feed entry',async()=>{
   }
 });
 
-test('the homepage banner always has something to show while any article is current',async()=>{
-  const {bannerArticles,featuredArticles}=await model();
-  const now=at('2026-12-02');
-  assert.deepEqual(bannerArticles(data,now),featuredArticles(data,now));
+test('the homepage banner shows up to five articles, featured first (Frank 2026-12-09), and they stay out of the cards',async()=>{
+  const {bannerArticles,featuredArticles,activeArticles,homeFeed,BANNER_LIMIT}=await model();
+  const now=at('2026-12-09');
+  const banner=bannerArticles(data,now), featured=featuredArticles(data,now);
+  assert.equal(BANNER_LIMIT,5);
+  assert.equal(banner.length,Math.min(BANNER_LIMIT,activeArticles(data,now).length));
+  assert.deepEqual(banner.slice(0,featured.length),featured,'featured lead');
+  assert.equal(new Set(banner.map(a=>a.id)).size,banner.length,'no repeats');
+  const rest=banner.slice(featured.length), rank=a=>a.home??Number.MAX_SAFE_INTEGER;
+  for(let i=1;i<rest.length;i++)assert.ok(rank(rest[i-1])<rank(rest[i])||(rank(rest[i-1])===rank(rest[i])&&rest[i-1].published>=rest[i].published),'hand-picked, then newest');
+  const ids=new Set(banner.map(a=>a.id));
+  assert.ok(homeFeed(data,now).every(card=>!ids.has(card.item.id)),'no article twice on the homepage');
   const noFeature={...data,articles:data.articles.map(({featured,...a})=>a)};
-  assert.equal(bannerArticles(noFeature,now).length,1,'falls back to the newest article');
+  assert.ok(bannerArticles(noFeature,now).length>=1,'still shows articles with nothing featured');
 });
 
 test('follow-up boxes use a real QR file, and a WeChat group code is dated (it lasts 7 days)',async()=>{

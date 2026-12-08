@@ -56,17 +56,24 @@ export function featuredArticles(data, now = Date.now()) {
     .slice(0, FEATURED_LIMIT);
 }
 
-/** The homepage banner: featured long reads, or the newest article when none is featured,
- *  so the homepage always links into Tron Talk (it left the top nav on 2026-11-29). */
+/** The homepage banner (Frank 2026-12-09: five articles): featured long reads first, then the other
+ *  current articles, hand-picked (`home`) first and then newest, up to BANNER_LIMIT. With nothing
+ *  featured it still shows the newest articles, so the homepage always links into Tron Talk. */
+export const BANNER_LIMIT = 5;
 export function bannerArticles(data, now = Date.now()) {
   const featured = featuredArticles(data, now);
-  return featured.length ? featured : activeArticles(data, now).slice(0, 1);
+  const picked = new Set(featured.map(article => article.id));
+  const rank = article => article.home ?? Number.MAX_SAFE_INTEGER;
+  const rest = activeArticles(data, now)
+    .filter(article => !picked.has(article.id))
+    .sort((a, b) => rank(a) - rank(b) || b.published.localeCompare(a.published));
+  return [...featured, ...rest].slice(0, BANNER_LIMIT);
 }
 
 /** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.
- *  Featured articles already sit in the banner, so they are left out here. */
+ *  Articles already in the banner are left out here. */
 export function homeFeed(data, now = Date.now()) {
-  const featured = new Set(featuredArticles(data, now).map(article => article.id));
+  const featured = new Set(bannerArticles(data, now).map(article => article.id));
   const news = activeNews(data, now).map(item => ({ kind: 'news', item, date: item.date }));
   const articles = activeArticles(data, now).filter(item => !featured.has(item.id)).map(item => ({ kind: 'article', item, date: item.published }));
   const rank = entry => entry.item.home ?? Number.MAX_SAFE_INTEGER;
