@@ -16,10 +16,6 @@
     "km": 3,
     "photo": "hamilton-gardens.webp",
     "photoAlt": "汉密尔顿花园意大利文艺复兴园：拱廊、水池与狮子喷泉",
-    "photoCredit": "Daderot",
-    "photoLicense": "CC0",
-    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Italian_Renaissance_Garden_-_Hamilton_Gardens_-_Hamilton,_NZ_-_DSC06549.jpg",
     "highlights": [
       {
         "tag": {
@@ -67,10 +63,6 @@
     "km": 6,
     "photo": "hamilton-zoo.webp",
     "photoAlt": "汉密尔顿动物园里正在吃干草的两只斑马",
-    "photoCredit": "Pseudopanax at English Wikipedia",
-    "photoLicense": "Public domain",
-    "photoLicenseUrl": "https://commons.wikimedia.org/wiki/File:Two_zebras_eating_hay_in_Hamilton_Zoo_close-up.jpg",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Two_zebras_eating_hay_in_Hamilton_Zoo_close-up.jpg",
     "en": {
       "tag": "See the animals",
       "description": "Follow bush walkways to see giraffes, tigers and native birds — a good half-day family outing.",
@@ -552,10 +544,6 @@
     "km": 37,
     "photo": "hobbiton.webp",
     "photoAlt": "霍比屯电影片场的霍比特人小屋",
-    "photoCredit": "Andres Iga",
-    "photoLicense": "CC0",
-    "photoLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Hobbiton_Movie_Set,_Matamata.jpg",
     "en": {
       "tag": "Movie set",
       "description": "Step into the hobbit village from the films — the little houses and gardens are great for photos.",
@@ -613,10 +601,6 @@
     "km": 15,
     "photo": "woodlands.webp",
     "photoAlt": "Woodlands 庄园的白色维多利亚式老宅",
-    "photoCredit": "Gadfium",
-    "photoLicense": "CC0",
-    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Woodlands_Homestead.jpg",
     "en": {
       "tag": "Heritage homestead & gardens",
       "area": "Gordonton",
@@ -699,10 +683,6 @@
     "km": 42,
     "photo": "rangiriri.webp",
     "photoAlt": "Rangiriri 古战场遗址上长满青草的战壕",
-    "photoCredit": "Mosborne01",
-    "photoLicense": "CC0",
-    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Rangiriri.jpg",
     "en": {
       "tag": "Historic site",
       "area": "Rangiriri",
@@ -781,10 +761,6 @@
     "km": 30,
     "photo": "pukemako.webp",
     "photoAlt": "Pukemako 保护区（Maungakawa 山上）的疗养院遗址",
-    "photoCredit": "Gadfium",
-    "photoLicense": "CC0",
-    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Maungakawa_ruin.jpg",
     "en": {
       "tag": "Hilltop views",
       "area": "Cambridge",
@@ -1005,10 +981,6 @@
     "km": 47,
     "photo": "raglan.webp",
     "photoAlt": "从东面看 Raglan 码头和浮桥",
-    "photoCredit": "Johnragla",
-    "photoLicense": "CC0",
-    "photoLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Raglan_wharf_and_pontoon_from_the_east_in_2023.jpg",
     "en": {
       "tag": "Coastal town",
       "area": "Raglan",
@@ -1148,10 +1120,6 @@
     "km": 63,
     "photo": "te-waihou.webp",
     "photoAlt": "Te Waihou 步道旁清澈碧蓝的溪水与木栈道",
-    "photoCredit": "DennisPeeters",
-    "photoLicense": "Public domain",
-    "photoLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Te_Waihou_Walkway.jpg",
     "en": {
       "tag": "Spring walkway",
       "area": "Putāruru",
