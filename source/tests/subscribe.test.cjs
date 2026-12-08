@@ -66,13 +66,14 @@ test('configured formAction POSTs fields[email] and selected groups[] and report
   assert.equal(await model.submitSubscription(cfg,'a@b.co',['events'],async()=>({ok:false})),'error');
   assert.equal(await model.submitSubscription(cfg,'a@b.co',['events'],async()=>{throw new Error('x');}),'error');
 });
-test('subscribe sits once at the very bottom of every page, above the copyright line (Frank 2026-12-08)',()=>{
+test('subscribe sits once in the shared footer, as the card next to contact (Frank 2026-12-08; compact footer design 2026-12-09)',()=>{
   const app=fs.readFileSync('src/App.tsx','utf8');
   assert.ok(!app.includes('variant="full"'),'no separate full form on the homepage');
-  const start=app.indexOf('<footer className="sb-footer ia-footer">');
+  const start=app.indexOf('<footer className="sb-footer ia-footer hl-ft">');
   assert.ok(start>0);
   const footer=app.slice(start,app.indexOf('</footer>',start));
-  assert.ok(footer.includes('<div className="hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div><div className="ia-footer-bottom">'));
+  assert.ok(footer.includes('<div className="hl-ft-grid"><ContactCard t={t} /><div className="hl-ft-card hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div></div>'));
+  assert.ok(footer.indexOf('hl-footer-subscribe')<footer.indexOf('ia-footer-bottom'),'subscribe stays above the copyright line');
   assert.equal(app.split('<Subscribe ').length-1,1,'one subscribe form for all routes');
   assert.equal(app.split('<footer ').length-1,1,'one shared footer for all routes');
 });
