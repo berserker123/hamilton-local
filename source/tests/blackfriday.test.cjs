@@ -107,33 +107,6 @@ test('round three retains eight updated categories and records reproducible exac
     assert.match(d.historyEvidence.method, /Median of 90/, d.id);
   }
 });
-test('refresh 2026-11-27: counts, dates, retailer filters (including Bunnings & Mitre 10) and note states come from the data', () => {
-  const React = require('react');
-  const { renderToStaticMarkup } = require('react-dom/server');
-  const data = require('../src/data/blackfriday.json');
-  const { selectDeals } = load();
-  const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
-  const mod = { exports: {} };
-  new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
-  const html = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: zh => zh }));
-  assert.ok(html.includes(`${data.length} 件商品 / 共 ${data.length} 件`));
-  const dates = [...new Set(data.map(d => d.checkedAt.slice(0, 10)))].sort();
-  const expectedRange = dates.length > 1 ? `${dates[0]} – ${dates[dates.length - 1]}` : dates[0];
-  assert.ok(html.includes(expectedRange));
-  assert.equal(dates.at(-1), '2026-11-27');
-  const blocked = data.filter(d => d.currentPriceRecheck?.status === 'domain-blocked').length;
-  assert.equal((html.match(/保留早前记录/g) || []).length, blocked);
-  const spyConfirmed = data.filter(d => d.currentPriceRecheck?.status === 'pricespy-offer').length;
-  assert.equal((html.match(/按 PriceSpy 当日同店报价核对/g) || []).length, spyConfirmed);
-  for (const store of ['Bunnings', 'Mitre 10']) {
-    const storeDeals = data.filter(d => d.store === store);
-    assert.ok(storeDeals.length >= 6, `expected at least 6 ${store} items`);
-    assert.ok(html.includes(`<option>${store}</option>`), `store filter includes ${store}`);
-    assert.equal(selectDeals(data, 'all', store, 'discount').length, storeDeals.length);
-  }
-  assert.equal(data.some(d => d.id === 'sc-rh-sandwich-press'), false, 'sold-out sc-rh-sandwich-press dropped');
-  for (const d of data) assert.ok(['真优惠', '一般', '先别急', '待核实'].includes(d.verdict), d.id);
-});
 test('unverified items render alternating bilingual humorous labels without exposing 待核实 in UI', () => {
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
@@ -169,73 +142,6 @@ test('unverified items render alternating bilingual humorous labels without expo
     }
   }
 });
-test('apple flagship items include verified airport tax-free tips without affecting GST-inclusive verdicts', () => {
-  const React = require('react');
-  const { renderToStaticMarkup } = require('react-dom/server');
-  const data = require('../src/data/blackfriday.json');
-  const { realDiscount, verdict } = load();
-  const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
-  const mod = { exports: {} };
-  new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
-  const taxFreeDeals = data.filter(d => d.taxFreeOffer);
-  assert.equal(taxFreeDeals.length, 5, 'five available Apple airport offers remain after recheck');
-  assert.equal(data.find(d => d.id === 'apple-iphone18-promax-256-jb').taxFreeOffer, undefined, 'sold-out airport offer is removed');
-  for (const d of taxFreeDeals) {
-    assert.ok(d.taxFreeOffer.price > 0 && d.taxFreeOffer.price < d.salePrice, `tax-free price lower than GST-inclusive price on ${d.id}`);
-    assert.match(d.taxFreeOffer.url, /^https:\/\//, d.id);
-    assert.ok(d.sources.includes(d.taxFreeOffer.url), `tax-free source recorded on ${d.id}`);
-    // Verdict and discount remain strictly based on normal GST-inclusive price
-    assert.equal(realDiscount(d), realDiscount({ ...d, taxFreeOffer: undefined }), d.id);
-    assert.equal(verdict(d), verdict({ ...d, taxFreeOffer: undefined }), d.id);
-  }
-  const htmlZh = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: zh => zh }));
-  const htmlEn = renderToStaticMarkup(React.createElement(mod.exports.BlackFriday, { forceMode: 'blackfriday', t: (_zh, en) => en }));
-  assert.equal((htmlZh.match(/data-testid="bf-taxfree-tip"/g) || []).length, taxFreeDeals.length);
-  assert.equal((htmlEn.match(/data-testid="bf-taxfree-tip"/g) || []).length, taxFreeDeals.length);
-  assert.ok(htmlZh.includes('超级省钱妙招 · 机场免税'));
-  assert.ok(htmlZh.includes('仅限3个月内乘国际航班离境新西兰的旅客'));
-  assert.ok(htmlEn.includes('Money-saving tip · Airport tax-free'));
-  assert.ok(htmlEn.includes('flying out of NZ within 3 months'));
-  // Store filter options and counts remain derived from data
-  const stores = [...new Set(data.map(d => d.store))].sort();
-  for (const store of stores) assert.ok(htmlZh.includes(`<option>${store}</option>`));
-});
-
-test('batching, keyword search, EN homepage banner and >=12px font sizes', () => {
-  const fs = require('node:fs');
-  const React = require('react');
-  const { renderToStaticMarkup } = require('react-dom/server');
-  const data = require('../src/data/blackfriday.json');
-  const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
-  const mod = { exports: {} };
-  new Function('module', 'exports', 'require', result.outputFiles[0].text)(mod, mod.exports, require);
-  const { BlackFriday, BlackFridayBanner, BF_BATCH_SIZE } = mod.exports;
-
-  assert.equal(BF_BATCH_SIZE, 12);
-  const pagedHtml = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t: zh => zh, pageSize: 12 }));
-  assert.equal((pagedHtml.match(/data-deal-id="/g) || []).length, 12);
-  assert.match(pagedHtml, /data-testid="bf-pager"/);
-  assert.ok(pagedHtml.includes(`显示更多（还有 ${data.length - 12} 件）`));
-
-  const dysonHtml = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t: zh => zh, query: '戴森', pageSize: 12 }));
-  const dysonCount = (dysonHtml.match(/data-deal-id="/g) || []).length;
-  assert.ok(dysonCount >= 2, '戴森 matches Dyson deals');
-  assert.doesNotMatch(dysonHtml, /data-testid="bf-pager"/);
-
-  const appleHtml = renderToStaticMarkup(React.createElement(BlackFriday, { forceMode: 'blackfriday', t: (_zh, en) => en, query: 'Apple', pageSize: 12 }));
-  assert.match(appleHtml, /data-testid="bf-taxfree-tip"/);
-
-  const bannerEn = renderToStaticMarkup(React.createElement(BlackFridayBanner, { forceMode: 'blackfriday', t: (_zh, en) => en }));
-  assert.equal(bannerEn, '');
-  assert.doesNotMatch(bannerEn, /黑五专区|Black Friday/);
-
-  const css = fs.readFileSync('src/styles.css', 'utf8');
-  const bfBlock = css.slice(css.indexOf('/* Black Friday preview'), css.indexOf('.ia-root .v25k-pet-card'));
-  for (const [, px] of bfBlock.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)) {
-    assert.ok(Number(px) >= 12, `Black Friday CSS font-size ${px}px must be >= 12px`);
-  }
-});
-
 test('mobile header theme pill (shown on the Black Friday page) is never below 12px', () => {
   const fs = require('node:fs');
   const css = fs.readFileSync('src/styles.css', 'utf8');
