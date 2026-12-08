@@ -62,13 +62,23 @@ function Shout({ alerts, t }: { alerts: Alert[]; t: T }) {
   </aside>;
 }
 
-function ArticleCard({ article, t }: { article: Article; t: T }) {
-  return <article className={'hl-talk-item' + (article.cover ? ' hl-talk-item-cover' : '')}>
-    {article.cover && <a className="hl-talk-thumb" href={talkHref(article.id)} tabIndex={-1} aria-hidden="true"><img src={article.cover} alt="" loading="lazy" width={1200} height={630} /></a>}
+function ArticleCard({ article, t, i }: { article: Article; t: T; i: number }) {
+  const lang = uiLang(t);
+  const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
+  const href = talkHref(article.id);
+  // Every card gets a picture (Frank 2026-12-09): the article's cover, or else a poster in the homepage carousel's colours.
+  const [bg, accent] = POSTERS[i % POSTERS.length];
+  return <article className="hl-talk-item hl-talk-item-cover">
+    {article.cover
+      ? <a className="hl-talk-thumb" href={href} tabIndex={-1} aria-hidden="true"><img src={article.cover} alt="" loading="lazy" width={1200} height={630} /></a>
+      : <a className="hl-talk-thumb hl-talk-thumb-poster" href={href} tabIndex={-1} aria-hidden="true" style={{ '--tt-bg': bg, '--tt-accent': accent } as React.CSSProperties}>
+        <span className="hl-tt-brand"><i />Hamilton Local</span>
+        <span className="hl-talk-thumb-copy"><span className="hl-tt-poster-eyebrow">{boardOf(article.board).en}</span><strong>{text(article.kickerZh || article.titleZh, article.kickerEn || article.titleEn)}</strong></span>
+      </a>}
     <BoardLabel id={article.board} t={t} />
-    <h3><a href={talkHref(article.id)}>{t(article.titleZh, article.titleEn)}</a></h3>
+    <h3><a href={href}>{t(article.titleZh, article.titleEn)}</a></h3>
     <p>{t(article.answerZh, article.answerEn)}</p>
-    <a className="hl-talk-read" href={talkHref(article.id)} aria-label={t('读全文：' + article.titleZh, 'Read: ' + article.titleEn)}>{t('读全文', 'Read')}</a>
+    <a className="hl-talk-read" href={href} aria-label={t('读全文：' + article.titleZh, 'Read: ' + article.titleEn)}>{t('读全文', 'Read')}</a>
   </article>;
 }
 
@@ -218,8 +228,8 @@ function TalkIndex({ t, now }: { t: T; now: number }) {
   const lang = uiLang(t);
   const news = (activeNews(DATA, now) as News[]).filter(item => hasTopic(item, topic));
   const featured = (featuredArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic));
-  const featuredIds = new Set(featured.map(item => item.id));
-  const articles = (activeArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic) && !featuredIds.has(item.id));
+  // Featured guides also stay in 全部文章 (Frank 2026-12-09), so the full list really is everything.
+  const articles = (activeArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic));
   return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-index">
     <div className="sb-container"><div className="hl-brief-card hl-news-card">
       <Crumb t={t} />
@@ -235,7 +245,7 @@ function TalkIndex({ t, now }: { t: T; now: number }) {
       </section>}
       {articles.length > 0 && <section className="hl-talk-section hl-talk-all" aria-labelledby="talk-articles">
         <div className="hl-talk-section-head"><h2 id="talk-articles">{t('全部文章', 'All articles')}</h2><p>{t('新的在前', 'Newest first')}</p></div>
-        <div className="hl-talk-grid">{articles.map(article => <ArticleCard key={article.id} article={article} t={t} />)}</div>
+        <div className="hl-talk-grid">{articles.map((article, i) => <ArticleCard key={article.id} article={article} t={t} i={i} />)}</div>
       </section>}
       {news.length > 0 && <section className="hl-talk-section" aria-labelledby="talk-news">
         <div className="hl-talk-section-head"><h2 id="talk-news">{t('屯里这阵子', 'Lately in The Tron')}</h2><p>{t('发生了什么，跟你有啥关系', 'What happened, and why it matters to you')}</p></div>

@@ -5418,6 +5418,12 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
 .hl-talk-item-cover { padding-top: 0; overflow: hidden; }
 .hl-talk-thumb { display: block; width: calc(100% + 36px); margin: 0 -18px 4px; aspect-ratio: 1200 / 630; overflow: hidden; background: var(--hl-line); }
 .hl-talk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Articles without a cover get a poster in the homepage carousel colours (Frank 2026-12-09). */
+.hl-talk-thumb-poster { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 20px; background: var(--tt-bg); color: #fff; text-decoration: none; }
+.hl-talk-thumb-poster::after { content: ""; position: absolute; right: -32px; bottom: -32px; width: 112px; height: 112px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .15); pointer-events: none; }
+.hl-talk-thumb-poster .hl-tt-brand { position: relative; z-index: 1; font-size: 11px; color: rgba(255, 255, 255, .8); }
+.hl-talk-thumb-copy { position: relative; z-index: 1; display: grid; gap: 4px; min-width: 0; }
+.hl-talk-thumb-copy strong { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.35; }
 .hl-talk-all .hl-talk-board { display: inline; }
 
 .hl-talk-long { max-width: 880px; }

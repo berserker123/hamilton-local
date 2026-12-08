@@ -5,7 +5,6 @@ export const TALK_TOPICS = [
   { id: 'money', zh: '钱袋子', en: 'Money' },
   { id: 'travel', zh: '出门在外', en: 'Getting around' },
   { id: 'kids', zh: '带娃日常', en: 'Kids' },
-  { id: 'health', zh: '身子骨', en: 'Health' },
 ];
 
 export function talkHref(id) {
