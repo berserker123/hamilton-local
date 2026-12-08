@@ -23,7 +23,7 @@ export async function exportData() {
   const food = { checked: foodSource.checked, places: foodSource.places.map(item => pick(item,['id','name','nameZh','cuisineZh','cuisineEn','suburb','address','website','hours','price','occasions','facts'])), perks: foodSource.perks };
   const published = await read('data/river-talk.json');
   const bodies = await read('data/talk-long.json');
-  const articleKeys = ['id','board','topics','format','cover','coverAltZh','published','checked','validUntil','titleZh','titleEn','answerZh','answerEn','whoZh','factsZh','actionsZh','noteZh','sources','statsZh','cta','prompts','factsTitleZh','actionsTitleZh'];
+  const articleKeys = ['id','board','topics','format','cover','coverAltZh','published','checked','validUntil','titleZh','titleEn','answerZh','answerEn','whoZh','factsZh','actionsZh','noteZh','sources','statsZh','cta','prompts','factsTitleZh','actionsTitleZh','kickerZh'];
   const articles = published.articles.filter(item => !item.draft).map(item => ({ ...pick(item,articleKeys), ...(item.format === 'long' ? { markdown: bodies[item.id] || '' } : {}) }));
   const talk = { boards: published.boards, alerts: published.alerts, news: published.news, articles };
   await mkdir(output, { recursive:true });

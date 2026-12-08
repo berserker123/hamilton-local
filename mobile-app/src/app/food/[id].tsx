@@ -1,13 +1,53 @@
+import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { Page, Copy, External } from '@/components/content';
+import { Button, Buttons, Card, Copy, DetailScreen, InfoRow, Meta, Section, SourceLink, Tag, Tags, Title } from '@/components/content';
 import { useData } from '@/data';
+import { occasionLabel } from '@/lib/food';
+import { openExternal, openMap } from '@/lib/links';
+
 export default function FoodDetail() {
-    const { id } = useLocalSearchParams<{
-        id: string;
-    }>();
-    const data = useData('food');
-    const item = data.places.find(item => item.id === id);
-    if (!item)
-        return <Page title="未找到商家"><Copy>请返回列表。</Copy></Page>;
-    return <Page title={item.nameZh || item.name}><Copy>{item.cuisineZh} · {item.suburb}</Copy><Copy>{item.address}</Copy><Copy>核对日期：{data.checked}</Copy><External href={item.website} label="官方网站"/>{item.hours?.map((hour, i) => <External key={i} href={hour.url} label={hour.text}/>)}{item.price && <External href={item.price.url} label={item.price.text}/>}{item.occasions?.map((entry, i) => <Copy key={i}>{entry.whyZh}</Copy>)}{item.facts?.map((fact, i) => <External key={i} href={fact.url} label={fact.zh}/>)}</Page>;
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const data = useData('food');
+  const p = data.places.find(x => x.id === id);
+  if (!p) return <DetailScreen><Title>没找到这家店</Title><Copy muted>请返回列表。</Copy></DetailScreen>;
+
+  return (
+    <DetailScreen>
+      <View style={{ gap: 4 }}>
+        <Title kicker={p.cuisineZh ?? undefined}>{p.name}</Title>
+        {!!p.nameZh && <Meta>{p.nameZh}</Meta>}
+      </View>
+      {!!p.occasions.length && <Tags>{p.occasions.map(o => <Tag key={o.id} tone="green">{occasionLabel(o.id)}</Tag>)}</Tags>}
+      <Card>
+        <InfoRow icon="📍" label="地址（点开地图）" onPress={() => openMap(`${p.name}, ${p.address}`)}>{p.address}</InfoRow>
+        {p.hours.map((h, i) => <InfoRow key={i} icon={i === 0 ? '🕒' : ' '} label={i === 0 ? '营业时间' : ''} onPress={() => void openExternal(h.url)}>{h.text}</InfoRow>)}
+        {!!p.price && <InfoRow icon="💲" label="价格" onPress={() => void openExternal(p.price!.url)}>{p.price.text}</InfoRow>}
+      </Card>
+      <Buttons>
+        <Button label="餐厅官网" onPress={() => void openExternal(p.website)} />
+        <Button kind="secondary" label="导航过去" onPress={() => openMap(`${p.name}, ${p.address}`)} />
+      </Buttons>
+      {!!p.occasions.length && (
+        <Section title="适合什么场合">
+          {p.occasions.map(o => (
+            <View key={o.id} style={{ gap: 2 }}>
+              <Meta>{occasionLabel(o.id)}</Meta>
+              <Copy>{o.whyZh}</Copy>
+            </View>
+          ))}
+        </Section>
+      )}
+      {!!p.facts.length && (
+        <Section title="店家资料" note="每条都附来源">
+          {p.facts.map((f, i) => (
+            <View key={i} style={{ gap: 2 }}>
+              <Copy>{f.zh}</Copy>
+              <SourceLink href={f.url} />
+            </View>
+          ))}
+        </Section>
+      )}
+      <Meta>资料核对日期：{data.checked}。营业时间和价格以店家为准。</Meta>
+    </DetailScreen>
+  );
 }

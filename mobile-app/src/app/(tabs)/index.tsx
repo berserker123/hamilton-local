@@ -1,6 +1,58 @@
-import { Page, Copy, Row } from '@/components/content';
-import { useData } from '@/data';
+import { useMemo, useState } from 'react';
+import { View } from 'react-native';
+import { Card, CardTitle, Chips, Empty, Meta, Section, Tag, Tags, TabScreen } from '@/components/content';
+import { todayNZ, useData } from '@/data';
+import type { EventItem } from '@/data/types';
+import { daysBetween, describeDates, shortDay, weekday } from '@/lib/dates';
+
+type Filter = 'all' | 'kids' | string;
+
 export default function Events() {
-    const data = useData('events');
-    return <Page title="本周活动"><Copy>{data.week_label_zh}</Copy>{data.picks.map(item => <Row key={item.id} title={item.title_zh || item.title_en || ''} subtitle={[item.dates?.join('、'), item.town, item.venue].filter(Boolean).join(' · ')} href={{ pathname: '/events/[id]', params: { id: item.id } }}/>)}<Copy>市集</Copy>{data.markets.map(item => <Row key={item.id} title={item.title_zh || item.title_en || ''} subtitle={[item.dates?.join('、'), item.town].filter(Boolean).join(' · ')} href={{ pathname: '/events/[id]', params: { id: item.id } }}/>)}</Page>;
+  const data = useData('events');
+  const days = useMemo(() => daysBetween(data.window.start, data.window.end), [data.window.start, data.window.end]);
+  const today = todayNZ();
+  const [filter, setFilter] = useState<Filter>(days.includes(today) ? today : 'all');
+
+  const options = [
+    { id: 'all', label: '整周' },
+    ...days.map(d => ({ id: d, label: d === today ? '今天' : weekday(d), sub: shortDay(d) })),
+    { id: 'kids', label: '适合带娃' },
+  ];
+  const picks = data.picks
+    .filter(e => filter === 'all' || (filter === 'kids' ? e.family_friendly : e.dates?.includes(filter)))
+    .sort((a, b) => (a.dates?.[0] ?? '').localeCompare(b.dates?.[0] ?? ''));
+
+  return (
+    <TabScreen title="本周活动" subtitle={`${data.week_label_zh} · 汉密尔顿和周边`}>
+      <Chips options={options} value={filter} onChange={setFilter} />
+      <Section title={filter === 'all' ? `本周 ${picks.length} 个活动` : filter === 'kids' ? `适合带娃 ${picks.length} 个` : `${filter === today ? '今天' : weekday(filter)} ${picks.length} 个活动`}>
+        {picks.length ? picks.map(e => <EventCard key={e.id} item={e} window={data.window} />) : <Empty>这天没有收录的活动，看看别的日子吧。</Empty>}
+      </Section>
+      {!!data.markets.length && (
+        <Section title="市集" note="开市日期和时间以官网为准">
+          {data.markets.map(e => <EventCard key={e.id} item={e} window={data.window} />)}
+        </Section>
+      )}
+    </TabScreen>
+  );
+}
+
+function EventCard({ item, window }: { item: EventItem; window: { start: string; end: string } }) {
+  const when = [describeDates(item.dates, window), item.time].filter(Boolean).join(' · ');
+  const where = [item.venue, item.town].filter(Boolean).join(' · ');
+  return (
+    <Card href={{ pathname: '/events/[id]', params: { id: item.id } }}>
+      <CardTitle lines={2}>{item.title_zh || item.title_en}</CardTitle>
+      {!!when && <Meta>{when}</Meta>}
+      {!!where && <Meta lines={1}>{where}</Meta>}
+      {(item.price_zh || item.family_friendly) && (
+        <View style={{ marginTop: 2 }}>
+          <Tags>
+            {!!item.price_zh && <Tag tone="green">{item.price_zh.length > 18 ? `${item.price_zh.slice(0, 18)}…` : item.price_zh}</Tag>}
+            {item.family_friendly && <Tag>适合带娃</Tag>}
+          </Tags>
+        </View>
+      )}
+    </Card>
+  );
 }

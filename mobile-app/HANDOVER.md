@@ -104,3 +104,13 @@ alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历�
 最后实现提交：`8cde2549147ae6e3c5b46632c10498bebca14c3d`。记录哈希的交接补记本身会形成后续文档提交；分支最终 HEAD 请用 `git log -1 --oneline app/codex-scaffold` 或 GitHub 分支页面核对，Git 提交无法在自身内容中记录自己的哈希。
 
 2026-12-08 · Codex · Expo SDK 58 三栏骨架、正式数据导出/网络兜底、详情及中文交接，完成类型/lint/三平台导出和数据测试 · app/codex-scaffold
+
+## 第一版页面（2026-12-08 · Claude · 分支 claude/project-thread-1n2vww）
+
+- 新增 `src/lib/`：`dates.ts`（周几、日期描述）、`links.ts`（外链、地图、分享）、`food.ts`（场合列表，与网站 food-guide.mjs 同步）。
+- `src/components/content.tsx` 改成一套通用组件：TabScreen、DetailScreen、Card、Chips、Tag、InfoRow、Button、Callout、Bullets 等。卡片样式写在 Pressable 里面的 View 上（web 上 Link asChild 会丢掉函数式 style）。
+- 本周活动：按天筛选（默认今天）、「适合带娃」筛选；详情页有日期/时间/地点（点开地图）/价格、主办方链接、导航按钮。
+- 屯里食堂：按场合筛选（顺序同网站）、生日福利、「帮我选一家」随机；详情页地址点开地图、营业时间和价格带来源、店家资料逐条附来源。
+- 屯里二三事：提醒、按栏目筛选、文章卡片带封面、短讯；文章详情有封面、先说结论、数据卡、Markdown 正文（表格可横向滑动）、分享（分享网站链接 /talk/<id>/）。
+- 导出脚本多导出 `kickerZh`。
+- 预览截图：用 `npx expo export --platform web` 后用 Playwright 按 iPhone 尺寸截图。云端容器访问不了 hamiltonlocal.nz，截图时把封面请求指到仓库里的 covers/。

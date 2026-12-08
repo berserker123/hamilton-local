@@ -73,6 +73,7 @@ export interface Article {
     validUntil?: string;
     format?: string;
     cover?: string;
+    kickerZh?: string;
     coverAltZh?: string;
     answerZh: string;
     whoZh?: string;
