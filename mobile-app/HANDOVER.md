@@ -1,0 +1,104 @@
+# Hamilton Local 手机 App 交接
+
+## 项目约定
+
+Frank 已确定 Expo（React Native）+ Expo Router，一套代码支持 iOS / Android，后续 EAS 云端打包，不需要 Mac。第一版只有「本周活动」「屯里食堂」「屯里二三事」。本次只交付框架，页面细节和样式打磨留给下一步 Claude。
+
+版本：Expo ~58.1.1、expo-router ~58.0.34、React Native 0.88.1。每次修改 Expo API 前先看 `AGENTS.md` 及 https://docs.expo.dev/versions/v58.0.0/ 。安装依赖统一 `npx expo install <包名>`，不要盲目升级 SDK。
+
+## 目录结构
+
+| 路径 | 用途 |
+| --- | --- |
+| `src/app/_layout.tsx` | 根 Stack、系统主题、三类详情路由 |
+| `src/app/(tabs)/` | 三栏列表及标签布局；index 是本周活动 |
+| `src/app/events/[id].tsx` | 活动、市集详情 |
+| `src/app/food/[id].tsx` | 商家详情 |
+| `src/app/talk/[id].tsx` | 长文、短文、短讯详情 |
+| `src/components/app-tabs.tsx` | SDK 58 NativeTabs，供 iOS / Android 使用 |
+| `src/components/app-tabs.web.tsx` | 模板 expo-router/ui 的 web 三栏布局 |
+| `src/components/content.tsx` | 基础页面、列表行、封面及浏览器外链 |
+| `src/constants/theme.ts` | 网站原色和系统深浅主题 |
+| `src/data/types.ts` | 三栏数据及 meta 的 TypeScript 类型 |
+| `src/data/core.ts` | 网络读取、基础响应校验、新西兰日期及到期判断 |
+| `src/data/index.ts` | 打包 JSON、readData、页面 useData hook |
+| `scripts/export-data.mjs` | 从网站正式源码生成精简 JSON |
+| `assets/data/` | events / food / talk / meta，离线打包兜底，不手改 |
+| `assets/icon-512*.png` | 复制的网站临时图标 |
+| `tests/data.test.mjs` | 分类一致性、草稿隔离、网络兜底、日期边界测试 |
+| `docs/IMPLEMENTATION.md` | 实施范围和文档依据 |
+| `app.json` / `eas.json` | 应用标识、图标及未绑定账号的云构建配置 |
+
+## 启动
+
+在完整仓库内（必须保留相邻 `source/`），进入 `mobile-app/`：
+
+```sh
+npm install
+npm run export-data
+npx expo start
+```
+
+手机安装支持 SDK 58 的 Expo Go，在同一网络扫码。终端按 `w` 可看 web。需要可运行 TypeScript 的现代 Node 来运行额外测试，建议 Node 24 或以上；实施环境 Node 26.13.0。
+
+```sh
+npm test
+npx tsc --noEmit
+npx expo lint
+npx expo export --platform web
+```
+
+不需要注册账号即可导出数据、启动开发服务器和使用 Expo Go。EAS 首次构建/签名仍需将来由 Frank 决定账号和商店配置；本次未注册、登录或填入任何个人信息。`nz.hamiltonlocal.app` 是临时 iOS bundleIdentifier / Android package，上架前确认。slug `hamilton-local`，scheme `hamiltonlocal`。
+
+## 数据来源和更新
+
+只维护网站数据。网站内容更新后，在 app 目录重跑 `npm run export-data` 并提交生成结果，可更新新安装用户的离线兜底。
+
+- `../source/src/events-and-markets.json` → `events.json`：本周标签、window，及 picks / markets / festivals。分类先基于原始读者可见字段执行，规则与网站 `agenda-data.ts` 一致；节庆并入精选，id 去重、首日期排序，普通市集单列。只取 already_on_site、hamilton_new、waikato_other，不取 skipped。
+- `../source/src/data/food-guide.json` → `food.json`：places、perks、checked。保留名称、区域、地址、官网、营业时间、价格、场合和事实来源；缺失字段保留 null，不补编名称或数字。
+- `../source/src/data/river-talk.json` + `talk-long.json` → `talk.json`：boards、alerts、news、已发布 articles。长文按 id 合并为 article.markdown，仅附属于正式文章；同时过滤 `draft: true`。**绝不读取或导出 river-talk-drafts.json。**
+- `meta.json`：schema_version、UTC 导出时间、week_label_zh、window。
+- cover 保持网站路径，组件解析为 `https://hamiltonlocal.nz/covers/...`，未复制文章封面。离线时图片可能无法显示，正文仍在本地。
+
+`readData('events' | 'food' | 'talk' | 'meta')` 请求：
+
+```text
+https://hamiltonlocal.nz/app-data/v1/events.json
+https://hamiltonlocal.nz/app-data/v1/food.json
+https://hamiltonlocal.nz/app-data/v1/talk.json
+https://hamiltonlocal.nz/app-data/v1/meta.json
+```
+
+这些地址目前尚未部署。本次不改网站或发布流程。下一个网站任务需要把相同 schema 的生成 JSON 部署到以上路径，并为 web 跨域预览配置 CORS；这应在单独分支完成。
+
+读取器每次先尝试网络，HTTP 错误、断网、5 秒超时、JSON 解析失败或基础结构校验不通过时返回打包 JSON。页面首帧先显示本地数据，网络成功后替换，不必等待超时才能看到内容。不保存持久网络缓存，也未做定时后台同步；重新挂载页面会重新请求。未来内容更新无需 app 发版，但 schema 改动仍要兼容 v1 或新增版本地址。基础校验不是完整逐字段 schema 验证。
+
+alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历日期隐藏 until 早于今天的条目，当天仍有效。文章列表也按网站 validUntil 过滤；已过期文章直接路由显示提示，过期短讯不显示。跨午夜长时间保持同一页面的自动刷新还未实现。
+
+## 已完成
+
+- 三栏真实列表、三类 id 详情，长文 Markdown、短文事实/行动、商家官网/时间/事实、活动日期/地点/票价/来源。
+- `expo-web-browser` 打开外部链接，正文相对链接转为网站完整地址。
+- 系统深浅主题；网站 paper / ink / green / gold 等主色；移除模板 explore、Expo logo 和示例组件。
+- 导出脚本及本地快照；网络与本地数据读取；EAS 配置占位（未绑定项目）。
+- TypeScript 与 lint 无错误；web 导出成功；额外 iOS / Android JavaScript 导出成功（不等于原生安装包）。4 项数据测试通过。
+
+## 未完成 / 已知问题
+
+- **没有执行 Expo Go 真机检查**：当前环境没有可连接手机。web 交互预览也未完成：本地 Chrome 被环境权限阻止启动，备用浏览器访问宿主不可用。构建通过不能替代真机验收。接手后首先在手机逐一检查三栏、详情、返回、外链和深浅模式。
+- 排版、卡片、搜索、筛选、长列表虚拟化、Markdown 宽表格横向滚动和细节交互留给 Claude；当前 ScrollView 骨架会一次呈现全部条目。
+- Markdown 使用纯 JS / RN 组件的 `react-native-markdown-display`，无需新增原生模块，适用于 Expo Go；上游已停止积极维护，替换时重新确认 Expo Go 兼容性。
+- npm 安装阶段曾报告 6 个依赖安全提示（4 moderate、2 high）；在线 audit 复核遇到 registry DNS 失败，未运行破坏性升级。后续在网络正常环境运行 `npm audit` 并评估 SDK 兼容修复，离线 audit 不作为安全结论。
+- 未做 EAS 云构建、签名、商店账号、上架素材、隐私说明、远程接口上线，也未加入账号/密钥/token。
+
+## 分工规则
+
+每个 AI 从最新基线开自己的分支，不推 main。按栏目分开改，例如 `app/claude-events`、`app/claude-food`、`app/claude-talk`。共享的 src/data、components/content 和 theme 修改前先确认其他分支改动，避免覆盖。只在 mobile-app 内工作；网站另立任务和分支。完成后跑上述检查，末尾追加「日期 · 谁 · 改了什么 · 分支」。禁止手改生成 JSON，禁止导出草稿，禁止提交个人信息或密钥。
+
+## 提交与环境
+
+基线 main：`4cdf284`。当前工作区原 `.git` 是只读；实现文件在根目录 `mobile-app/`，提交使用工作区内独立 Git metadata `.app-git` 与检出 `.app-checkout`，仅将 mobile-app 加入指定分支，未改原 main。临时缓存和独立检出不进入提交。
+
+最后实现提交：待提交后补记。记录哈希的交接补记本身会形成后续文档提交；分支最终 HEAD 请用 `git log -1 --oneline app/codex-scaffold` 或 GitHub 分支页面核对，Git 提交无法在自身内容中记录自己的哈希。
+
+2026-12-08 · Codex · Expo SDK 58 三栏骨架、正式数据导出/网络兜底、详情及中文交接，完成类型/lint/三平台导出和数据测试 · app/codex-scaffold
