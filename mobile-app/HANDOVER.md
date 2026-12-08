@@ -99,6 +99,6 @@ alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历�
 
 基线 main：`4cdf284`。当前工作区原 `.git` 是只读；实现文件在根目录 `mobile-app/`，提交使用工作区内独立 Git metadata `.app-git` 与检出 `.app-checkout`，仅将 mobile-app 加入指定分支，未改原 main。临时缓存和独立检出不进入提交。
 
-最后实现提交：待提交后补记。记录哈希的交接补记本身会形成后续文档提交；分支最终 HEAD 请用 `git log -1 --oneline app/codex-scaffold` 或 GitHub 分支页面核对，Git 提交无法在自身内容中记录自己的哈希。
+最后实现提交：`8cde2549147ae6e3c5b46632c10498bebca14c3d`。记录哈希的交接补记本身会形成后续文档提交；分支最终 HEAD 请用 `git log -1 --oneline app/codex-scaffold` 或 GitHub 分支页面核对，Git 提交无法在自身内容中记录自己的哈希。
 
 2026-12-08 · Codex · Expo SDK 58 三栏骨架、正式数据导出/网络兜底、详情及中文交接，完成类型/lint/三平台导出和数据测试 · app/codex-scaffold
