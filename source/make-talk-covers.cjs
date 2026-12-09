@@ -6,6 +6,9 @@ const fs = require('fs');
 const { chromium } = require('playwright');
 
 const COVERS = [
+  { id: 'hamilton-budget-rates-2027', bg: '#2f3d4f', lines: ['市长预算草案', 'rates 明年'], mark: '涨 4.8%',
+    sub: '2027 年 3 月 5 日起征求意见',
+    stats: [['第二年', '4%', '2028/29 年'], ['之后八年', '3.5%', '每年涨幅']] },
   { id: 'ai-storytelling-10-minutes', bg: '#2d3f5c', lines: ['每天 10 分钟', '陪孩子用 AI '], mark: '讲故事',
     sub: '家长拿手机 · 孩子开口讲 · AI 只提问',
     stats: [['每天', '10 分钟', '分 5 步走完'], ['最重要的一步', '复述', '不看提示讲一遍']] },

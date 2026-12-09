@@ -43,13 +43,6 @@
       "en": "Hamilton Farmers' Market moves to Innes Common by the lake on Sunday 29 November, 8am to 12pm. Enter via Lake Cres or Lake Domain Drive.",
       "until": "2026-11-29",
       "href": "https://www.waikatofarmersmarkets.co.nz/"
-    },
-    {
-      "id": "fairfield-submissions",
-      "zh": "Fairfield Park 地下污水池项目，12月11日前可以提交意见。",
-      "en": "Submissions on the Fairfield Park wastewater tanks close on 11 December.",
-      "until": "2026-12-11",
-      "href": "/talk/fairfield-wastewater-tanks/"
     }
   ],
   "articles": [
@@ -287,6 +280,57 @@
         "hintZh": "在微信里打开本页，可长按二维码识别；在电脑上看，用手机微信「扫一扫」即可。",
         "hintEn": "Inside WeChat, long press the code. On a computer, scan it with WeChat on your phone."
       }
+    },
+    {
+      "id": "hamilton-budget-rates-2027",
+      "cover": "/covers/hamilton-budget-rates-2027.png",
+      "coverAltZh": "汉密尔顿市长预算草案：rates 涨幅",
+      "coverAltEn": "Hamilton mayor's draft budget: rates rises",
+      "board": "council",
+      "published": "2026-12-10",
+      "checked": "2026-12-10",
+      "validUntil": "2027-03-31",
+      "titleZh": "市长预算草案出炉：rates 明年涨 4.8%，3 月起可以提意见",
+      "titleEn": "Mayor's draft budget: rates up 4.8% next year, feedback from March",
+      "answerZh": "按市长的预算草案，普通住宅的 rates 第一年（2027/28）涨 4.8%，第二年涨 4%，之后八年每年涨 3.5%。这还是草案，2027 年 3 月 5 日起公开征求意见。",
+      "answerEn": "Under the mayor's draft budget, rates for a median existing home rise 4.8% in 2027/28, 4% the year after, then 3.5% a year for eight years. It is still a draft; public consultation is due to start on 5 March 2027.",
+      "whoZh": "在汉密尔顿有房、要交 rates 的人；租房的也可能间接受影响。",
+      "whoEn": "Anyone who owns property and pays rates in Hamilton; renters may feel it indirectly.",
+      "factsZh": [
+        "涨幅（中位数现有住宅）：2027/28 年 4.8%，2028/29 年 4%，之后八年每年 3.5%。",
+        "市长 Tim Macindoe 说，这比 2024 年那版预算原本计划的涨幅低得多。",
+        "草案提出精简人员，预计每年省下约 670 万纽币；具体哪些岗位还没定，明年初开始和员工协商。",
+        "议员 12 月 8 日到 10 日开会讨论草案和十年规划，并决定哪些议题拿出来征求意见。",
+        "拟征求意见的议题：市议会怎么管理债务、人行道和路边草地维护投入多少、路面用什么材料、市中心停车位够不够、游泳池和室内运动场地不足。",
+        "公开征求意见预计 2027 年 3 月 5 日开始，可以对预算和规划的任何部分提意见。"
+      ],
+      "factsEn": [
+        "Increases for a median existing home: 4.8% in 2027/28, 4% in 2028/29, then 3.5% a year for eight years.",
+        "Mayor Tim Macindoe says this is significantly lower than planned in the 2024 budget.",
+        "A proposed staff reduction would save about $6.7m a year; which roles is not decided, and staff consultation starts early next year.",
+        "Councillors discuss the draft budget and 10-year plan on 8, 9 and 10 December and choose the consultation topics.",
+        "Proposed topics: debt management, spending on footpaths and berms, road surface materials, central city parking, and shortages of pool and indoor recreation space.",
+        "Public consultation is due to begin on 5 March 2027, with feedback welcome on any part of the plans."
+      ],
+      "actionsZh": [
+        "现在不用做什么，先心里有数：草案涨幅是 4.8%，最终数字以议会通过的为准。",
+        "3 月 5 日征求意见开始后，到市议会网站提意见，尤其是你关心停车、游泳池或人行道的话。",
+        "自己算一下：去年 rates 账单乘以 1.048，大概就是明年草案下的数字（中位数住宅）。"
+      ],
+      "actionsEn": [
+        "Nothing to do yet: the draft figure is 4.8%, and the final number is whatever council adopts.",
+        "When consultation opens on 5 March, give feedback on the council website, especially on parking, pools or footpaths.",
+        "Rough check: last year's rates bill times 1.048 is about next year's figure under the draft (for a median home)."
+      ],
+      "sources": [
+        {
+          "label": "Hamilton City Council",
+          "url": "https://hamilton.govt.nz/your-council/news/mayors-budget-for-hamilton-released"
+        }
+      ],
+      "topics": [
+        "money"
+      ]
     },
     {
       "id": "ai-storytelling-10-minutes",
