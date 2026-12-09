@@ -89,7 +89,7 @@ test('the daily briefing is gone from the site',()=>{
 test('every article and news item carries a known topic and a dated https source',async()=>{
   const {TALK_TOPICS}=await model();
   const topics=new Set(TALK_TOPICS.map(x=>x.id));
-  assert.deepEqual(TALK_TOPICS.map(x=>x.zh),['钱袋子','出门在外','带娃日常'],'身子骨 removed (Frank 2026-12-09)');
+  assert.deepEqual(TALK_TOPICS.map(x=>x.zh),['钱袋子','出门在外','带娃日常','身子骨']);
   for(const item of [...data.articles,...data.news]){
     assert.ok(item.topics.length&&item.topics.every(x=>topics.has(x)),item.id);
   }
