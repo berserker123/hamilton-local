@@ -73,7 +73,7 @@ function ArticleCard({ article, t, i }: { article: Article; t: T; i: number }) {
       ? <a className="hl-talk-thumb" href={href} tabIndex={-1} aria-hidden="true"><img src={article.cover} alt="" loading="lazy" width={1200} height={630} /></a>
       : <a className="hl-talk-thumb hl-talk-thumb-poster" href={href} tabIndex={-1} aria-hidden="true" style={{ '--tt-bg': bg, '--tt-accent': accent } as React.CSSProperties}>
         <span className="hl-tt-brand"><i />Hamilton Local</span>
-        <span className="hl-talk-thumb-copy"><strong>{text(article.kickerZh || article.titleZh, article.kickerEn || article.titleEn)}</strong></span>
+        <span className="hl-talk-thumb-copy"><span className="hl-tt-poster-eyebrow">{boardOf(article.board).en}</span><strong>{text(article.kickerZh || article.titleZh, article.kickerEn || article.titleEn)}</strong></span>
       </a>}
     <BoardLabel id={article.board} t={t} />
     <h3><a href={href}>{t(article.titleZh, article.titleEn)}</a></h3>
@@ -136,7 +136,7 @@ function BannerSlide({ article, t, i, count }: { article: Article; t: T; i: numb
     <a className="hl-tt-poster" href={href} tabIndex={-1} aria-hidden="true" style={{ '--tt-bg': bg, '--tt-accent': accent } as React.CSSProperties}>
       <span className="hl-tt-poster-top"><span className="hl-tt-brand"><i />Hamilton Local</span><span className="hl-tt-count">{String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span></span>
       <span className="hl-tt-poster-bottom">
-        <span className="hl-tt-poster-copy"><strong>{short}</strong></span>
+        <span className="hl-tt-poster-copy"><span className="hl-tt-poster-eyebrow">{board.en}</span><strong>{short}</strong></span>
         {value && <span className="hl-tt-stat"><b>{value}</b><small>{label}</small></span>}
       </span>
     </a>
