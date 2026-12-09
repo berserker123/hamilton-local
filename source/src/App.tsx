@@ -121,12 +121,12 @@ function PlaceDetail({ place: p, lang, t, close, separateName = false }: { place
     <p>{('url' in p && p.url) || ('sourceId' in p && URLS[p.sourceId]) ? <a className="sb-action" href={placeHref(p)} target="_blank" rel="noopener noreferrer">{p.id === 'hamilton-gardens' ? t('访问花园官网', 'Visit Hamilton Gardens') : t('打开来源', 'Open source')}<ArrowUpRight aria-hidden="true" /></a> : t('请以官网为准', 'Check the official website.')}</p>
   </dialog>;
 }
-function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', showFacts = false }: { places: Array<typeof PLACES[number] & { categoryZh?: string; categoryEn?: string; ages?: string; agesEn?: string; phone?: string }>; lang: Lang; t: T; separateName?: boolean; accent?: 'living' | 'kids'; showFacts?: boolean }) {
+function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', showFacts = false, classic = false }: { classic?: boolean;  places: Array<typeof PLACES[number] & { categoryZh?: string; categoryEn?: string; ages?: string; agesEn?: string; phone?: string }>; lang: Lang; t: T; separateName?: boolean; accent?: 'living' | 'kids'; showFacts?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const open = places.find(p => p.id === openId);
   const openPlace = (id: string) => setOpenId(id);
   let placeholderIndex = 0;
-  return <><div className="hl-spot-grid" data-accent={accent}>{places.map(p => {
+  return <><div className="hl-spot-grid" data-accent={accent} data-classic={classic ? '' : undefined}>{places.map(p => {
     const area = t(p.area, p.en.area);
     const pill = showFacts && p.categoryZh ? t(p.categoryZh, p.categoryEn || p.categoryZh) : p.km != null ? `${area} · ${t('约', '~')}${p.km} km` : area;
     const address = p.address ? t(p.address, p.id === 'te-awa' ? p.en.area : p.address) : '';
@@ -171,6 +171,7 @@ const livingListed = () => FOOD_DATA.places.length + DAILY_PLACES.length + SUPER
 function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
   const [placeFilter, setPlaceFilter] = useState('all');
+  const [placeType, setPlaceType] = useState('all');
   if (tab === 'talk' || tab === 'hub' || !tab) return <RiverTalkPage t={t} pathname="/talk/" />;
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
@@ -187,10 +188,25 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
       ['near', '10–30 km', '10–30 km', p => p.km != null && p.km > 10 && p.km <= 30],
       ['far', '30 km 以上', 'Over 30 km', p => p.km != null && p.km > 30],
     ];
+    // Frank 2026-12-10: filter by kind too, grouped from each place's own tag (a place can sit in more than one group).
+    const kindText = (p: typeof DAILY_PLACES[number]) => p.tag + ' ' + p.en.tag + ' ' + p.en.description;
+    const PLACE_TYPES: [string, string, string, RegExp][] = [
+      ['walk', '步道徒步', 'Walks', /步道|环线|步行|栈道|山顶|观景|悬索桥|森林|丛林/],
+      ['water', '湖边水边', 'Lakes & water', /湖|海滩|瀑布|海边|溪|清泉/],
+      ['garden', '花园草地', 'Gardens & lawns', /花园|草地|野餐|庄园/],
+      ['kids', '亲子遛娃', 'With kids', /游乐场|动物|奇异鸟|亲子|小小孩|kids|children|family|toddler/i],
+      ['spa', '温泉', 'Hot pools', /温泉/],
+      ['town', '小镇与博物馆', 'Towns & museums', /博物馆|历史|小镇|电影|茶园|遗址/],
+    ];
     const activeFilter = PLACE_FILTERS.find(f => f[0] === placeFilter) || PLACE_FILTERS[0];
-    const places = searched.filter(activeFilter[3]);
-    const filterBar = <div className="hl-filter-chips" role="group" aria-label={t('筛选好去处', 'Filter places')}>{PLACE_FILTERS.map(([id, zh, en, test]) => <button key={id} type="button" aria-pressed={placeFilter === id} onClick={() => setPlaceFilter(id)}>{t(zh, en)}<span>{searched.filter(test).length}</span></button>)}</div>;
-    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh={`日常好去处 · ${DAILY_PLACES.length} 处`} en={`Everyday outings · ${DAILY_PLACES.length}`} introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
+    const activeType = PLACE_TYPES.find(f => f[0] === placeType);
+    const ofType = activeType ? searched.filter(p => activeType[3].test(kindText(p))) : searched;
+    const places = ofType.filter(activeFilter[3]);
+    const filterBar = <div className="hl-filter-rows">
+      <div className="hl-filter-chips" role="group" aria-label={t('按类型筛选', 'Filter by kind')}><span className="hl-filter-label">{t('类型', 'Kind')}</span><button type="button" aria-pressed={placeType === 'all'} onClick={() => setPlaceType('all')}>{t('全部', 'All')}<span>{searched.filter(activeFilter[3]).length}</span></button>{PLACE_TYPES.map(([id, zh, en, re]) => <button key={id} type="button" aria-pressed={placeType === id} onClick={() => setPlaceType(id)}>{t(zh, en)}<span>{searched.filter(p => re.test(kindText(p)) && activeFilter[3](p)).length}</span></button>)}</div>
+      <div className="hl-filter-chips" role="group" aria-label={t('按距离筛选', 'Filter by distance')}><span className="hl-filter-label">{t('距离', 'Distance')}</span>{PLACE_FILTERS.map(([id, zh, en, test]) => <button key={id} type="button" aria-pressed={placeFilter === id} onClick={() => setPlaceFilter(id)}>{t(zh, en)}<span>{ofType.filter(test).length}</span></button>)}</div>
+    </div>;
+    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh={`日常好去处 · ${DAILY_PLACES.length} 处`} en={`Everyday outings · ${DAILY_PLACES.length}`} introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" classic /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
   }
   const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
   return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
