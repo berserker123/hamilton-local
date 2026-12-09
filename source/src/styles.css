@@ -6285,3 +6285,62 @@ html body .ia-root .hl-food-thumb { flex-basis: 140px; }
 .hl-spot-grid[data-classic] .hl-spot-foot > .hl-spot-icon { align-self: flex-start; margin: 0 0 10px; }
 .hl-spot-grid[data-classic] .hl-spot-cta.hl-sr-only { position: static !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 8px 12px !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
 .hl-spot-grid[data-classic] .hl-spot-tap { cursor: pointer; }
+
+/* Homepage 屯里食堂, Frank's 2026-12-10 design, style one. */
+.hl-eats-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 16px; align-items: stretch; }
+.hl-eats-dice { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 196px; padding: 20px; border: 1px dashed color-mix(in srgb, var(--hl-muted) 55%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--hl-surface) 55%, transparent); }
+.hl-eats-dice-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hl-eats-badge { padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--hl-fill) 12%, transparent); color: var(--hl-fill); font-size: 11px; font-weight: 600; }
+.hl-eats-pool { color: var(--hl-muted); font-size: 11px; }
+.hl-eats-dice h3, .hl-eats-empty h3 { margin: 12px 0 0; color: var(--hl-ink); font-size: 16px; font-weight: 700; }
+.hl-eats-dice p, .hl-eats-empty p { margin: 4px 0 0; color: var(--hl-muted); font-size: 12.5px; line-height: 1.6; }
+.hl-eats-roll { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--hl-fill); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .15s; }
+.hl-eats-roll:active, .hl-eats-again:active { transform: scale(.95); }
+.hl-eats-roll svg { width: 16px; height: 16px; }
+.hl-eats-die { animation: hl-eats-wobble .46s cubic-bezier(.34,1.56,.64,1); }
+@keyframes hl-eats-wobble { 20% { transform: rotate(-20deg) scale(1.14); } 45% { transform: rotate(18deg) scale(1.14); } 70% { transform: rotate(-10deg) scale(1.06); } }
+.hl-eats-slot { display: flex; min-width: 0; }
+.hl-eats-empty { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 20px; border: 1px solid var(--hl-line); border-radius: 16px; background: var(--hl-surface); }
+.hl-eats-empty > div { max-width: 28rem; }
+.hl-eats-hint { color: var(--hl-muted); font-size: 11px; font-weight: 500; }
+.hl-eats-empty h3 { margin-top: 4px; }
+.hl-eats-try { flex: none; padding: 8px 14px; border: 1px solid var(--hl-line); border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-ink); font-size: 12px; font-weight: 500; cursor: pointer; }
+.hl-eats-card { display: flex; width: 100%; overflow: hidden; border: 1px solid var(--hl-line); border-radius: 16px; background: var(--hl-surface); box-shadow: 0 6px 20px rgba(38,37,34,.06); animation: hl-eats-pop .3s cubic-bezier(.22,1,.36,1); }
+@keyframes hl-eats-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.hl-eats-thumb { position: relative; flex: 0 0 176px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #f1e5d8, #e5d4c2); color: var(--hl-fill); }
+.hl-eats-thumb > svg { width: 22px; height: 22px; opacity: .85; }
+.hl-eats-thumb b { position: absolute; right: 10px; bottom: 6px; font-family: var(--serif); font-style: italic; font-size: 24px; opacity: .15; }
+.hl-eats-pick { position: absolute; top: 10px; left: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(250,248,243,.92); color: var(--hl-fill); font-size: 11px; font-weight: 600; }
+.hl-eats-body { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16px 20px; }
+.hl-eats-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.hl-eats-head h3 { display: inline; margin: 0 8px 0 0; color: var(--hl-ink); font-size: 17px; font-weight: 700; }
+.hl-eats-head h3 span { font-weight: 600; }
+.hl-eats-area { color: var(--hl-muted); font-size: 11px; font-weight: 500; }
+.hl-eats-cuisine { margin: 2px 0 0; color: var(--hl-accent); font-size: 12px; font-weight: 500; }
+.hl-eats-close { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--hl-line); border-radius: 50%; background: var(--hl-accent-soft); color: var(--hl-muted); cursor: pointer; }
+.hl-eats-close svg { width: 14px; height: 14px; }
+.hl-eats-why { margin: 8px 0 0; color: var(--hl-muted); font-size: 12.5px; line-height: 1.6; }
+.hl-eats-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.hl-eats-tags span { padding: 2px 8px; border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-muted); font-size: 11px; }
+.hl-eats-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--hl-line); }
+.hl-eats-body .hl-eats-foot { margin-top: 14px; }
+.hl-eats-addr { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; color: var(--hl-muted); font-size: 11.5px; }
+.hl-eats-addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-eats-addr svg { flex: none; width: 14px; height: 14px; color: var(--hl-accent); }
+.hl-eats-again { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--hl-fill); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.hl-eats-again svg { width: 14px; height: 14px; }
+.hl-eats-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hl-eats-chips button { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--hl-line); border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-ink); font-size: 13px; cursor: pointer; }
+.hl-eats-chips button span { font-size: 11px; opacity: .6; }
+.hl-eats-chips button[aria-pressed="true"] { border-color: var(--hl-fill); background: var(--hl-fill); color: #fff; font-weight: 600; }
+.hl-eats-chips button[aria-pressed="true"] span { opacity: .85; }
+html[data-theme="night"] .hl-eats-thumb { background: linear-gradient(135deg, #3a332b, #2e2822); color: #e8a27f; }
+html[data-theme="night"] .hl-eats-pick { background: rgba(30,28,25,.9); color: #e8a27f; }
+@media (max-width: 760px) {
+  .hl-eats-grid { grid-template-columns: 1fr; }
+  .hl-eats-dice { min-height: 0; }
+  .hl-eats-empty { flex-direction: column; align-items: flex-start; }
+  .hl-eats-card { flex-direction: column; }
+  .hl-eats-thumb { flex-basis: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .hl-eats-die, .hl-eats-card { animation: none; } }

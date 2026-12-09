@@ -203,7 +203,8 @@
           "label": "Explore Hamilton · Hamilton schools",
           "url": "https://explorehamilton.co.nz/hamilton-schools/"
         }
-      ]
+      ],
+      "home": 1
     },
     {
       "id": "hamilton-high-schools-2025",
@@ -279,7 +280,8 @@
         "textEn": "We have put together public information on 43 Hamilton primary and intermediate schools by area: roll, Equity Index, zone and ERO review wording, plus the options for Years 7–8. To hear about new guides first, add us on WeChat (note \"school\").",
         "hintZh": "在微信里打开本页，可长按二维码识别；在电脑上看，用手机微信「扫一扫」即可。",
         "hintEn": "Inside WeChat, long press the code. On a computer, scan it with WeChat on your phone."
-      }
+      },
+      "home": 2
     },
     {
       "id": "hamilton-budget-rates-2027",
@@ -330,7 +332,8 @@
       ],
       "topics": [
         "money"
-      ]
+      ],
+      "home": 3
     },
     {
       "id": "ai-storytelling-10-minutes",
@@ -420,8 +423,7 @@
           "label": "OpenAI Help",
           "url": "https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages"
         }
-      ],
-      "home": 3
+      ]
     },
     {
       "id": "fairfield-wastewater-tanks",
