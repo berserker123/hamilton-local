@@ -50,11 +50,13 @@ function DirectoryCard({ item, t, label, kind, placeholderIndex, children, onDet
       <p className="hl-spot-copy">{t(item.introZh, item.introEn)}</p>
       {children}
       {item.phone && <p className="hl-spot-phone"><a href={'tel:' + item.phone.replace(/\s/g, '')}>{item.phone}</a></p>}
+      <div className="hl-spot-foot">
       <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
       <div className="hl-spot-tools">
         <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
       </div>
       {onDetails ? <button type="button" className="hl-spot-cta" onClick={() => onDetails()}>{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></button> : <a className="hl-spot-cta" href={item.url} target="_blank" rel="noopener noreferrer">{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></a>}
+      </div>
       <FeedbackLink section={item.name} />
     </div>
   </article>;

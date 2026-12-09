@@ -144,11 +144,13 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
         {showFacts && price && <p className="hl-spot-copy">{price}</p>}
         {showFacts && ages && <p className="hl-spot-copy">{ages}</p>}
         {showFacts && phone && <p className="hl-spot-copy">{phone}</p>}
+        <div className="hl-spot-foot">
         {address && <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>}
         <div className="hl-spot-tools">
           <a className="hl-spot-icon" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address)} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
         </div>
         <button type="button" className="hl-spot-cta" onClick={() => openPlace(p.id)}>{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></button>
+        </div>
         <FeedbackLink section={p.name} />
       </div>
     </article>;
