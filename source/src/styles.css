@@ -5955,73 +5955,51 @@ html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid 
   .hl-tt-cta span, .hl-tt-cta, .hl-tt-ctrl button { transition: none; }
 }
 
-/* 本地生活 overview (Frank 2026-12-09 redesign): Tron Eats leads, grocers + outings side by side,
-   stays as a strip, then small links. Day/night tokens throughout. */
-.hl-hub { display: grid; gap: 20px; color: var(--hl-ink); }
-.hl-hub-head p { margin: 4px 0 0; color: var(--hl-muted); font-size: 15px; line-height: 1.7; }
+/* 本地生活 overview (Frank 2026-12-09 redesign, reference screenshot): rounded cards, tinted icon on the
+   left, count in the title, real names as chips, arrow top-right. Day/night tokens throughout. */
+.hl-hub { --hub-indigo: #3B3A8F; --hub-teal: #1F5C55; display: grid; gap: 14px; color: var(--hl-ink); }
 .hl-hub a { color: inherit; text-decoration: none; }
-.hl-hub-season { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, #D9822B 45%, var(--hl-line)); background: color-mix(in srgb, #D9822B 10%, var(--hl-surface)); font-size: 14px; line-height: 1.6; }
-.hl-hub-season-pill { flex: none; padding: 2px 9px; border-radius: 6px; background: #B4641E; color: #fff; font-size: 12px; font-weight: 700; }
-.hl-hub-season-text { flex: 1; min-width: 0; color: var(--hl-muted); }
-.hl-hub-season-text strong { color: var(--hl-ink); }
-.hl-hub-season-go, .hl-hub-go { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--hl-accent); }
-.hl-hub-season-go svg, .hl-hub-go svg { width: 15px; height: 15px; transition: transform .2s; }
-.hl-hub-season:hover .hl-hub-season-go svg, .hl-hub-link:hover .hl-hub-go svg { transform: translateX(3px); }
-
-.hl-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.hl-hub-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--hl-line); background: var(--hl-surface); transition: border-color .2s, transform .2s; }
-.hl-hub-link:hover { border-color: var(--hl-accent); transform: translateY(-1px); }
-.hl-hub :is(.hl-hub-link, .hl-hub-primary, .hl-hub-more a, .hl-hub-season):focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; }
-.hl-hub-eats { grid-column: 1 / -1; gap: 16px; }
-.hl-hub-eats-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.hl-hub-eats-copy { display: grid; gap: 8px; max-width: 640px; }
-.hl-hub-tag { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-.hl-hub-tag svg { width: 14px; height: 14px; }
-.hl-hub-tag--eats { background: color-mix(in srgb, #C2532B 14%, transparent); color: color-mix(in srgb, #C2532B 75%, var(--hl-ink)); }
-.hl-hub-eats h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.4; }
-.hl-hub-eats p { margin: 0; color: var(--hl-muted); font-size: 15px; line-height: 1.7; }
-.hl-hub-primary { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 18px; border-radius: 12px; background: var(--hl-fill); color: var(--hl-on-fill, #fff) !important; font-size: 15px; font-weight: 700; }
-.hl-hub-primary:hover { background: var(--hl-fill-hover, var(--hl-fill)); }
-.hl-hub-primary svg { width: 16px; height: 16px; }
-.hl-hub-eats-chips { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--hl-line); }
-.hl-hub-eats-chips .hl-home-food-chips { margin: 0; }
-
-.hl-hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.hl-hub-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--hl-accent-soft); color: var(--hl-accent); }
-.hl-hub-icon svg { width: 22px; height: 22px; }
-.hl-hub-grocers .hl-hub-icon { background: color-mix(in srgb, #2E7D4F 16%, transparent); color: color-mix(in srgb, #2E7D4F 80%, var(--hl-ink)); }
-.hl-hub-places .hl-hub-icon { background: color-mix(in srgb, #2B6F94 16%, transparent); color: color-mix(in srgb, #2B6F94 80%, var(--hl-ink)); }
-.hl-hub-count { padding: 2px 10px; border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.hl-hub-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.4; }
-.hl-hub-text { color: var(--hl-muted); font-size: 14px; line-height: 1.7; }
-.hl-hub-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hl-line); color: var(--hl-muted); font-size: 13px; }
-.hl-hub-foot > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.hl-hub-stays { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 16px; padding: 18px 24px; background: color-mix(in srgb, var(--hl-accent-soft) 45%, var(--hl-surface)); }
-.hl-hub-stays-copy { display: grid; gap: 4px; flex: 1; min-width: 0; }
-.hl-hub-stays .hl-hub-title { font-size: 17px; }
-
-.hl-hub-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-.hl-hub-more a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--hl-line); transition: border-color .2s, background-color .2s; }
-.hl-hub-more a:hover { border-color: var(--hl-accent); background: var(--hl-surface); }
-.hl-hub-more-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--hl-accent-soft); color: var(--hl-accent); }
-.hl-hub-more-icon svg { width: 18px; height: 18px; }
-.hl-hub-more a > span:nth-child(2) { display: grid; flex: 1; min-width: 0; line-height: 1.4; }
-.hl-hub-more strong { font-size: 14px; }
-.hl-hub-more small { color: var(--hl-muted); font-size: 12px; }
-.hl-hub-more a > svg { flex: none; width: 15px; height: 15px; color: var(--hl-muted); }
+.hl-hub-card { display: grid; gap: 16px; min-width: 0; padding: 22px 24px; border-radius: 28px; border: 1px solid var(--hl-line); background: var(--hl-surface); transition: border-color .2s, transform .2s; }
+.hl-hub-link:hover { border-color: var(--hl-accent); }
+.hl-hub-link:hover .hl-hub-arrow { transform: translateX(3px); }
+.hl-hub :is(.hl-hub-link, .hl-hub-chips a, .hl-hub-more a):focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; }
+.hl-hub-row { display: flex; align-items: flex-start; gap: 16px; }
+.hl-hub-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; color: #fff; }
+.hl-hub-icon svg { width: 24px; height: 24px; }
+.hl-hub-icon--indigo { background: var(--hub-indigo); }
+.hl-hub-icon--teal { background: var(--hub-teal); }
+.hl-hub-copy { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.hl-hub-title { font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: -.005em; }
+.hl-hub-sub { color: var(--hl-muted); font-size: 15px; line-height: 1.6; }
+.hl-hub-arrow { flex: none; width: 22px; height: 22px; margin-top: 4px; color: var(--hl-ink); transition: transform .2s; }
+.hl-hub-btn { flex: none; align-self: center; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--hl-line); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.hl-hub-season:hover .hl-hub-btn { border-color: var(--hl-accent); }
+.hl-hub-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html body .hl-hub .hl-hub-chips > span, html body .hl-hub .hl-hub-chips a { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 4px 14px; border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-muted); font-size: 14px; line-height: 1.4; }
+html body .hl-hub .hl-hub-chips a { color: var(--hl-ink); transition: background-color .2s; }
+html body .hl-hub .hl-hub-chips a:hover { background: color-mix(in srgb, var(--hl-accent) 22%, var(--hl-accent-soft)); }
+.hl-hub-chips a svg { width: 14px; height: 14px; }
+.hl-hub-chip-all { font-weight: 700; }
+.hl-hub-eats-row { display: grid; gap: 12px; }
+.hl-hub-eats-row .hl-food-dice-btn { background: var(--hub-indigo); color: #fff; border-color: transparent; }
+.hl-hub-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hl-hub-pair .hl-hub-card { align-content: space-between; }
+.hl-hub-more { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+.hl-hub-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--hl-line); font-size: 14px; font-weight: 600; transition: border-color .2s; }
+.hl-hub-more a:hover { border-color: var(--hl-accent); }
+.hl-hub-more svg { width: 16px; height: 16px; color: var(--hl-muted); }
 
 @media (max-width: 760px) {
-  .hl-hub-grid { grid-template-columns: minmax(0, 1fr); }
-  .hl-hub-card { padding: 18px; }
-  .hl-hub-eats-top { flex-direction: column; }
-  .hl-hub-eats h3 { font-size: 19px; }
-  .hl-hub-stays { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 18px; }
-  .hl-hub-stays .hl-hub-go { grid-column: 1 / -1; justify-self: end; }
-  .hl-hub-season { flex-wrap: wrap; }
-  .hl-hub-season-text { flex-basis: 100%; order: 3; }
+  .hl-hub-pair { grid-template-columns: minmax(0, 1fr); }
+  .hl-hub-card { padding: 18px; border-radius: 22px; }
+  .hl-hub-row { gap: 12px; }
+  .hl-hub-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .hl-hub-title { font-size: 19px; }
+  .hl-hub-sub { font-size: 14px; }
+  .hl-hub-season .hl-hub-row { flex-wrap: wrap; }
+  .hl-hub-season .hl-hub-copy { flex-basis: calc(100% - 56px); }
+  .hl-hub-season .hl-hub-btn { margin-left: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hl-hub-card, .hl-hub-season-go svg, .hl-hub-go svg { transition: none; }
-  .hl-hub-link:hover { transform: none; }
+  .hl-hub-card, .hl-hub-arrow { transition: none; }
 }
