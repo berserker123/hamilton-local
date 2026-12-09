@@ -6006,3 +6006,45 @@ html body .hl-hub .hl-hub-chips a:hover { background: color-mix(in srgb, var(--h
 @media (prefers-reduced-motion: reduce) {
   .hl-hub-card, .hl-hub-arrow { transition: none; }
 }
+
+/* Compact list cards on every page (Frank 2026-12-09, from his reference): no photo block, small tag line,
+   tighter type, address and actions on one row, so more places fit on a screen. */
+html body .ia-root .hl-spot-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+html body .ia-root .hl-spot { position: relative; height: auto; border-radius: 14px; }
+html body .ia-root .hl-spot-media { display: contents; }
+html body .ia-root .hl-spot-media > :is(img, .hl-spot-fallback) { display: none; }
+html body .ia-root .hl-spot-pill { top: 12px; left: 14px; max-width: calc(100% - 64px); padding: 2px 9px; border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-muted); font-size: 12px; line-height: 1.5; -webkit-backdrop-filter: none; backdrop-filter: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .ia-root .hl-spot-info { top: 6px; right: 6px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; color: var(--hl-muted); }
+html body .ia-root .hl-spot-info svg { width: 16px; height: 16px; }
+html body .ia-root .hl-spot-body { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 0; padding: 42px 14px 12px; }
+html body .ia-root .hl-spot-body > * { grid-column: 1 / -1; }
+html body .ia-root .hl-spot-body > h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+html body .ia-root .hl-spot-en { margin: 0 0 6px; min-height: 0; font-size: 12.5px; }
+html body .ia-root .hl-spot-copy { margin: 0 0 6px; font-size: 13px; line-height: 1.55; -webkit-line-clamp: 2; }
+html body .ia-root .hl-spot :is(.v25-season, .v25-confirm), html body .ia-root .hl-spot-phone { margin: 0 0 6px; font-size: 12.5px; }
+html body .ia-root .hl-spot-address { grid-column: 1 / 2; margin: 6px 0 0; gap: 6px; font-size: 12.5px; line-height: 1.45; }
+html body .ia-root .hl-spot-address span { -webkit-line-clamp: 1; }
+html body .ia-root .hl-spot-address svg { width: 14px; height: 14px; flex-basis: 14px; margin-top: 2px; }
+html body .ia-root .hl-spot-address ~ :is(.hl-spot-tools, .hl-spot-cta) { margin-top: 6px; }
+html body .ia-root .hl-spot-tools { grid-column: 2; margin: 0; padding-left: 6px; }
+html body .ia-root .hl-spot-icon { width: 30px; height: 30px; min-width: 30px; min-height: 30px; border-radius: 999px; }
+html body .ia-root .hl-spot-icon svg { width: 15px; height: 15px; }
+html body .ia-root .hl-spot-cta, html body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta { grid-column: 3; margin-left: 6px !important; width: auto; min-height: 30px; padding: 4px 10px; border: 1px solid var(--hl-line); border-radius: 999px; background: transparent; color: var(--hl-ink); font-size: 12.5px; font-weight: 600; gap: 4px; box-sizing: border-box; }
+html body .ia-root .hl-spot-cta svg { width: 14px; height: 14px; }
+html body .ia-root .hl-spot .fb-detail-link { justify-content: flex-end; margin: 2px 0 0; min-height: 22px; font-size: 12px; }
+html body .ia-root .hl-spot[data-market-id] .hl-spot-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+html body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button), html[data-theme="night"] body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button) { min-height: 30px; padding: 4px 12px; border: 1px solid var(--hl-line); border-radius: 999px; background: transparent; color: var(--hl-ink); font-size: 12.5px; }
+@media (hover: hover) {
+  html body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta:hover { background: var(--hl-accent-soft); }
+}
+html[data-theme="night"] body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta { background: transparent; color: var(--hl-ink); }
+html[data-theme="night"] body .ia-root .hl-spot-pill { background: var(--hl-accent-soft); color: var(--hl-muted); }
+.hl-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.hl-filter-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--hl-line); border-radius: 999px; background: transparent; color: var(--hl-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+.hl-filter-chips button span { color: var(--hl-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.hl-filter-chips button[aria-pressed="true"] { border-color: var(--hl-fill); background: var(--hl-fill); color: #fff; }
+.hl-filter-chips button[aria-pressed="true"] span { color: rgba(255, 255, 255, .8); }
+html[data-theme="night"] .hl-filter-chips button[aria-pressed="true"] { color: #1d1a16; }
+html[data-theme="night"] .hl-filter-chips button[aria-pressed="true"] span { color: rgba(29, 26, 22, .7); }
+.hl-filter-chips button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+html body .ia-root .hl-spot-copy ~ .hl-spot-copy { margin-bottom: 3px; -webkit-line-clamp: 1; }

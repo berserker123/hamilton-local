@@ -161,6 +161,7 @@ const FAMILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && p.km != nu
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
 function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
+  const [placeFilter, setPlaceFilter] = useState('all');
   if (tab === 'hub' || !tab) return <LivingHub t={t} places={DAILY_PLACES} lang={lang} />;
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
@@ -168,8 +169,19 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   if (tab === 'travel') return <TravelHub t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;
   if (tab === 'places') {
-    const places = DAILY_PLACES.filter(p => !q || [p.zh, p.name, p.area, p.description, p.en.description].join(' ').toLowerCase().includes(q.toLowerCase()));
-    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh="日常好去处" en="Everyday outings" introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
+    const searched = DAILY_PLACES.filter(p => !q || [p.zh, p.name, p.area, p.description, p.en.description].join(' ').toLowerCase().includes(q.toLowerCase()));
+    // Frank 2026-12-09: quick filters from the place data (free flag, distance from the city centre).
+    const PLACE_FILTERS: [string, string, string, (p: typeof DAILY_PLACES[number]) => boolean][] = [
+      ['all', '全部', 'All', () => true],
+      ['free', '免费', 'Free', p => !!p.free],
+      ['city', '市区 10 km 内', 'Within 10 km', p => p.km != null && p.km <= 10],
+      ['near', '10–30 km', '10–30 km', p => p.km != null && p.km > 10 && p.km <= 30],
+      ['far', '30 km 以上', 'Over 30 km', p => p.km != null && p.km > 30],
+    ];
+    const activeFilter = PLACE_FILTERS.find(f => f[0] === placeFilter) || PLACE_FILTERS[0];
+    const places = searched.filter(activeFilter[3]);
+    const filterBar = <div className="hl-filter-chips" role="group" aria-label={t('筛选好去处', 'Filter places')}>{PLACE_FILTERS.map(([id, zh, en, test]) => <button key={id} type="button" aria-pressed={placeFilter === id} onClick={() => setPlaceFilter(id)}>{t(zh, en)}<span>{searched.filter(test).length}</span></button>)}</div>;
+    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh="日常好去处" en="Everyday outings" introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
   }
   const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
   return <><DirectoryHeading eyebrow="GROCERY" zh="亚超与杂货" en="Asian grocers" introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
