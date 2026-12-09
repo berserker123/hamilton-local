@@ -7,7 +7,6 @@ import { WindowHero } from '@/components/window-hero';
 import { Serif, shadow, useColors } from '@/constants/theme';
 import { isCurrent, todayNZ, useData } from '@/data';
 import { describeDates, monthDay, weekday } from '@/lib/dates';
-import { openExternal } from '@/lib/links';
 import { BOARD_TONE, readingMinutes } from '@/lib/talk';
 
 export default function Home() {
@@ -17,7 +16,8 @@ export default function Home() {
   const talk = useData('talk');
   const today = todayNZ();
 
-  const alerts = talk.alerts.filter(a => isCurrent(a.until));
+  // 首页提醒位：二三事里最新的 2 条短讯（过期的不算）
+  const latestNews = talk.news.filter(n => isCurrent(n.until)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
   const inWeek = today >= events.window.start && today <= events.window.end;
   const todays = inWeek ? events.picks.filter(e => e.dates?.includes(today)) : events.picks;
   const featured = [...todays].sort((a, b) => Number(!!b.family_friendly) - Number(!!a.family_friendly)).slice(0, 8);
@@ -33,14 +33,15 @@ export default function Home() {
     <TabScreen hideTitle>
       <WindowHero />
 
-      {alerts.map(a => (
-        <Card key={a.id} onPress={() => void openExternal(a.href)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
+      {latestNews.map(n => (
+        <Card key={n.id} href={{ pathname: '/talk/[id]', params: { id: n.id } }} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
           <View style={{ width: 40, height: 40, borderRadius: 14, backgroundColor: c.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
             <Megaphone size={18} color={c.accent} />
           </View>
           <View style={{ flex: 1, gap: 4 }}>
-            <Tags><Tag tone="accent">提醒</Tag>{!!a.until && <Meta>{monthDay(a.until)}截止</Meta>}</Tags>
-            <Text style={{ color: c.text, fontSize: 14, fontWeight: '700', lineHeight: 20 }}>{a.zh}</Text>
+            <Tags><Tag tone="accent">短讯</Tag><Meta>{monthDay(n.date)} · {n.source}</Meta></Tags>
+            <Text style={{ color: c.text, fontSize: 14, fontWeight: '700', lineHeight: 20 }} numberOfLines={2}>{n.titleZh}</Text>
+            {!!n.takeZh && <Meta lines={1}>{n.takeZh}</Meta>}
           </View>
           <ChevronRight size={18} color={c.secondary} />
         </Card>
