@@ -106,6 +106,5 @@ export function LivingMeta({ t, listed }: { t: T; listed: number }) {
       <span className="hl-season-text">{t(`${nzMonth}月当季采摘：${farmAreas.join('、')} 等 ${UPICK.length} 家果园和花田，出发前先确认开放`, `In season: ${UPICK.length} pick-your-own farms around ${farmAreas.join(', ')}. Check opening before you go`)}</span>
       <ArrowRight aria-hidden="true" />
     </a>}
-    <p className="hl-living-total">{t(`共收录 ${total} 处本地地点`, `${total} local places listed`)}</p>
   </div>;
 }
