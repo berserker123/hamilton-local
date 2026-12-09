@@ -6007,38 +6007,64 @@ html body .hl-hub .hl-hub-chips a:hover { background: color-mix(in srgb, var(--h
   .hl-hub-card, .hl-hub-arrow { transition: none; }
 }
 
-/* Compact list cards on every page (Frank 2026-12-09, from his reference): no photo block, small tag line,
-   tighter type, address and actions on one row, so more places fit on a screen. */
-html body .ia-root .hl-spot-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
-html body .ia-root .hl-spot { position: relative; height: auto; border-radius: 14px; }
-html body .ia-root .hl-spot-media { display: contents; }
-html body .ia-root .hl-spot-media > :is(img, .hl-spot-fallback) { display: none; }
-html body .ia-root .hl-spot-pill { top: 12px; left: 14px; max-width: calc(100% - 64px); padding: 2px 9px; border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-muted); font-size: 12px; line-height: 1.5; -webkit-backdrop-filter: none; backdrop-filter: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body .ia-root .hl-spot-info { top: 6px; right: 6px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; color: var(--hl-muted); }
-html body .ia-root .hl-spot-info svg { width: 16px; height: 16px; }
-html body .ia-root .hl-spot-body { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 0; padding: 42px 14px 12px; }
+/* Horizontal list cards on every page (Frank 2026-12-09, from his mockup in the site's own colours):
+   picture bleeds down the left (38% on computers, 104px on phones); when there is no photo a tinted block
+   with the icon and a serif watermark stands in. Single-line title, two-line intro, address row at the bottom. */
+html body .ia-root .hl-spot-grid { grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 12px; }
+html body .ia-root .hl-spot { position: relative; flex-direction: row; align-items: stretch; height: auto; min-height: 168px; border-radius: 18px; }
+html body .ia-root .hl-spot-media { flex: 0 0 38%; aspect-ratio: auto; min-height: 100%; }
+html body .ia-root .hl-spot-media img { position: absolute; inset: 0; }
+html body .ia-root .hl-spot-fallback { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--hl-accent) 16%, var(--hl-surface)), color-mix(in srgb, var(--hl-accent) 6%, var(--hl-surface))) !important; color: var(--hl-accent) !important; }
+html body .ia-root .hl-spot-fallback svg { width: 30px; height: 30px; opacity: .85; }
+html body .ia-root .hl-spot-caption { display: none; }
+html body .ia-root .hl-spot-fallback::after { content: "LOCAL"; position: absolute; right: 8px; bottom: -4px; font-family: var(--serif); font-size: 34px; font-style: italic; font-weight: 700; letter-spacing: .04em; line-height: 1; opacity: .14; pointer-events: none; }
+html body .ia-root .hl-spot[data-place-id] .hl-spot-fallback::after { content: "OUTING"; }
+html body .ia-root .hl-spot[data-market-id] .hl-spot-fallback::after { content: "GROCER"; }
+html body .ia-root .hl-spot[data-card-kind="stay"] .hl-spot-fallback::after { content: "STAY"; }
+html body .ia-root .hl-spot[data-card-kind="upick"] .hl-spot-fallback::after { content: "HARVEST"; }
+html body .ia-root .hl-spot[data-card-kind="pet"] .hl-spot-fallback::after { content: "PETS"; }
+html body .ia-root .hl-spot-pill, html[data-theme="night"] body .ia-root .hl-spot-pill { top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--hl-surface) 88%, transparent); color: var(--hl-ink); font-size: 11.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); z-index: 1; }
+html body .ia-root .hl-spot-info { top: auto; bottom: 6px; left: 6px; right: auto; width: 30px; height: 30px; min-width: 30px; min-height: 30px; color: var(--hl-ink); background: color-mix(in srgb, var(--hl-surface) 80%, transparent); z-index: 1; }
+html body .ia-root .hl-spot-info svg { width: 15px; height: 15px; }
+html body .ia-root .hl-spot-body { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-auto-rows: min-content; align-content: start; align-items: center; column-gap: 0; padding: 14px 16px 12px; }
 html body .ia-root .hl-spot-body > * { grid-column: 1 / -1; }
-html body .ia-root .hl-spot-body > h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+html body .ia-root .hl-spot-body > h3 { margin: 0; font-size: 16px; line-height: 1.35; -webkit-line-clamp: 1; }
 html body .ia-root .hl-spot-en { margin: 0 0 6px; min-height: 0; font-size: 12.5px; }
-html body .ia-root .hl-spot-copy { margin: 0 0 6px; font-size: 13px; line-height: 1.55; -webkit-line-clamp: 2; }
-html body .ia-root .hl-spot :is(.v25-season, .v25-confirm), html body .ia-root .hl-spot-phone { margin: 0 0 6px; font-size: 12.5px; }
-html body .ia-root .hl-spot-address { grid-column: 1 / 2; margin: 6px 0 0; gap: 6px; font-size: 12.5px; line-height: 1.45; }
+html body .ia-root .hl-spot-copy { margin: 0 0 6px; font-size: 13px; line-height: 1.52; -webkit-line-clamp: 2; }
+html body .ia-root .hl-spot-copy ~ .hl-spot-copy { margin-bottom: 3px; -webkit-line-clamp: 1; }
+html body .ia-root .hl-spot :is(.v25-season, .v25-confirm), html body .ia-root .hl-spot-phone { margin: 0 0 4px; font-size: 12.5px; }
+html body .ia-root .hl-spot-address { grid-column: 1 / 2; margin: 8px 0 0; padding-top: 9px; border-top: 1px solid var(--hl-line); gap: 6px; font-size: 12px; line-height: 1.45; color: var(--hl-muted); }
 html body .ia-root .hl-spot-address span { -webkit-line-clamp: 1; }
-html body .ia-root .hl-spot-address svg { width: 14px; height: 14px; flex-basis: 14px; margin-top: 2px; }
-html body .ia-root .hl-spot-address ~ :is(.hl-spot-tools, .hl-spot-cta) { margin-top: 6px; }
-html body .ia-root .hl-spot-tools { grid-column: 2; margin: 0; padding-left: 6px; }
-html body .ia-root .hl-spot-icon { width: 30px; height: 30px; min-width: 30px; min-height: 30px; border-radius: 999px; }
-html body .ia-root .hl-spot-icon svg { width: 15px; height: 15px; }
-html body .ia-root .hl-spot-cta, html body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta { grid-column: 3; margin-left: 6px !important; width: auto; min-height: 30px; padding: 4px 10px; border: 1px solid var(--hl-line); border-radius: 999px; background: transparent; color: var(--hl-ink); font-size: 12.5px; font-weight: 600; gap: 4px; box-sizing: border-box; }
-html body .ia-root .hl-spot-cta svg { width: 14px; height: 14px; }
-html body .ia-root .hl-spot .fb-detail-link { justify-content: flex-end; margin: 2px 0 0; min-height: 22px; font-size: 12px; }
-html body .ia-root .hl-spot[data-market-id] .hl-spot-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
-html body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button), html[data-theme="night"] body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button) { min-height: 30px; padding: 4px 12px; border: 1px solid var(--hl-line); border-radius: 999px; background: transparent; color: var(--hl-ink); font-size: 12.5px; }
-@media (hover: hover) {
-  html body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta:hover { background: var(--hl-accent-soft); }
+html body .ia-root .hl-spot-address svg { width: 13px; height: 13px; flex-basis: 13px; margin-top: 2px; }
+html body .ia-root .hl-spot-address ~ :is(.hl-spot-tools, .hl-spot-cta) { margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--hl-line); }
+html body .ia-root .hl-spot-tools { grid-column: 2; margin: 0; padding-left: 8px; }
+html body .ia-root .hl-spot-icon { width: 28px; height: 28px; min-width: 28px; min-height: 28px; border-radius: 999px; }
+html body .ia-root .hl-spot-icon svg { width: 14px; height: 14px; }
+html body .ia-root .hl-spot-cta, html body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta, html[data-theme="night"] body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta { grid-column: 3; width: auto; min-height: 0; padding: 9px 0 0 4px; border: 0; border-top: 1px solid var(--hl-line); border-radius: 0; background: transparent; color: var(--hl-fill); font-size: 12.5px; font-weight: 700; gap: 3px; padding-left: 10px; }
+html[data-theme="night"] body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta { color: var(--hl-accent); }
+html body .ia-root .hl-spot-cta svg { width: 13px; height: 13px; }
+html body .ia-root .hl-spot .fb-detail-link { justify-content: flex-end; margin: 4px 0 0; min-height: 20px; font-size: 11.5px; }
+html body .ia-root .hl-spot[data-market-id] .hl-spot-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--hl-line); }
+html body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button), html[data-theme="night"] body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button) { min-height: 28px; padding: 3px 11px; border: 1px solid var(--hl-line); border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-ink); font-size: 12px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body .ia-root .hl-spot { transition: border-color .2s, box-shadow .2s; }
+  html body .ia-root .hl-spot:hover { transform: none; border-color: color-mix(in srgb, var(--hl-accent) 45%, var(--hl-line)); box-shadow: 0 10px 24px rgba(0, 0, 0, .08); }
+  html body .ia-root .hl-spot:hover .hl-spot-media img { transform: none; }
 }
-html[data-theme="night"] body .ia-root .hl-spot-grid[data-accent] .hl-spot-cta { background: transparent; color: var(--hl-ink); }
-html[data-theme="night"] body .ia-root .hl-spot-pill { background: var(--hl-accent-soft); color: var(--hl-muted); }
+@media (max-width: 640px) {
+  html body .ia-root .hl-spot-grid { gap: 10px; }
+  html body .ia-root .hl-spot { min-height: 0; border-radius: 16px; }
+  html body .ia-root .hl-spot-media { flex: 0 0 104px; }
+  html body .ia-root .hl-spot-fallback::after { font-size: 20px; right: 5px; bottom: -2px; }
+  html body .ia-root .hl-spot-fallback svg { width: 24px; height: 24px; }
+  html body .ia-root .hl-spot-pill, html[data-theme="night"] body .ia-root .hl-spot-pill { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 1px 7px; font-size: 10px; }
+  html body .ia-root .hl-spot-body { padding: 10px 12px 10px; }
+  html body .ia-root .hl-spot-body > h3 { font-size: 14.5px; }
+  html body .ia-root .hl-spot-en { font-size: 11.5px; margin-bottom: 4px; }
+  html body .ia-root .hl-spot-copy { font-size: 12px; -webkit-line-clamp: 1; margin-bottom: 4px; }
+  html body .ia-root .hl-spot-copy ~ .hl-spot-copy { display: none; }
+  html body .ia-root .hl-spot-address ~ .hl-spot-tools { display: none; }
+}
 .hl-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .hl-filter-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--hl-line); border-radius: 999px; background: transparent; color: var(--hl-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
 .hl-filter-chips button span { color: var(--hl-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -6047,4 +6073,3 @@ html[data-theme="night"] body .ia-root .hl-spot-pill { background: var(--hl-acce
 html[data-theme="night"] .hl-filter-chips button[aria-pressed="true"] { color: #1d1a16; }
 html[data-theme="night"] .hl-filter-chips button[aria-pressed="true"] span { color: rgba(29, 26, 22, .7); }
 .hl-filter-chips button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
-html body .ia-root .hl-spot-copy ~ .hl-spot-copy { margin-bottom: 3px; -webkit-line-clamp: 1; }
