@@ -48,8 +48,10 @@ function BoardLabel({ id, t }: { id: string; t: T }) {
   return <span className={'hl-talk-board hl-talk-board-' + id}>{t(board.zh, board.en)}</span>;
 }
 
+// Frank 2026-12-10: 钱袋子 (money) and 身子骨 (health) tags are no longer shown.
+const HIDDEN_TOPICS = new Set(['money', 'health']);
 function TopicTags({ topics, t }: { topics: string[]; t: T }) {
-  return <span className="hl-talk-tags">{topics.map(id => <span key={id}>{topicLabel(id, t)}</span>)}</span>;
+  return <span className="hl-talk-tags">{topics.filter(id => !HIDDEN_TOPICS.has(id)).map(id => <span key={id}>{topicLabel(id, t)}</span>)}</span>;
 }
 
 function Shout({ alerts, t }: { alerts: Alert[]; t: T }) {
@@ -214,7 +216,7 @@ function Crumb({ t, title }: { t: T; title?: string }) {
 }
 
 function TalkIndex({ t, now }: { t: T; now: number }) {
-  const [topic, setTopic] = useState('all');
+  const topic = 'all'; // topic chips removed (Frank 2026-12-10)
   const lang = uiLang(t);
   const news = (activeNews(DATA, now) as News[]).filter(item => hasTopic(item, topic));
   const featured = (featuredArticles(DATA, now) as Article[]).filter(item => hasTopic(item, topic));
@@ -226,9 +228,6 @@ function TalkIndex({ t, now }: { t: T; now: number }) {
       <h1 id="hl-talk-title" className="hl-news-title" tabIndex={-1}>{t('屯里二三事', 'Tron Talk')}</h1>
       <p className="hl-talk-slogan">{t('屯里大事小事，给你唠明白。本地专题、实用攻略和省钱心得，一篇讲清一件事。', 'Big and small news from The Tron, made clear. Local guides, practical how-tos and money-saving notes, one topic at a time.')}</p>
       <Shout alerts={activeAlerts(DATA, now) as Alert[]} t={t} />
-      <div className="hl-talk-filter" role="group" aria-label={t('按主题看', 'Filter by topic')}>
-        {[{ id: 'all', zh: '全部', en: 'All' }, ...TALK_TOPICS].map(item => <button type="button" key={item.id} aria-pressed={topic === item.id} onClick={() => setTopic(item.id)}>{t(item.zh, item.en)}</button>)}
-      </div>
       {featured.length > 0 && <section className="hl-talk-section hl-talk-featured" aria-labelledby="talk-featured">
         <div className="hl-talk-section-head"><h2 id="talk-featured">{t('本期专题', 'Featured')}</h2><p>{t('数据整理好了，拿去就能用', 'The numbers, sorted for you')}</p></div>
         <div className={'hl-feature-grid hl-feature-n' + featured.length}>{featured.map((article, index) => <FeatureCard key={article.id} article={article} t={t} lead={index === 0} />)}</div>

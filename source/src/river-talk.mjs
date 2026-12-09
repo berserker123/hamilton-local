@@ -48,7 +48,8 @@ export function activeNews(data, now = Date.now()) {
 }
 
 /** Featured long reads (the homepage banner and the top of /talk/), lowest `featured` first. */
-export const FEATURED_LIMIT = 2;
+// Frank 2026-12-10: only the newest featured long read.
+export const FEATURED_LIMIT = 1;
 export function featuredArticles(data, now = Date.now()) {
   return activeArticles(data, now)
     .filter(article => article.featured)
