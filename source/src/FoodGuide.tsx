@@ -115,7 +115,7 @@ export function FoodGuide({ t }: { t: T }) {
   const places = occasion === PERKS_ID ? [] : placesFor(DATA.places, occasion);
   const options = [...FOOD_OCCASIONS, { id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' }];
   return <section className="hl-food" data-testid="food-guide">
-    <DirectoryHeading zh="屯里食堂" en="Tron Eats" introZh="按场合找地方吃饭。不打分，只列在餐厅官网能查到的事实，每条都附来源。" introEn="Find somewhere to eat by occasion. No scores, just facts from each restaurant's own pages, with sources." t={t} />
+    <DirectoryHeading zh={`屯里食堂 · ${DATA.places.length} 家`} en={`Tron Eats · ${DATA.places.length}`} introZh="按场合找地方吃饭。不打分，只列在餐厅官网能查到的事实，每条都附来源。" introEn="Find somewhere to eat by occasion. No scores, just facts from each restaurant's own pages, with sources." t={t} />
     <DicePick t={t} />
     <div className="hl-food-filter" role="group" aria-label={t('选择场合', 'Choose an occasion')}>
       {options.map(o => <button key={o.id} type="button" aria-pressed={occasion === o.id} onClick={() => choose(o.id)}>{o.id === PERKS_ID && <Cake aria-hidden="true" />}{t(o.zh, o.en)}</button>)}

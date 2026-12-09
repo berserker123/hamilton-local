@@ -6198,3 +6198,44 @@ html body .ia-root .hl-food-row .hl-food-site { font-size: 12px; }
   html body .ia-root .hl-food-row .hl-food-why { font-size: 11px; }
   html body .ia-root .hl-food-row .hl-food-line { display: none; }
 }
+
+/* 本地生活 page, rest of Frank's mockup (2026-12-09): season strip + total, pill tabs with counts,
+   scene tags and copy-address on cards, tap anywhere on a card to open it. Site colours throughout. */
+.hl-living-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 14px; }
+.hl-season-strip { flex: 1 1 420px; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: color-mix(in srgb, var(--hl-accent) 14%, var(--hl-surface)); color: var(--hl-ink); font-size: 13px; font-weight: 600; text-decoration: none; transition: background-color .2s; }
+.hl-season-strip:hover { background: color-mix(in srgb, var(--hl-accent) 22%, var(--hl-surface)); }
+.hl-season-strip:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-season-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--hl-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hl-accent) 25%, transparent); }
+.hl-season-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-season-strip > svg { flex: none; width: 16px; height: 16px; color: var(--hl-muted); }
+.hl-living-total { margin: 0 0 0 auto; color: var(--hl-muted); font-family: var(--serif); font-size: 13px; font-style: italic; white-space: nowrap; }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact { display: flex !important; gap: 4px; padding: 5px; border: 1px solid var(--hl-line); border-radius: 999px; background: color-mix(in srgb, var(--hl-accent-soft) 55%, var(--hl-surface)); overflow-x: auto; scrollbar-width: none; }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--hl-muted); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: none; }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab::after { display: none; }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab-on, html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab[aria-selected="true"] { background: var(--hl-fill); color: #fff; }
+html[data-theme="night"] body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab[aria-selected="true"] { color: #1d1a16; }
+.hl-tab-count { display: inline-grid; place-items: center; min-width: 22px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--hl-ink) 9%, transparent); color: inherit; font-size: 12px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; }
+.sb-tab[aria-selected="true"] .hl-tab-count { background: rgba(255, 255, 255, .22); }
+html[data-theme="night"] .sb-tab[aria-selected="true"] .hl-tab-count { background: rgba(0, 0, 0, .14); }
+.hl-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+html body .ia-root .hl-spot-tap { cursor: pointer; }
+html body .ia-root .hl-spot-tap:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+html body .ia-root .hl-spot-body { grid-template-rows: auto auto auto 1fr auto; }
+html body .ia-root .hl-spot-scenes { grid-row: 3; display: flex; gap: 4px; margin-top: 5px; overflow: hidden; }
+html body .ia-root .hl-spot-scenes span { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--hl-accent-soft); color: var(--hl-muted); font-size: 11px; line-height: 1.3; white-space: nowrap; }
+html body .ia-root .hl-spot-scenes em { flex: none; align-self: center; color: var(--hl-muted); font-size: 11px; font-style: normal; }
+html body .ia-root .hl-spot-foot { grid-row: 5; }
+.hl-copy-addr { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 10px; border: 1px solid var(--hl-line); border-radius: 10px; background: var(--hl-accent-soft); color: var(--hl-ink); font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.hl-copy-addr svg { width: 12px; height: 12px; opacity: .75; }
+.hl-copy-addr:hover { border-color: var(--hl-accent); }
+.hl-copy-addr:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .hl-living-total { margin-left: 0; }
+  .hl-season-strip { flex-basis: 100%; font-size: 12px; padding: 7px 12px; }
+  html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab { flex: 0 0 auto; min-height: 36px; padding: 5px 12px; font-size: 13px; }
+  html body .ia-root .hl-spot-scenes { margin-top: 3px; }
+  html body .ia-root .hl-spot-scenes span { font-size: 10px; padding: 1px 6px; }
+  .hl-copy-addr { padding: 2px 8px; font-size: 10.5px; }
+  html body .ia-root .hl-spot-foot .hl-spot-icon { display: none; }
+}
+html body .ia-root .hl-spot .hl-spot-phone { display: none; }

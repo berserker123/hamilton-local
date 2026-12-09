@@ -66,16 +66,6 @@ export function LivingHub({ t, places, lang }: { t: T; places: Place[]; lang: 'z
     { href: href('living', 'travel'), icon: <MapPinned />, zh: '出行', en: 'Getting around' },
   ];
   return <section className="hl-hub" data-testid="living-hub" aria-label={t('本地生活总览', 'Local Living overview')}>
-    {season && <a className="hl-hub-card hl-hub-wide hl-hub-season hl-hub-link" href={href('living', 'upick')} data-testid="hub-season">
-      <span className="hl-hub-row">
-        <span className="hl-hub-icon hl-hub-icon--teal" aria-hidden="true"><Sprout /></span>
-        <span className="hl-hub-copy">
-          <span className="hl-hub-title">{t(`${nzMonth}月当季采摘 · ${fruits.join('与')}季`, `In season: pick your own ${fruits.length > 1 ? 'strawberries & blueberries' : 'fruit'}`)}</span>
-          <span className="hl-hub-sub">{t(`${farmAreas.join('、')} 等 ${UPICK.length} 家果园和花田，出发前请先确认开放`, `${UPICK.length} farms and flower fields around ${farmAreas.join(', ')}. Check opening before you go`)}</span>
-        </span>
-        <span className="hl-hub-btn">{t('看果园', 'See farms')}</span>
-      </span>
-    </a>}
 
     <Card icon={<UtensilsCrossed />} tone="indigo" wide title={t(`屯里食堂 · ${FOOD.places.length} 家餐厅`, `Tron Eats · ${FOOD.places.length} places`)}
       sub={t(`${foodAreas.join('、')} 等，${cuisines.join('、')}都有；按场合找，不打分`, `${foodAreas.join(', ')} and more. By occasion, no scores`)}>
@@ -102,4 +92,20 @@ export function LivingHub({ t, places, lang }: { t: T; places: Place[]; lang: 'z
       {more.map(item => <a key={item.href} href={item.href}><span aria-hidden="true">{item.icon}</span>{t(item.zh, item.en)}<ArrowRight aria-hidden="true" /></a>)}
     </nav>
   </section>;
+}
+
+/** Top row on every 本地生活 page (Frank 2026-12-09 mockup): the in-season U-Pick strip and how many places are listed. */
+export function LivingMeta({ t, listed }: { t: T; listed: number }) {
+  const season = upickInSeason();
+  const nzMonth = new Date(new Date().toLocaleString('en-US', { timeZone: 'Pacific/Auckland' })).getMonth() + 1;
+  const farmAreas = top(UPICK.map(f => f.area.split(' · ')[0]), 3);
+  const total = listed + UPICK.length;
+  return <div className="hl-living-meta">
+    {season && <a className="hl-season-strip" href={href('living', 'upick')} data-testid="hub-season">
+      <span className="hl-season-dot" aria-hidden="true" />
+      <span className="hl-season-text">{t(`${nzMonth}月当季采摘：${farmAreas.join('、')} 等 ${UPICK.length} 家果园和花田，出发前先确认开放`, `In season: ${UPICK.length} pick-your-own farms around ${farmAreas.join(', ')}. Check opening before you go`)}</span>
+      <ArrowRight aria-hidden="true" />
+    </a>}
+    <p className="hl-living-total">{t(`共收录 ${total} 处本地地点`, `${total} local places listed`)}</p>
+  </div>;
 }

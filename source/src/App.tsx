@@ -36,7 +36,10 @@ import { RiverTalkPage, TalkFeatureBanner } from './RiverTalk';
 import { talkHref } from './river-talk.mjs';
 import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
 import { FoodGuide } from './FoodGuide';
-import { LivingHub } from './LivingHub';
+import { LivingHub, LivingMeta } from './LivingHub';
+import { CopyAddress, openCardOnClick } from './CardBits';
+import FOOD_DATA from './data/food-guide.json';
+import STAYS_DATA from './stays-v25.json';
 import { BlackFriday } from './BlackFriday';
 import { servicePlaceholderLine } from './service-placeholders';
 import { HomeDirectory } from './HomeDirectory';
@@ -80,6 +83,8 @@ function OutLink({ id, children, className = 'sb-action' }: { id: string; childr
 function Empty({ t, title, detail }: { t: T; title?: string; detail?: string }) {
   return <div className="ia-empty sb-card" data-testid="empty-state"><span className="sb-icon-disc"><BookOpen /></span><p className="ia-kicker">{t('慢慢整理，认真收录', 'A guide worth taking time over')}</p><h2>{title || t('内容整理中', 'Coming soon')}</h2><p>{detail || t('确认好实用的信息，再和你分享。', 'We’re gathering useful local information to share here.')}</p></div>;
 }
+// Counts on the 本地生活 tabs (Frank 2026-12-09 mockup), straight from the lists.
+const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
 function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 'search'>; tab: string; t: T }) {
   const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
   const tabs = navTabs(route, opts);
@@ -90,7 +95,7 @@ function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 's
     if (next < 0) return;
     e.preventDefault(); navigate(href(route, tabs[next][0]));
     requestAnimationFrame(() => document.getElementById('tab-' + tabs[next][0])?.focus());
-  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
+  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}{route === 'living' && livingCount(id) != null && <span className="hl-tab-count">{livingCount(id)}</span>}</a>)}</div>;
 }
 type Place = typeof PLACES[number];
 function placeHref(p: Place) {
@@ -129,7 +134,8 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
     const price = 'price' in p && p.price ? t(p.price, 'price' in p.en && p.en.price ? p.en.price : p.price) : '';
     const ages = p.ages ? t(p.ages, p.agesEn || p.ages) : '';
     const phone = p.phone || '';
-    return <article className="hl-spot" key={p.id} data-place-id={p.id}>
+    const scenes = [p.tag ? t(p.tag, p.en.tag || p.tag) : '', p.free ? t('免费开放', 'Free') : ''].filter(Boolean);
+    return <article className="hl-spot hl-spot-tap" key={p.id} data-place-id={p.id} onClick={openCardOnClick(() => openPlace(p.id))}>
       <div className="hl-spot-media">
         {'photo' in p && p.photo ? <img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} /> : <div className="hl-spot-fallback" aria-hidden="true"><Trees /><PhotoPlaceholderCaption id={p.id} index={placeholderIndex++} t={t} /></div>}
         <span className="hl-spot-pill">{pill}</span>
@@ -144,12 +150,12 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
         {showFacts && price && <p className="hl-spot-copy">{price}</p>}
         {showFacts && ages && <p className="hl-spot-copy">{ages}</p>}
         {showFacts && phone && <p className="hl-spot-copy">{phone}</p>}
+        {scenes.length > 0 && <div className="hl-spot-scenes">{scenes.slice(0, 2).map(x => <span key={x}>{x}</span>)}</div>}
         <div className="hl-spot-foot">
-        {address && <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>}
-        <div className="hl-spot-tools">
+          {address && <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>}
           <a className="hl-spot-icon" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address)} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
-        </div>
-        <button type="button" className="hl-spot-cta" onClick={() => openPlace(p.id)}>{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></button>
+          {address && <CopyAddress address={address} t={t} />}
+          <button type="button" className="hl-spot-cta hl-sr-only" onClick={() => openPlace(p.id)}>{t('查看详情', 'View details')}</button>
         </div>
         <FeedbackLink section={p.name} />
       </div>
@@ -161,7 +167,11 @@ const FAMILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && p.km != nu
 // Everyday outings: every outdoor place, plus out-of-town day trips (km > 10) even when indoor.
 // City indoor spots (museum, library, Waterworld) and Magical Bridge stay in Kids & Family.
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
-function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
+function Living(props: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
+  const count = FOOD_DATA.places.length + DAILY_PLACES.length + SUPERMARKETS.length + STAYS_DATA.length;
+  return <><LivingMeta t={props.t} listed={count} /><LivingTab {...props} /></>;
+}
+function LivingTab({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
   const [placeFilter, setPlaceFilter] = useState('all');
   if (tab === 'hub' || !tab) return <LivingHub t={t} places={DAILY_PLACES} lang={lang} />;
@@ -183,10 +193,10 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
     const activeFilter = PLACE_FILTERS.find(f => f[0] === placeFilter) || PLACE_FILTERS[0];
     const places = searched.filter(activeFilter[3]);
     const filterBar = <div className="hl-filter-chips" role="group" aria-label={t('筛选好去处', 'Filter places')}>{PLACE_FILTERS.map(([id, zh, en, test]) => <button key={id} type="button" aria-pressed={placeFilter === id} onClick={() => setPlaceFilter(id)}>{t(zh, en)}<span>{searched.filter(test).length}</span></button>)}</div>;
-    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh="日常好去处" en="Everyday outings" introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
+    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh={`日常好去处 · ${DAILY_PLACES.length} 处`} en={`Everyday outings · ${DAILY_PLACES.length}`} introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
   }
   const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
-  return <><DirectoryHeading eyebrow="GROCERY" zh="亚超与杂货" en="Asian grocers" introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
+  return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
   <div className="hl-spot-grid" data-accent="living">{markets.map((s, index) => {
     const viewpoint = MARKET_STREET_VIEW[s.id as keyof typeof MARKET_STREET_VIEW];
     return <article key={s.id} data-market-id={s.id} className="hl-spot">

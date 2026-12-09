@@ -161,7 +161,8 @@ test('Local Living deals tab uses a single label matching the other tabs without
   assert.doesNotMatch(tabsFn, /bf-tab-label/, 'Tabs must not use bf-tab-label');
   assert.doesNotMatch(tabsFn, /<small\b/i, 'Tabs must not render a <small> subtitle');
   assert.doesNotMatch(tabsFn, /blackfriday/, 'Tabs must not special-case blackfriday');
-  assert.match(tabsFn, /tabs\.map\(\(\[id,\s*zh,\s*en\]\)\s*=>\s*<a\b[^>]*>\{t\(zh,\s*en\)\}<\/a>\)/, 'all tabs render single-label t(zh, en)');
+  // One label per tab; the only extra allowed is the 本地生活 count badge (Frank 2026-12-09 mockup), never a subtitle.
+  assert.match(tabsFn, /tabs\.map\(\(\[id,\s*zh,\s*en\]\)\s*=>\s*<a\b[^>]*>\{t\(zh,\s*en\)\}(\{route === 'living' && livingCount\(id\) != null && <span className="hl-tab-count">\{livingCount\(id\)\}<\/span>\})?<\/a>\)/, 'all tabs render single-label t(zh, en)');
 
   const css = fs.readFileSync('src/styles.css', 'utf8');
   assert.doesNotMatch(css, /\.bf-tab-label\b/, 'unused .bf-tab-label CSS must not exist');
