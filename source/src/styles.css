@@ -6073,3 +6073,42 @@ html body .ia-root .hl-spot[data-market-id] .hl-spot-actions :is(a, button), htm
 html[data-theme="night"] .hl-filter-chips button[aria-pressed="true"] { color: #1d1a16; }
 html[data-theme="night"] .hl-filter-chips button[aria-pressed="true"] span { color: rgba(29, 26, 22, .7); }
 .hl-filter-chips button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+
+/* 屯里食堂 horizontal cards (Frank 2026-12-09 mockup, site colours): tinted left block + compact text column. */
+html body .ia-root .hl-food-grid { gap: 12px; }
+html body .ia-root .hl-food-row { flex-direction: row; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 18px; }
+.hl-food-thumb { position: relative; flex: 0 0 34%; max-width: 220px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--hl-fill) 16%, var(--hl-surface)), color-mix(in srgb, var(--hl-fill) 5%, var(--hl-surface))); color: var(--hl-fill); }
+html[data-theme="night"] .hl-food-thumb { background: linear-gradient(150deg, color-mix(in srgb, var(--hl-accent) 16%, var(--hl-surface)), color-mix(in srgb, var(--hl-accent) 6%, var(--hl-surface))); color: var(--hl-accent); }
+.hl-food-thumb > svg { width: 30px; height: 30px; opacity: .85; }
+.hl-food-thumb::after { content: "DINING"; position: absolute; right: 8px; bottom: -4px; font-family: var(--serif); font-size: 32px; font-style: italic; font-weight: 700; letter-spacing: .04em; line-height: 1; opacity: .14; pointer-events: none; }
+.hl-food-tag { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--hl-surface) 88%, transparent); color: var(--hl-ink); font-size: 11.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-food-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 12px; }
+html body .ia-root .hl-food-row h3 { font-size: 16px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .ia-root .hl-food-row .hl-food-namezh { margin-left: 6px; font-size: 14px; }
+html body .ia-root .hl-food-row .hl-food-meta { margin: 0; font-size: 12.5px; }
+html body .ia-root .hl-food-row .hl-food-why { font-size: 13px; font-weight: 500; line-height: 1.52; color: var(--hl-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body .ia-root .hl-food-row .hl-food-line { font-size: 12.5px; line-height: 1.5; }
+html body .ia-root .hl-food-row .hl-food-label { font-size: 12px; }
+.hl-food-mores { display: flex; flex-wrap: wrap; gap: 0 14px; }
+html body .ia-root .hl-food-row .hl-food-more { width: auto; padding: 0; border: 0; font-size: 12.5px; }
+html body .ia-root .hl-food-row .hl-food-more[open] { flex-basis: 100%; }
+html body .ia-root .hl-food-row .hl-food-more summary { min-height: 26px; font-size: 12.5px; color: var(--hl-ink); }
+html body .ia-root .hl-food-row .hl-food-facts li { font-size: 12.5px; }
+.hl-food-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--hl-line); }
+.hl-food-addr { display: flex; align-items: center; gap: 5px; min-width: 0; margin: 0; color: var(--hl-muted); font-size: 12px; }
+.hl-food-addr svg { flex: none; width: 13px; height: 13px; }
+.hl-food-addr span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .ia-root .hl-food-row .hl-food-site { flex: none; display: inline-flex; align-items: center; gap: 3px; margin: 0; padding: 0; color: var(--hl-fill); font-size: 12.5px; font-weight: 700; text-decoration: none; }
+html[data-theme="night"] body .ia-root .hl-food-row .hl-food-site { color: var(--hl-accent); }
+.hl-food-row .hl-food-site svg { width: 13px; height: 13px; }
+@media (max-width: 640px) {
+  html body .ia-root .hl-food-row { border-radius: 16px; }
+  .hl-food-thumb { flex-basis: 104px; }
+  .hl-food-thumb::after { font-size: 19px; right: 5px; bottom: -2px; }
+  .hl-food-thumb > svg { width: 24px; height: 24px; }
+  .hl-food-tag { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 1px 7px; font-size: 10px; }
+  .hl-food-body { padding: 10px 12px; }
+  html body .ia-root .hl-food-row h3 { font-size: 14.5px; }
+  html body .ia-root .hl-food-row .hl-food-namezh { display: block; margin: 0; font-size: 13px; }
+  html body .ia-root .hl-food-row .hl-food-why { font-size: 12px; -webkit-line-clamp: 1; }
+}
