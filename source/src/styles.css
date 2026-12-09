@@ -6239,3 +6239,15 @@ html body .ia-root .hl-spot-foot { grid-row: 5; }
   html body .ia-root .hl-spot-foot .hl-spot-icon { display: none; }
 }
 html body .ia-root .hl-spot .hl-spot-phone { display: none; }
+
+/* 2026-12-10 mockup: festive deals tab in clay when idle, filled when open. */
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab[data-testid="tab-festive"] { color: var(--hl-fill); }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab[data-testid="tab-festive"][aria-selected="true"] { background: var(--hl-fill); color: #fff; }
+html[data-theme="night"] body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab[data-testid="tab-festive"] { color: #e8a27f; }
+html[data-theme="night"] body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact .sb-tab[data-testid="tab-festive"][aria-selected="true"] { background: #c8603f; color: #fff; }
+html body .ia-root[data-route="living"] .hl-living-meta { margin: 0 0 12px; }
+/* Tron Talk shown inside Local Living: no page-level top gap, breadcrumb or second frame. */
+html body .ia-root[data-route="living"] #section-panel > .hl-talk-page { padding: 0; }
+html body .ia-root[data-route="living"] #section-panel > .hl-talk-page > .sb-container { max-width: none; padding: 0; }
+html body .ia-root[data-route="living"] #section-panel > .hl-talk-page .hl-news-crumb { display: none; }
+html body .ia-root[data-route="living"] #section-panel > .hl-talk-page .hl-news-card { padding: 4px 0 0; border: 0; background: transparent; box-shadow: none; }

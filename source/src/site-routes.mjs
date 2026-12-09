@@ -97,9 +97,10 @@ export function href(route, tab, q, at) {
 
 // 本地生活 tab bar (Frank 2026-12-09 redesign): overview plus four core lists. U-Pick, seasonal deals and
 // getting around left the bar; their pages still work and the overview links to them.
-export const LIVING_NAV = [['hub', '总览', 'Overview'], ['dining', '屯里食堂', 'Tron Eats'], ['grocers', '亚超与杂货', 'Asian grocers'], ['places', '日常好去处', 'Everyday outings'], ['stays', '亲友住宿', 'Family stays']];
-export function livingNavTabs() {
-  return LIVING_NAV;
+// Frank 2026-12-10 mockup: no overview; 屯里二三事 first (and the /living/ landing), festive deals last while in season.
+export const LIVING_NAV = [['talk', '屯里二三事', 'Tron Talk'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['grocers', '亚超与杂货', 'Asian grocers'], ['stays', '亲友住宿', 'Family stays']];
+export function livingNavTabs(opts = {}) {
+  return showFestive(opts) ? [...LIVING_NAV, FESTIVE_TAB] : LIVING_NAV;
 }
 
 export function navTabs(route, opts = {}) {
@@ -123,7 +124,7 @@ const BF_META = {
 };
 
 // Landing tab when a section URL names none. 便民黄页 opens on 生活便民 (Frank 2026-12-08); 本地生活 on its overview (Frank 2026-12-09).
-const DEFAULT_TAB = { services: 'daily', living: 'hub' };
+const DEFAULT_TAB = { services: 'daily', living: 'talk' };
 export const defaultTab = route => DEFAULT_TAB[route] || TABS[route]?.[0][0] || '';
 
 const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
