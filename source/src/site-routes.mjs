@@ -3,7 +3,8 @@ import riverTalkData from './data/river-talk.json' with { type: 'json' };
 import { liveArticles, talkHref, talkIdFromPath } from './river-talk.mjs';
 import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
-export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
+// Frank 2026-12-10: 实用工具 after 亲子遛娃, before 便民黄页.
+export const SECTION_ORDER = ['home','living','weekend','kids','tools','services'];
 export const TOOL_TABS = [
   ['lookup','一键查','Address lookup'], ['bins','垃圾分类与收运','Rubbish & recycling'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
   ['pay','税后收入','Pay calculator'], ['checklist','新移民清单','Arrival checklist'],
