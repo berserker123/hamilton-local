@@ -174,12 +174,12 @@ test('Local Living deals tab uses a single label matching the other tabs without
   const { TABS, livingNavTabs, FESTIVE_TAB, BLACKFRIDAY_TAB } = await import('../src/site-routes.mjs');
   assert.deepEqual(TABS.living.find(([id]) => id === 'festive'), FESTIVE_TAB);
   assert.equal(TABS.living.some(([id]) => id === 'blackfriday'), false);
-  const before = livingNavTabs({ now: Date.parse('2026-11-29T12:00:00+13:00') });
-  const during = livingNavTabs({ now: Date.parse('2026-12-02T12:00:00+13:00') });
-  const after = livingNavTabs({ now: Date.parse('2026-12-27T12:00:00+13:00') });
-  assert.deepEqual(before.find(([id]) => id === 'blackfriday'), BLACKFRIDAY_TAB);
-  assert.deepEqual(during.find(([id]) => id === 'festive'), FESTIVE_TAB);
-  assert.ok(!after.some(([id]) => id === 'festive' || id === 'blackfriday'));
+  // Since the 2026-12-09 redesign the tab bar is overview + four lists in every season; the festive page
+  // stays reachable at its own URL and from the overview.
+  for (const when of ['2026-11-29T12:00:00+13:00', '2026-12-02T12:00:00+13:00', '2026-12-27T12:00:00+13:00']) {
+    assert.deepEqual(livingNavTabs({ now: Date.parse(when) }).map(([id]) => id), ['hub', 'dining', 'grocers', 'places', 'stays'], when);
+  }
+  assert.ok(BLACKFRIDAY_TAB);
 });
 
 test('festive mode uses approved names, current-price wording, and hides ended today cards', () => {

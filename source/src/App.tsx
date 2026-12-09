@@ -36,6 +36,7 @@ import { RiverTalkPage, TalkFeatureBanner } from './RiverTalk';
 import { talkHref } from './river-talk.mjs';
 import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
 import { FoodGuide } from './FoodGuide';
+import { LivingHub } from './LivingHub';
 import { BlackFriday } from './BlackFriday';
 import { servicePlaceholderLine } from './service-placeholders';
 import { HomeDirectory } from './HomeDirectory';
@@ -89,7 +90,7 @@ function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 's
     if (next < 0) return;
     e.preventDefault(); navigate(href(route, tabs[next][0]));
     requestAnimationFrame(() => document.getElementById('tab-' + tabs[next][0])?.focus());
-  }}>{route === 'living' && <a id="tab-talk" data-testid="tab-talk" role="tab" aria-selected={false} tabIndex={-1} href={talkHref()} className="sb-tab">{t('屯里二三事', 'Tron Talk')}</a>}{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
+  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
 }
 type Place = typeof PLACES[number];
 function placeHref(p: Place) {
@@ -160,6 +161,7 @@ const FAMILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && p.km != nu
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
 function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
+  if (tab === 'hub' || !tab) return <LivingHub t={t} places={DAILY_PLACES} lang={lang} />;
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'stays') return <Stays t={t} />;

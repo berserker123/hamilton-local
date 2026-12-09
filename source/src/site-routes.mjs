@@ -48,7 +48,7 @@ export function canonicalHash(hash) {
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
 export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
 export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
-const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays'], ['travel', '出行', 'Getting around']];
+const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '亲友住宿', 'Family stays'], ['travel', '出行', 'Getting around']];
 const DEAL_TABS = new Set(['blackfriday', 'festive']);
 // Seasonal deals sit before 精选住宿 (Frank 2026-12-08).
 const withDeal = deal => { const at = LIVING_CORE.findIndex(([id]) => id === 'stays'); return [...LIVING_CORE.slice(0, at), deal, ...LIVING_CORE.slice(at)]; };
@@ -95,10 +95,11 @@ export function href(route, tab, q, at) {
   return path + (params.size ? '?' + params : '');
 }
 
-export function livingNavTabs(opts = {}) {
-  if (showFestive(opts)) return withDeal(FESTIVE_TAB);
-  if (showDealsTab(opts)) return withDeal(BLACKFRIDAY_TAB);
-  return LIVING_CORE;
+// 本地生活 tab bar (Frank 2026-12-09 redesign): overview plus four core lists. U-Pick, seasonal deals and
+// getting around left the bar; their pages still work and the overview links to them.
+export const LIVING_NAV = [['hub', '总览', 'Overview'], ['dining', '屯里食堂', 'Tron Eats'], ['grocers', '亚超与杂货', 'Asian grocers'], ['places', '日常好去处', 'Everyday outings'], ['stays', '亲友住宿', 'Family stays']];
+export function livingNavTabs() {
+  return LIVING_NAV;
 }
 
 export function navTabs(route, opts = {}) {
@@ -121,8 +122,8 @@ const BF_META = {
   en: { title: 'Black Friday · Local Living · Hamilton Local', description: 'Hamilton Local · Local Living · Black Friday: compare NZ retailer Black Friday offers with typical prices from the last 90 days. Prices come from retailer pages; unverified offers are left out.' },
 };
 
-// Landing tab when a section URL names none. 便民黄页 opens on 生活便民 (Frank 2026-12-08).
-const DEFAULT_TAB = { services: 'daily' };
+// Landing tab when a section URL names none. 便民黄页 opens on 生活便民 (Frank 2026-12-08); 本地生活 on its overview (Frank 2026-12-09).
+const DEFAULT_TAB = { services: 'daily', living: 'hub' };
 export const defaultTab = route => DEFAULT_TAB[route] || TABS[route]?.[0][0] || '';
 
 const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
