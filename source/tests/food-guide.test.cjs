@@ -78,21 +78,23 @@ test('the cuisine row has six groups in both languages and keeps the occasion ro
   assert.equal(FOOD_OCCASIONS.length,10);
 });
 
-test('hot pot and malatang sit under Chinese, and unclear places stay out of every cuisine',async()=>{
+test('hot pot and malatang sit under Chinese, and the four places Frank reassigned are classified',async()=>{
   const {FOOD_CUISINES,inCuisine}=await model();
   const ids=new Set(FOOD_CUISINES.map(c=>c.id));
   for(const p of data.places)for(const c of p.cuisines)assert.ok(ids.has(c),p.id+' '+c);
   const chinese=inCuisine(data.places,'chinese').map(p=>p.id);
   for(const id of ['king-of-skewers-hamilton','mala-one-hamilton','mini-hotpot-hamilton','nan-hotpot-hamilton'])assert.ok(chinese.includes(id),id);
   assert.ok(!FOOD_CUISINES.some(c=>/火锅|hot ?pot/i.test(c.zh+c.en)));
-  for(const id of ['iguana','regatta','valentines-hamilton','thyme-square'])assert.deepEqual(data.places.find(p=>p.id===id).cuisines,[],id);
+  for(const id of ['iguana','regatta','thyme-square'])assert.deepEqual(data.places.find(p=>p.id===id).cuisines,['western-steak'],id);
+  assert.deepEqual(data.places.find(p=>p.id==='valentines-hamilton').cuisines,['southeast-asian']);
+  assert.deepEqual(data.places.filter(p=>p.cuisines.length===0).map(p=>p.id),[]);
 });
 
 test('cuisine filter keeps "all" complete and counts follow the occasion',async()=>{
   const {FOOD_CUISINES,DEFAULT_CUISINE,inCuisine,cuisineCounts,placesFor}=await model();
   assert.equal(inCuisine(data.places,DEFAULT_CUISINE).length,data.places.length);
   const grouped=cuisineCounts(data.places);
-  assert.deepEqual(grouped,{all:58,chinese:21,'southeast-asian':7,'japanese-korean':4,'cafe-dessert':9,'burgers-pizza-pub':8,'western-steak':6});
+  assert.deepEqual(grouped,{all:58,chinese:21,'southeast-asian':8,'japanese-korean':4,'cafe-dessert':9,'burgers-pizza-pub':8,'western-steak':9});
   const parents=placesFor(data.places,'parents');
   const counts=cuisineCounts(parents);
   assert.equal(counts.all,parents.length);
