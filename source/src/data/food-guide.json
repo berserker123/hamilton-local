@@ -3,6 +3,7 @@
   "places": [
     {
       "id": "banh-mi-caphe",
+      "photo": "food-banh-mi-caphe.webp",
       "name": "Banh Mi Caphe",
       "nameZh": null,
       "cuisineZh": "越南菜",
@@ -119,6 +120,8 @@
     },
     {
       "id": "canton-hong-kong",
+      "photo": "food-canton-hong-kong.webp",
+      "photoPosition": "center 12%",
       "name": "Canton Hong Kong Restaurant",
       "nameZh": "京宴餐厅",
       "cuisineZh": "中餐、港式烧味及点心",
@@ -256,6 +259,8 @@
     },
     {
       "id": "chim-thai",
+      "photo": "food-chim-thai.webp",
+      "photoPosition": "center 38%",
       "name": "Chim Thai",
       "nameZh": null,
       "cuisineZh": "泰餐及分享小盘",
@@ -311,6 +316,8 @@
     },
     {
       "id": "lai-lai-restaurant",
+      "photo": "food-lai-lai-restaurant.webp",
+      "photoPosition": "center 34%",
       "name": "China Canteen",
       "nameZh": "来来餐厅",
       "cuisineZh": "中餐，家常炒菜、煲仔和面饭",
@@ -582,6 +589,7 @@
     },
     {
       "id": "ducky-chinese",
+      "photo": "food-ducky-chinese.webp",
       "name": "Ducky Chinese Restaurant",
       "nameZh": "有鸭餐馆",
       "cuisineZh": "中餐，主打鸭菜",
@@ -945,6 +953,7 @@
     },
     {
       "id": "good-george-dining-hall",
+      "photo": "food-good-george-dining-hall.webp",
       "name": "Good George Dining Hall",
       "nameZh": null,
       "cuisineZh": "汉堡、披萨及酒馆餐",
@@ -990,6 +999,8 @@
     },
     {
       "id": "gothenburg",
+      "photo": "food-gothenburg.webp",
+      "photoPosition": "center 30%",
       "name": "Gothenburg",
       "nameZh": null,
       "cuisineZh": "多国风味分享小盘",
@@ -1146,6 +1157,7 @@
     },
     {
       "id": "iguana",
+      "photo": "food-iguana.webp",
       "name": "Iguana Street Bar & Restaurant",
       "nameZh": null,
       "cuisineZh": null,
@@ -1224,6 +1236,8 @@
     },
     {
       "id": "jukebox-diner",
+      "photo": "food-jukebox-diner.webp",
+      "photoPosition": "center 24%",
       "name": "Jukebox Diner",
       "nameZh": null,
       "cuisineZh": "汉堡及咖啡馆餐",
@@ -1373,6 +1387,7 @@
     },
     {
       "id": "little-honey",
+      "photo": "food-little-honey.webp",
       "name": "Little Honey",
       "nameZh": null,
       "cuisineZh": "现代咖啡馆餐及多国分享小盘",
@@ -1587,6 +1602,8 @@
     },
     {
       "id": "master-house",
+      "photo": "food-master-house.webp",
+      "photoPosition": "center 34%",
       "name": "Master House Chinese Restaurant",
       "nameZh": "美味居酒家",
       "cuisineZh": "粤菜、饮茶点心",
@@ -1737,6 +1754,8 @@
     },
     {
       "id": "nan-hotpot-hamilton",
+      "photo": "food-nan-hotpot-hamilton.webp",
+      "photoPosition": "center 30%",
       "name": "Nan Hotpot Hamilton",
       "nameZh": "楠火锅",
       "cuisineZh": "中式火锅、冷锅鱼",
@@ -1948,6 +1967,8 @@
     },
     {
       "id": "regal-chinese-restaurant",
+      "photo": "food-regal-chinese-restaurant.webp",
+      "photoPosition": "center 30%",
       "name": "Regal Chinese Restaurant",
       "nameZh": "富豪酒楼",
       "cuisineZh": "粤菜、饮茶点心及烧味",
@@ -2154,6 +2175,8 @@
     },
     {
       "id": "shang-hai-chinese-rototuna",
+      "photo": "food-shang-hai-chinese-rototuna.webp",
+      "photoPosition": "center 78%",
       "name": "Shang Hai Chinese Restaurant — Rototuna",
       "nameZh": "一品家常菜",
       "cuisineZh": "中餐、炒菜和饺子",
@@ -2198,6 +2221,7 @@
     },
     {
       "id": "shanghai-skycity",
+      "photo": "food-shanghai-skycity.webp",
       "name": "Shanghai Restaurant — SkyCity Hamilton",
       "nameZh": "一品家常菜",
       "cuisineZh": "中餐及亚洲融合菜、饮茶点心",
@@ -2273,6 +2297,8 @@
     },
     {
       "id": "shinjuku",
+      "photo": "food-shinjuku.webp",
+      "photoPosition": "center 15%",
       "name": "Shinjuku Japanese Restaurant",
       "nameZh": null,
       "cuisineZh": "日料",
@@ -2457,6 +2483,8 @@
     },
     {
       "id": "smith-and-mckenzie",
+      "photo": "food-smith-and-mckenzie.webp",
+      "photoPosition": "center 18%",
       "name": "Smith & McKenzie Steak House",
       "nameZh": null,
       "cuisineZh": "牛排馆",
@@ -2596,6 +2624,8 @@
     },
     {
       "id": "tasty-garden",
+      "photo": "food-tasty-garden.webp",
+      "photoPosition": "center 22%",
       "name": "Tasty Garden",
       "nameZh": null,
       "cuisineZh": "中餐、饮茶点心及粤式菜",
@@ -2696,6 +2726,7 @@
     },
     {
       "id": "the-chilli-house-hamilton",
+      "photo": "food-the-chilli-house-hamilton.webp",
       "name": "The Chilli House — Hamilton",
       "nameZh": "川妹子",
       "cuisineZh": "川菜、饺子、面食及锅类",
@@ -3012,6 +3043,7 @@
     },
     {
       "id": "victors-place",
+      "photo": "food-victors-place.webp",
       "name": "Victor's Place",
       "nameZh": "福滿樓酒家",
       "cuisineZh": "马来西亚菜及中餐、饮茶点心",

@@ -6346,6 +6346,13 @@ html body .ia-root .hl-food-thumb { flex-basis: 140px; }
 .hl-spot-grid[data-classic] a.hl-spot-address:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; border-radius: 4px; }
 .hl-spot-grid[data-classic] .hl-spot-cta.hl-sr-only { position: static !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 8px 12px !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
 .hl-spot-grid[data-classic] .hl-spot-tap { cursor: pointer; }
+/* 屯里食堂 big cards: dice pick single card + detail dialog blocks. */
+.ia-root .hl-spot-grid.hl-food-dice-grid { grid-template-columns: minmax(0, 340px); }
+.hl-food-detail-block { margin: 14px 0; }
+.hl-food-detail-block h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--hl-ink); }
+.hl-food-detail-block h3 svg { width: 15px; height: 15px; flex: none; }
+.hl-food-detail-map { color: inherit; text-decoration: none; }
+.hl-food-detail-map:hover, .hl-food-detail-map:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Homepage 屯里食堂, Frank's 2026-12-10 design, style one. */
 .hl-eats-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 16px; align-items: stretch; }
