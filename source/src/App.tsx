@@ -6,6 +6,7 @@ import { LogoMark } from './Logo';
 import { BlurText, Reveal, HeroMedia } from './Motion';
 import { SUPERMARKETS, URGENT, ROUTES, TEXT, LAKE_BAND } from './local-data';
 import { LookupTool } from './LookupTool';
+import { BenefitsTool } from './BenefitsTool';
 import PLACES from './places.json';
 import { OUTING_CATEGORIES, OUTING_CARD_PHOTOS, familyOutings } from './kids-outings';
 import MARKET_STREET_VIEW from './market-street-view.json';
@@ -255,6 +256,7 @@ const TOOL_PICKS: CordPick[] = [
 function Tools({ tab, lang, t }: { tab: string; lang: Lang; t: T }) {
   if (['pay','checklist','gst','units','seasonal'].includes(tab)) return <PracticalTools tab={tab} t={t} />;
   if (tab === 'lookup') return <LookupTool t={t} />;
+  if (tab === 'benefits') return <BenefitsTool t={t} />;
   const text = TEXT[lang];
   const bins = [{ color: 'red', label: text.red, note: text.redNote }, { color: 'yellow', label: text.yellow, note: text.yellowNote }, { color: 'glass', label: text.glass, note: text.glassNote }, { color: 'food', label: text.food, note: text.foodNote }];
   return <>{tab === 'bins' && <div id="tool-bins" className="sb-card sb-panel"><div className="sb-panel-heading"><span className="sb-icon-disc"><Trash2 /></span><div><h2>{text.binH}</h2><p>{text.binP}</p></div></div><div className="sb-bin-schedules">{[{ label: text.redWeek, items: [bins[0], bins[3]] }, { label: text.yellowWeek, items: [bins[1], bins[2], bins[3]] }].map(col => <div className="sb-bin-week" key={col.label}><h3><Calendar />{col.label}</h3>{col.items.map(b => <div className="sb-bin-row" key={b.color}><span className={'sb-bin-dot sb-dot-' + b.color} /><div><strong>{b.label}</strong><p>{b.note}</p></div></div>)}</div>)}</div><div className="sb-bin-lookup"><p>{text.binDay}</p><OutLink id="hcc-bins">{text.lookup}</OutLink></div><p className="sb-icon-line ia-section-note"><Clock /><span>{text.binTip}</span></p></div>}

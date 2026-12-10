@@ -5606,3 +5606,49 @@ html body .ia-root[data-route="home"] .ia-explore { font-size: 13px; }
 /* 一键查 in the hero quick links (2026-12-07): first and highlighted */
 .ia-quick-links a.ia-quick-lookup { padding: 0 12px; border: 1px solid #e6cfa0; border-radius: 999px; color: #fff; font-weight: 600; }
 .ia-quick-links a.ia-quick-lookup:hover { background: rgba(230, 207, 160, .18); border-bottom-color: #e6cfa0; }
+
+/* Family benefits navigator (/tools/benefits/, 2026-12-08) */
+.hl-ben { display:flex; flex-direction:column; gap:22px; }
+.hl-ben-privacy { display:flex; align-items:flex-start; gap:10px; margin:0 0 20px; font-size:13px; line-height:1.8; color:#dce3c1; }
+.hl-ben-privacy svg { width:18px; height:18px; flex:none; margin-top:3px; color:#d5df95; }
+.hl-ben-q { border:0; border-top:1px solid #444b3a; margin:0; padding:22px 0 24px; min-width:0; }
+.hl-ben-q legend { float:left; width:100%; display:flex; align-items:center; gap:10px; padding:0; font:500 17px/1.6 var(--serif); color:#edf2ca; }
+.hl-ben-q legend + * { clear:both; }
+.hl-ben-qn { width:28px; height:28px; flex:none; display:grid; place-items:center; border:1px solid #6b7454; border-radius:50%; font-size:13px; color:#dce5b1; }
+.ia-root .hl-ben-qhint { margin:0; padding-top:8px; }
+.hl-ben-opts { clear:both; display:flex; flex-wrap:wrap; gap:10px; padding-top:14px; }
+.hl-ben-opt { display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:8px 14px; border:1px solid #62694d; border-radius:999px; font-size:14px; color:#e3e5d8; cursor:pointer; }
+.hl-ben-opt input { width:18px; height:18px; flex:none; margin:0; accent-color:#d5df95; }
+.hl-ben-opt:has(input:checked) { background:#414d2d; border-color:#d5df95; color:#f3f6dc; }
+.hl-ben-opt:has(input:focus-visible) { outline:2px solid #d5df95; outline-offset:3px; }
+.hl-ben-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid #444b3a; margin-top:14px; padding-top:6px; }
+.ia-root .hl-ben-actions .v25g-hint { margin:8px 0; }
+.hl-ben-reset,.hl-ben-more { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:6px 14px; border:1px solid #62694d; border-radius:999px; background:transparent; color:#dce5b1; font:inherit; font-size:13px; cursor:pointer; }
+.hl-ben-reset svg,.hl-ben-more svg { width:15px; height:15px; }
+.hl-ben-reset:focus-visible,.hl-ben-more:focus-visible { outline:2px solid #d5df95; outline-offset:3px; }
+.hl-ben-results:empty { display:none; }
+.hl-ben-result-list { display:grid; gap:12px; margin:14px 0 0; padding:0; list-style:none; }
+.hl-ben-result { padding:20px 22px; border-left:4px solid #6b7454; }
+.hl-ben-result[data-status="likely"] { border-left-color:#9fc77a; }
+.hl-ben-result[data-status="reduced"] { border-left-color:#d5df95; }
+.hl-ben-result[data-status="check"] { border-left-color:#e6cfa0; }
+.hl-ben-result[data-status="unlikely"] { border-left-color:#8a8f80; }
+.hl-ben-result-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+.hl-ben-result-head strong { font:500 18px/1.5 var(--serif); color:#edf2ca; }
+.hl-ben-badge { padding:3px 12px; border-radius:999px; border:1px solid currentColor; font-size:13px; }
+.hl-ben-result[data-status="likely"] .hl-ben-badge { color:#bfe09f; }
+.hl-ben-result[data-status="reduced"] .hl-ben-badge { color:#dfe7a8; }
+.hl-ben-result[data-status="check"] .hl-ben-badge { color:#eed9ae; }
+.hl-ben-result[data-status="unlikely"] .hl-ben-badge { color:#c4c8b9; }
+.hl-ben-reasons,.hl-ben-list { list-style:disc; padding-left:20px; margin:12px 0; }
+.hl-ben-reasons li,.hl-ben-list li { margin:0 0 8px; font-size:14px; line-height:1.85; color:#d9ddcf; }
+.hl-ben-cards { display:flex; flex-direction:column; gap:14px; }
+.hl-ben-who { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 16px; font-size:14px; line-height:1.85; color:#d9ddcf; }
+.hl-ben-who strong { color:#d5df95; font-weight:500; }
+.v25g-check-body h4 { margin:18px 0 6px; font:500 15px/1.6 var(--serif); color:#edf2ca; }
+.hl-ben-watch { margin-top:18px; padding:4px 18px 4px; border:1px solid #6e6446; border-radius:10px; background:#4a412b33; }
+.hl-ben-watch h4 { color:#eed9ae; }
+.ia-root .hl-ben-disclaimer { margin:4px 0 0; }
+@media (max-width:640px) {
+  .hl-ben-opt { width:100%; border-radius:12px; }
+}

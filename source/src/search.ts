@@ -229,6 +229,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
     return dealsPath(opts, q);
   }
 
+  if (/补贴|育儿补助|托儿费|familyboost|family\s*boost|best\s*start|20\s*(小时|hours?)\s*(免费|ece)?|childcare\s*subsidy|oscar|working\s*for\s*families/i.test(q)) return href('tools', 'benefits');
   if (/一键查|地址查询|查地址|address\s*lookup/i.test(q)) return href('tools', 'lookup');
   if (/活动日历|events?\s*calendar|周末活动|what'?s\s*on/i.test(q)) return href('weekend', 'picks');
   if (/周末集市|集市|farmers?\s*market|weekend\s*market/i.test(q)) return href('weekend', 'markets');

@@ -23,7 +23,7 @@
 
 - **20 小时免费**：3、4、5 岁的孩子，每周最多 20 小时、每天最多 6 小时由教育部出钱。名录里汉密尔顿市的 180 条（含家庭式）全部写着提供 20 小时免费。
 - **超出的时间要付费**，各家收费不同，报名前问清楚。
-- **FamilyBoost**（税务局）和 **Childcare Subsidy**（Work and Income）可以帮付一部分费用，要看家庭条件，详情见 [govt.nz](https://www.govt.nz/browse/education/help-paying-for-early-childhood-education/)。
+- **FamilyBoost**（税务局）和 **Childcare Subsidy**（Work and Income）可以帮付一部分托儿费；3 岁以下的孩子还可能有 **Best Start**（税务局）每周补贴。能不能领要看家庭收入和签证身份，用我们的[中文补贴自测](/tools/benefits/)看看你家可能符合哪几项，里面附申请步骤和官网链接。
 
 ## 三、按区看：每个区有几家
 

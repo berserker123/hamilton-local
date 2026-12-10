@@ -6,7 +6,7 @@ import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
 export const TOOL_TABS = [
   ['lookup','一键查','Address lookup'], ['bins','垃圾分类与收运','Rubbish & recycling'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
-  ['pay','税后收入','Pay calculator'], ['checklist','新移民清单','Arrival checklist'],
+  ['pay','税后收入','Pay calculator'], ['checklist','新移民清单','Arrival checklist'], ['benefits','家庭补贴','Family benefits'],
   ['gst','GST计算','GST calculator'], ['units','单位换算','Unit converter'],
   ['seasonal','季节提醒','Seasonal'], ['other','其他工具','Other tools'],
 ];
@@ -133,6 +133,12 @@ const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
   };
   return [make(), ...(TABS[route] || []).map(([tab]) => make(tab))];
 });
+// 家庭补贴导航：中文搜索流量的入口，给它自己的标题和描述。
+const benefitsPage = CORE_PAGES.find(page => page.path === '/tools/benefits/');
+if (benefitsPage) {
+  benefitsPage.zh = { title: '我家能领哪些补贴：20小时免费、FamilyBoost、Best Start 中文自测 · Hamilton Local', description: '6 道题中文自测，看看你家可能符合哪些新西兰育儿和托儿补贴：20 小时免费早教、FamilyBoost、Best Start、托儿补贴和 OSCAR。附中文申请步骤和官网链接，持工签也能先看清自己能领哪几项。' };
+  benefitsPage.en = { title: 'Family Benefits Navigator: 20 Hours ECE, FamilyBoost, Best Start · Hamilton Local', description: 'Six questions to see which NZ childcare and family payments you may qualify for, with how to apply and official links: 20 Hours ECE, FamilyBoost, Best Start, Childcare Subsidy and OSCAR.' };
+}
 const festivePage = CORE_PAGES.find(page => page.path === '/living/festive/');
 if (festivePage) {
   festivePage.zh = { title: FESTIVE_META.zh.title, description: FESTIVE_META.zh.description };
