@@ -151,13 +151,13 @@
 
 - [ ] 20 Hours ECE 对持签证孩子有没有限制：写信问教育部
 - [ ] 持居民签证（非永久）能不能领 Best Start、托儿补贴/OSCAR
-- [ ] MailerLite 新建「补贴规则提醒」分组，拿到分组 ID，填进 `src/data/subscribe.json` 的 `groups.benefits`，并把 `tests/subscribe.test.cjs` 里 `groups` 为空的断言改掉
+- [x] MailerLite「补贴规则提醒」分组已建，分组 ID 已填进 `src/data/subscribe.json` 的 `groups.benefits`，测试已改（2026-12-10）
 - [ ] 「儿童英语讲故事指南」推荐位：还没有产品链接，第一版先不放
 - [ ] 每年 4 月 1 日前重查：所有金额、收入线、问卷收入分档、官网链接（数据都在 `src/benefits-model.ts`）
 
 ## 9. 实现进度（2026-12-08）
 
-分支 `feature/family-benefits`，**只在本地预览，没有提交，也没有推送**。
+2026-12-10 已上线（/tools/benefits/）。下面是 12-08 的记录。
 
 - 新文件：`src/benefits-model.ts`（问卷、判断逻辑、四项补贴资料）、`src/BenefitsTool.tsx`（页面）、`tests/benefits.test.cjs`、`tests/benefits-page.test.cjs`、`tests/subscribe-topic.test.cjs`
 - 改动：`site-routes.mjs`（新标签和页面标题）、`App.tsx`、`Subscribe.tsx` / `subscribe-model.ts`（主题订阅、周一邮件自选）、`Privacy.tsx`（问卷不上传的说明）、`search.ts`（搜「补贴」「FamilyBoost」等跳到新页面）、`styles.css`、幼儿园指南第 26 行，以及两个写死页面数的旧测试
