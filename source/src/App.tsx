@@ -131,6 +131,7 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
     const area = t(p.area, p.en.area);
     const pill = showFacts && p.categoryZh ? t(p.categoryZh, p.categoryEn || p.categoryZh) : p.km != null ? `${area} · ${t('约', '~')}${p.km} km` : area;
     const address = p.address ? t(p.address, p.id === 'te-awa' ? p.en.area : p.address) : '';
+    const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address);
     const hours = 'hours' in p && p.hours ? t(p.hours, 'hours' in p.en && p.en.hours ? p.en.hours : p.hours) : '';
     const price = 'price' in p && p.price ? t(p.price, 'price' in p.en && p.en.price ? p.en.price : p.price) : '';
     const ages = p.ages ? t(p.ages, p.agesEn || p.ages) : '';
@@ -153,8 +154,11 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
         {showFacts && phone && <p className="hl-spot-copy">{phone}</p>}
         {scenes.length > 0 && <div className="hl-spot-scenes">{scenes.slice(0, 2).map(x => <span key={x}>{x}</span>)}</div>}
         <div className="hl-spot-foot">
-          {address && <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>}
-          <a className="hl-spot-icon" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address)} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
+          {address && (classic
+            // 日常好去处 big cards (Frank 2026-12-10): the address line itself is the Google Maps link.
+            ? <a className="hl-spot-address" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /><span>{address}</span></a>
+            : <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>)}
+          {!(classic && address) && <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>}
           {address && <CopyAddress address={address} t={t} />}
           <button type="button" className="hl-spot-cta hl-sr-only" onClick={() => openPlace(p.id)}>{t('查看详情', 'View details')}</button>
         </div>
