@@ -5901,6 +5901,9 @@ html body footer.hl-ft .hl-ft-pill:hover { background: rgba(255,255,255,.10); co
 html body footer.hl-ft .hl-ft-pill svg { width: 13px; height: 13px; }
 html body footer.hl-ft .hl-ft-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); font-size: 12px; line-height: 1.6; color: var(--ft-faint); }
 html body footer.hl-ft .hl-ft-bottom a { color: inherit; }
+html body footer.hl-ft .hl-ft-credits { margin: 8px 0 0; font-size: 10px; line-height: 1.7; color: #8C968C; overflow-wrap: anywhere; }
+html body footer.hl-ft .hl-ft-credits .ia-bg-credit { color: inherit; }
+html body footer.hl-ft .hl-ft-credits a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.16); text-underline-offset: 2px; }
 html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid var(--ft-green); outline-offset: 2px; }
 
 /* Enlarged WeChat QR */
