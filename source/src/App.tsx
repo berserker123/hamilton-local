@@ -253,7 +253,7 @@ function footerCredits(route: string, tab: string): FootCredit[] {
 function FamilyOutings({ lang, t }: { lang: Lang; t: T }) {
   const [category, setCategory] = useState('all');
   const places = familyOutings().filter(place => category === 'all' || place.categoryId === category);
-  return <><div role="tablist" aria-label={t('去处分类', 'Outing categories')} className="sb-tabs ia-tabs ia-tabs-compact">{[[ 'all', '全部', 'All' ] as const, ...OUTING_CATEGORIES.map(item => [item.id, item.zh, item.en] as const)].map(([id, zh, en]) => <button type="button" key={id} className={'sb-tab' + (category === id ? ' sb-tab-on' : '')} aria-selected={category === id} onClick={() => setCategory(id)}>{t(zh, en)}</button>)}</div><PlaceGrid places={places} lang={lang} t={t} separateName accent="kids" showFacts /></>;
+  return <><div role="tablist" aria-label={t('去处分类', 'Outing categories')} className="sb-tabs ia-tabs ia-tabs-compact">{[[ 'all', '全部', 'All' ] as const, ...OUTING_CATEGORIES.map(item => [item.id, item.zh, item.en] as const)].map(([id, zh, en]) => <button type="button" key={id} className={'sb-tab' + (category === id ? ' sb-tab-on' : '')} aria-selected={category === id} onClick={() => setCategory(id)}>{t(zh, en)}</button>)}</div><PlaceGrid places={places} lang={lang} t={t} separateName accent="kids" showFacts classic /></>;
 }
 function Kids({ tab, lang, t }: { tab: string; lang: Lang; t: T }) {
   if (tab === 'places') return <FamilyOutings lang={lang} t={t} />;
