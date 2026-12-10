@@ -4,7 +4,9 @@ import { ArrowUpRight, Calculator, CheckSquare, ChevronDown, Ruler, Fish, HeartP
 import { BilingualTitle } from './BilingualTitle';
 import { BedSizeGuide } from './BedSizes';
 import SOURCES from './tool-sources.json';
-import { ARRIVAL_STEPS, SHELLFISH } from './tool-content';
+import { SHELLFISH } from './tool-content';
+import STUDENT_ARRIVAL from './data/student-arrival.json';
+import { Subscribe } from './Subscribe';
 import { ABSOLUTE_ZERO, MAX_WEEKLY_HOURS, PAY_RULES, KIWISAVER_RATES, calculatePay, calculateGST, convertUnits, formatUnitResult, parseNumber, Unit, UnitKind } from './tool-calculators';
 import { MERAS_NOTE, SCALE_DISCLAIMERS, conversionLabel, formatScaleDate, hourlyInput, offeredOccupations, pendingLine, quoteScale, scaleTitle, stepTitle, todayISO } from './pay-scales';
 
@@ -44,23 +46,53 @@ function CountValue({ value, format = money, testId, id }: { value: number | nul
   return <span className="hl-figure">{exactNode}<span className="hl-figure-motion" aria-hidden="true">{motion}</span></span>;
 }
 const sourceById = new Map(SOURCES.map(s => [s.id, s]));
-export function ToolSources({ ids, t }: { ids: readonly string[]; t: T }) {
-  return <footer className="v25g-sources"><span>{t('资料更新于 2026-11', 'Updated 2026-11')}</span><div>{ids.map(id => {
-    const s = sourceById.get(id);
-    return s ? <a key={id} href={s.url} target="_blank" rel="noopener noreferrer">{t(s.label, s.label.split(' · ')[0] + ' · Official source')}<ArrowUpRight aria-hidden="true" /></a> : null;
+export function ToolSources({ ids, t, checked, links }: { ids: readonly string[]; t: T; checked?: string; links?: readonly { label: string; url: string }[] }) {
+  return <footer className="v25g-sources"><span>{checked ? t('核对于 ' + checked, 'Checked ' + checked) : t('资料更新于 2026-11', 'Updated 2026-11')}</span><div>{(links || ids.map(id => sourceById.get(id)).filter(Boolean)).map((s, index) => {
+    return s ? <a key={index} href={s.url} target="_blank" rel="noopener noreferrer">{t(s.label, (links ? new URL(s.url).hostname : s.label.split(' · ')[0]) + ' · Official source')}<ArrowUpRight aria-hidden="true" /></a> : null;
   })}</div></footer>;
 }
 function ToolHeading({ zh, en, introZh, introEn, t }: { eyebrow?:string; zh:string; en:string; introZh:string; introEn:string; t:T }) {
   return <div className="v25-directory-heading v25g-heading"><BilingualTitle as="h2" zh={zh} en={en} t={t} /><p className="v25g-intro">{t(introZh,introEn)}</p></div>;
 }
 export function ArrivalChecklist({ t }: { t:T }) {
-  return <section id="tool-checklist" className="v25g-tools"><ToolHeading eyebrow="GETTING STARTED" zh="新移民办事清单" en="New Arrival Checklist" introZh="刚到新西兰，先把这几件事逐项办妥。展开查看步骤、材料与官方入口。" introEn="Settle in one step at a time. Open each card for documents, steps and official links." t={t} />
-    <div className="v25g-checklist">{ARRIVAL_STEPS.map((item,index) => <details className="sb-card v25g-check-card" id={'arrival-'+item.id} key={item.id} open={index === 0 ? true : undefined}>
-      <summary><span className="v25g-step-index">0{index+1}</span><div><p className="ia-kicker">{item.tag}</p><BilingualTitle zh={item.zh} en={item.en} t={t} /></div><ChevronDown aria-hidden="true" /></summary>
-      <div className="v25g-check-body"><ol>{(t('中','en') === 'en' ? item.stepsEn : item.stepsZh).map(step => <li key={step}>{step}</li>)}</ol>
-        <dl className="v25g-facts"><div><dt>{t('准备材料','Bring')}</dt><dd>{t(item.bringZh,item.bringEn)}</dd></div><div><dt>{t('办理时长','Time')}</dt><dd>{t(item.timeZh,item.timeEn)}</dd></div><div><dt>{t('费用','Cost')}</dt><dd>{t(item.costZh,item.costEn)}</dd></div></dl>
-        <ToolSources ids={item.sources} t={t} /></div>
-    </details>)}</div></section>;
+  const english = t('中','en') === 'en';
+  const [done, setDone] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('hl-student-arrival-2026-12') || '[]');
+      if (Array.isArray(saved)) setDone(STUDENT_ARRIVAL.filter(item => saved.includes(item.id)).map(item => item.id));
+    } catch { /* Browser storage is optional. */ }
+  }, []);
+  function toggle(id: string) {
+    setDone(previous => {
+      const next = previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id];
+      try { localStorage.setItem('hl-student-arrival-2026-12', JSON.stringify(next)); } catch { /* Keep in-memory progress usable. */ }
+      return next;
+    });
+  }
+  return <section id="tool-checklist" className="v25g-tools">
+    <ToolHeading zh="留学生到达清单" en="Student arrival checklist" introZh="刚到汉密尔顿上学，按时间顺序把这几件事办好，每一步都连到官方网站。" introEn="Settle into student life in Hamilton, with official links for each step." t={t} />
+    <p>{t('资料核对于 2026 年 12 月，开学前会再复查。','Checked in December 2026; we will review this again before term starts.')}</p>
+    <p role="status">{t('已完成','Completed')} {done.length} / 14</p>
+    <progress value={done.length} max={14} aria-label={t('清单进度','Checklist progress')} />
+    <p>{t('勾选进度只存在这个浏览器的 localStorage，换手机或清缓存就没了。','Progress is saved only in this browser’s localStorage. Changing phones or clearing browser data removes it.')}</p>
+    {[['出发前','Before departure'],['到达第一周','First week'],['第一个月','First month']].map(([zh,en], group) => <div key={group}>
+      <h3>{t(zh,en)}</h3>
+      <div className="v25g-checklist">{STUDENT_ARRIVAL.filter(item => item.group === group).map(item => <div key={item.id}>
+        <details className="sb-card v25g-check-card" id={'arrival-'+item.id} open={item.number === '01' ? true : undefined}>
+          <summary><input type="checkbox" aria-label={t('标记完成：','Mark complete: ') + item.number + ' ' + t(item.zh,item.en)} checked={done.includes(item.id)} onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()} onChange={() => toggle(item.id)} /><span className="v25g-step-index">{item.number}</span><div><h3>{t(item.zh,item.en)}</h3><p>{t(item.noteZh,item.noteEn)}</p></div><ChevronDown aria-hidden="true" /></summary>
+          <div className="v25g-check-body">
+            {!english && <><h4>怎么办</h4><ol>{item.stepsZh.map(step => <li key={step}>{step}</li>)}</ol><dl className="v25g-facts" style={{gridTemplateColumns: '1fr'}}><div><dt>准备什么</dt><dd>{item.bringZh}</dd></div></dl><p className="v25g-warning"><strong>常见坑：</strong>{item.pitfallZh}</p></>}
+            {!english && item.internal && <p><a href={href(item.internal.route, item.internal.tab)}>{item.internal.zh}</a></p>}
+            <h4>{t('官方入口','Official links')}</h4><ToolSources ids={[]} links={item.sources} checked={item.checked} t={t} />
+          </div>
+        </details>
+      </div>)}</div>
+    </div>)}
+    <aside className="sb-card"><strong>{t('紧急电话','Emergency numbers')}</strong><p><a href="tel:111">111</a> / <a href="tel:105">105</a> / <a href="tel:0800611116">Healthline 0800 611 116</a></p></aside>
+    <p>{t('每学期开学前我们会把这份清单重新核对一遍。订阅后，有更新时会发到你的邮箱。','We review this checklist before each term. Subscribe to receive updates by email.')}</p>
+    <Subscribe t={t} variant="compact" instance="student-arrival" />
+  </section>;
 }
 const PAY_FIELDS = [
   ['gross','税前收入','Gross pay'],['paye','PAYE（含 ACC）','PAYE (includes ACC)'],['incomeTax','其中：所得税','of which: Income tax'],['acc','其中：ACC 个人征费','of which: ACC levy'],['kiwisaver','KiwiSaver 员工供款','KiwiSaver employee contribution'],['studentLoan','学生贷款','Student loan'],['net','到手收入','Take-home pay'],
@@ -204,7 +236,7 @@ export function SeasonalReminders({ t }: {t:T}) {
 }
 const SHORTCUTS = [
   {tab:'pay',at:'tool-pay',zh:'税后收入计算',en:'Take-home pay',noteZh:'工资与扣款，一眼看清',noteEn:'See your pay after deductions',Icon:Calculator},
-  {tab:'checklist',at:'tool-checklist',zh:'新移民办事清单',en:'Arrival checklist',noteZh:'从税号到家庭医生',noteEn:'From tax numbers to a GP',Icon:CheckSquare},
+  {tab:'checklist',at:'tool-checklist',zh:'留学生到达清单',en:'Student arrival checklist',noteZh:'从签证、保险到开户报到',noteEn:'From visas and insurance to banking and enrolment',Icon:CheckSquare},
   {tab:'urgent',at:'urgent-clinics',zh:'急诊与健康热线',en:'Urgent care',noteZh:'需要时，快速找到帮助',noteEn:'Find help when you need it',Icon:HeartPulse},
   {tab:'other',at:'tool-find-school',zh:'学区查询',en:'Find a school',noteZh:'输入地址，查学校和学区',noteEn:'Check schools and zones',Icon:BookOpen},
 ] as const;

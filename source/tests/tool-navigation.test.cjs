@@ -29,7 +29,7 @@ test('toolbox splits buses and other tools into their own tabs',()=>{
   const {TOOL_TABS}=load();
   assert.deepEqual(TOOL_TABS,[
     ['lookup','一键查','Address lookup'],['bins','垃圾分类与收运','Rubbish & recycling'],['urgent','急诊信息','Urgent care'],['bus','市区公交','City buses'],
-    ['pay','税后收入','Pay calculator'],['checklist','新移民清单','Arrival checklist'],['benefits','家庭补贴','Family benefits'],
+    ['pay','税后收入','Pay calculator'],['checklist','留学生清单','Student checklist'],['benefits','家庭补贴','Family benefits'],
     ['gst','GST计算','GST calculator'],['units','单位换算','Unit converter'],
     ['seasonal','季节提醒','Seasonal'],['other','其他工具','Other tools'],
   ]);

@@ -4,21 +4,24 @@ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const esbuild=require('esbuild');
 function load(entry){const r=esbuild.buildSync({entryPoints:[entry],bundle:true,platform:'node',format:'cjs',write:false,external:['react']});const m={exports:{}};new Function('module','exports','require',r.outputFiles[0].text)(m,m.exports,require);return m.exports;}
 const zh=(zh,en)=>zh;
-test('all new content records use official fetched source IDs, and five checklists include steps/materials/time/cost',()=>{
- const sources=require('../src/tool-sources.json'),ids=new Set(sources.map(s=>s.id));
- assert.equal(ids.size,sources.length);
+test('shared sources remain official and preserve seasonal GP source',()=>{
+ const sources=require('../src/tool-sources.json');assert.equal(new Set(sources.map(s=>s.id)).size,sources.length);
  for(const source of sources)assert.match(new URL(source.url).hostname,/(?:\.govt\.nz|\.health\.nz|\.anz\.co\.nz)$/);
- const {ARRIVAL_STEPS}=load('src/tool-content.ts');
- assert.equal(ARRIVAL_STEPS.length,5);
- for(const card of ARRIVAL_STEPS){assert.equal(card.stepsZh.length,4);assert.equal(card.stepsEn.length,4);for(const field of ['bringZh','timeZh','costZh','bringEn','timeEn','costEn'])assert.ok(card[field]);for(const id of card.sources)assert.ok(ids.has(id));}
+ assert.ok(sources.some(s=>s.id==='gp'));
+ for(const id of ['ird-arrival','myir-register','bank','bank-id','licence','licence-nonexempt','licence-fees','csc','csc-documents'])assert.ok(!sources.some(s=>s.id===id));
+ assert.equal(load('src/tool-content.ts').ARRIVAL_STEPS,undefined);
 });
-test('SSR checklist has five accessible summaries, numbered instructions and dated sources',()=>{
+test('SSR student checklist renders fourteen dated cards and two-digit numbers',()=>{
  const {ArrivalChecklist}=load('src/PracticalTools.tsx');
  const html=renderToStaticMarkup(React.createElement(ArrivalChecklist,{t:zh}));
- assert.equal((html.match(/<summary>/g)||[]).length,5);
- assert.equal((html.match(/<ol>/g)||[]).length,5);
- assert.equal((html.match(/资料更新于 2026-11/g)||[]).length,5);
- assert.match(html,/New Arrival Checklist/);assert.match(html,/待确认/);
+ assert.equal((html.match(/<summary>/g)||[]).length,14);assert.equal((html.match(/<ol>/g)||[]).length,14);
+ assert.equal((html.match(/核对于 2026-12/g)||[]).length,14);assert.match(html,/留学生到达清单/);
+ assert.deepEqual([...html.matchAll(/v25g-step-index">(\d+)</g)].map(m=>m[1]),Array.from({length:14},(_,i)=>String(i+1).padStart(2,'0')));
+ for(const path of ['/travel/auckland/','/tools/bus/','/tools/urgent/','/tools/lookup/'])assert.ok(html.includes(path),path);
+ assert.equal((html.match(/type="checkbox"/g)||[]).length,14);
+ assert.match(html,/localStorage/);assert.match(html,/0800 611 116/);assert.match(html,/subscribe-student-arrival/);
+ const en=renderToStaticMarkup(React.createElement(ArrivalChecklist,{t:(_zh,en)=>en}));
+ assert.match(en,/Student arrival checklist/);assert.equal((en.match(/<ol>/g)||[]).length,0);assert.doesNotMatch(en,/怎么办|准备什么|常见坑/);
 });
 test('seasonal rules preserve key species, closure override and November restrictions',()=>{
  const {SeasonalReminders}=load('src/PracticalTools.tsx');

@@ -59,8 +59,8 @@ test('internal links in the column point at real pages',async()=>{
 });
 
 test('licence total quoted in Level 1 matches the arrival checklist',()=>{
-  const content=fs.readFileSync('src/tool-content.ts','utf8');
-  const total=content.match(/合计 \$(\d+\.\d{2})/)[1];
+  const licence=require('../src/data/student-arrival.json').find(item=>item.id==='licence');
+  const total=licence.stepsZh.join(' ').match(/= (\d+\.\d{2}) 纽币/)[1];
   const article=data.articles.find(a=>a.id==='level-1-just-landed');
   assert.ok(article.factsZh.some(f=>f.includes(total+' 纽币')));
   assert.ok(article.factsEn.some(f=>f.includes('NZ$'+total)));
@@ -240,4 +240,9 @@ test('follow-up boxes use a real QR file, and a WeChat group code is dated (it l
       assert.equal(isCurrent(f.groupQrUntil,at('2026-12-09','00:01:00')),false,'falls back to the personal code after the end date');
     }
   }
+});
+
+test('new-arrival article does not direct general migrants into the student checklist',()=>{
+ const a=data.articles.find(a=>a.id==='level-1-just-landed');assert.equal(a.cta,undefined);
+ assert.ok(!a.actionsZh.some(x=>x.includes('清单')));assert.ok(!a.actionsEn.some(x=>x.includes('checklist')));
 });

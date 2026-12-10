@@ -7,7 +7,7 @@ import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 export const SECTION_ORDER = ['home','living','weekend','kids','tools','services'];
 export const TOOL_TABS = [
   ['lookup','一键查','Address lookup'], ['bins','垃圾分类与收运','Rubbish & recycling'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
-  ['pay','税后收入','Pay calculator'], ['checklist','新移民清单','Arrival checklist'], ['benefits','家庭补贴','Family benefits'],
+  ['pay','税后收入','Pay calculator'], ['checklist','留学生清单','Student checklist'], ['benefits','家庭补贴','Family benefits'],
   ['gst','GST计算','GST calculator'], ['units','单位换算','Unit converter'],
   ['seasonal','季节提醒','Seasonal'], ['other','其他工具','Other tools'],
 ];
