@@ -116,7 +116,8 @@
           "en": "The linked June 2026 menu lists eggs on toast, pancakes, burgers and a kids' menu.",
           "url": "https://www.cafefresca.co.nz/media/1/FINAL_Menu_JUNE_2026.pdf"
         }
-      ]
+      ],
+      "photo": "food-cafe-fresca.webp"
     },
     {
       "id": "canton-hong-kong",
@@ -255,7 +256,9 @@
           "en": "The restaurant occupies the historic Waikato Brewery Building, built in 1887.",
           "url": "https://www.chimchooreehamilton.com/"
         }
-      ]
+      ],
+      "photo": "food-chim-choo-ree.webp",
+      "photoPosition": "center 42%"
     },
     {
       "id": "chim-thai",
@@ -422,7 +425,9 @@
           "en": "The official site lists coffee, lunch and cakes, with tables for walk-in guests.",
           "url": "https://www.creameatery.nz/"
         }
-      ]
+      ],
+      "photo": "food-cream-eatery.webp",
+      "photoPosition": "center 45%"
     },
     {
       "id": "dagu-rice-noodle-hamilton",
@@ -458,7 +463,9 @@
           "en": "The brand's rice-noodle menu lists tomato beef, pickled-cabbage fish and wild mushroom soup rice noodles.",
           "url": "https://www.daguricenoodle.co.nz/menu-2"
         }
-      ]
+      ],
+      "photo": "food-dagu-rice-noodle-hamilton.webp",
+      "photoPosition": "center 28%"
     },
     {
       "id": "daikoku-hamilton",
@@ -545,7 +552,9 @@
           "en": "The Hamilton page repeats inconsistent hours lower down; 'till late' has no verified closing time.",
           "url": "https://www.daikoku.co.nz/hamilton/"
         }
-      ]
+      ],
+      "photo": "food-daikoku-hamilton.webp",
+      "photoPosition": "center 12%"
     },
     {
       "id": "duck-island-grey-street",
@@ -585,7 +594,9 @@
           "en": "Dairy-free and gluten-free options are available daily, along with take-home pints.",
           "url": "https://www.duckislandicecream.co.nz/store-location/grey-street"
         }
-      ]
+      ],
+      "photo": "food-duck-island-grey-street.webp",
+      "photoPosition": "center 58%"
     },
     {
       "id": "ducky-chinese",
@@ -675,7 +686,9 @@
           "en": "Noodle soups include wonton, gravy beef, lamb rib and chicken.",
           "url": "https://www.dumplinghouse-online.co.nz/cbdexpress/menu"
         }
-      ]
+      ],
+      "photo": "food-dumpling-house-cbd-express.webp",
+      "photoPosition": "center 12%"
     },
     {
       "id": "dumpling-house-grey-street",
@@ -719,7 +732,9 @@
           "en": "Sizzling vegetarian noodles are explicitly named on the menu; a dedicated vegetarian section was not verified.",
           "url": "https://www.dumplinghouse-online.co.nz/greystreet/menu"
         }
-      ]
+      ],
+      "photo": "food-dumpling-house-grey-street.webp",
+      "photoPosition": "center 10%"
     },
     {
       "id": "eden-noodles-hamilton",
@@ -768,7 +783,9 @@
           "en": "Vegetarian noodles and hot-and-sour noodles are marked V; dumplings can have a vegetarian filling for NZ$1 extra.",
           "url": "https://www.edennoodleshamilton.co.nz/menu"
         }
-      ]
+      ],
+      "photo": "food-eden-noodles-hamilton.webp",
+      "photoPosition": "center 34%"
     },
     {
       "id": "edo-japanese",
@@ -836,7 +853,8 @@
           "en": "The operating-hours table is on a pickup/delivery page; independent dine-in hours were not verified.",
           "url": "https://www.edojapanese-online.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-edo-japanese.webp"
     },
     {
       "id": "ethos",
@@ -872,7 +890,8 @@
           "en": "The cafe is at Te Ara Hou, 100 Morrinsville Road, Hillcrest.",
           "url": "https://www.ethos.org.nz/"
         }
-      ]
+      ],
+      "photo": "food-ethos.webp"
     },
     {
       "id": "garden-place-noodle-bar",
@@ -913,7 +932,9 @@
           "en": "Rice noodles come dry or in soup, with options including minced pork, seafood and a vegetarian choice.",
           "url": "https://www.lovethecentre.co.nz/directory/garden-place-noodle-bar/"
         }
-      ]
+      ],
+      "photo": "food-garden-place-noodle-bar.webp",
+      "photoPosition": "center 6%"
     },
     {
       "id": "gather-food-house",
@@ -949,7 +970,9 @@
           "en": "The official cafe page offers table bookings and gives its Frankton address.",
           "url": "https://www.gatherfoodhouse.co.nz/cafe"
         }
-      ]
+      ],
+      "photo": "food-gather-food-house.webp",
+      "photoPosition": "center 42%"
     },
     {
       "id": "good-george-dining-hall",
@@ -1112,7 +1135,9 @@
           "en": "The public bar welcomes walk-ins, and all venue spaces are wheelchair-accessible.",
           "url": "https://www.hamiltonhotel.nz/before-you-visit"
         }
-      ]
+      ],
+      "photo": "food-hamilton-hotel-public-bar-bistro.webp",
+      "photoPosition": "center 42%"
     },
     {
       "id": "hayes-common",
@@ -1153,7 +1178,8 @@
           "en": "The drinks list includes Atomic coffee, cocktails, craft beer and wine.",
           "url": "https://www.hayescommon.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-hayes-common.webp"
     },
     {
       "id": "iguana",
@@ -1237,7 +1263,7 @@
     {
       "id": "jukebox-diner",
       "photo": "food-jukebox-diner.webp",
-      "photoPosition": "center 24%",
+      "photoPosition": "center 32%",
       "name": "Jukebox Diner",
       "nameZh": null,
       "cuisineZh": "汉堡及咖啡馆餐",
@@ -1339,7 +1365,9 @@
           "en": "Sides and sweets include crispy fried pork and brown-sugar rice cakes.",
           "url": "https://kingofskewershamilton.booknorder.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-king-of-skewers-hamilton.webp",
+      "photoPosition": "center 30%"
     },
     {
       "id": "last-place",
@@ -1383,7 +1411,9 @@
           "en": "Smash burgers come in single, double and triple versions; the menu also lists fried-chicken, fish and tofu burgers.",
           "url": "https://lastplacedivebar.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-last-place.webp",
+      "photoPosition": "center 45%"
     },
     {
       "id": "little-honey",
@@ -1558,7 +1588,9 @@
           "en": "The food menu includes steaks, ribs and burgers; ordinary set menus require at least 12 diners and advance booking.",
           "url": "https://www.lonestar.co.nz/menu"
         }
-      ]
+      ],
+      "photo": "food-lone-star-rototuna.webp",
+      "photoPosition": "center 18%"
     },
     {
       "id": "mala-one-hamilton",
@@ -1598,7 +1630,9 @@
           "en": "It is at 27C Collingwood Street in the city centre.",
           "url": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton"
         }
-      ]
+      ],
+      "photo": "food-mala-one-hamilton.webp",
+      "photoPosition": "center 62%"
     },
     {
       "id": "master-house",
@@ -1714,7 +1748,9 @@
           "en": "In 2025 it listed five flavours: collagen bone broth, dry mix, sour bone broth, tomato and special peppers.",
           "url": "https://www.instagram.com/minihotpot888/p/DHwxqqWSIQq/"
         }
-      ]
+      ],
+      "photo": "food-mini-hotpot-hamilton.webp",
+      "photoPosition": "center 5%"
     },
     {
       "id": "mizzoni-hamilton",
@@ -1750,7 +1786,9 @@
           "en": "Pizza is made to order in a wood-fired oven; the menu also includes pasta, antipasti, sides and desserts.",
           "url": "https://www.terapamizzoni.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-mizzoni-hamilton.webp",
+      "photoPosition": "center 36%"
     },
     {
       "id": "nan-hotpot-hamilton",
@@ -1847,7 +1885,9 @@
           "en": "The header gives Sunday service to 8.30PM but prints overlapping weekend intervals; no alternative interval has been inferred.",
           "url": "https://www.nua.nz/"
         }
-      ]
+      ],
+      "photo": "food-nua-thai.webp",
+      "photoPosition": "center 52%"
     },
     {
       "id": "on-a-roll-vialou",
@@ -1891,7 +1931,9 @@
           "en": "The booking page gives 1/7 Vialou Street, Hamilton Central as the restaurant address.",
           "url": "https://onarollhamilton.booknorder.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-on-a-roll-vialou.webp",
+      "photoPosition": "center 14%"
     },
     {
       "id": "palate",
@@ -1963,7 +2005,9 @@
           "en": "Kitchen Table: bespoke seven courses, 2–8 guests, essential phone booking and NZ$70 per person deposit.",
           "url": "https://palaterestaurant.co.nz/kitchen-table/"
         }
-      ]
+      ],
+      "photo": "food-palate.webp",
+      "photoPosition": "center 45%"
     },
     {
       "id": "regal-chinese-restaurant",
@@ -2052,7 +2096,9 @@
           "en": "The dining space is in the former riverside boathouse of the Hamilton Rowing Club.",
           "url": "https://www.daymark.co.nz/projects/regatta"
         }
-      ]
+      ],
+      "photo": "food-regatta.webp",
+      "photoPosition": "center 15%"
     },
     {
       "id": "reggies",
@@ -2132,7 +2178,9 @@
           "en": "The menu includes traditional beef noodle soup, chicken noodle soup and banh mi with pork, chicken or tofu-and-avocado options.",
           "url": "https://ricericebaby.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-rice-rice-baby-hamilton.webp",
+      "photoPosition": "center 36%"
     },
     {
       "id": "saigon-noon-cbd",
@@ -2171,7 +2219,9 @@
           "en": "Walk-ins welcome; the CBD branch is described as a quick lunch venue.",
           "url": "https://saigonnoon.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-saigon-noon-cbd.webp",
+      "photoPosition": "center 6%"
     },
     {
       "id": "shang-hai-chinese-rototuna",
@@ -2362,37 +2412,6 @@
       ]
     },
     {
-      "id": "shivani-hamilton",
-      "name": "Shivani Hamilton",
-      "nameZh": null,
-      "cuisineZh": "印度素食",
-      "cuisineEn": "Vegetarian Indian",
-      "suburb": "Melville",
-      "address": "1 Normandy Ave, Melville, Hamilton",
-      "website": "https://shivani.co.nz/",
-      "hours": [
-        {
-          "text": "Tue–Sun 10 am–9 pm",
-          "url": "https://www.dinefind.co.nz/listing/shivani-melville"
-        }
-      ],
-      "price": null,
-      "occasions": [
-        {
-          "id": "vegetarian",
-          "whyZh": "官网标示素食餐饮，并列有汉密尔顿分店。",
-          "whyEn": "The official site advertises pure-vegetarian food and lists its Hamilton branch."
-        }
-      ],
-      "facts": [
-        {
-          "zh": "官网标示素食餐饮，并列汉密尔顿店地址为 Melville 的 Normandy Ave 1 号。",
-          "en": "The official site advertises 100% pure vegetarian food and lists Hamilton at 1 Normandy Ave, Melville.",
-          "url": "https://www.shivani.co.nz/deals"
-        }
-      ]
-    },
-    {
       "id": "sichuan-style-hamilton",
       "name": "Sichuan Style — Hamilton",
       "nameZh": "重庆味道",
@@ -2448,38 +2467,9 @@
           "en": "The official site lists cumin lamb and sizzling eggplant with pork mince, and identifies its Hamilton restaurant at 24 Collingwood Street.",
           "url": "https://sichuanstyle.co.nz/"
         }
-      ]
-    },
-    {
-      "id": "singh-sweets",
-      "name": "Singh Sweets",
-      "nameZh": null,
-      "cuisineZh": "印度素食",
-      "cuisineEn": "Vegetarian Indian",
-      "suburb": null,
-      "address": "83 Commerce Street, Hamilton, NI 3204",
-      "website": "https://www.singhsweets.co.nz/",
-      "hours": [
-        {
-          "text": "Mon–Sun 10:00 am–9:00 pm",
-          "url": "https://www.google.com/maps/search/?api=1&query=Singh%20Sweets%2C%2083%20Commerce%20Street%2C%20Hamilton"
-        }
       ],
-      "price": null,
-      "occasions": [
-        {
-          "id": "vegetarian",
-          "whyZh": "这家汉密尔顿餐厅明确标示只供应素食。",
-          "whyEn": "The Hamilton restaurant explicitly describes itself as pure vegetarian."
-        }
-      ],
-      "facts": [
-        {
-          "zh": "官网说明 Singh Sweets 是汉密尔顿的印度素食餐厅，有旁遮普菜、塔利套餐和南印度菜。",
-          "en": "The official site identifies Singh Sweets as a Hamilton pure-vegetarian Indian restaurant, with Punjabi dishes, thalis and South Indian food.",
-          "url": "https://www.singhsweets.co.nz/"
-        }
-      ]
+      "photo": "food-sichuan-style-hamilton.webp",
+      "photoPosition": "center 30%"
     },
     {
       "id": "smith-and-mckenzie",
@@ -2620,7 +2610,9 @@
           "en": "Its FAQ says the cafes mainly accept walk-ins and can accommodate larger groups by arrangement.",
           "url": "https://www.soulboul.com/faq"
         }
-      ]
+      ],
+      "photo": "food-soul-boul-hamilton.webp",
+      "photoPosition": "center 24%"
     },
     {
       "id": "tasty-garden",
@@ -2722,7 +2714,9 @@
           "en": "Dine-in hours are Monday–Sunday 11:00 AM–2:00 PM and 4:00 PM–9:00 PM.",
           "url": "https://www.thaiclassic.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-thai-classic.webp",
+      "photoPosition": "center 36%"
     },
     {
       "id": "the-chilli-house-hamilton",
@@ -2835,7 +2829,9 @@
           "en": "The site provides table booking and lists a kids' bento box with fries, fruit, vegetable sticks and brownie.",
           "url": "https://thecook.co.nz/view-menus/"
         }
-      ]
+      ],
+      "photo": "food-the-cook.webp",
+      "photoPosition": "center 22%"
     },
     {
       "id": "the-green",
@@ -2874,7 +2870,9 @@
           "en": "Sample dishes include local honey bread with cultured butter and kingfish and eel with miso and dashi.",
           "url": "https://thegreenrestaurant.co.nz/our-food/"
         }
-      ]
+      ],
+      "photo": "food-the-green.webp",
+      "photoPosition": "center 58%"
     },
     {
       "id": "thyme-square",
@@ -2918,7 +2916,9 @@
           "en": "Trust The Chefs offers two, three or five courses for the whole table; plant-based alternatives available for most dishes.",
           "url": "https://www.thymesquare.co.nz/vegetarian-menu/"
         }
-      ]
+      ],
+      "photo": "food-thyme-square.webp",
+      "photoPosition": "center 22%"
     },
     {
       "id": "tongkun",
@@ -2986,7 +2986,9 @@
           "en": "The site also lists an environmental surcharge of NZ$10 per person without fully explaining its charging trigger.",
           "url": "https://tongkun.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-tongkun.webp",
+      "photoPosition": "center 24%"
     },
     {
       "id": "valentines-hamilton",
@@ -3039,7 +3041,8 @@
           "en": "Birthday offer requires birthday proof, loyalty membership and three other full-paying guests; no booking required.",
           "url": "https://valentines.co.nz/pages/promotions"
         }
-      ]
+      ],
+      "photo": "food-valentines-hamilton.webp"
     },
     {
       "id": "victors-place",
@@ -3089,7 +3092,8 @@
           "en": "The homepage publishes Tuesday–Sunday 11 am–3 pm and 5–10 pm; yum cha hours and private-room capacity are unverified.",
           "url": "https://www.victorsplace.co.nz/"
         }
-      ]
+      ],
+      "photoPosition": "center 45%"
     },
     {
       "id": "weave-eatery",
@@ -3125,7 +3129,9 @@
           "en": "The cabinet changes daily and includes fresh bakes, sweets and quicker lunch options.",
           "url": "https://weaveeatery.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-weave-eatery.webp",
+      "photoPosition": "center 38%"
     },
     {
       "id": "xian-food-bar-hamilton",
@@ -3166,7 +3172,9 @@
           "en": "The Hamilton branch lists a combo of a Chinese burger, Xi’an-style cold noodles and Ice Peak soda.",
           "url": "https://xianfoods.co.nz/hamilton/"
         }
-      ]
+      ],
+      "photo": "food-xian-food-bar-hamilton.webp",
+      "photoPosition": "center 42%"
     }
   ],
   "perks": [
