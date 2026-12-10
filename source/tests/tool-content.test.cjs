@@ -19,7 +19,7 @@ test('SSR student checklist renders fourteen dated cards and two-digit numbers',
  assert.deepEqual([...html.matchAll(/v25g-step-index">(\d+)</g)].map(m=>m[1]),Array.from({length:14},(_,i)=>String(i+1).padStart(2,'0')));
  for(const path of ['/travel/auckland/','/tools/bus/','/tools/urgent/','/tools/lookup/'])assert.ok(html.includes(path),path);
  assert.equal((html.match(/type="checkbox"/g)||[]).length,14);
- assert.match(html,/localStorage/);assert.match(html,/0800 611 116/);assert.match(html,/subscribe-student-arrival/);
+ assert.match(html,/勾选进度只保存在这台设备的浏览器里，换手机或清除浏览器数据后会消失。/);assert.match(html,/0800 611 116/);assert.match(html,/subscribe-student-arrival/);
  const en=renderToStaticMarkup(React.createElement(ArrivalChecklist,{t:(_zh,en)=>en}));
  assert.match(en,/Student arrival checklist/);assert.equal((en.match(/<ol>/g)||[]).length,0);assert.doesNotMatch(en,/怎么办|准备什么|常见坑/);
 });

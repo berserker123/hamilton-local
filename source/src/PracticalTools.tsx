@@ -70,16 +70,18 @@ export function ArrivalChecklist({ t }: { t:T }) {
       return next;
     });
   }
-  return <section id="tool-checklist" className="v25g-tools">
+  return <section id="tool-checklist" className="v25g-tools sa-checklist">
     <ToolHeading zh="留学生到达清单" en="Student arrival checklist" introZh="刚到汉密尔顿上学，按时间顺序把这几件事办好，每一步都连到官方网站。" introEn="Settle into student life in Hamilton, with official links for each step." t={t} />
-    <p>{t('资料核对于 2026 年 12 月，开学前会再复查。','Checked in December 2026; we will review this again before term starts.')}</p>
+    <p className="sa-checked">{t('资料核对于 2026 年 12 月，开学前会再复查。','Checked in December 2026; we will review this again before term starts.')}</p>
+    <div className="sa-progress">
     <p role="status">{t('已完成','Completed')} {done.length} / 14</p>
-    <progress value={done.length} max={14} aria-label={t('清单进度','Checklist progress')} />
-    <p>{t('勾选进度只存在这个浏览器的 localStorage，换手机或清缓存就没了。','Progress is saved only in this browser’s localStorage. Changing phones or clearing browser data removes it.')}</p>
+    <progress className="sa-progress-bar" value={done.length} max={14} aria-label={t('清单进度','Checklist progress')} />
+    <p>{t('勾选进度只保存在这台设备的浏览器里，换手机或清除浏览器数据后会消失。','Your progress is saved only in the browser on this device. It will disappear if you change phones or clear your browser data.')}</p>
+    </div>
     {[['出发前','Before departure'],['到达第一周','First week'],['第一个月','First month']].map(([zh,en], group) => <div key={group}>
-      <h3>{t(zh,en)}</h3>
+      <h3 className="sa-group-title">{t(zh,en)}</h3>
       <div className="v25g-checklist">{STUDENT_ARRIVAL.filter(item => item.group === group).map(item => <div key={item.id}>
-        <details className="sb-card v25g-check-card" id={'arrival-'+item.id} open={item.number === '01' ? true : undefined}>
+        <details className="sb-card v25g-check-card sa-item" id={'arrival-'+item.id} open={item.number === '01' ? true : undefined}>
           <summary><input type="checkbox" aria-label={t('标记完成：','Mark complete: ') + item.number + ' ' + t(item.zh,item.en)} checked={done.includes(item.id)} onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()} onChange={() => toggle(item.id)} /><span className="v25g-step-index">{item.number}</span><div><h3>{t(item.zh,item.en)}</h3><p>{t(item.noteZh,item.noteEn)}</p></div><ChevronDown aria-hidden="true" /></summary>
           <div className="v25g-check-body">
             {!english && <><h4>怎么办</h4><ol>{item.stepsZh.map(step => <li key={step}>{step}</li>)}</ol><dl className="v25g-facts" style={{gridTemplateColumns: '1fr'}}><div><dt>准备什么</dt><dd>{item.bringZh}</dd></div></dl><p className="v25g-warning"><strong>常见坑：</strong>{item.pitfallZh}</p></>}
@@ -89,9 +91,11 @@ export function ArrivalChecklist({ t }: { t:T }) {
         </details>
       </div>)}</div>
     </div>)}
-    <aside className="sb-card"><strong>{t('紧急电话','Emergency numbers')}</strong><p><a href="tel:111">111</a> / <a href="tel:105">105</a> / <a href="tel:0800611116">Healthline 0800 611 116</a></p></aside>
+    <aside className="sb-card v25g-healthline sa-emergency"><HeartPulse aria-hidden="true" /><div><BilingualTitle zh="紧急电话" en="Emergency numbers" t={t} /><div className="sa-phone-list"><a href="tel:111">111 <span>{t('（紧急）','(Emergency)')}</span></a><a href="tel:105">105 <span>{t('（非紧急报警）','(Non-emergency police)')}</span></a><a href="tel:0800611116">Healthline 0800 611 116</a></div></div></aside>
+    <div className="sa-subscribe">
     <p>{t('每学期开学前我们会把这份清单重新核对一遍。订阅后，有更新时会发到你的邮箱。','We review this checklist before each term. Subscribe to receive updates by email.')}</p>
-    <Subscribe t={t} variant="compact" instance="student-arrival" />
+    <Subscribe t={t} variant="full" instance="student-arrival" />
+    </div>
   </section>;
 }
 const PAY_FIELDS = [
