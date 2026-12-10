@@ -112,7 +112,7 @@ function PlaceDetail({ place: p, lang, t, close, separateName = false }: { place
   useEffect(() => { const dialog = ref.current!; dialog.showModal(); const old = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = old; dialog.close(); opener.current?.focus({ preventScroll: true }); }; }, []);
   const title = lang === 'zh' ? p.zh : p.name;
   return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-place-detail" aria-labelledby="place-detail-title" onCancel={e => { e.preventDefault(); close(); }} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } }}><div className="sb-modal-heading"><h2 id="place-detail-title">{title}</h2><button autoFocus className="sb-action" onClick={close} aria-label={t('关闭', 'Close')}><X /></button></div>
-    {'photo' in p && p.photo && <figure className="ia-detail-photo"><img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} />{p.photoCredit && <figcaption className="ia-detail-credit">{t('照片', 'Photo')} · {p.photoCredit} · <a href={p.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{p.photoLicense}</a> · <a href={p.photoSource} target="_blank" rel="noopener noreferrer">{t('原图与出处', 'Original photograph')}</a></figcaption>}</figure>}
+    {'photo' in p && p.photo && <figure className="ia-detail-photo"><img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} style={'photoPosition' in p && p.photoPosition ? { objectPosition: p.photoPosition } : undefined} />{p.photoCredit && <figcaption className="ia-detail-credit">{t('照片', 'Photo')} · {p.photoCredit} · <a href={p.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{p.photoLicense}</a> · <a href={p.photoSource} target="_blank" rel="noopener noreferrer">{t('原图与出处', 'Original photograph')}</a></figcaption>}</figure>}
     {lang === 'zh' && <p className="ia-secondary-name">{p.name}</p>}
     <p>{t(p.description, p.en.description)}</p>
     <PlaceHighlights place={p} t={t} />
@@ -138,7 +138,7 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
     const scenes = [p.tag ? t(p.tag, p.en.tag || p.tag) : '', p.free ? t('免费开放', 'Free') : ''].filter(Boolean);
     return <article className="hl-spot hl-spot-tap" key={p.id} data-place-id={p.id} onClick={openCardOnClick(() => openPlace(p.id))}>
       <div className="hl-spot-media">
-        {'photo' in p && p.photo ? <img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} /> : <div className="hl-spot-fallback" aria-hidden="true"><Trees /><PhotoPlaceholderCaption id={p.id} index={placeholderIndex++} t={t} /></div>}
+        {'photo' in p && p.photo ? <img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} style={'photoPosition' in p && p.photoPosition ? { objectPosition: p.photoPosition } : undefined} /> : <div className="hl-spot-fallback" aria-hidden="true"><Trees /><PhotoPlaceholderCaption id={p.id} index={placeholderIndex++} t={t} /></div>}
         <span className="hl-spot-pill">{pill}</span>
         <button type="button" className="hl-spot-info" aria-label={t('查看来源与详情', 'View source and details')} onClick={() => openPlace(p.id)}><Info aria-hidden="true" /></button>
       </div>
