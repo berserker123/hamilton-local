@@ -72,7 +72,8 @@ test('every GoSplit link on the site goes through /go/gosplit/ and the card is l
 
 test('entries to the guide sit on the homepage, 本地生活 and 周末活动',()=>{
   const app=src('App.tsx');
-  assert.match(app,/<HomeLookup t=\{t\} \/><TravelLink t=\{t\} \/>/);
+  // Frank 2026-12-10: the homepage 常用工具 band (with this link) is gone; the guide stays on 周末活动 and its own page.
+  assert.doesNotMatch(app,/<CommonTools/);
   // 本地生活 has its own 出行 tab now (Frank 2026-12-01), so no extra link above the other tabs.
   assert.doesNotMatch(app,/state\.route === 'living'[^}]*<TravelLink/);
   assert.match(app,/if \(tab === 'travel'\) return <TravelHub t=\{t\} \/>/);

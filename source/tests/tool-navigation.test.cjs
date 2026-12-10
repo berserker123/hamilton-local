@@ -17,7 +17,7 @@ test('legacy pets tab, category and bare hashes redirect into directory and pres
 });
 test('home and top navigation put tools first; pet guide remains reachable',()=>{
   const {SECTION_ORDER}=load();
-  assert.deepEqual(SECTION_ORDER,['home','tools','living','weekend','kids','services']);
+  assert.deepEqual(SECTION_ORDER,['home','living','weekend','kids','tools','services']);
   const app=fs.readFileSync('src/App.tsx','utf8'),home=fs.readFileSync('src/HomeGuide.tsx','utf8');
   assert.match(fs.readFileSync('src/site-routes.mjs','utf8'),/\['pets', '宠物指南', 'Pet Guide'\]/);
   assert.doesNotMatch(home,/#\/living\?tab=pets/);

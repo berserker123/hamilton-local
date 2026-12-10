@@ -1,0 +1,65 @@
+// Renders 1200x630 Tron Talk covers in the same style as the school-guide covers.
+// Every number on a cover comes from that article's own facts in src/data/river-talk.json.
+// Run: node make-talk-covers.cjs
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+
+const COVERS = [
+  { id: 'hamilton-budget-rates-2027', bg: '#2f3d4f', lines: ['市长预算草案', 'rates 明年'], mark: '涨 4.8%',
+    sub: '2027 年 3 月 5 日起征求意见',
+    stats: [['第二年', '4%', '2028/29 年'], ['之后八年', '3.5%', '每年涨幅']] },
+  { id: 'ai-storytelling-10-minutes', bg: '#2d3f5c', lines: ['每天 10 分钟', '陪孩子用 AI '], mark: '讲故事',
+    sub: '家长拿手机 · 孩子开口讲 · AI 只提问',
+    stats: [['每天', '10 分钟', '分 5 步走完'], ['最重要的一步', '复述', '不看提示讲一遍']] },
+  { id: 'fairfield-wastewater-tanks', bg: '#3b4a2a', lines: ['Fairfield Park', '地下要修'], mark: '污水池',
+    sub: 'IAWAI 计划 · 12 月 11 日前可提意见',
+    stats: [['第一座', '4000 m³', '预计 2028 年开工'], ['第二座', '2000 m³', '至少 10 年后再装']] },
+  { id: 'level-1-just-landed', bg: '#214b3a', lines: ['第一关', '刚落地先办'], mark: '5 件事',
+    sub: '税号 · 银行 · 家庭医生 · 驾照 · 社区服务卡',
+    stats: [['税号 IRD', '2 天', '获批后短信或邮件通知'], ['大陆驾照换照', '157.70', '纽币，翻译费另算']] },
+  { id: 'festive-free-parking', bg: '#1f3a4d', lines: ['圣诞季', '市中心'], mark: '免费停车',
+    sub: 'Garden Place 停车场 · 路边短时车位',
+    stats: [['Garden Place', '5 天', '其中 2 天下午 3 点起'], ['路边短时车位', '12.21–24', '每天下午 3 点后']] },
+];
+
+const logo = 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, 'public/brand/logo-80.webp')).toString('base64');
+const fontUrl = f => 'file:///' + path.join('C:/Windows/Fonts', f).replace(/\\/g, '/');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function html(c) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:S;src:url('${fontUrl('NotoSerifSC-VF.ttf')}')}
+@font-face{font-family:N;src:url('${fontUrl('NotoSansSC-VF.ttf')}')}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:${c.bg};color:#fbf3e4;font-family:N;position:relative;overflow:hidden}
+.brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:26px}
+.brand img{width:56px;height:56px;border-radius:50%}
+h1{position:absolute;left:64px;top:150px;font-family:'Noto Serif SC',S;font-weight:900;font-size:84px;line-height:1.22;letter-spacing:1px}
+h1 em{font-style:normal;background:#a3461e;padding:0 4px}
+.sub{position:absolute;left:64px;top:376px;font-weight:700;font-size:30px}
+.stats{position:absolute;right:64px;bottom:36px;display:flex;gap:20px}
+.box{width:252px;height:166px;background:#fdf6e8;border:3px solid #1d1d1b;color:#1d1d1b;padding:22px 24px}
+.box b{display:block;color:#a3461e;font-size:20px;font-weight:700}
+.box strong{display:block;font-family:'Noto Serif SC',S;font-weight:900;font-size:46px;line-height:1.25;white-space:nowrap}
+.box small{display:block;font-size:16px;font-weight:700}
+</style></head><body>
+<div class="brand"><img src="${logo}">Hamilton Local 屯里二三事</div>
+<h1>${esc(c.lines[0])}<br>${esc(c.lines[1])}<em>${esc(c.mark)}</em></h1>
+<p class="sub">${esc(c.sub)}</p>
+<div class="stats">${c.stats.map(([a, b, d]) => `<div class="box"><b>${esc(a)}</b><strong>${esc(b)}</strong><small>${esc(d)}</small></div>`).join('')}</div>
+</body></html>`;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  for (const c of COVERS) {
+    await page.setContent(html(c), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const out = path.join(__dirname, 'public/covers', c.id + '.png');
+    await page.screenshot({ path: out });
+    console.log('wrote', out);
+  }
+  await browser.close();
+})();

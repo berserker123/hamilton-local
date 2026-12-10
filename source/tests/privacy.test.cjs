@@ -4,7 +4,7 @@ const fs=require('node:fs');
 
 test('privacy has a real canonical route, bilingual metadata and one sitemap entry',async()=>{
   const {PAGES,SECTION_ORDER,href,readRoute,normalizeLocation,legacyHashPath,renderDocument,renderSitemap}=await import('../src/site-routes.mjs');
-  assert.deepEqual(SECTION_ORDER,['home','tools','living','weekend','kids','services']);
+  assert.deepEqual(SECTION_ORDER,['home','living','weekend','kids','tools','services']);
   assert.equal(href('privacy'),'/privacy/');
   assert.deepEqual(readRoute('/privacy/'),{route:'privacy',tab:'',q:'',at:''});
   assert.equal(normalizeLocation({pathname:'/privacy'}),'/privacy/');

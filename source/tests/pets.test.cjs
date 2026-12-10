@@ -14,12 +14,13 @@ function renderPets(lang) {
   return { html: renderToStaticMarkup(React.createElement(m.exports.default, { lang })), result };
 }
 
-test('pet guide lists shops, vets and off-leash areas, boarding, grooming and daycare', () => {
+test('pet guide lists pet services only (no shops, Frank 2026-12-08): vets and off-leash areas, boarding, grooming and daycare', () => {
   const { html, result } = renderPets('zh');
-  for (const title of ['宠物用品', '寄养与猫舍', '洗护美容', '兽医与夜间急诊', '免牵引绳区域', '狗狗日托']) assert.ok(html.includes(title), title);
-  const order = ['shops', 'vets', 'dog-parks', 'boarding', 'grooming', 'daycare'].map(id => html.indexOf('data-pet-category="' + id + '"'));
+  assert.ok(!html.includes('data-pet-category="shops"')); assert.ok(!html.includes('Pet Essentials Hamilton'));
+  for (const title of ['寄养与猫舍', '洗护美容', '兽医与夜间急诊', '免牵引绳区域', '狗狗日托']) assert.ok(html.includes(title), title);
+  const order = ['vets', 'dog-parks', 'boarding', 'grooming', 'daycare'].map(id => html.indexOf('data-pet-category="' + id + '"'));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  for (const name of ['Pet Essentials Hamilton', 'Waikato After Hours Veterinary Hospital', 'Minogue Park dog exercise area', '围栏免牵引绳区域']) assert.ok(html.includes(name), name);
+  for (const name of ['Waikato After Hours Veterinary Hospital', 'Minogue Park dog exercise area', '围栏免牵引绳区域']) assert.ok(html.includes(name), name);
   for (const id of ['newstead-boarding', 'metro-boarding', 'hounds-grooming', 'metro-te-rapa-grooming', 'paws-daycare', 'newstead-daycare']) assert.ok(html.includes('data-directory-id="' + id + '"'), id);
   assert.doesNotMatch(html, /放绳区/);
   for (const id of ['league-boarding', 'league-daycare']) assert.ok(html.includes('data-directory-id="' + id + '"'), id);
@@ -30,6 +31,6 @@ test('pet guide lists shops, vets and off-leash areas, boarding, grooming and da
   assert.ok(!Object.keys(result.metafile.inputs).some(file => file.includes('_hidden')));
   const english = renderPets('en').html;
   assert.ok(english.includes('Off-leash areas'));
-  assert.ok(english.includes('Pet Essentials Hamilton'));
+  assert.ok(!english.includes('Pet Essentials Hamilton'));
   assert.doesNotMatch(english, /Open for listings|List your business/);
 });

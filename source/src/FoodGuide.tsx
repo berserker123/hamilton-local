@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Cake, Clock, Dices, MapPin } from 'lucide-react';
+import { ArrowUpRight, Cake, Clock, Dices, MapPin, UtensilsCrossed } from 'lucide-react';
 import DATA from './data/food-guide.json';
 import { DirectoryHeading } from './BilingualTitle';
 import { href } from './site-routes.mjs';
@@ -30,23 +30,35 @@ function Source({ url, t }: { url: string; t: T }) {
 
 function PlaceCard({ place: p, occasion, t }: { place: FoodPlace; occasion: string; t: T }) {
   const why = reasonFor(p, occasion);
-  const meta = [t(p.cuisineZh || '', p.cuisineEn || ''), p.suburb].filter(Boolean).join(' · ');
-  return <article className="hl-food-card" data-food-id={p.id}>
-    <h3><span lang="en-NZ">{p.name}</span>{p.nameZh && <span className="hl-food-namezh" lang="zh-CN">{p.nameZh}</span>}</h3>
-    {meta && <p className="hl-food-meta">{meta}</p>}
-    {why && <p className="hl-food-why">{t(why.whyZh, why.whyEn)}</p>}
-    {p.price && <p className="hl-food-line"><span className="hl-food-label">{t('价格参考', 'Prices')}</span><span lang="en-NZ">{p.price.text}</span><Source url={p.price.url} t={t} /></p>}
-    {p.address && <p className="hl-food-line"><MapPin aria-hidden="true" /><span lang="en-NZ">{p.address}</span></p>}
-    <details className="hl-food-more">
-      <summary>{t(`看依据（${p.facts.length} 条，都附来源）`, `Why we list it (${p.facts.length} sourced facts)`)}</summary>
-      <ul className="hl-food-facts">{p.facts.map((f, i) => <li key={i}><span>{t(f.zh, f.en)}</span><Source url={f.url} t={t} /></li>)}</ul>
-    </details>
-    {p.hours.length > 0 && <details className="hl-food-more">
-      <summary><Clock aria-hidden="true" />{t('营业时间（附来源）', 'Opening hours (with source)')}</summary>
-      <ul className="hl-food-hours" lang="en-NZ">{p.hours.map((h, i) => <li key={i}>{h.text}</li>)}</ul>
-      <Source url={p.hours[0].url} t={t} />
-    </details>}
-    {p.website && <a className="sb-action hl-food-site" href={p.website} target="_blank" rel="noopener noreferrer">{siteLabel(p.website, t)}<ArrowUpRight aria-hidden="true" /></a>}
+  const cuisine = t(p.cuisineZh || '', p.cuisineEn || '');
+  // Horizontal card (Frank 2026-12-09 mockup): no photos in the food data, so the left block is a tinted
+  // stand-in with the cutlery icon and a serif watermark; the sourced facts and hours stay one tap away.
+  return <article className="hl-food-card hl-food-row" data-food-id={p.id}>
+    <div className="hl-food-thumb" aria-hidden="true">
+      {p.suburb && <span className="hl-food-tag" lang="en-NZ">{p.suburb}</span>}
+      <UtensilsCrossed />
+    </div>
+    <div className="hl-food-body">
+      <h3><span lang="en-NZ">{p.name}</span>{p.nameZh && <span className="hl-food-namezh" lang="zh-CN">{p.nameZh}</span>}</h3>
+      {cuisine && <p className="hl-food-meta">{cuisine}</p>}
+      {why && <p className="hl-food-why">{t(why.whyZh, why.whyEn)}</p>}
+      {p.price && <p className="hl-food-line"><span className="hl-food-label">{t('价格参考', 'Prices')}</span><span lang="en-NZ">{p.price.text}</span><Source url={p.price.url} t={t} /></p>}
+      <div className="hl-food-mores">
+        <details className="hl-food-more">
+          <summary>{t(`看依据（${p.facts.length} 条，都附来源）`, `Why we list it (${p.facts.length} sourced facts)`)}</summary>
+          <ul className="hl-food-facts">{p.facts.map((f, i) => <li key={i}><span>{t(f.zh, f.en)}</span><Source url={f.url} t={t} /></li>)}</ul>
+        </details>
+        {p.hours.length > 0 && <details className="hl-food-more">
+          <summary><Clock aria-hidden="true" />{t('营业时间（附来源）', 'Opening hours (with source)')}</summary>
+          <ul className="hl-food-hours" lang="en-NZ">{p.hours.map((h, i) => <li key={i}>{h.text}</li>)}</ul>
+          <Source url={p.hours[0].url} t={t} />
+        </details>}
+      </div>
+      {(p.address || p.website) && <div className="hl-food-foot">
+        {p.address ? <p className="hl-food-addr"><MapPin aria-hidden="true" /><span lang="en-NZ">{p.address}</span></p> : <span />}
+        {p.website && <a className="hl-food-site" href={p.website} target="_blank" rel="noopener noreferrer">{siteLabel(p.website, t)}<ArrowUpRight aria-hidden="true" /></a>}
+      </div>}
+    </div>
   </article>;
 }
 
@@ -103,7 +115,7 @@ export function FoodGuide({ t }: { t: T }) {
   const places = occasion === PERKS_ID ? [] : placesFor(DATA.places, occasion);
   const options = [...FOOD_OCCASIONS, { id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' }];
   return <section className="hl-food" data-testid="food-guide">
-    <DirectoryHeading zh="屯里食堂" en="Tron Eats" introZh="按场合找地方吃饭。不打分，只列在餐厅官网能查到的事实，每条都附来源。" introEn="Find somewhere to eat by occasion. No scores, just facts from each restaurant's own pages, with sources." t={t} />
+    <DirectoryHeading zh={`屯里食堂 · ${DATA.places.length} 家`} en={`Tron Eats · ${DATA.places.length}`} introZh="按场合找地方吃饭。不打分，只列在餐厅官网能查到的事实，每条都附来源。" introEn="Find somewhere to eat by occasion. No scores, just facts from each restaurant's own pages, with sources." t={t} />
     <DicePick t={t} />
     <div className="hl-food-filter" role="group" aria-label={t('选择场合', 'Choose an occasion')}>
       {options.map(o => <button key={o.id} type="button" aria-pressed={occasion === o.id} onClick={() => choose(o.id)}>{o.id === PERKS_ID && <Cake aria-hidden="true" />}{t(o.zh, o.en)}</button>)}

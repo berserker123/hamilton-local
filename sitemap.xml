@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hamiltonlocal.nz/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/grocers/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/places/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/upick/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/festive/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/stays/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/living/travel/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/whatson/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/whatson/picks/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/whatson/markets/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/kids/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/kids/map/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/kids/places/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/kids/parties/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/lookup/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/bins/</loc></url>
@@ -13,20 +27,6 @@
   <url><loc>https://hamiltonlocal.nz/tools/units/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/seasonal/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/other/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/grocers/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/places/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/upick/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/stays/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/travel/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/living/festive/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/whatson/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/whatson/picks/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/whatson/markets/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/kids/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/kids/map/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/kids/places/</loc></url>
-  <url><loc>https://hamiltonlocal.nz/kids/parties/</loc></url>
   <url><loc>https://hamiltonlocal.nz/services/</loc></url>
   <url><loc>https://hamiltonlocal.nz/services/pets/</loc></url>
   <url><loc>https://hamiltonlocal.nz/privacy/</loc></url>
@@ -34,6 +34,7 @@
   <url><loc>https://hamiltonlocal.nz/talk/hamilton-early-learning-guide/</loc></url>
   <url><loc>https://hamiltonlocal.nz/talk/hamilton-primary-intermediate-guide/</loc></url>
   <url><loc>https://hamiltonlocal.nz/talk/hamilton-high-schools-2025/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/talk/hamilton-budget-rates-2027/</loc></url>
   <url><loc>https://hamiltonlocal.nz/talk/ai-storytelling-10-minutes/</loc></url>
   <url><loc>https://hamiltonlocal.nz/talk/fairfield-wastewater-tanks/</loc></url>
   <url><loc>https://hamiltonlocal.nz/talk/level-1-just-landed/</loc></url>

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BedDouble, Cherry, Info, MapPin, PawPrint, X } from 'lucide-react';
 import { FeedbackLink } from './Feedback';
 import STAYS from './stays-v25.json';
+import { CopyAddress, openCardOnClick, stayScenes } from './CardBits';
 import PETS from './pets-v25.json';
 import UPICK from './upick-v25.json';
 import { CardKind } from './card-style';
@@ -38,7 +39,9 @@ function DirectoryCard({ item, t, label, kind, placeholderIndex, children, onDet
   const Icon = kind === 'stay' ? BedDouble : kind === 'pet' ? PawPrint : Cherry;
   const pill = label ? `${label} · ${item.area}` : item.area;
   const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name + ' ' + item.address);
-  return <article className="hl-spot" data-directory-id={item.id} data-card-kind={kind}>
+  const scenes = kind === 'stay' ? stayScenes(item.introZh, t) : [];
+  const open = () => { if (onDetails) onDetails(); else if (item.url) window.open(item.url, '_blank', 'noopener'); };
+  return <article className="hl-spot hl-spot-tap" data-directory-id={item.id} data-card-kind={kind} onClick={openCardOnClick(open)}>
     <div className="hl-spot-media">
       {item.photo ? <img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /> : <div className="hl-spot-fallback" aria-hidden="true"><Icon /><PhotoPlaceholderCaption id={item.id} index={placeholderIndex} t={t} /></div>}
       <span className="hl-spot-pill">{pill}</span>
@@ -50,26 +53,34 @@ function DirectoryCard({ item, t, label, kind, placeholderIndex, children, onDet
       <p className="hl-spot-copy">{t(item.introZh, item.introEn)}</p>
       {children}
       {item.phone && <p className="hl-spot-phone"><a href={'tel:' + item.phone.replace(/\s/g, '')}>{item.phone}</a></p>}
-      <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
-      <div className="hl-spot-tools">
+      {scenes.length > 0 && <div className="hl-spot-scenes">{scenes.slice(0, 2).map(x => <span key={x}>{x}</span>)}{scenes.length > 2 && <em>+{scenes.length - 2}</em>}</div>}
+      <div className="hl-spot-foot">
+        <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
         <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
+        <CopyAddress address={item.address} t={t} />
+        {onDetails ? <button type="button" className="hl-spot-cta hl-sr-only" onClick={() => onDetails()}>{t('查看详情', 'View details')}</button> : <a className="hl-spot-cta hl-sr-only" href={item.url} target="_blank" rel="noopener noreferrer">{t('查看详情', 'View details')}</a>}
       </div>
-      {onDetails ? <button type="button" className="hl-spot-cta" onClick={() => onDetails()}>{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></button> : <a className="hl-spot-cta" href={item.url} target="_blank" rel="noopener noreferrer">{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></a>}
       <FeedbackLink section={item.name} />
     </div>
   </article>;
 }
 export function Stays({ t }: { t: T }) {
   const [selected, setSelected] = useState<Item | null>(null);
-  return <section id="stays" className="v25-directory"><div className="v25-directory-heading"><BilingualTitle as="h2" zh="精选住宿" en="Stays" t={t} /><p>{t('按区域找一处落脚点，房型、价格与空房请查看住宿页面。', 'Find a place to stay by area. Check the property page for rooms, prices and availability.')}</p></div><div className="hl-spot-grid" data-accent="living">{STAYS.map((item, index) => <DirectoryCard key={item.id} item={item} label={item.type} kind="stay" t={t} placeholderIndex={index} onDetails={() => setSelected(item)} />)}</div>{selected && <StayDetail item={selected} t={t} close={() => setSelected(null)} />}</section>;
+  const [filter, setFilter] = useState('all');
+  // Frank 2026-12-09: quick filters from each stay's own description.
+  const FILTERS: [string, string, string, string | null][] = [['all', '全部', 'All', null], ['kitchen', '带厨房', 'Kitchen', '厨房'], ['hospital', '邻近医院', 'Near hospital', '医院'], ['base', '靠近 The Base', 'Near The Base', 'The Base']];
+  const word = FILTERS.find(f => f[0] === filter)?.[3];
+  const shown = word ? STAYS.filter(s => s.introZh.includes(word)) : STAYS;
+  return <section id="stays" className="v25-directory"><div className="v25-directory-heading"><BilingualTitle as="h2" zh={`亲友住宿 · ${STAYS.length} 家`} en={`Family stays · ${STAYS.length}`} t={t} /><p>{t('按区域找一处落脚点，房型、价格与空房请查看住宿页面。', 'Find a place to stay by area. Check the property page for rooms, prices and availability.')}</p></div><div className="hl-filter-chips" role="group" aria-label={t('筛选住宿', 'Filter stays')}>{FILTERS.map(([id, zh, en, w]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{t(zh, en)}<span>{w ? STAYS.filter(s => s.introZh.includes(w)).length : STAYS.length}</span></button>)}</div><div className="hl-spot-grid" data-accent="living">{shown.map((item, index) => <DirectoryCard key={item.id} item={item} label={item.type} kind="stay" t={t} placeholderIndex={index} onDetails={() => setSelected(item)} />)}</div>{selected && <StayDetail item={selected} t={t} close={() => setSelected(null)} />}</section>;
 }
-const PET_ORDER = ['shops', 'vets', 'dog-parks', 'boarding', 'grooming', 'daycare'];
+// Frank 2026-12-08: pet shops removed; the guide keeps pet services only. Shop data stays in pets-v25.json.
+const PET_ORDER = ['vets', 'dog-parks', 'boarding', 'grooming', 'daycare'];
 export function Pets({ t }: { t: T }) {
   const groups = PET_ORDER.map(id => PETS.find(group => group.id === id)).filter(Boolean);
   // Number captions across groups so the last card of one group and the first of the next never repeat.
   const offsets = groups.map((_, i) => groups.slice(0, i).reduce((sum, group) => sum + group.items.length, 0));
   return <section id="pets" className="v25-directory">
-    <DirectoryHeading eyebrow="PETS" zh={PETS_NAME.zh} en={PETS_NAME.en} introZh="用品、兽医、市政免牵引绳区域、寄养、洗护美容与狗狗日托。预约前请先致电商家确认。" introEn="Shops, vets, council off-leash areas, boarding, grooming and dog daycare. Call the business to confirm before booking." t={t} />
+    <DirectoryHeading eyebrow="PETS" zh={PETS_NAME.zh} en={PETS_NAME.en} introZh="兽医、市政免牵引绳区域、寄养、洗护美容与狗狗日托。预约前请先致电商家确认。" introEn="Vets, council off-leash areas, boarding, grooming and dog daycare. Call the business to confirm before booking." t={t} />
     <nav className="v25-subnav" aria-label={t('宠物类别', 'Pet categories')}>{groups.map(group => <a key={group.id} href={'/services/pets/?at=pet-' + group.id}>{t(group.zh, group.en)}</a>)}</nav>
     {groups.map((group, groupIndex) => <section key={group.id} id={'pet-' + group.id} className="v25-directory-group" data-pet-category={group.id}>
       <BilingualTitle as="h2" zh={group.zh} en={group.en} t={t} />
