@@ -2,6 +2,8 @@
 
 ## Central Library replacement
 
+- 2026-12-10: replaced by a photo Frank supplied himself (portrait, 683 × 911, converted to WebP, metadata removed). It shows the glass facade of Hamilton Central Library from the brick plaza at Garden Place. Frank's own photos carry no separate credit, so the lumoplank / CC0 record below is kept only as the history of the previous image (lumoplank's photo is no longer on the site).
+
 - File: `central-library-v25e.webp` (1200 × 800; resized, converted to WebP; card display crops to fit).
 - Subject: Hamilton Central Library entrance and colourful façade, Garden Place, Hamilton, New Zealand. The entrance signage is visible in the photograph.
 - Author: lumoplank.
