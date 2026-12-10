@@ -35,11 +35,11 @@ test('subscribe form follows the language toggle',()=>{
   assert.ok(html.includes('Fridays: Tron Talk'));
   assert.ok(html.includes('Unsubscribe any time'));
 });
-test('subscribe config points at the MailerLite form and only the Hamilton Local group',()=>{
+test('subscribe config points at the MailerLite form, the Hamilton Local base group and the benefits topic group',()=>{
   const c=JSON.parse(fs.readFileSync('src/data/subscribe.json','utf8'));
   assert.equal(c.provider,'mailerlite');
   assert.match(c.formAction,/^https:\/\/assets\.mailerlite\.com\/jsonp\/\d+\/forms\/\d+\/subscribe$/);
-  assert.deepEqual(c.groups,{});
+  assert.deepEqual(c.groups,{benefits:'206451812196156436'});
   assert.deepEqual(c.baseGroups,['204706103624205324']);
   for(const v of Object.values(c.groups)) assert.match(v,/^\d+$/);
 });

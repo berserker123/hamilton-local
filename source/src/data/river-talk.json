@@ -512,18 +512,11 @@
         "Community Services Card: depends on residence and household income."
       ],
       "actionsZh": [
-        "打开网站的「新移民清单」，每一步要带什么材料都写好了。",
         "办完一件划掉一件，优先把税号给雇主。"
       ],
       "actionsEn": [
-        "Open the Arrival checklist on this site for the documents each step needs.",
         "Tick them off as you go, and give your employer your IRD number first."
       ],
-      "cta": {
-        "href": "/tools/checklist/",
-        "zh": "打开新移民清单",
-        "en": "Open the Arrival checklist"
-      },
       "sources": [
         {
           "label": "Inland Revenue",

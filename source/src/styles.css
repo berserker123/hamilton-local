@@ -5144,6 +5144,7 @@ html body .ia-root .v25g-shortcut h3:last-child { grid-row: 1 / span 2; align-se
 .hl-food-filter button:hover { border-color: var(--hl-accent); }
 .hl-food-filter button[aria-pressed="true"] { background: var(--hl-fill); border-color: var(--hl-fill); color: var(--hl-on-fill); }
 .hl-food-filter button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-food .hl-food-cuisine-rows { margin: -6px 0 0; }
 .hl-food-count, .hl-food-tip, .hl-food-note { margin: 0; color: var(--hl-muted); font-size: 14px; line-height: 1.65; }
 .hl-food-tip a, .hl-food-note a { color: var(--hl-ink); font-weight: 600; text-underline-offset: 3px; }
 .hl-food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -6348,6 +6349,13 @@ html body .ia-root .hl-food-thumb { flex-basis: 140px; }
 .hl-spot-grid[data-classic] .hl-spot-tap { cursor: pointer; }
 /* Kids outings use the same big cards as 日常好去处 (Frank 2026-12-10). The extra fact lines (area, hours, price, ages, phone) stay hidden on the list, as they were on the compact cards; they remain in the details dialog. */
 .hl-spot-grid[data-classic][data-accent="kids"] .hl-spot-copy ~ .hl-spot-copy { display: none; }
+/* 屯里食堂 big cards: dice pick single card + detail dialog blocks. */
+.ia-root .hl-spot-grid.hl-food-dice-grid { grid-template-columns: minmax(0, 340px); }
+.hl-food-detail-block { margin: 14px 0; }
+.hl-food-detail-block h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--hl-ink); }
+.hl-food-detail-block h3 svg { width: 15px; height: 15px; flex: none; }
+.hl-food-detail-map { color: inherit; text-decoration: none; }
+.hl-food-detail-map:hover, .hl-food-detail-map:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Homepage 屯里食堂, Frank's 2026-12-10 design, style one. */
 .hl-eats-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 16px; align-items: stretch; }
@@ -6407,3 +6415,36 @@ html[data-theme="night"] .hl-eats-pick { background: rgba(30,28,25,.9); color: #
   .hl-eats-thumb { flex-basis: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { .hl-eats-die, .hl-eats-card { animation: none; } }
+/* Student arrival checklist: scoped layout for both themes. */
+.sa-checklist .sa-checked { margin:20px 0 12px; color:var(--hl-muted); font-size:13px; line-height:1.7; }
+.sa-progress { display:grid; gap:12px; padding:20px 24px; border:1px solid var(--hl-line); border-radius:16px; background:var(--hl-surface); }
+.sa-progress p { margin:0; color:var(--hl-muted); font-size:13px; line-height:1.7; }
+.sa-progress p[role="status"] { color:var(--hl-ink); font-size:16px; font-weight:700; }
+.sa-progress-bar { appearance:none; display:block; width:100%; height:8px; overflow:hidden; border:0; border-radius:999px; background:var(--hl-accent-soft); color:var(--hl-fill); }
+.sa-progress-bar::-webkit-progress-bar { background:var(--hl-accent-soft); border-radius:999px; }
+.sa-progress-bar::-webkit-progress-value { background:var(--hl-fill); border-radius:999px; }
+.sa-progress-bar::-moz-progress-bar { background:var(--hl-fill); border-radius:999px; }
+.sa-checklist .sa-group-title { margin:36px 0 18px; padding-bottom:12px; border-bottom:1px solid var(--hl-line); color:var(--hl-ink); font:600 24px/1.4 var(--serif); }
+.sa-item summary input { flex:none; width:24px; height:24px; margin:0; accent-color:var(--hl-fill); cursor:pointer; }
+.sa-item summary p { margin:5px 0 0; color:var(--hl-muted); font-size:13px; line-height:1.65; }
+.sa-checklist .sa-emergency { margin-top:28px; }
+.sa-emergency > div { min-width:0; }
+.sa-phone-list { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:14px; }
+.sa-phone-list a { display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px; min-height:32px; color:var(--hl-accent); font-size:18px; font-weight:600; }
+.sa-phone-list span { color:var(--hl-muted); font-size:13px; font-weight:400; }
+.sa-subscribe { margin-top:24px; padding:24px; border:1px solid var(--hl-line); border-radius:20px; background:var(--hl-surface); color:var(--hl-ink); }
+.sa-subscribe > p { margin:0 0 18px; font-size:14px; line-height:1.8; }
+.sa-subscribe .hl-sub { width:100%; max-width:none; margin:0; padding:0; }
+.sa-subscribe .hl-sub-card { padding:0; border:0; border-radius:0; }
+@media (max-width:640px) {
+ .sa-progress, .sa-subscribe { padding:18px 16px; }
+ .sa-checklist .sa-group-title { margin-top:30px; font-size:22px; }
+ .sa-item summary { display:grid; grid-template-columns:24px 28px minmax(0,1fr) 16px; align-items:start; gap:8px; padding:18px 12px; }
+ .sa-item summary .v25g-step-index { width:28px; height:28px; font-size:14px; }
+ .sa-item summary h3 { font-size:17px; line-height:1.5; }
+ .sa-item summary > svg { width:16px; margin-top:4px; }
+ .sa-item summary input { margin-top:2px; }
+ .sa-item summary p { margin:8px 0 0; }
+ .sa-checklist .sa-emergency { padding:20px 16px; gap:12px; }
+ .sa-phone-list { flex-direction:column; gap:8px; }
+}

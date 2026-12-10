@@ -4,7 +4,7 @@ import FOOD from './data/food-guide.json';
 import STAYS from './stays-v25.json';
 import UPICK from './upick-v25.json';
 import { SUPERMARKETS } from './local-data';
-import { FOOD_OCCASIONS, occasionCounts } from './food-guide.mjs';
+import { FOOD_OCCASIONS, ALL_RESTAURANTS_ID, occasionCounts } from './food-guide.mjs';
 import { DicePick } from './FoodGuide';
 import { placeNames } from './place-names';
 import { href } from './site-routes.mjs';
@@ -71,7 +71,7 @@ export function LivingHub({ t, places, lang }: { t: T; places: Place[]; lang: 'z
       sub={t(`${foodAreas.join('、')} 等，${cuisines.join('、')}都有；按场合找，不打分`, `${foodAreas.join(', ')} and more. By occasion, no scores`)}>
       <span className="hl-hub-eats-row">
         <DicePick t={t} />
-        <nav className="hl-hub-chips hl-hub-chips--links" aria-label={t('按场合找餐厅', 'Restaurants by occasion')}>{occasions.map(o => <a key={o.id} href={href('living', 'dining') + '?o=' + o.id}>{t(o.zh, o.en)} {foodCounts[o.id]}{t(' 家', '')}</a>)}<a className="hl-hub-chip-all" href={href('living', 'dining')}>{t('全部餐厅', 'All places')}<ArrowRight aria-hidden="true" /></a></nav>
+        <nav className="hl-hub-chips hl-hub-chips--links" aria-label={t('按场合找餐厅', 'Restaurants by occasion')}>{occasions.map(o => <a key={o.id} href={href('living', 'dining') + '?o=' + o.id}>{t(o.zh, o.en)} {foodCounts[o.id]}{t(' 家', '')}</a>)}<a className="hl-hub-chip-all" href={href('living', 'dining') + '?o=' + ALL_RESTAURANTS_ID}>{t('全部餐厅', 'All places')}<ArrowRight aria-hidden="true" /></a></nav>
       </span>
     </Card>
 
