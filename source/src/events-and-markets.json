@@ -86,10 +86,13 @@
       "price_zh": "免费",
       "price_en": "Free entry",
       "source_url": "https://tewharetaonga.nz/whats-on/exhibitions/diane-prince-activist-artist",
+      "also": [
+        "https://hamilton.govt.nz/your-council/news/statement-on-removal-of-the-flag-from-diane-prince-activist-artist-exhibition"
+      ],
       "source_kind": "Official museum",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "毛利艺术家 Diane Prince 的绘画、编织和装置；展期 12/4–2027-07-11，每天 10am–5pm。",
+      "notes_zh": "毛利艺术家 Diane Prince 的绘画、编织和装置；展期 12/4–2027-07-11，每天 10am–5pm。博物馆和市政府已发声明，撤下了展览里的国旗作品 Flagging the Future，其余展品照常展出。",
       "http_status": 200
     },
     {
@@ -557,7 +560,7 @@
       "source_kind": "Official venue (Cambridge Town Hall) + Destination Cambridge",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "第 25 届：圣诞树展、礼品店、茶室和合唱；周末 12:00–13:00 圣诞老人到场。展期 11/27–12/12，12/6–12 每天 10:00–17:30（剑桥官方周历）；合唱时刻表见官网日历页。",
+      "notes_zh": "第 25 届：圣诞树展、礼品店、茶室和合唱；周末 12:00–13:00 圣诞老人到场。展期 11/27–12/12，12/12（周六）是最后一天，当晚 18:00–20:00 有圣诞酒会和现场音乐。12/6–12 每天 10:00–17:30（剑桥官方周历）；合唱时刻表见官网日历页。",
       "http_status": 200
     },
     {
