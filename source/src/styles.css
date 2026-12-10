@@ -4496,6 +4496,8 @@ html body .ia-root .pg-place-actions svg { width: 14px; height: 14px; }
 .bf-categories { display: flex; flex-wrap: wrap; gap: 8px; }
 .bf-categories button, .bf-empty button, .bf-results button { font: inherit; font-size: 13px; border: 1px solid var(--hl-line); border-radius: 999px; padding: 9px 15px; color: var(--hl-ink); background: transparent; cursor: pointer; }
 .bf-categories button[aria-pressed="true"] { background: var(--sec-fill); border-color: var(--sec-fill); color: #fff; }
+.bf-gift-bands { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--hl-line); align-items: center; }
+.bf-gift-label { font-size: 13px; font-weight: 600; color: var(--hl-muted, var(--hl-ink)); margin-right: 4px; }
 .bf-selects { display: flex; gap: 18px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hl-line); }
 .bf-selects label { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--hl-muted); }
 .bf-selects select { border: 1px solid var(--hl-line); border-radius: 10px; background: var(--hl-canvas); color: var(--hl-ink); min-height: 40px; padding: 8px 30px 8px 12px; font: inherit; font-size: 13px; max-width: 100%; }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BadgePercent, Calendar, ShieldCheck } from 'lucide-react';
 import DATA from './data/blackfriday.json';
 import FESTIVE_DATA from './data/festive.json';
-import { CATEGORIES, Deal, realDiscount, selectDeals, verdict, Verdict } from './blackfriday-model';
+import { CATEGORIES, Deal, FESTIVE_CATEGORIES, GIFT_BANDS, giftBand, realDiscount, selectDeals, verdict, Verdict } from './blackfriday-model';
 import KIT from './data/gta6-kit.json';
 import TODAY_DATA from './data/blackfriday-today.json';
 import FESTIVE_TODAY_DATA from './data/festive-today.json';
@@ -180,7 +180,9 @@ export function BlackFriday({ t, query = '', pageSize, tab, now, forceMode }: { 
   const english = t('中', 'en') === 'en';
   const deals = ((festive ? FESTIVE_DATA : DATA) as Deal[]).filter(d => !isEnded(d.saleEnds, opts.now ?? Date.now()));
   const stores = [...new Set(deals.map(d => d.store))].sort();
-  const activeCategories = CATEGORIES.filter(([zh]) => deals.some(d => d.category === zh));
+  const activeCategories = (festive ? FESTIVE_CATEGORIES : CATEGORIES).filter(([zh]) => deals.some(d => d.category === zh));
+  const giftDeals = festive ? deals.filter(d => d.gift && giftBand(d.salePrice)) : [];
+  const giftBands = GIFT_BANDS.filter(([id]) => giftDeals.some(d => giftBand(d.salePrice) === id));
   let kitSlots: KitSlot[] | null = null;
   if (!festive) kitSlots = KIT_SLOTS;
   else {
@@ -189,17 +191,20 @@ export function BlackFriday({ t, query = '', pageSize, tab, now, forceMode }: { 
   }
   const batchSize = pageSize ?? (typeof window === 'undefined' ? Infinity : BF_BATCH_SIZE);
   const [category, setCategory] = useState('all');
+  const [band, setBand] = useState('all');
   const [store, setStore] = useState('all');
   const [sort, setSort] = useState('discount');
   const [searchQuery, setSearchQuery] = useState(query);
   const [visibleCount, setVisibleCount] = useState(batchSize);
   useEffect(() => { setSearchQuery(query); }, [query]);
-  useEffect(() => { setVisibleCount(batchSize); }, [category, store, sort, searchQuery, batchSize]);
-  const shown = selectDeals(deals, category, store, sort, searchQuery);
+  useEffect(() => { setVisibleCount(batchSize); }, [category, band, store, sort, searchQuery, batchSize]);
+  const giftMode = category === 'gift' && giftDeals.length > 0;
+  const pool = giftMode ? giftDeals.filter(d => band === 'all' || giftBand(d.salePrice) === band) : deals;
+  const shown = selectDeals(pool, giftMode ? 'all' : category, store, sort, searchQuery);
   const visible = Number.isFinite(visibleCount) ? shown.slice(0, visibleCount) : shown;
   const remaining = Math.max(0, shown.length - visible.length);
   const dates = [...new Set(deals.map(d => d.checkedAt.slice(0, 10)))].sort();
-  function reset() { setCategory('all'); setStore('all'); setSort('discount'); setSearchQuery(''); setVisibleCount(batchSize); }
+  function reset() { setCategory('all'); setBand('all'); setStore('all'); setSort('discount'); setSearchQuery(''); setVisibleCount(batchSize); }
   const hasFilter = category !== 'all' || store !== 'all' || !!searchQuery.trim();
   if (comingSoon) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div><p className="bf-kicker">{t('买得明白，才是优惠', 'A clearer look at the price')}</p>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞好价</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('圣诞好价从 12 月 2 日起上线，办到 12 月 26 日。', 'Festive deals start on 2 December and run until 26 December.')}</p></div></section>;
   if (ended) return <section className="bf-page" aria-labelledby="bf-title"><div className="bf-intro"><div className="bf-heading-row"><div>{english ? <h2 id="bf-title" lang="en-NZ">Festive deals</h2> : <><h2 id="bf-title" lang="zh-CN">圣诞好价</h2><p className="bf-title-en" lang="en-NZ">Festive deals</p></>}</div></div><p>{t('本期圣诞与节礼日优惠已经结束。', 'This season’s Christmas and Boxing Day deals have ended.')}</p></div></section>;
@@ -223,7 +228,8 @@ export function BlackFriday({ t, query = '', pageSize, tab, now, forceMode }: { 
     <PriceCheckPanel t={t} />
     {kitSlots && kitSlots.length ? <Gta6Kit t={t} slots={kitSlots} /> : null}
     <div className="bf-filters" aria-label={t('筛选优惠', 'Filter listings')}>
-      <div className="bf-categories" role="group" aria-label={t('商品分类', 'Category')}><button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>{t('全部', 'All')}</button>{activeCategories.map(([zh, en]) => <button type="button" key={zh} aria-pressed={category === zh} onClick={() => setCategory(zh)}>{t(zh, en)}</button>)}</div>
+      <div className="bf-categories" role="group" aria-label={t('商品分类', 'Category')}><button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>{t('全部', 'All')}</button>{activeCategories.map(([zh, en]) => <button type="button" key={zh} aria-pressed={category === zh} onClick={() => setCategory(zh)}>{t(zh, en)}</button>)}{giftDeals.length > 0 && <button type="button" aria-pressed={category === 'gift'} onClick={() => { setCategory('gift'); setBand('all'); }} data-testid="bf-gift-tab">{t('圣诞礼物', 'Christmas gifts')}</button>}</div>
+      {giftMode && <div className="bf-categories bf-gift-bands" role="group" aria-label={t('礼物价位', 'Gift budget')} data-testid="bf-gift-bands"><span className="bf-gift-label">{t('按价位', 'By budget')}</span><button type="button" aria-pressed={band === 'all'} onClick={() => setBand('all')}>{t('全部价位', 'Any budget')}</button>{giftBands.map(([id, zh, en]) => <button type="button" key={id} aria-pressed={band === id} onClick={() => setBand(id)}>{t(zh, en)}</button>)}</div>}
       <div className="bf-selects"><label>{t('商家', 'Store')}<select aria-label={t('选择商家', 'Choose store')} value={store} onChange={e => setStore(e.target.value)}><option value="all">{t('全部商家', 'All stores')}</option>{stores.map(s => <option key={s}>{s}</option>)}</select></label><label>{t('排序', 'Sort')}<select aria-label={t('排序方式', 'Sort by')} value={sort} onChange={e => setSort(e.target.value)}><option value="discount">{t('折扣最大', 'Biggest discount')}</option><option value="newest">{t('最新加入', 'Newest added')}</option><option value="price">{t('价格从低到高', 'Price: low to high')}</option></select></label></div>
     </div>
     <div className="bf-results"><p role="status" aria-live="polite">{t(`${shown.length} 件商品 / 共 ${deals.length} 件`, `${shown.length} of ${deals.length} listings`)}{remaining > 0 ? t(`（当前显示前 ${visible.length} 件）`, ` (showing ${visible.length})`) : ''}</p>{searchQuery.trim() && <span className="bf-query-pill" data-testid="bf-query-pill">{t(`关键词：${searchQuery.trim()}`, `Search: ${searchQuery.trim()}`)}</span>}{sort === 'discount' && <span>{t('未核实折扣排在最后', 'Unverified discounts appear last')}</span>}{hasFilter && <button type="button" onClick={reset}>{t('清除筛选', 'Clear filters')}</button>}</div>

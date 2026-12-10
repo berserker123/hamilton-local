@@ -15,11 +15,26 @@ export type Deal = {
   taxFreeOffer?: TaxFreeOffer;
   blackFridayConfirmed: boolean; saleEnds: string | null; checkedAt: string; addedAt: string;
   productUrl: string; priceSpyUrl: string | null; sources: string[]; historyNote: string;
+  gift?: boolean;
 };
 export const CATEGORIES = [
   ['数码', 'Tech'], ['家电', 'Appliances'], ['家居家具', 'Home & furniture'], ['美妆个护', 'Beauty & care'],
   ['母婴玩具', 'Baby & toys'], ['收藏潮玩', 'Collectibles'], ['户外运动', 'Outdoors & sport'], ['其他', 'Other'],
 ] as const;
+// Festive page (Frank, 2026-12-10/11): home, tech and toys, plus Christmas gifts by price band.
+export const FESTIVE_CATEGORIES = [['家居', 'Home'], ['数码', 'Tech'], ['玩具', 'Toys']] as const;
+export type GiftBand = '10-20' | '20-50' | '50-100' | '100+';
+export const GIFT_BANDS: ReadonlyArray<readonly [GiftBand, string, string]> = [
+  ['10-20', '$10–20', '$10–20'], ['20-50', '$20–50', '$20–50'], ['50-100', '$50–100', '$50–100'], ['100+', '$100 以上', '$100+'],
+];
+// Bands include the upper bound: $20 is in 10–20, $50 in 20–50, $100 in 50–100. Under $10 is not a gift band.
+export function giftBand(price: number): GiftBand | null {
+  if (!(price >= 10)) return null;
+  if (price <= 20) return '10-20';
+  if (price <= 50) return '20-50';
+  if (price <= 100) return '50-100';
+  return '100+';
+}
 
 const DEAL_SYNONYMS: Array<[RegExp, string]> = [
   [/\bplaystation\b/i, 'ps5'],

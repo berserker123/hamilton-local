@@ -1,53 +1,19 @@
 {
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-11",
   "picks": [
     {
       "store": "JB Hi-Fi",
       "url": "https://www.jbhifi.co.nz/products/ring-indoor-cam-2nd-gen-white",
-      "endsZh": "到 12/20",
-      "endsEn": "Until 20 Dec",
+      "endsZh": "今天页面没看到截止日",
+      "endsEn": "No end date shown today",
       "items": [
         {
-          "ends": "2026-12-20",
+          "ends": null,
           "zh": "Ring 室内摄像头（第二代，白色）",
           "en": "Ring Indoor Cam (2nd gen, white)",
           "price": 29,
-          "noteZh": "JB 页面标原价 69，优惠到 12 月 20 日",
-          "noteEn": "JB lists it at $69 normally; offer ends 20 Dec"
-        }
-      ],
-      "ends": "2026-12-20"
-    },
-    {
-      "store": "JB Hi-Fi",
-      "url": "https://www.jbhifi.co.nz/products/jbl-cinema-sb580-3-1-channel-soundbar",
-      "endsZh": "XMAS 特价，没标截止日",
-      "endsEn": "XMAS deal, no end date shown",
-      "items": [
-        {
-          "ends": null,
-          "zh": "JBL Cinema SB580 3.1 声道回音壁",
-          "en": "JBL Cinema SB580 3.1 channel soundbar",
-          "price": 367,
-          "noteZh": "JB 页面标原价 598；BetaDeals 记录 11 月 19 日降到 367",
-          "noteEn": "JB lists it at $598 normally; BetaDeals logged the drop to $367 on 19 Nov"
-        }
-      ],
-      "ends": null
-    },
-    {
-      "store": "JB Hi-Fi",
-      "url": "https://www.jbhifi.co.nz/products/dyson-v8-cyclone",
-      "endsZh": "XMAS 特价，没标截止日",
-      "endsEn": "XMAS deal, no end date shown",
-      "items": [
-        {
-          "ends": null,
-          "zh": "Dyson V8 Cyclone 无线吸尘器",
-          "en": "Dyson V8 Cyclone cordless vacuum",
-          "price": 498,
-          "noteZh": "JB 页面标原价 699",
-          "noteEn": "JB lists it at $699 normally"
+          "noteZh": "JB 页面标原价 69",
+          "noteEn": "JB lists it at $69 normally"
         }
       ],
       "ends": null
@@ -82,39 +48,6 @@
           "noteZh": "官网标原价 139.99",
           "noteEn": "LEGO NZ lists it at $139.99",
           "ends": null
-        }
-      ]
-    },
-    {
-      "store": "The Warehouse",
-      "url": "https://www.thewarehouse.co.nz/c/toys-baby/top-brands/lego/all-lego",
-      "endsZh": "到 12/8",
-      "endsEn": "Until 8 Dec",
-      "ends": "2026-12-08",
-      "items": [
-        {
-          "ends": "2026-12-08",
-          "zh": "乐高 Botanicals Daisies 11508",
-          "en": "LEGO Botanicals Daisies 11508",
-          "price": 27.99,
-          "noteZh": "买一送半价：Technic、Ninjago、Botanicals、迪士尼系列任选两件，较便宜的那件半价（页面标 12 月 8 日截止）",
-          "noteEn": "Buy 1 get 1 half price across LEGO Technic, Ninjago, Botanicals and Disney; the cheaper item is half price (page says offer ends 8 Dec)"
-        },
-        {
-          "ends": "2026-12-08",
-          "zh": "乐高 Botanicals Rocking Plants 11506",
-          "en": "LEGO Botanicals Rocking Plants 11506",
-          "price": 31.99,
-          "noteZh": "同一个买一送半价活动，价格是单件标价",
-          "noteEn": "Same buy-1-get-1-half-price offer; price shown is the single-item price"
-        },
-        {
-          "ends": "2026-12-08",
-          "zh": "乐高 Technic Mighty Machines 42233",
-          "en": "LEGO Technic Mighty Machines 42233",
-          "price": 8.99,
-          "noteZh": "同一个买一送半价活动，价格是单件标价",
-          "noteEn": "Same buy-1-get-1-half-price offer; price shown is the single-item price"
         }
       ]
     }
