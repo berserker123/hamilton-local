@@ -1,0 +1,13 @@
+{
+  "id": "waikato-river",
+  "name": "Waikato 河 · 市中心",
+  "lat": -37.787,
+  "lng": 175.279,
+  "renderDate": "2026-12-21",
+  "timezone": "Pacific/Auckland",
+  "weathers": ["clear"],
+  "frames": ["0000", "0545", "1300", "2045"],
+  "baseUrl": "",
+  "placeholder": true,
+  "attribution": "占位图：用 Daderot 拍摄的 Waikato 河照片调色而成（CC0，Wikimedia Commons）。3D 渲染完成后会换成 LINZ 数据渲染的场景。"
+}

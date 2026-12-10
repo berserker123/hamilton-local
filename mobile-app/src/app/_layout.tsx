@@ -16,6 +16,7 @@ export default function RootLayout() {
         <Stack.Screen name="events/[id]" options={{ title: '活动' }} />
         <Stack.Screen name="food/[id]" options={{ title: '屯里食堂' }} />
         <Stack.Screen name="talk/[id]" options={{ title: '屯里二三事' }} />
+        <Stack.Screen name="hours" options={{ title: '汉密尔顿一日' }} />
       </Stack>
     </ThemeProvider>
   );

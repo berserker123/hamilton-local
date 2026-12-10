@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ChevronRight, Dices, Megaphone } from 'lucide-react-native';
 import { Card, CardTitle, Meta, Section, Tag, Tags, TabScreen } from '@/components/content';
+import { HoursCard } from '@/components/hours-card';
 import { WindowHero } from '@/components/window-hero';
 import { Serif, shadow, useColors } from '@/constants/theme';
 import { isCurrent, todayNZ, useData } from '@/data';
@@ -46,6 +47,8 @@ export default function Home() {
           <ChevronRight size={18} color={c.secondary} />
         </Card>
       ))}
+
+      <HoursCard />
 
       <Section title={inWeek ? `今天 ${weekday(today)} 有什么活动` : `本周活动 · ${events.week_label_zh}`} action="看整周" href="/events">
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 12, paddingBottom: 6 }}>
