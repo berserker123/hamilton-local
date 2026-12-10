@@ -6346,6 +6346,8 @@ html body .ia-root .hl-food-thumb { flex-basis: 140px; }
 .hl-spot-grid[data-classic] a.hl-spot-address:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; border-radius: 4px; }
 .hl-spot-grid[data-classic] .hl-spot-cta.hl-sr-only { position: static !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 8px 12px !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
 .hl-spot-grid[data-classic] .hl-spot-tap { cursor: pointer; }
+/* Kids outings use the same big cards as 日常好去处 (Frank 2026-12-10). The extra fact lines (area, hours, price, ages, phone) stay hidden on the list, as they were on the compact cards; they remain in the details dialog. */
+.hl-spot-grid[data-classic][data-accent="kids"] .hl-spot-copy ~ .hl-spot-copy { display: none; }
 
 /* Homepage 屯里食堂, Frank's 2026-12-10 design, style one. */
 .hl-eats-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-top: 16px; align-items: stretch; }
