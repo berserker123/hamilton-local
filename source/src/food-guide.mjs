@@ -13,6 +13,31 @@ export const FOOD_OCCASIONS = [
   { id: 'trending', zh: '网红打卡', en: 'Trending' },
 ];
 
+/** Cuisine row (Frank 2026-12-11): a place can sit in several; hot pot and malatang count as Chinese. */
+export const FOOD_CUISINES = [
+  { id: 'chinese', zh: '中餐', en: 'Chinese' },
+  { id: 'southeast-asian', zh: '东南亚', en: 'Southeast Asian' },
+  { id: 'japanese-korean', zh: '日料和韩餐', en: 'Japanese & Korean' },
+  { id: 'cafe-dessert', zh: '咖啡馆、早午餐和甜品', en: 'Cafes, brunch & dessert' },
+  { id: 'burgers-pizza-pub', zh: '汉堡、披萨和酒馆', en: 'Burgers, pizza & pubs' },
+  { id: 'western-steak', zh: '西餐和牛排', en: 'Western & steak' },
+];
+export const DEFAULT_CUISINE = 'all';
+
+export function isCuisine(id) {
+  return id === DEFAULT_CUISINE || FOOD_CUISINES.some(c => c.id === id);
+}
+
+/** Places in one cuisine; "all" keeps every place, including those with no cuisine group. */
+export function inCuisine(places, cuisineId) {
+  return cuisineId === DEFAULT_CUISINE ? places : places.filter(p => (p.cuisines || []).includes(cuisineId));
+}
+
+/** Counts for the cuisine row, computed on the places the occasion row already picked. */
+export function cuisineCounts(places) {
+  return Object.fromEntries([[DEFAULT_CUISINE, places.length], ...FOOD_CUISINES.map(c => [c.id, inCuisine(places, c.id).length])]);
+}
+
 export const PERKS_ID = 'perks';
 export const DEFAULT_OCCASION = 'parents';
 

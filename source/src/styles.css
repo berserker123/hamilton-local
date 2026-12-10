@@ -5144,6 +5144,7 @@ html body .ia-root .v25g-shortcut h3:last-child { grid-row: 1 / span 2; align-se
 .hl-food-filter button:hover { border-color: var(--hl-accent); }
 .hl-food-filter button[aria-pressed="true"] { background: var(--hl-fill); border-color: var(--hl-fill); color: var(--hl-on-fill); }
 .hl-food-filter button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-food .hl-food-cuisine-rows { margin: -6px 0 0; }
 .hl-food-count, .hl-food-tip, .hl-food-note { margin: 0; color: var(--hl-muted); font-size: 14px; line-height: 1.65; }
 .hl-food-tip a, .hl-food-note a { color: var(--hl-ink); font-weight: 600; text-underline-offset: 3px; }
 .hl-food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

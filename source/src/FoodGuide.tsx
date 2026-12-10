@@ -6,7 +6,7 @@ import { openCardOnClick } from './CardBits';
 import { FeedbackLink } from './Feedback';
 import { PhotoPlaceholderCaption } from './PhotoPlaceholderCaption';
 import { href } from './site-routes.mjs';
-import { DEFAULT_OCCASION, FOOD_OCCASIONS, PERKS_ID, cleanWhere, isOccasion, pickRandom, placesFor, reasonFor } from './food-guide.mjs';
+import { DEFAULT_CUISINE, DEFAULT_OCCASION, FOOD_CUISINES, FOOD_OCCASIONS, PERKS_ID, cleanWhere, cuisineCounts, inCuisine, isCuisine, isOccasion, pickRandom, placesFor, reasonFor } from './food-guide.mjs';
 
 type T = (zh: string, en: string) => string;
 type FoodPlace = (typeof DATA.places)[number] & { photo?: string; photoPosition?: string };
@@ -25,6 +25,11 @@ function siteLabel(url: string, t: T) {
 function readOccasion() {
   const value = new URLSearchParams(location.search).get('o') || '';
   return isOccasion(value) ? value : DEFAULT_OCCASION;
+}
+
+function readCuisine() {
+  const value = new URLSearchParams(location.search).get('c') || '';
+  return isCuisine(value) ? value : DEFAULT_CUISINE;
 }
 
 function Source({ url, t }: { url: string; t: T }) {
@@ -152,6 +157,7 @@ export function DicePick({ t, onOpen }: { t: T; onOpen?: (place: FoodPlace, occa
 
 export function FoodGuide({ t }: { t: T }) {
   const [occasion, setOccasion] = useState(readOccasion);
+  const [cuisine, setCuisine] = useState(readCuisine);
   const [openState, setOpenState] = useState<{ place: FoodPlace; occasion: string } | null>(null);
   const choose = (id: string) => {
     setOccasion(id);
@@ -159,7 +165,15 @@ export function FoodGuide({ t }: { t: T }) {
     if (id === DEFAULT_OCCASION) url.searchParams.delete('o'); else url.searchParams.set('o', id);
     history.replaceState(history.state, '', url.pathname + url.search + url.hash);
   };
-  const places: FoodPlace[] = occasion === PERKS_ID ? [] : placesFor(DATA.places, occasion);
+  const chooseCuisine = (id: string) => {
+    setCuisine(id);
+    const url = new URL(location.href);
+    if (id === DEFAULT_CUISINE) url.searchParams.delete('c'); else url.searchParams.set('c', id);
+    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  };
+  const ofOccasion: FoodPlace[] = occasion === PERKS_ID ? [] : placesFor(DATA.places, occasion);
+  const counts = cuisineCounts(ofOccasion);
+  const places: FoodPlace[] = inCuisine(ofOccasion, cuisine);
   const options = [...FOOD_OCCASIONS, { id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' }];
   let placeholderIndex = 0;
   return <section className="hl-food" data-testid="food-guide">
@@ -168,12 +182,20 @@ export function FoodGuide({ t }: { t: T }) {
     <div className="hl-food-filter" role="group" aria-label={t('选择场合', 'Choose an occasion')}>
       {options.map(o => <button key={o.id} type="button" aria-pressed={occasion === o.id} onClick={() => choose(o.id)}>{o.id === PERKS_ID && <Cake aria-hidden="true" />}{t(o.zh, o.en)}</button>)}
     </div>
+    {occasion !== PERKS_ID && <div className="hl-filter-rows hl-food-cuisine-rows">
+      <div className="hl-filter-chips" role="group" aria-label={t('按菜系筛选', 'Filter by cuisine')}>
+        <span className="hl-filter-label">{t('菜系', 'Cuisine')}</span>
+        <button type="button" aria-pressed={cuisine === DEFAULT_CUISINE} onClick={() => chooseCuisine(DEFAULT_CUISINE)}>{t('全部', 'All')}<span>{counts[DEFAULT_CUISINE]}</span></button>
+        {FOOD_CUISINES.map(c => <button key={c.id} type="button" aria-pressed={cuisine === c.id} onClick={() => chooseCuisine(c.id)}>{t(c.zh, c.en)}<span>{counts[c.id]}</span></button>)}
+      </div>
+    </div>}
     {occasion === PERKS_ID
       ? <><p className="hl-food-count">{t(`${DATA.perks.length} 个生日福利，大多要先加入会员，以官方说明为准。`, `${DATA.perks.length} birthday perks. Most need a membership first; check the official terms.`)}</p>
         <div className="hl-food-grid">{DATA.perks.map(p => <PerkCard key={p.name} perk={p} t={t} />)}</div></>
       : <><p className="hl-food-count">{t(`${places.length} 家 · 按店名排序`, `${places.length} places · sorted by name`)}</p>
         {occasion === 'trending' && <p className="hl-food-tip">{t('收录标准：2025—2026 年间获本地媒体报道或推荐的餐厅。', 'Selection: restaurants featured or recommended by local media in 2025–2026.')}</p>}
         {occasion === 'kids' && <p className="hl-food-tip">{t('给孩子办生日派对？', 'Planning a kids party?')} <a href={href('kids', 'parties')}>{t('去看派对与场地', 'See party venues')}</a></p>}
+        {places.length === 0 && <p className="hl-food-tip">{t('这个场合下暂时没有这类餐厅，换个场合或菜系看看。', 'No places in this cuisine for this occasion yet. Try another occasion or cuisine.')}</p>}
         <div className="hl-spot-grid" data-accent="living" data-classic="">{places.map(p => <PlaceCard key={p.id} place={p} occasion={occasion} t={t} onOpen={() => setOpenState({ place: p, occasion })} placeholderIndex={p.photo ? undefined : placeholderIndex++} />)}</div></>}
     <p className="hl-food-note">{t(`信息核对于 ${DATA.checked}。营业时间和价格会变，出发前请以餐厅官网为准。`, `Checked ${DATA.checked}. Hours and prices change, so check the restaurant's website before you go.`)} {t('开餐厅想让大家找到你？', 'Run a restaurant?')} <a href={href('services')}>{t('便民黄页免费入驻', 'List free in Local Services')}</a></p>
     {openState && <FoodDetail place={openState.place} occasion={openState.occasion} t={t} close={() => setOpenState(null)} />}

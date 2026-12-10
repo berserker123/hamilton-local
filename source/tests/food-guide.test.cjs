@@ -67,3 +67,39 @@ test('the guide never names or links media outlets',()=>{
   const text=JSON.stringify(data);
   assert.doesNotMatch(text,/spinoff/i);
 });
+
+test('the cuisine row has six groups in both languages and keeps the occasion row untouched',async()=>{
+  const {FOOD_CUISINES,FOOD_OCCASIONS,DEFAULT_CUISINE,isCuisine}=await model();
+  assert.deepEqual(FOOD_CUISINES.map(c=>c.zh),['中餐','东南亚','日料和韩餐','咖啡馆、早午餐和甜品','汉堡、披萨和酒馆','西餐和牛排']);
+  for(const c of FOOD_CUISINES)assert.ok(c.id&&c.zh&&c.en,c.id);
+  assert.equal(new Set(FOOD_CUISINES.map(c=>c.id)).size,FOOD_CUISINES.length);
+  assert.equal(DEFAULT_CUISINE,'all');
+  assert.ok(isCuisine('all')&&isCuisine('chinese')&&!isCuisine('hotpot')&&!isCuisine(''));
+  assert.equal(FOOD_OCCASIONS.length,10);
+});
+
+test('hot pot and malatang sit under Chinese, and unclear places stay out of every cuisine',async()=>{
+  const {FOOD_CUISINES,inCuisine}=await model();
+  const ids=new Set(FOOD_CUISINES.map(c=>c.id));
+  for(const p of data.places)for(const c of p.cuisines)assert.ok(ids.has(c),p.id+' '+c);
+  const chinese=inCuisine(data.places,'chinese').map(p=>p.id);
+  for(const id of ['king-of-skewers-hamilton','mala-one-hamilton','mini-hotpot-hamilton','nan-hotpot-hamilton'])assert.ok(chinese.includes(id),id);
+  assert.ok(!FOOD_CUISINES.some(c=>/火锅|hot ?pot/i.test(c.zh+c.en)));
+  for(const id of ['iguana','regatta','valentines-hamilton','thyme-square'])assert.deepEqual(data.places.find(p=>p.id===id).cuisines,[],id);
+});
+
+test('cuisine filter keeps "all" complete and counts follow the occasion',async()=>{
+  const {FOOD_CUISINES,DEFAULT_CUISINE,inCuisine,cuisineCounts,placesFor}=await model();
+  assert.equal(inCuisine(data.places,DEFAULT_CUISINE).length,data.places.length);
+  const grouped=cuisineCounts(data.places);
+  assert.deepEqual(grouped,{all:58,chinese:21,'southeast-asian':7,'japanese-korean':4,'cafe-dessert':9,'burgers-pizza-pub':8,'western-steak':6});
+  const parents=placesFor(data.places,'parents');
+  const counts=cuisineCounts(parents);
+  assert.equal(counts.all,parents.length);
+  for(const c of FOOD_CUISINES){
+    const hit=inCuisine(parents,c.id);
+    assert.equal(counts[c.id],hit.length,c.id);
+    assert.ok(hit.every(p=>p.occasions.some(o=>o.id==='parents')&&p.cuisines.includes(c.id)),c.id);
+  }
+  assert.equal(inCuisine([],'chinese').length,0);
+});
