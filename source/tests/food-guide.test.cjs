@@ -105,3 +105,23 @@ test('cuisine filter keeps "all" complete and counts follow the occasion',async(
   }
   assert.equal(inCuisine([],'chinese').length,0);
 });
+
+test('"全部餐厅" is the first occasion-row button, shows all 58 by name, and leaves the default and other lists alone',async()=>{
+  const {ALL_RESTAURANTS_ID,DEFAULT_OCCASION,FOOD_OCCASIONS,PERKS_ID,isOccasion,placesFor,cuisineCounts,inCuisine,FOOD_CUISINES}=await model();
+  assert.equal(ALL_RESTAURANTS_ID,'all');
+  assert.ok(isOccasion(ALL_RESTAURANTS_ID));
+  assert.equal(DEFAULT_OCCASION,'parents');
+  assert.equal(FOOD_OCCASIONS.length,10);
+  assert.ok(!FOOD_OCCASIONS.some(o=>o.id===ALL_RESTAURANTS_ID));
+  const all=placesFor(data.places,ALL_RESTAURANTS_ID);
+  assert.equal(all.length,58);
+  assert.equal(all.length,data.places.length);
+  const names=all.map(p=>p.name);
+  assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b)));
+  const counts=cuisineCounts(all);
+  assert.equal(counts.all,58);
+  for(const c of FOOD_CUISINES)assert.equal(counts[c.id],inCuisine(data.places,c.id).length,c.id);
+  const src=require('node:fs').readFileSync(require('node:path').join(__dirname,'../src/FoodGuide.tsx'),'utf8');
+  assert.match(src,/const options = \[\{ id: ALL_RESTAURANTS_ID, zh: '全部餐厅', en: 'All restaurants' \}, \.\.\.FOOD_OCCASIONS, \{ id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' \}\]/);
+  assert.ok(PERKS_ID==='perks');
+});

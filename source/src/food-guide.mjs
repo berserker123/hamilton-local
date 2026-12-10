@@ -39,16 +39,19 @@ export function cuisineCounts(places) {
 }
 
 export const PERKS_ID = 'perks';
+/** "全部餐厅" (Frank 2026-12-11): first button in the occasion row on the dining page only; not a real occasion,
+ *  so it stays out of FOOD_OCCASIONS and the homepage / LivingHub / search that read that list. */
+export const ALL_RESTAURANTS_ID = 'all';
 export const DEFAULT_OCCASION = 'parents';
 
 export function isOccasion(id) {
-  return id === PERKS_ID || FOOD_OCCASIONS.some(o => o.id === id);
+  return id === PERKS_ID || id === ALL_RESTAURANTS_ID || FOOD_OCCASIONS.some(o => o.id === id);
 }
 
-/** Places tagged with this occasion, in name order so no place is ranked above another. */
+/** Places tagged with this occasion, in name order so no place is ranked above another. "all" keeps every place. */
 export function placesFor(places, occasionId) {
   return places
-    .filter(p => p.occasions.some(o => o.id === occasionId))
+    .filter(p => occasionId === ALL_RESTAURANTS_ID || p.occasions.some(o => o.id === occasionId))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

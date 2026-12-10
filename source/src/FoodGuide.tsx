@@ -6,7 +6,7 @@ import { openCardOnClick } from './CardBits';
 import { FeedbackLink } from './Feedback';
 import { PhotoPlaceholderCaption } from './PhotoPlaceholderCaption';
 import { href } from './site-routes.mjs';
-import { DEFAULT_CUISINE, DEFAULT_OCCASION, FOOD_CUISINES, FOOD_OCCASIONS, PERKS_ID, cleanWhere, cuisineCounts, inCuisine, isCuisine, isOccasion, pickRandom, placesFor, reasonFor } from './food-guide.mjs';
+import { ALL_RESTAURANTS_ID, DEFAULT_CUISINE, DEFAULT_OCCASION, FOOD_CUISINES, FOOD_OCCASIONS, PERKS_ID, cleanWhere, cuisineCounts, inCuisine, isCuisine, isOccasion, pickRandom, placesFor, reasonFor } from './food-guide.mjs';
 
 type T = (zh: string, en: string) => string;
 type FoodPlace = (typeof DATA.places)[number] & { photo?: string; photoPosition?: string };
@@ -77,7 +77,8 @@ function FoodDetail({ place: p, occasion, t, close }: { place: FoodPlace; occasi
 }
 
 function PlaceCard({ place: p, occasion, t, onOpen, placeholderIndex }: { place: FoodPlace; occasion: string; t: T; onOpen: () => void; placeholderIndex?: number }) {
-  const why = reasonFor(p, occasion);
+  // "全部餐厅" has no occasion of its own, so the card keeps the place's first occasion reason (same fallback as the detail dialog).
+  const why = reasonFor(p, occasion) || (occasion === ALL_RESTAURANTS_ID ? p.occasions[0] || null : null);
   const cuisine = t(p.cuisineZh || '', p.cuisineEn || '');
   const isZh = t('中', 'en') !== 'en';
   const subline = [isZh ? p.nameZh : null, cuisine, !isZh ? p.nameZh : null].filter(Boolean).join(' · ');
@@ -174,7 +175,7 @@ export function FoodGuide({ t }: { t: T }) {
   const ofOccasion: FoodPlace[] = occasion === PERKS_ID ? [] : placesFor(DATA.places, occasion);
   const counts = cuisineCounts(ofOccasion);
   const places: FoodPlace[] = inCuisine(ofOccasion, cuisine);
-  const options = [...FOOD_OCCASIONS, { id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' }];
+  const options = [{ id: ALL_RESTAURANTS_ID, zh: '全部餐厅', en: 'All restaurants' }, ...FOOD_OCCASIONS, { id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' }];
   let placeholderIndex = 0;
   return <section className="hl-food" data-testid="food-guide">
     <DirectoryHeading zh={`屯里食堂 · ${DATA.places.length} 家`} en={`Tron Eats · ${DATA.places.length}`} introZh="按场合找地方吃饭。不打分，只列在餐厅官网能查到的事实，每条都附来源。" introEn="Find somewhere to eat by occasion. No scores, just facts from each restaurant's own pages, with sources." t={t} />
