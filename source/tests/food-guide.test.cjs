@@ -125,3 +125,12 @@ test('"全部餐厅" is the first occasion-row button, shows all 58 by name, and
   assert.match(src,/const options = \[\{ id: ALL_RESTAURANTS_ID, zh: '全部餐厅', en: 'All restaurants' \}, \.\.\.FOOD_OCCASIONS, \{ id: PERKS_ID, zh: '生日福利', en: 'Birthday perks' \}\]/);
   assert.ok(PERKS_ID==='perks');
 });
+
+test('the Local Living overview "全部餐厅" link opens Tron Eats with ?o=all; other dining links unchanged',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const hub=fs.readFileSync(path.join(__dirname,'../src/LivingHub.tsx'),'utf8');
+  assert.match(hub,/<a className="hl-hub-chip-all" href=\{href\('living', 'dining'\) \+ '\?o=' \+ ALL_RESTAURANTS_ID\}>\{t\('全部餐厅', 'All places'\)\}/);
+  const fg=fs.readFileSync(path.join(__dirname,'../src/food-guide.mjs'),'utf8');
+  assert.match(fg,/export const ALL_RESTAURANTS_ID = 'all';/);
+  assert.match(fg,/export const DEFAULT_OCCASION = 'parents';/);
+});
