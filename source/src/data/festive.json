@@ -4539,56 +4539,6 @@
     "gift": true
   },
   {
-    "id": "play-doh-stamp-spin-pizza-toyworld",
-    "name": "Play-Doh Stamp And Spin Pizza Playset",
-    "nameZh": "培乐多 Stamp & Spin 披萨彩泥手工套装",
-    "nameEn": "Play-Doh Stamp And Spin Pizza Playset",
-    "category": "玩具",
-    "store": "Toyworld",
-    "salePrice": 19.99,
-    "productUrl": "https://www.toyworld.co.nz/products/play-doh-stamp-and-spin-pizza-playset",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=23465261",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T14:07:44+13:00",
-    "typicalPrice": 23.99,
-    "lowestPrice90d": 23.99,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/play-doh-stamp-and-spin-pizza-playset",
-      "https://pricespy.co.nz/product.php?p=23465261"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/play-doh-stamp-and-spin-pizza-playset",
-      "https://pricespy.co.nz/product.php?p=23465261"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$23.99，同窗口最低 NZ$23.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T14:07:44+13:00",
-      "evidence": "23465261-retail-browser",
-      "extraction": "retailer-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 23465261,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "23465261-history.json"
-    },
-    "discountPercent": 16.7,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$23.99，同窗口最低 NZ$23.99。",
-    "gift": true
-  },
-  {
     "id": "ravensburger-himeji-castle-1000-ma",
     "name": "Ravensburger: Himeji Castle Japan Puzzle (1000pc Jigsaw)",
     "nameZh": "睿思日本姬路城风景拼图（1000片）",
@@ -4945,106 +4895,6 @@
     "gift": true,
     "offerNote": "按无需 Primate 会员的非会员价收录。",
     "offerNoteEn": "Listed at the non-member price; no Primate membership required."
-  },
-  {
-    "id": "lego-30715-animal-birthday-brickhaven",
-    "name": "LEGO 30715 Creator Cute Animal Birthday Party | Brick Haven",
-    "nameZh": "乐高 Creator 30715 可爱动物生日派对",
-    "nameEn": "LEGO 30715 Creator Cute Animal Birthday Party | Brick Haven",
-    "category": "玩具",
-    "store": "Brick Haven NZ",
-    "salePrice": 14.99,
-    "productUrl": "https://brickhaven.co.nz/products/lego-30715-creator-cute-animal-birthday-party/",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15880446",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T15:00:39.155680+13:00",
-    "typicalPrice": 16.99,
-    "lowestPrice90d": 14.99,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://brickhaven.co.nz/products/lego-30715-creator-cute-animal-birthday-party/",
-      "https://pricespy.co.nz/product.php?p=15880446"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://brickhaven.co.nz/products/lego-30715-creator-cute-animal-birthday-party/",
-      "https://pricespy.co.nz/product.php?p=15880446"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$14.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T15:00:39.155680+13:00",
-      "evidence": "15880446-retail",
-      "extraction": "retailer-visible-and-structured-price"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15880446,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "15880446-history.json"
-    },
-    "discountPercent": 11.8,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$14.99。",
-    "gift": true
-  },
-  {
-    "id": "crayola-colour-wonder-bluey-toyworld",
-    "name": "Crayola Colour Wonder Mess Free Colouring Set Bluey",
-    "nameZh": "绘儿乐 Bluey 妙妙犬布丽无痕涂色套装",
-    "nameEn": "Crayola Colour Wonder Mess Free Colouring Set Bluey",
-    "category": "家居",
-    "store": "Toyworld",
-    "salePrice": 15.99,
-    "productUrl": "https://www.toyworld.co.nz/products/crayola-colour-wonder-mess-free-colouring-bluey",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16299858",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T15:06:17.145572+13:00",
-    "typicalPrice": 16.99,
-    "lowestPrice90d": 16.97,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/crayola-colour-wonder-mess-free-colouring-bluey",
-      "https://pricespy.co.nz/product.php?p=16299858"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/crayola-colour-wonder-mess-free-colouring-bluey",
-      "https://pricespy.co.nz/product.php?p=16299858"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$16.97。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T15:06:17.145572+13:00",
-      "evidence": "16299858-toyworld",
-      "extraction": "retailer-visible-and-structured-price"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16299858,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "16299858-history.json"
-    },
-    "discountPercent": 5.9,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$16.97。",
-    "gift": true
   },
   {
     "id": "ottolenghi-comfort-ma",
@@ -5660,5 +5510,803 @@
     "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$62.00，同窗口最低 NZ$49.00。",
     "gift": true,
     "offerNote": "三层电蒸锅ST6650；按无需 Primate 会员的非会员价收录。"
+  },
+  {
+    "id": "linden-leaves-memories-hand-cream-boxed",
+    "name": "Linden Leaves Memories Nourishing Hand Cream - Purse Size (Boxed)",
+    "nameZh": "Linden Leaves Memories 玫瑰天竺葵随身护手霜（礼盒装）",
+    "nameEn": "Linden Leaves Memories Nourishing Hand Cream - Purse Size (Boxed)",
+    "category": "家居",
+    "store": "Linden Leaves",
+    "salePrice": 11.99,
+    "productUrl": "https://lindenleaves.com/products/memories-nourishing-hand-cream-purse-size-boxed",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:53:28+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://lindenleaves.com/products/memories-nourishing-hand-cream-purse-size-boxed"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://lindenleaves.com/products/memories-nourishing-hand-cream-purse-size-boxed"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$11.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:53:28+13:00",
+      "evidence": "nd-linden-handcream",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$11.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰本土天然香氛护手霜，玫瑰、天竺葵与依兰香调，带独立礼盒包装。",
+    "offerNoteEn": "NZ-made rose, geranium and ylang ylang purse-size hand cream in a gift box."
+  },
+  {
+    "id": "palmers-3-pockets-planter",
+    "name": "Palmers 3 Pockets Planter",
+    "nameZh": "Palmers 三袋壁挂种植盆",
+    "nameEn": "Palmers 3 Pockets Planter",
+    "category": "家居",
+    "store": "Palmers Garden Centre",
+    "salePrice": 12.99,
+    "productUrl": "https://www.palmers.co.nz/products/998168896",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:54:38+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.palmers.co.nz/products/998168896"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.palmers.co.nz/products/998168896"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$12.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:54:38+13:00",
+      "evidence": "nd-palmers-planter",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$12.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "三袋式壁挂种植盆，适合阳台或庭院种香草与小型绿植；门店库存以官网选店为准。",
+    "offerNoteEn": "Three-pocket hanging planter for herbs or small plants; check store availability online."
+  },
+  {
+    "id": "devonport-christmas-bauble-dark",
+    "name": "Devonport Chocolates Christmas Bauble (Dark, 3 Pieces)",
+    "nameZh": "Devonport Chocolates 圣诞黑巧克力铁球挂饰（3颗）",
+    "nameEn": "Devonport Chocolates Christmas Bauble (Dark, 3 Pieces)",
+    "category": "家居",
+    "store": "Devonport Chocolates",
+    "salePrice": 13.9,
+    "productUrl": "https://www.devonportchocolates.co.nz/products/christmas-bauble-green-dark",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:53:37+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.devonportchocolates.co.nz/products/christmas-bauble-green-dark"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.devonportchocolates.co.nz/products/christmas-bauble-green-dark"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$13.90 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:53:37+13:00",
+      "evidence": "nd-devonport-bauble",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$13.90 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "奥克兰手工巧克力品牌出品，可重复使用圣诞铁球内含 3 颗手工黑巧克力。",
+    "offerNoteEn": "Auckland handmade chocolates: reusable festive tin bauble with 3 handcrafted dark chocolates."
+  },
+  {
+    "id": "orphan-x-gregg-hurwitz-warehouse",
+    "name": "Orphan X by Gregg Hurwitz (Paperback)",
+    "nameZh": "Gregg Hurwitz 悬疑小说《Orphan X》（平装本）",
+    "nameEn": "Orphan X by Gregg Hurwitz (Paperback)",
+    "category": "家居",
+    "store": "The Warehouse",
+    "salePrice": 14.0,
+    "productUrl": "https://www.thewarehouse.co.nz/p/orphan-x-by-gregg-hurwitz/R2168143.html",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:53:48+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.thewarehouse.co.nz/p/orphan-x-by-gregg-hurwitz/R2168143.html"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.thewarehouse.co.nz/p/orphan-x-by-gregg-hurwitz/R2168143.html"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$14.00 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:53:48+13:00",
+      "evidence": "nd-warehouse-orphanx",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$14.00 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "英文原版成人悬疑畅销小说平装本（ISBN 9781405910705），全新在售。",
+    "offerNoteEn": "Adult thriller paperback by Gregg Hurwitz (ISBN 9781405910705), brand new."
+  },
+  {
+    "id": "lady-alchemy-date-balsamic-treacle-millys",
+    "name": "Lady Alchemy Sweet Rapture Date Balsamic Treacle 200ml",
+    "nameZh": "Lady Alchemy Sweet Rapture 椰枣黑醋浓缩酱 200ml",
+    "nameEn": "Lady Alchemy Sweet Rapture Date Balsamic Treacle 200ml",
+    "category": "家居",
+    "store": "Milly's Kitchen",
+    "salePrice": 15.95,
+    "productUrl": "https://millyskitchen.co.nz/products/sweet-rapture-date-balsamic-treacle-lady-alchemy",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:53:59+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://millyskitchen.co.nz/products/sweet-rapture-date-balsamic-treacle-lady-alchemy"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://millyskitchen.co.nz/products/sweet-rapture-date-balsamic-treacle-lady-alchemy"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$15.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:53:59+13:00",
+      "evidence": "nd-millys-treacle",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$15.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "200ml 玻璃滴管瓶装风味椰枣黑醋浓缩酱，适合搭配奶酪拼盘、沙拉或烤蔬菜。",
+    "offerNoteEn": "200ml glass bottle with dropper; caramelised date balsamic glaze for cheeseboards and salads."
+  },
+  {
+    "id": "trilogy-limited-edition-treats-gift-set",
+    "name": "Trilogy Limited Edition Treats Gift Set",
+    "nameZh": "Trilogy 限量版护肤礼盒（洁面慕斯+面膜）",
+    "nameEn": "Trilogy Limited Edition Treats Gift Set",
+    "category": "家居",
+    "store": "Trilogy NZ",
+    "salePrice": 19.99,
+    "productUrl": "https://www.trilogyproducts.co.nz/products/limited-edition-treats-gift-set",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:54:08+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.trilogyproducts.co.nz/products/limited-edition-treats-gift-set"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.trilogyproducts.co.nz/products/limited-edition-treats-gift-set"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:54:08+13:00",
+      "evidence": "nd-trilogy-treats",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰天然护肤品牌限量礼盒，含维 C 洁面慕斯与单片焕活保湿面膜（SKU TRXM2615）。",
+    "offerNoteEn": "NZ natural skincare limited-edition duo: Vitamin C Cleansing Mousse and Revitalising Hydra-Mask."
+  },
+  {
+    "id": "rhodia-black-reverse-book-dot-grid-penclassics",
+    "name": "Rhodia Black Reverse Book - Dot Grid (21×21cm, 80 Sheets)",
+    "nameZh": "Rhodia 黑色方形点阵线圈笔记本（80页）",
+    "nameEn": "Rhodia Black Reverse Book - Dot Grid (21×21cm, 80 Sheets)",
+    "category": "家居",
+    "store": "Pen Classics NZ",
+    "salePrice": 19.99,
+    "productUrl": "https://penclassics.nz/products/rhodia-black-reverse-book-dot-grid",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:54:17+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://penclassics.nz/products/rhodia-black-reverse-book-dot-grid"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://penclassics.nz/products/rhodia-black-reverse-book-dot-grid"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:54:17+13:00",
+      "evidence": "nd-pen-rhodia",
+      "extraction": "retailer-visible-and-shopify-variant"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "法国 Rhodia 经典 21×21cm 方形线圈本，80gsm 钢笔友好点阵纸，可横翻或竖翻使用。",
+    "offerNoteEn": "French Rhodia 21x21cm square spiral notebook, 80 micro-perforated 80gsm dot-grid sheets."
+  },
+  {
+    "id": "thursday-murder-club-paperback-ma",
+    "name": "The Thursday Murder Club by Richard Osman (Paperback)",
+    "nameZh": "理查德·奥斯曼悬疑小说《周四推理俱乐部》（平装本）",
+    "nameEn": "The Thursday Murder Club by Richard Osman (Paperback)",
+    "category": "家居",
+    "store": "Mighty Ape",
+    "salePrice": 19.99,
+    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-the-thursday-murder-club-33869543/",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:56:48+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-the-thursday-murder-club-33869543/"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-the-thursday-murder-club-33869543/"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:56:48+13:00",
+      "evidence": "nd-ma-thursday",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "英文畅销成人推理小说平装本（ISBN 9780241988268）；按无需 Primate 会员的公开非会员价收录。",
+    "offerNoteEn": "Bestselling adult mystery paperback (ISBN 9780241988268); listed at the public non-Primate price."
+  },
+  {
+    "id": "kokako-christmas-mahana-drinking-chocolate-bundle",
+    "name": "Kōkako Christmas Mahana Coffee & Drinking Chocolate Bundle",
+    "nameZh": "Kōkako 圣诞有机咖啡与热巧礼盒（Mahana 200g + 热巧）",
+    "nameEn": "Kōkako Christmas Mahana Coffee & Drinking Chocolate Bundle",
+    "category": "家居",
+    "store": "Kōkako Organic Coffee",
+    "salePrice": 25.42,
+    "productUrl": "https://www.kokako.co.nz/products/christmas-bundle-mahana-drinking-chocolate",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:54:47+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.kokako.co.nz/products/christmas-bundle-mahana-drinking-chocolate"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.kokako.co.nz/products/christmas-bundle-mahana-drinking-chocolate"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$25.42 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:54:47+13:00",
+      "evidence": "nd-kokako-bundle",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$25.42 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰有机咖啡烘焙品牌圣诞组合，含 200g Mahana 拼配咖啡（可选豆或研磨度）与有机热巧。",
+    "offerNoteEn": "NZ organic roaster Christmas bundle: 200g Mahana Blend (choice of grind) plus Drinking Chocolate."
+  },
+  {
+    "id": "harney-sons-white-christmas-tin-20",
+    "name": "Harney & Sons White Christmas Tea (Tin of 20 Sachets)",
+    "nameZh": "Harney & Sons 白色圣诞风味白茶礼罐（20包）",
+    "nameEn": "Harney & Sons White Christmas Tea (Tin of 20 Sachets)",
+    "category": "家居",
+    "store": "Harney & Sons NZ",
+    "salePrice": 29.5,
+    "productUrl": "https://harneyteas.co.nz/products/white-christmas",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:55:54+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://harneyteas.co.nz/products/white-christmas"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://harneyteas.co.nz/products/white-christmas"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.50 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:55:54+13:00",
+      "evidence": "nd-harney-white-xmas",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.50 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "20 包独立丝质茶包铁罐礼装，白茶融合杏仁、香草、洋甘菊与豆蔻香气，适合圣诞送礼。",
+    "offerNoteEn": "Classic tin of 20 sachets: white tea blended with almond, vanilla, chamomile and cardamom."
+  },
+  {
+    "id": "palmers-tidy-garden-kit",
+    "name": "Palmers Tidy Garden Kit",
+    "nameZh": "Palmers 园艺整理套装（Tidy Garden Kit）",
+    "nameEn": "Palmers Tidy Garden Kit",
+    "category": "家居",
+    "store": "Palmers Garden Centre",
+    "salePrice": 29.99,
+    "productUrl": "https://www.palmers.co.nz/products/998168907",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:58:21+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.palmers.co.nz/products/998168907"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.palmers.co.nz/products/998168907"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:58:21+13:00",
+      "evidence": "nd-palmers-tidykit",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "适合日常打理花草与后院的园艺礼物套装，官网有货，门店库存以选店为准。",
+    "offerNoteEn": "Practical garden tidy gift kit from Palmers; in stock online, store availability varies."
+  },
+  {
+    "id": "trilogy-limited-edition-pamper-gift-set",
+    "name": "Trilogy Limited Edition Pamper Gift Set",
+    "nameZh": "Trilogy 限量版玫瑰果护手沐浴礼盒（Pamper Gift Set）",
+    "nameEn": "Trilogy Limited Edition Pamper Gift Set",
+    "category": "家居",
+    "store": "Trilogy NZ",
+    "salePrice": 29.99,
+    "productUrl": "https://www.trilogyproducts.co.nz/products/limited-edition-pamper-gift-set",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:56:26+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.trilogyproducts.co.nz/products/limited-edition-pamper-gift-set"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.trilogyproducts.co.nz/products/limited-edition-pamper-gift-set"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:56:26+13:00",
+      "evidence": "nd-trilogy-pamper",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰天然护肤礼盒，含正装玫瑰果护手霜与旅行装植物沐浴露（SKU TRXM2614）。",
+    "offerNoteEn": "NZ natural bodycare duo: full-size Rosehip+ Hand Butter and travel-size Botanical Body Wash."
+  },
+  {
+    "id": "living-light-french-linen-soy-candle-mini",
+    "name": "Living Light French Linen Soy Candle Mini 110g",
+    "nameZh": "Living Light 法国亚麻手工香薰大豆蜡烛迷你装 110g",
+    "nameEn": "Living Light French Linen Soy Candle Mini 110g",
+    "category": "家居",
+    "store": "Living Light Candles",
+    "salePrice": 31.9,
+    "productUrl": "https://www.livinglightcandles.co.nz/products/french-linen-collection",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:54:57+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.livinglightcandles.co.nz/products/french-linen-collection"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.livinglightcandles.co.nz/products/french-linen-collection"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$31.90 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:54:57+13:00",
+      "evidence": "nd-livinglight-candle",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$31.90 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰 Golden Bay 手工浇筑 100% 大豆蜡烛（110g，约可燃 30 小时），配环保白色礼盒。",
+    "offerNoteEn": "Handmade in Golden Bay NZ, 110g 100% soy wax candle (up to 30h burn time) in a gift box."
+  },
+  {
+    "id": "linden-leaves-summer-duo-set",
+    "name": "Linden Leaves Limited-Edition Summer Duo – Shower Gel & Body Lotion (2×85ml)",
+    "nameZh": "Linden Leaves 限量夏日沐浴身体乳双件礼盒（2×85ml）",
+    "nameEn": "Linden Leaves Limited-Edition Summer Duo – Shower Gel & Body Lotion (2×85ml)",
+    "category": "家居",
+    "store": "Linden Leaves",
+    "salePrice": 39.99,
+    "productUrl": "https://lindenleaves.com/products/summer-duo",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:56:05+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://lindenleaves.com/products/summer-duo"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://lindenleaves.com/products/summer-duo"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$39.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:56:05+13:00",
+      "evidence": "nd-linden-summer-duo",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$39.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰本土香氛个护限量礼盒，含黑加仑莓果佛手柑香调沐浴露 85ml 与身体乳 85ml。",
+    "offerNoteEn": "NZ limited-edition boxed gift set with Cassis Berry Shower Gel (85ml) and Body Lotion (85ml)."
+  },
+  {
+    "id": "palmers-watering-can-bamboo-handle",
+    "name": "Palmers Watering Can With Bamboo Handle",
+    "nameZh": "Palmers 竹柄园艺浇花壶",
+    "nameEn": "Palmers Watering Can With Bamboo Handle",
+    "category": "家居",
+    "store": "Palmers Garden Centre",
+    "salePrice": 44.99,
+    "productUrl": "https://www.palmers.co.nz/products/998168904",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:56:59+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.palmers.co.nz/products/998168904"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.palmers.co.nz/products/998168904"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$44.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:56:59+13:00",
+      "evidence": "nd-palmers-watering",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$44.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "配天然竹木提手的园艺浇花壶，兼具实用与摆设质感；门店库存以官网选店为准。",
+    "offerNoteEn": "Stylish watering can with bamboo handle from Palmers; check store availability online."
+  },
+  {
+    "id": "lamy-safari-fountain-pen-2026-meteorite-penclassics",
+    "name": "Lamy Safari Fountain Pen 2026 Meteorite (EF / F / M)",
+    "nameZh": "Lamy Safari 狩猎者 2026 陨石黑限定钢笔（EF/F/M）",
+    "nameEn": "Lamy Safari Fountain Pen 2026 Meteorite (EF / F / M)",
+    "category": "家居",
+    "store": "Pen Classics NZ",
+    "salePrice": 49.95,
+    "productUrl": "https://penclassics.nz/products/lamy-safari-fountain-pen-2026-meteorite",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:56:35+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://penclassics.nz/products/lamy-safari-fountain-pen-2026-meteorite"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://penclassics.nz/products/lamy-safari-fountain-pen-2026-meteorite"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$49.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:56:35+13:00",
+      "evidence": "nd-pen-lamy",
+      "extraction": "retailer-visible-and-shopify-variant"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$49.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "德国 Lamy 2026 陨石黑限定色经典钢笔，EF / F / M 三种笔尖均同价有货。",
+    "offerNoteEn": "German Lamy Safari 2026 Meteorite limited edition fountain pen; EF, F and M nibs in stock."
+  },
+  {
+    "id": "yeti-rambler-6oz-stackable-mugs-2pk",
+    "name": "YETI Rambler 6 oz (177 ml) Stackable Mugs (2-Pack)",
+    "nameZh": "YETI Rambler 6oz（177ml）陶瓷内胆叠放咖啡杯（两只装）",
+    "nameEn": "YETI Rambler 6 oz (177 ml) Stackable Mugs (2-Pack)",
+    "category": "家居",
+    "store": "YETI NZ",
+    "salePrice": 55.0,
+    "productUrl": "https://nz.yeti.com/products/rambler-6-oz-espresso-mug-2pk",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:55:09+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://nz.yeti.com/products/rambler-6-oz-espresso-mug-2pk"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://nz.yeti.com/products/rambler-6-oz-espresso-mug-2pk"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$55.00 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:55:09+13:00",
+      "evidence": "nd-yeti-6oz",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$55.00 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "官方两只装，DuraSip 陶瓷内胆、可叠放且适用洗碗机，多色有货（黑色缺货除外）。",
+    "offerNoteEn": "Official two-pack of 177ml DuraSip ceramic-lined stackable mugs; multiple colours in stock."
+  },
+  {
+    "id": "ecoya-bergamot-neroli-madison-candle-400g",
+    "name": "ECOYA Bergamot & Neroli Madison Candle 400g",
+    "nameZh": "ECOYA 佛手柑与橙花 Madison 香薰蜡烛 400g",
+    "nameEn": "ECOYA Bergamot & Neroli Madison Candle 400g",
+    "category": "家居",
+    "store": "ECOYA NZ",
+    "salePrice": 64.95,
+    "productUrl": "https://www.ecoya.co.nz/products/ecoya-bergamot-neroli-madison-candle-400g-madi566",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:55:33+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.ecoya.co.nz/products/ecoya-bergamot-neroli-madison-candle-400g-madi566"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.ecoya.co.nz/products/ecoya-bergamot-neroli-madison-candle-400g-madi566"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$64.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:55:33+13:00",
+      "evidence": "nd-ecoya-madison",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$64.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰人气香氛品牌限量版 400g 天然大豆蜡烛，配蜜桃色玻璃杯与配套玻璃盖。",
+    "offerNoteEn": "Iconic NZ fragrance brand 400g natural soy candle in a limited-edition glass vessel with lid."
+  },
+  {
+    "id": "palmers-all-in-one-garden-set",
+    "name": "Palmers All In One Garden Set",
+    "nameZh": "Palmers 园艺全套礼盒（All In One Garden Set）",
+    "nameEn": "Palmers All In One Garden Set",
+    "category": "家居",
+    "store": "Palmers Garden Centre",
+    "salePrice": 64.99,
+    "productUrl": "https://www.palmers.co.nz/products/998168910",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:57:42+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.palmers.co.nz/products/998168910"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.palmers.co.nz/products/998168910"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$64.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:57:42+13:00",
+      "evidence": "nd-palmers-allinone",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$64.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "适合花园爱好者的一站式园艺礼盒套装，官网有货，门店库存以选店为准。",
+    "offerNoteEn": "Complete all-in-one garden gift set from Palmers; in stock online, store availability varies."
+  },
+  {
+    "id": "azul-board-game-ma",
+    "name": "Azul (Board Game)",
+    "nameZh": "《花砖物语》Azul 成人策略桌游",
+    "nameEn": "Azul (Board Game)",
+    "category": "玩具",
+    "store": "Mighty Ape",
+    "salePrice": 67.99,
+    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-azul-board-game-27597547/",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:58:13+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-azul-board-game-27597547/"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-azul-board-game-27597547/"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$67.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:58:13+13:00",
+      "evidence": "nd-ma-azul",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$67.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "口碑极佳的成人／家庭抽象策略桌游；按无需 Primate 会员的公开非会员价收录。",
+    "offerNoteEn": "Award-winning adult and family abstract strategy board game; listed at the public non-Primate price."
+  },
+  {
+    "id": "linden-leaves-pink-petal-diffuser-hand-cream-set",
+    "name": "Linden Leaves Pink Petal Fragrance Diffuser & Hand Cream Set",
+    "nameZh": "Linden Leaves 粉瓣无火香薰与护手霜礼盒（100ml+100ml）",
+    "nameEn": "Linden Leaves Pink Petal Fragrance Diffuser & Hand Cream Set",
+    "category": "家居",
+    "store": "Linden Leaves",
+    "salePrice": 74.99,
+    "productUrl": "https://lindenleaves.com/products/pink-petal-fragrance-diffuser-and-hand-cream-set",
+    "priceSpyUrl": null,
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:57:21+13:00",
+    "typicalPrice": null,
+    "lowestPrice90d": null,
+    "historyVerified": false,
+    "verdict": "待核实",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://lindenleaves.com/products/pink-petal-fragrance-diffuser-and-hand-cream-set"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://lindenleaves.com/products/pink-petal-fragrance-diffuser-and-hand-cream-set"
+    ],
+    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$74.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:57:21+13:00",
+      "evidence": "nd-linden-diffuser",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "discountPercent": null,
+    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$74.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
+    "gift": true,
+    "offerNote": "新西兰本土香氛礼盒，含 100ml 无火藤条香薰与 100ml 滋润护手霜。",
+    "offerNoteEn": "NZ home & body gift set containing 100ml reed fragrance diffuser and 100ml nourishing hand cream."
   }
 ]

@@ -26,12 +26,21 @@ test('festive data lists only retailer-checked deals at least 5% below the 90-da
   assert.equal(new Set(data.map(d => d.id)).size, data.length);
   for (const d of data) {
     assert.ok(cats.has(d.category), `unexpected festive category ${d.category} on ${d.id}`);
-    assert.equal(d.historyVerified, true, d.id);
-    assert.ok(realDiscount(d) >= 5, `${d.id} discount ${realDiscount(d)}`);
     assert.equal(d.currentPriceRecheck.status, 'verified', d.id);
     assert.match(d.productUrl, /^https:\/\/(?!pricespy)/, d.id);
-    assert.match(d.priceSpyUrl, /^https:\/\/pricespy\.co\.nz\/product\.php\?p=\d+$/, d.id);
     assert.ok(d.sources.includes(d.productUrl), d.id);
+    if (d.gift) {
+      if (d.historyVerified) {
+        assert.match(d.priceSpyUrl, /^https:\/\/pricespy\.co\.nz\/product\.php\?p=\d+$/, d.id);
+      } else {
+        assert.equal(d.typicalPrice, null, d.id);
+        assert.ok(!d.priceSpyUrl, d.id);
+      }
+    } else {
+      assert.equal(d.historyVerified, true, d.id);
+      assert.ok(realDiscount(d) >= 5, `${d.id} discount ${realDiscount(d)}`);
+      assert.match(d.priceSpyUrl, /^https:\/\/pricespy\.co\.nz\/product\.php\?p=\d+$/, d.id);
+    }
   }
   for (const zh of cats) assert.ok(data.some(d => d.category === zh), `no ${zh} items`);
 });
