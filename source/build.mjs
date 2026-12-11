@@ -7,6 +7,7 @@ import {renderFeed} from './src/feed.mjs';
 import {PAGES,renderDocument,renderNotFound,renderSitemap} from './src/site-routes.mjs';
 import {renderGoPage,GOSPLIT_GO_PATH,GOSPLIT_EXTRA} from './src/gosplit-config.mjs';
 import {writeLongReads} from './src/talk-long.mjs';
+import {APP_DATA_FILES,writeAppData} from './src/app-data.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
 // Pack long-form Tron Talk Markdown into src/data/talk-long.json before bundling.
@@ -55,6 +56,9 @@ const sitemap=renderSitemap();
 fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(root,'public','sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(dist,'feed.xml'),renderFeed(root));
+// Phone app data (/app-data/v1/*.json): the app reads these so content updates need no new app version.
+writeAppData(path.join(root,'src'),dist);
+generated.push(...APP_DATA_FILES);
 // The deployed repository serves its root. Copy only generated code/HTML/XML;
 // keep the existing assets, CNAME and README exactly as they are.
 // The daily briefing was retired: remove its old article folders from the deployed root.
