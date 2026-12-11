@@ -4437,58 +4437,6 @@
     "gift": true
   },
   {
-    "id": "melissa-doug-water-wow-vehicles-ma",
-    "name": "Melissa & Doug: Water Wow! - Vehicles Travel Activity Book",
-    "nameZh": "Melissa & Doug Water Wow! 交通工具水画本",
-    "nameEn": "Melissa & Doug: Water Wow! - Vehicles Travel Activity Book",
-    "category": "玩具",
-    "store": "Mighty Ape",
-    "salePrice": 14.0,
-    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-melissa-doug-water-wow-vehicles-travel-activity-book-22225073/",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=9668877",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T13:53:00+13:00",
-    "typicalPrice": 16.99,
-    "lowestPrice90d": 14.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.mightyape.co.nz/mn/buy/mighty-ape-melissa-doug-water-wow-vehicles-travel-activity-book-22225073/",
-      "https://pricespy.co.nz/product.php?p=9668877"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.mightyape.co.nz/mn/buy/mighty-ape-melissa-doug-water-wow-vehicles-travel-activity-book-22225073/",
-      "https://pricespy.co.nz/product.php?p=9668877"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$14.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T13:53:00+13:00",
-      "evidence": "9668877-retail-8392",
-      "extraction": "retailer-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 9668877,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "9668877-history.json"
-    },
-    "discountPercent": 17.6,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$14.00。",
-    "gift": true,
-    "offerNote": "按无需 Primate 会员的非会员价收录。",
-    "offerNoteEn": "Listed at the non-member price; no Primate membership required."
-  },
-  {
     "id": "neutrogena-hydro-boost-water-gel-50ml-ma",
     "name": "Neutrogena: Hydro Boost Water Gel with Hyaluronic Acid - 50ml",
     "nameZh": "露得清 Hydro Boost 玻尿酸保湿水凝霜 50ml",
@@ -4641,58 +4589,6 @@
     "gift": true
   },
   {
-    "id": "ravensburger-disney-favourites-200-ma",
-    "name": "Ravensburger: Disney Favourites (200pc Jigsaw)",
-    "nameZh": "睿思迪士尼经典角色拼图（200片）",
-    "nameEn": "Ravensburger: Disney Favourites (200pc Jigsaw)",
-    "category": "玩具",
-    "store": "Mighty Ape",
-    "salePrice": 27.99,
-    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-ravensburger-disney-favourites-200pc-jigsaw-23021839/",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=10041904",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T13:50:30+13:00",
-    "typicalPrice": 29.99,
-    "lowestPrice90d": 26.99,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.mightyape.co.nz/mn/buy/mighty-ape-ravensburger-disney-favourites-200pc-jigsaw-23021839/",
-      "https://pricespy.co.nz/product.php?p=10041904"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.mightyape.co.nz/mn/buy/mighty-ape-ravensburger-disney-favourites-200pc-jigsaw-23021839/",
-      "https://pricespy.co.nz/product.php?p=10041904"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$29.99，同窗口最低 NZ$26.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T13:50:30+13:00",
-      "evidence": "10041904-retail-8392",
-      "extraction": "retailer-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 10041904,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "10041904-history.json"
-    },
-    "discountPercent": 6.7,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$29.99，同窗口最低 NZ$26.99。",
-    "gift": true,
-    "offerNote": "按无需 Primate 会员的非会员价收录。",
-    "offerNoteEn": "Listed at the non-member price; no Primate membership required."
-  },
-  {
     "id": "ravensburger-himeji-castle-1000-ma",
     "name": "Ravensburger: Himeji Castle Japan Puzzle (1000pc Jigsaw)",
     "nameZh": "睿思日本姬路城风景拼图（1000片）",
@@ -4795,156 +4691,6 @@
     "gift": true,
     "offerNote": "按无需 Primate 会员的非会员价收录。",
     "offerNoteEn": "Listed at the non-member price; no Primate membership required."
-  },
-  {
-    "id": "nerf-super-soaker-mega-dunk-fill-toyworld",
-    "name": "NERF Super Soaker Mega Dunk-Fill",
-    "nameZh": "NERF Super Soaker Mega Dunk-Fill 快充水枪",
-    "nameEn": "NERF Super Soaker Mega Dunk-Fill",
-    "category": "玩具",
-    "store": "Toyworld",
-    "salePrice": 27.99,
-    "productUrl": "https://www.toyworld.co.nz/products/nerf-super-soaker-mega-dunk-fill",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15683825",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T14:09:30+13:00",
-    "typicalPrice": 29.99,
-    "lowestPrice90d": 28.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/nerf-super-soaker-mega-dunk-fill",
-      "https://pricespy.co.nz/product.php?p=15683825"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/nerf-super-soaker-mega-dunk-fill",
-      "https://pricespy.co.nz/product.php?p=15683825"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$29.99，同窗口最低 NZ$28.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T14:09:30+13:00",
-      "evidence": "15683825-retail-browser",
-      "extraction": "retailer-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15683825,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "15683825-history.json"
-    },
-    "discountPercent": 6.7,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$29.99，同窗口最低 NZ$28.00。",
-    "gift": true
-  },
-  {
-    "id": "play-doh-mickey-shape-a-story-toyworld",
-    "name": "Play-Doh Disney Junior Mickey Mouse Clubhouse Shape A Story Set",
-    "nameZh": "培乐多米奇妙妙屋彩泥故事套装",
-    "nameEn": "Play-Doh Disney Junior Mickey Mouse Clubhouse Shape A Story Set",
-    "category": "玩具",
-    "store": "Toyworld",
-    "salePrice": 31.99,
-    "productUrl": "https://www.toyworld.co.nz/products/play-doh-disney-junior-mickey-mouse-clubhouse-shape-a-story",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15847549",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T14:09:43+13:00",
-    "typicalPrice": 38.42,
-    "lowestPrice90d": 28.86,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/play-doh-disney-junior-mickey-mouse-clubhouse-shape-a-story",
-      "https://pricespy.co.nz/product.php?p=15847549"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/play-doh-disney-junior-mickey-mouse-clubhouse-shape-a-story",
-      "https://pricespy.co.nz/product.php?p=15847549"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$38.42，同窗口最低 NZ$28.86。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T14:09:43+13:00",
-      "evidence": "15847549-retail-browser",
-      "extraction": "retailer-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15847549,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "15847549-history.json"
-    },
-    "discountPercent": 16.7,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$38.42，同窗口最低 NZ$28.86。",
-    "gift": true
-  },
-  {
-    "id": "crayola-marker-airbrush-toyworld",
-    "name": "Crayola Marker Airbrush",
-    "nameZh": "绘儿乐手动喷绘画笔套装",
-    "nameEn": "Crayola Marker Airbrush",
-    "category": "玩具",
-    "store": "Toyworld",
-    "salePrice": 31.99,
-    "productUrl": "https://www.toyworld.co.nz/products/crayola-marker-airbrush",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=23700712",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T14:10:14+13:00",
-    "typicalPrice": 43.77,
-    "lowestPrice90d": 33.62,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/crayola-marker-airbrush",
-      "https://pricespy.co.nz/product.php?p=23700712"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/crayola-marker-airbrush",
-      "https://pricespy.co.nz/product.php?p=23700712"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$43.77，同窗口最低 NZ$33.62。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T14:10:14+13:00",
-      "evidence": "23700712-retail-browser",
-      "extraction": "retailer-jsonld"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 23700712,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "23700712-history.json"
-    },
-    "discountPercent": 26.9,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$43.77，同窗口最低 NZ$33.62。",
-    "gift": true
   },
   {
     "id": "russell-hobbs-eden-white-toaster-hn",
@@ -5201,56 +4947,6 @@
     "offerNoteEn": "Listed at the non-member price; no Primate membership required."
   },
   {
-    "id": "jamie-oliver-lets-make-pizza-bookreps",
-    "name": "Jamie Oliver: Let's Make Pizza",
-    "nameZh": "Jamie Oliver 儿童翻翻食谱书《一起做披萨》",
-    "nameEn": "Jamie Oliver: Let's Make Pizza",
-    "category": "家居",
-    "store": "Bookreps NZ",
-    "salePrice": 19.99,
-    "productUrl": "https://bookreps.co.nz/products/jamie-oliver-lets-make-pizza",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15544810",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T14:56:36.794942+13:00",
-    "typicalPrice": 33.0,
-    "lowestPrice90d": 16.47,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://bookreps.co.nz/products/jamie-oliver-lets-make-pizza",
-      "https://pricespy.co.nz/product.php?p=15544810"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://bookreps.co.nz/products/jamie-oliver-lets-make-pizza",
-      "https://pricespy.co.nz/product.php?p=15544810"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$33.00，同窗口最低 NZ$16.47。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T14:56:36.794942+13:00",
-      "evidence": "bookreps",
-      "extraction": "retailer-visible-and-structured-price"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15544810,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "15544810-history.json"
-    },
-    "discountPercent": 39.4,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$33.00，同窗口最低 NZ$16.47。",
-    "gift": true
-  },
-  {
     "id": "lego-30715-animal-birthday-brickhaven",
     "name": "LEGO 30715 Creator Cute Animal Birthday Party | Brick Haven",
     "nameZh": "乐高 Creator 30715 可爱动物生日派对",
@@ -5299,108 +4995,6 @@
     "discountPercent": 11.8,
     "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$16.99，同窗口最低 NZ$14.99。",
     "gift": true
-  },
-  {
-    "id": "crayola-pops-dinosaurs-toyworld",
-    "name": "Crayola Pops 3D Activity Set - Dinosaurs",
-    "nameZh": "绘儿乐 POPS 3D 恐龙立体绘画手工套装",
-    "nameEn": "Crayola Pops 3D Activity Set - Dinosaurs",
-    "category": "玩具",
-    "store": "Toyworld",
-    "salePrice": 14.39,
-    "productUrl": "https://www.toyworld.co.nz/products/crayola-pops-3d-activity-set-dinosaurs",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14076080",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T15:00:28.370003+13:00",
-    "typicalPrice": 19.1,
-    "lowestPrice90d": 17.97,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/crayola-pops-3d-activity-set-dinosaurs",
-      "https://pricespy.co.nz/product.php?p=14076080"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/crayola-pops-3d-activity-set-dinosaurs",
-      "https://pricespy.co.nz/product.php?p=14076080"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$19.10，同窗口最低 NZ$17.97。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T15:00:28.370003+13:00",
-      "evidence": "14076080-retail",
-      "extraction": "retailer-visible-and-structured-price"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 14076080,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "14076080-history.json"
-    },
-    "discountPercent": 24.7,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$19.10，同窗口最低 NZ$17.97。",
-    "gift": true
-  },
-  {
-    "id": "crayola-pops-mystical-schooldepot",
-    "name": "Crayola POPS 3D Activity Set Mystical Creatures",
-    "nameZh": "绘儿乐 POPS 3D 奇幻生物立体绘画手工套装",
-    "nameEn": "Crayola POPS 3D Activity Set Mystical Creatures",
-    "category": "玩具",
-    "store": "School Depot",
-    "salePrice": 14.78,
-    "productUrl": "https://www.schooldepot.co.nz/products/crayola-pops-3d-activity-set-mystical-creatures",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14076050",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T15:03:11.265540+13:00",
-    "typicalPrice": 21.99,
-    "lowestPrice90d": 21.99,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.schooldepot.co.nz/products/crayola-pops-3d-activity-set-mystical-creatures",
-      "https://pricespy.co.nz/product.php?p=14076050"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.schooldepot.co.nz/products/crayola-pops-3d-activity-set-mystical-creatures",
-      "https://pricespy.co.nz/product.php?p=14076050"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$21.99，同窗口最低 NZ$21.99。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T15:03:11.265540+13:00",
-      "evidence": "14076050-school",
-      "extraction": "retailer-visible-and-structured-price"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 14076050,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "14076050-history.json"
-    },
-    "discountPercent": 32.8,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$21.99，同窗口最低 NZ$21.99。",
-    "gift": true,
-    "offerNote": "商家提示搬仓期间发货可能延迟；下单前确认送达时间。",
-    "offerNoteEn": "Retailer advises dispatch may be delayed during its relocation; check delivery timing before ordering."
   },
   {
     "id": "crayola-colour-wonder-bluey-toyworld",
@@ -5557,56 +5151,6 @@
     "offerNoteEn": "Teal, regular length 200cm; lightweight summer sleeping bag (comfort temperature 20°C). Select this colour and length for NZ$49.99."
   },
   {
-    "id": "nerf-hop-chomp-toyworld",
-    "name": "NERF Super Soaker Hop & Chomp Water Blaster",
-    "nameZh": "NERF Super Soaker 鲨鱼旋转喷水玩具",
-    "nameEn": "NERF Super Soaker Hop & Chomp Water Blaster",
-    "category": "玩具",
-    "store": "Toyworld",
-    "salePrice": 23.99,
-    "productUrl": "https://www.toyworld.co.nz/products/nerf-super-soaker-hop-chomp-water-blaster",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16546864",
-    "currency": "NZD",
-    "checkedAt": "2026-12-11T14:58:39.621140+13:00",
-    "typicalPrice": 29.99,
-    "lowestPrice90d": 16.95,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.toyworld.co.nz/products/nerf-super-soaker-hop-chomp-water-blaster",
-      "https://pricespy.co.nz/product.php?p=16546864"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.toyworld.co.nz/products/nerf-super-soaker-hop-chomp-water-blaster",
-      "https://pricespy.co.nz/product.php?p=16546864"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$29.99，同窗口最低 NZ$16.95。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-11T14:58:39.621140+13:00",
-      "evidence": "16546864-toyworld",
-      "extraction": "retailer-visible-and-structured-price"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16546864,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "16546864-history.json"
-    },
-    "discountPercent": 20.0,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$29.99，同窗口最低 NZ$16.95。",
-    "gift": true
-  },
-  {
     "id": "derwent-inktense-24-ma",
     "name": "Derwent Inktense Watercolour Pencils Tin of 24",
     "nameZh": "得韵 Inktense 24色水溶彩铅铁盒套装",
@@ -5657,5 +5201,464 @@
     "gift": true,
     "offerNote": "按无需 Primate 会员的非会员价收录。",
     "offerNoteEn": "Listed at the non-member price; no Primate membership required."
+  },
+  {
+    "id": "flame-tree-alice-mini-notebooks-fishpond",
+    "name": "Alice in Wonderland Set of 3 Mini Notebooks (Mini Notebook Collections)",
+    "nameZh": "Flame Tree 爱丽丝插画烫金迷你笔记本三本装",
+    "nameEn": "Alice in Wonderland Set of 3 Mini Notebooks (Mini Notebook Collections)",
+    "category": "家居",
+    "store": "Fishpond",
+    "salePrice": 10.95,
+    "productUrl": "https://www.fishpond.co.nz/Books/Alice-Wonderland-Set-of-3-Mini-Notebooks-Flame-Tree-Studio-Created-by/9781787559141",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13177443",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T15:53:56.748485+13:00",
+    "typicalPrice": 13.99,
+    "lowestPrice90d": 10.96,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.fishpond.co.nz/Books/Alice-Wonderland-Set-of-3-Mini-Notebooks-Flame-Tree-Studio-Created-by/9781787559141",
+      "https://pricespy.co.nz/product.php?p=13177443"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.fishpond.co.nz/Books/Alice-Wonderland-Set-of-3-Mini-Notebooks-Flame-Tree-Studio-Created-by/9781787559141",
+      "https://pricespy.co.nz/product.php?p=13177443"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$13.99，同窗口最低 NZ$10.96。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T15:53:56.748485+13:00",
+      "evidence": "fish-alice",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 13177443,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "13177443-history.json"
+    },
+    "discountPercent": 21.7,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$13.99，同窗口最低 NZ$10.96。",
+    "gift": true,
+    "offerNote": "三本装，约14×8.9cm；商家显示有货，预计12月21–24日送达，另收标准运费NZ$5.95。"
+  },
+  {
+    "id": "bicycle-bridge-large-print-gameslab",
+    "name": "Bicycle Bridge Size Playing Cards Large Print",
+    "nameZh": "Bicycle 大字桥牌扑克牌（红／蓝随机）",
+    "nameEn": "Bicycle Bridge Size Playing Cards Large Print",
+    "category": "玩具",
+    "store": "Games Lab",
+    "salePrice": 11.99,
+    "productUrl": "https://www.gameslab.co.nz/products/bicycle-bridge-size-playing-cards-large-print",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16076166",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T15:57:55.322220+13:00",
+    "typicalPrice": 14.97,
+    "lowestPrice90d": 12.45,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.gameslab.co.nz/products/bicycle-bridge-size-playing-cards-large-print",
+      "https://pricespy.co.nz/product.php?p=16076166"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.gameslab.co.nz/products/bicycle-bridge-size-playing-cards-large-print",
+      "https://pricespy.co.nz/product.php?p=16076166"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$14.97，同窗口最低 NZ$12.45。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T15:57:55.322220+13:00",
+      "evidence": "bicycle-gameslab",
+      "extraction": "retailer-visible-price-stock-and-currency"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 16076166,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "16076166-history.json"
+    },
+    "discountPercent": 19.9,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$14.97，同窗口最低 NZ$12.45。",
+    "gift": true,
+    "offerNote": "桥牌尺寸、大字牌面；一副装，红或蓝牌背随机发货。"
+  },
+  {
+    "id": "ferrero-collection-172g-warehouse",
+    "name": "Ferrero Rocher Chocolate Collections 15 Pack 172g",
+    "nameZh": "费列罗 Collection 三款混合巧克力礼盒 172g",
+    "nameEn": "Ferrero Rocher Chocolate Collections 15 Pack 172g",
+    "category": "家居",
+    "store": "The Warehouse",
+    "salePrice": 13.99,
+    "productUrl": "https://www.thewarehouse.co.nz/p/ferrero-rocher-chocolate-collections-15-pack-172g/R1763856.html",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=7239838",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T15:57:41.459818+13:00",
+    "typicalPrice": 15.99,
+    "lowestPrice90d": 15.99,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.thewarehouse.co.nz/p/ferrero-rocher-chocolate-collections-15-pack-172g/R1763856.html",
+      "https://pricespy.co.nz/product.php?p=7239838"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.thewarehouse.co.nz/p/ferrero-rocher-chocolate-collections-15-pack-172g/R1763856.html",
+      "https://pricespy.co.nz/product.php?p=7239838"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$15.99，同窗口最低 NZ$15.99。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T15:57:41.459818+13:00",
+      "evidence": "ferrero-warehouse",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 7239838,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "7239838-history.json"
+    },
+    "discountPercent": 12.5,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$15.99，同窗口最低 NZ$15.99。",
+    "gift": true,
+    "offerNote": "15颗混合装：9颗金莎、3颗黑巧克力、3颗椰蓉拉斐尔；含坚果、奶等，送礼前查看过敏原。"
+  },
+  {
+    "id": "ferrero-rocher-200g-warehouse",
+    "name": "Ferrero Rocher Chocolate Gift Pack 16 Pack 200g",
+    "nameZh": "费列罗 Rocher 榛果巧克力礼盒 200g（16颗）",
+    "nameEn": "Ferrero Rocher Chocolate Gift Pack 16 Pack 200g",
+    "category": "家居",
+    "store": "The Warehouse",
+    "salePrice": 10.0,
+    "productUrl": "https://www.thewarehouse.co.nz/p/ferrero-rocher-chocolate-gift-pack-16-pack-200g/R335863.html",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=6661979",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:04:03.395439+13:00",
+    "typicalPrice": 12.99,
+    "lowestPrice90d": 12.99,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.thewarehouse.co.nz/p/ferrero-rocher-chocolate-gift-pack-16-pack-200g/R335863.html",
+      "https://pricespy.co.nz/product.php?p=6661979"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.thewarehouse.co.nz/p/ferrero-rocher-chocolate-gift-pack-16-pack-200g/R335863.html",
+      "https://pricespy.co.nz/product.php?p=6661979"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$12.99，同窗口最低 NZ$12.99。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:04:03.395439+13:00",
+      "evidence": "warehouse-ferrero200",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 6661979,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "6661979-history.json"
+    },
+    "discountPercent": 23.0,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$12.99，同窗口最低 NZ$12.99。",
+    "gift": true,
+    "offerNote": "16颗装榛果巧克力；含坚果、奶等，送礼前查看过敏原。"
+  },
+  {
+    "id": "bodum-chambord-3cup-ma",
+    "name": "Bodum: Chambord French Press Coffee Maker (3 Cup)",
+    "nameZh": "Bodum Chambord 法压咖啡壶 350ml（3杯）",
+    "nameEn": "Bodum: Chambord French Press Coffee Maker (3 Cup)",
+    "category": "家居",
+    "store": "Mighty Ape",
+    "salePrice": 39.99,
+    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-bodum-chambord-french-press-coffee-maker-3-cup-30211646/",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=868514",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T15:59:06.579846+13:00",
+    "typicalPrice": 45.44,
+    "lowestPrice90d": 39.99,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-bodum-chambord-french-press-coffee-maker-3-cup-30211646/",
+      "https://pricespy.co.nz/product.php?p=868514"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-bodum-chambord-french-press-coffee-maker-3-cup-30211646/",
+      "https://pricespy.co.nz/product.php?p=868514"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$45.44，同窗口最低 NZ$39.99。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T15:59:06.579846+13:00",
+      "evidence": "868514-local",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 868514,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "868514-history.json"
+    },
+    "discountPercent": 12.0,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$45.44，同窗口最低 NZ$39.99。",
+    "gift": true,
+    "offerNote": "3杯／350ml法压壶；按无需 Primate 会员的非会员价收录。"
+  },
+  {
+    "id": "johanna-basford-lost-ocean-ma",
+    "name": "Lost Ocean",
+    "nameZh": "乔汉娜·贝斯福成人涂色书《失落的海洋》",
+    "nameEn": "Lost Ocean",
+    "category": "家居",
+    "store": "Mighty Ape",
+    "salePrice": 21.99,
+    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-lost-ocean-23051297/",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=7726240",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T15:59:18.143298+13:00",
+    "typicalPrice": 27.33,
+    "lowestPrice90d": 21.99,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-lost-ocean-23051297/",
+      "https://pricespy.co.nz/product.php?p=7726240"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-lost-ocean-23051297/",
+      "https://pricespy.co.nz/product.php?p=7726240"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$27.33，同窗口最低 NZ$21.99。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T15:59:18.143298+13:00",
+      "evidence": "7726240-local",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 7726240,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "7726240-history.json"
+    },
+    "discountPercent": 19.5,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$27.33，同窗口最低 NZ$21.99。",
+    "gift": true,
+    "offerNote": "英文版成人精细涂色书；按无需 Primate 会员的非会员价收录。"
+  },
+  {
+    "id": "hydro-flask-621ml-white-luggage",
+    "name": "Hydro Flask 21oz (621ml) Standard Mouth Drink Bottle White - Hydro Flask 21oz (621ml) Standard Mouth Drink Bottle White",
+    "nameZh": "Hydro Flask 标准口保温水瓶 621ml（白色）",
+    "nameEn": "Hydro Flask 21oz (621ml) Standard Mouth Drink Bottle White - Hydro Flask 21oz (621ml) Standard Mouth Drink Bottle White",
+    "category": "家居",
+    "store": "Luggage.co.nz",
+    "salePrice": 48.3,
+    "productUrl": "https://www.luggage.co.nz/products/hydro-flask-21oz-621ml-standard-mouth-drink-bottle-white",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=3035435",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T15:59:41.367091+13:00",
+    "typicalPrice": 55.2,
+    "lowestPrice90d": 55.2,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.luggage.co.nz/products/hydro-flask-21oz-621ml-standard-mouth-drink-bottle-white",
+      "https://pricespy.co.nz/product.php?p=3035435"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.luggage.co.nz/products/hydro-flask-21oz-621ml-standard-mouth-drink-bottle-white",
+      "https://pricespy.co.nz/product.php?p=3035435"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$55.20，同窗口最低 NZ$55.20。PriceSpy合并同型号不同颜色；本条为白色621ml、Flex Cap。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T15:59:41.367091+13:00",
+      "evidence": "3035435-local",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": false,
+      "productId": 3035435,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "3035435-history.json"
+    },
+    "discountPercent": 12.5,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$55.20，同窗口最低 NZ$55.20。PriceSpy合并同型号不同颜色；本条为白色621ml、Flex Cap。",
+    "gift": true,
+    "offerNote": "白色21oz／621ml、Flex Cap瓶盖；PriceSpy按同型号合并颜色。"
+  },
+  {
+    "id": "calvin-klein-my-euphoria-50ml-ma",
+    "name": "Calvin Klein: My Euphoria EDP (50ml)",
+    "nameZh": "Calvin Klein My Euphoria 女士浓香水 50ml",
+    "nameEn": "Calvin Klein: My Euphoria EDP (50ml)",
+    "category": "家居",
+    "store": "Mighty Ape",
+    "salePrice": 69.99,
+    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-calvin-klein-my-euphoria-edp-50ml-38909109/",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=11929097",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:00:14.850063+13:00",
+    "typicalPrice": 99.99,
+    "lowestPrice90d": 69.99,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-calvin-klein-my-euphoria-edp-50ml-38909109/",
+      "https://pricespy.co.nz/product.php?p=11929097"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-calvin-klein-my-euphoria-edp-50ml-38909109/",
+      "https://pricespy.co.nz/product.php?p=11929097"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$99.99，同窗口最低 NZ$69.99。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:00:14.850063+13:00",
+      "evidence": "11929097-local",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 11929097,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "11929097-history.json"
+    },
+    "discountPercent": 30.0,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$99.99，同窗口最低 NZ$69.99。",
+    "gift": true,
+    "offerNote": "EDP浓香水、50ml；按无需 Primate 会员的非会员价收录。"
+  },
+  {
+    "id": "sunbeam-vitasteam-st6650-ma",
+    "name": "Sunbeam: Vitasteam 3 Tier Steamer",
+    "nameZh": "Sunbeam VitaSteam 三层食物蒸锅 ST6650",
+    "nameEn": "Sunbeam: Vitasteam 3 Tier Steamer",
+    "category": "家居",
+    "store": "Mighty Ape",
+    "salePrice": 55.99,
+    "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-sunbeam-vitasteam-3-tier-steamer-33886265/",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=2447319",
+    "currency": "NZD",
+    "checkedAt": "2026-12-11T16:05:03.447624+13:00",
+    "typicalPrice": 62.0,
+    "lowestPrice90d": 49.0,
+    "historyVerified": true,
+    "verdict": "一般",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-sunbeam-vitasteam-3-tier-steamer-33886265/",
+      "https://pricespy.co.nz/product.php?p=2447319"
+    ],
+    "addedAt": "2026-12-11",
+    "sources": [
+      "https://www.mightyape.co.nz/mn/buy/mighty-ape-sunbeam-vitasteam-3-tier-steamer-33886265/",
+      "https://pricespy.co.nz/product.php?p=2447319"
+    ],
+    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$62.00，同窗口最低 NZ$49.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-11T16:05:03.447624+13:00",
+      "evidence": "sunbeam-steamer",
+      "extraction": "retailer-visible-and-structured-price"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 2447319,
+      "variantIds": [],
+      "windowStart": "2026-09-12",
+      "windowEnd": "2026-12-11",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "2447319-history.json"
+    },
+    "discountPercent": 9.7,
+    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$62.00，同窗口最低 NZ$49.00。",
+    "gift": true,
+    "offerNote": "三层电蒸锅ST6650；按无需 Primate 会员的非会员价收录。"
   }
 ]
