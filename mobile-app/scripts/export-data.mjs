@@ -20,7 +20,7 @@ export async function exportData() {
   const groups = splitAgenda(agenda.events_this_week, ['already_on_site','hamilton_new','waikato_other'].flatMap(key => agenda.markets[key]));
   const events = { week_label_zh: agenda.week_label_zh, window: agenda.window, ...Object.fromEntries(Object.entries(groups).map(([key, items]) => [key, items.map(item => pick(item,eventKeys))])) };
   const foodSource = await read('data/food-guide.json');
-  const food = { checked: foodSource.checked, places: foodSource.places.map(item => pick(item,['id','name','nameZh','cuisineZh','cuisineEn','suburb','address','website','hours','price','occasions','facts'])), perks: foodSource.perks };
+  const food = { checked: foodSource.checked, places: foodSource.places.map(item => pick(item,['id','name','nameZh','cuisineZh','cuisineEn','cuisines','photo','photoPosition','suburb','address','website','hours','price','occasions','facts'])), perks: foodSource.perks };
   const published = await read('data/river-talk.json');
   const bodies = await read('data/talk-long.json');
   const articleKeys = ['id','board','topics','format','cover','coverAltZh','published','checked','validUntil','titleZh','titleEn','answerZh','answerEn','whoZh','factsZh','actionsZh','noteZh','sources','statsZh','cta','prompts','factsTitleZh','actionsTitleZh','kickerZh'];

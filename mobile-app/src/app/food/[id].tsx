@@ -1,10 +1,11 @@
 import { View } from 'react-native';
+import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { Clock, DollarSign, MapPin } from 'lucide-react-native';
 import { useColors } from '@/constants/theme';
 import { Button, Buttons, Card, Copy, DetailScreen, InfoRow, Meta, Section, SourceLink, Tag, Tags, Title } from '@/components/content';
 import { useData } from '@/data';
-import { occasionLabel } from '@/lib/food';
+import { occasionLabel, photoPosition, photoUrl } from '@/lib/food';
 import { openExternal, openMap } from '@/lib/links';
 
 export default function FoodDetail() {
@@ -16,6 +17,7 @@ export default function FoodDetail() {
 
   return (
     <DetailScreen>
+      {!!photoUrl(p) && <Image source={{ uri: photoUrl(p) }} accessibilityLabel={p.name} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 20, backgroundColor: c.soft }} contentFit="cover" contentPosition={photoPosition(p)} transition={150} />}
       <View style={{ gap: 4 }}>
         <Title kicker={p.cuisineZh ?? undefined}>{p.name}</Title>
         {!!p.nameZh && <Meta>{p.nameZh}</Meta>}

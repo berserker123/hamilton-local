@@ -34,6 +34,12 @@ export interface FoodPlace {
     nameZh: string | null;
     cuisineZh: string | null;
     cuisineEn: string | null;
+    /** Cuisine row ids, e.g. ["southeast-asian"]; missing in data exported before 1.0.1. */
+    cuisines?: string[];
+    /** File name under https://hamiltonlocal.nz/photos/; missing when the website has no photo. */
+    photo?: string;
+    /** CSS object-position from the website, e.g. "72% 50%". */
+    photoPosition?: string;
     suburb: string | null;
     address: string;
     website: string;

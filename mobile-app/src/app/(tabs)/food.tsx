@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Dices } from 'lucide-react-native';
@@ -7,17 +8,27 @@ import { Card, CardTitle, Chips, Copy, Meta, Section, SourceLink, TabScreen } fr
 import { Serif, shadow, useColors } from '@/constants/theme';
 import { useData } from '@/data';
 import type { FoodPlace } from '@/data/types';
-import { cleanWhere, FOOD_OCCASIONS, PERKS_ID, placesFor } from '@/lib/food';
+import { ALL_CUISINES_ID, ALL_RESTAURANTS_ID, cleanWhere, FOOD_CUISINES, FOOD_OCCASIONS, inCuisine, occasionLabel, PERKS_ID, photoPosition, photoUrl, placesFor } from '@/lib/food';
 
 export default function Food() {
   const c = useColors();
   const data = useData('food');
   const [occasion, setOccasion] = useState<string>(FOOD_OCCASIONS[0].id);
+  const [cuisine, setCuisine] = useState<string>(ALL_CUISINES_ID);
   const options = [
+    { id: ALL_RESTAURANTS_ID, label: '全部餐厅', sub: String(data.places.length) },
     ...FOOD_OCCASIONS.map(o => ({ id: o.id as string, label: o.zh, sub: String(placesFor(data.places, o.id).length) })),
     { id: PERKS_ID, label: '生日福利', sub: String(data.perks.length) },
   ];
-  const places = occasion === PERKS_ID ? [] : placesFor(data.places, occasion);
+  const ofOccasion = occasion === PERKS_ID ? [] : placesFor(data.places, occasion);
+  // Older bundled data has no cuisine ids: then hide the cuisine row instead of showing empty counts.
+  const hasCuisines = data.places.some(p => p.cuisines?.length);
+  const cuisineOptions = [
+    { id: ALL_CUISINES_ID, label: '全部', sub: String(ofOccasion.length) },
+    ...FOOD_CUISINES.map(k => ({ id: k.id as string, label: k.zh, sub: String(inCuisine(ofOccasion, k.id).length) })),
+  ];
+  const places = inCuisine(ofOccasion, hasCuisines ? cuisine : ALL_CUISINES_ID);
+  const cuisineName = cuisine === ALL_CUISINES_ID ? '' : FOOD_CUISINES.find(k => k.id === cuisine)?.zh;
   const pickOne = () => {
     const p = data.places[Math.floor(Math.random() * data.places.length)];
     if (p) router.push({ pathname: '/food/[id]', params: { id: p.id } });
@@ -38,6 +49,7 @@ export default function Food() {
         </LinearGradient>
       </View>
       <Chips wrap options={options} value={occasion} onChange={setOccasion} />
+      {occasion !== PERKS_ID && hasCuisines && <Chips options={cuisineOptions} value={cuisine} onChange={setCuisine} />}
       {occasion === PERKS_ID ? (
         <Section title="生日福利" note="使用条件以商家说明为准">
           {data.perks.map(p => (
@@ -51,8 +63,8 @@ export default function Food() {
           ))}
         </Section>
       ) : (
-        <Section title={`${FOOD_OCCASIONS.find(o => o.id === occasion)?.zh} · ${places.length} 家`} note="按店名字母排序，不分先后">
-          {places.map(p => <PlaceCard key={p.id} place={p} occasion={occasion} />)}
+        <Section title={`${[occasionLabel(occasion), hasCuisines ? cuisineName : ''].filter(Boolean).join(' · ')} · ${places.length} 家`} note="按店名字母排序，不分先后">
+          {places.length ? places.map(p => <PlaceCard key={p.id} place={p} occasion={occasion} />) : <Meta>这个组合下暂时没有餐厅，换个菜系看看。</Meta>}
         </Section>
       )}
       <Meta>资料核对日期：{data.checked}</Meta>
@@ -62,14 +74,19 @@ export default function Food() {
 
 function PlaceCard({ place: p, occasion }: { place: FoodPlace; occasion: string }) {
   const c = useColors();
-  const why = p.occasions.find(o => o.id === occasion)?.whyZh;
+  // 全部餐厅: no single occasion, so show the first reason (same as the website).
+  const why = (occasion === ALL_RESTAURANTS_ID ? p.occasions[0] : p.occasions.find(o => o.id === occasion))?.whyZh;
+  const uri = photoUrl(p);
   return (
-    <Card href={{ pathname: '/food/[id]', params: { id: p.id } }}>
-      <View style={{ gap: 2 }}>
-        <CardTitle>{p.name}{!!p.nameZh && <Text style={{ color: c.secondary, fontWeight: '600' }}>  {p.nameZh}</Text>}</CardTitle>
-        <Meta>{[p.cuisineZh, p.suburb].filter(Boolean).join(' · ')}</Meta>
+    <Card href={{ pathname: '/food/[id]', params: { id: p.id } }} style={uri ? { padding: 0, overflow: 'hidden' } : undefined}>
+      {!!uri && <Image source={{ uri }} accessibilityLabel={p.name} style={{ width: '100%', aspectRatio: 16 / 9, backgroundColor: c.soft }} contentFit="cover" contentPosition={photoPosition(p)} transition={150} />}
+      <View style={{ gap: 8, padding: uri ? 16 : 0 }}>
+        <View style={{ gap: 2 }}>
+          <CardTitle>{p.name}{!!p.nameZh && <Text style={{ color: c.secondary, fontWeight: '600' }}>  {p.nameZh}</Text>}</CardTitle>
+          <Meta>{[p.cuisineZh, p.suburb].filter(Boolean).join(' · ')}</Meta>
+        </View>
+        {!!why && <Text style={{ color: c.text, fontSize: 14, lineHeight: 21 }}>{why}</Text>}
       </View>
-      {!!why && <Text style={{ color: c.text, fontSize: 14, lineHeight: 21 }}>{why}</Text>}
     </Card>
   );
 }
