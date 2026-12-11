@@ -43,13 +43,6 @@
       "en": "Hamilton Farmers' Market moves to Innes Common by the lake on Sunday 29 November, 8am to 12pm. Enter via Lake Cres or Lake Domain Drive.",
       "until": "2026-11-29",
       "href": "https://www.waikatofarmersmarkets.co.nz/"
-    },
-    {
-      "id": "fairfield-submissions",
-      "zh": "Fairfield Park 地下污水池项目，12月11日前可以提交意见。",
-      "en": "Submissions on the Fairfield Park wastewater tanks close on 11 December.",
-      "until": "2026-12-11",
-      "href": "/talk/fairfield-wastewater-tanks/"
     }
   ],
   "articles": [
@@ -60,7 +53,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 3,
+      "featured": 1,
       "cover": "/covers/hamilton-early-learning-guide.png",
       "coverAltZh": "汉密尔顿幼儿园怎么选封面：167 家早教中心，126 家收两岁以下",
       "coverAltEn": "Cover: choosing early learning in Hamilton, 167 centres, 126 take under-2s",
@@ -124,7 +117,27 @@
         "noteEn": "Tap a column heading to sort; tap again to reverse, a third time to reset. This is not an official ranking; places are licence limits, not current vacancies.",
         "unitZh": "家",
         "emptyZh": "没有符合条件的园",
-        "emptyEn": "No centres match"
+        "emptyEn": "No centres match",
+        "quick": [
+          {
+            "zh": "有中文老师（含可能有）",
+            "en": "Chinese-speaking teacher",
+            "col": "中文老师",
+            "has": true
+          },
+          {
+            "zh": "收两岁以下",
+            "en": "Takes under-2s",
+            "col": "两岁以下",
+            "not": "不收"
+          },
+          {
+            "zh": "社区办园",
+            "en": "Community-run",
+            "col": "办园",
+            "is": "社区"
+          }
+        ]
       }
     },
     {
@@ -134,7 +147,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 1,
+      "featured": 2,
       "cover": "/covers/hamilton-primary-intermediate-2026.png",
       "coverAltZh": "汉密尔顿小学与初中选校指南封面：43 所学校，ERO 评估、EQI、学区",
       "coverAltEn": "Cover: Hamilton primary and intermediate school guide, 43 schools, ERO reviews, Equity Index and zones",
@@ -190,7 +203,8 @@
           "label": "Explore Hamilton · Hamilton schools",
           "url": "https://explorehamilton.co.nz/hamilton-schools/"
         }
-      ]
+      ],
+      "home": 1
     },
     {
       "id": "hamilton-high-schools-2025",
@@ -199,7 +213,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 2,
+      "featured": 3,
       "cover": "/covers/hamilton-high-schools-2025.png",
       "coverAltZh": "汉密尔顿 15 所高中 2025 NCEA 数据一览封面：汉密尔顿市离校生 NCEA 三级达标率 55.3%，全国 59.0%",
       "coverAltEn": "Cover: Hamilton's 15 high schools, 2025 NCEA data. Hamilton City 55.3%, national average 59.0%",
@@ -266,10 +280,66 @@
         "textEn": "We have put together public information on 43 Hamilton primary and intermediate schools by area: roll, Equity Index, zone and ERO review wording, plus the options for Years 7–8. To hear about new guides first, add us on WeChat (note \"school\").",
         "hintZh": "在微信里打开本页，可长按二维码识别；在电脑上看，用手机微信「扫一扫」即可。",
         "hintEn": "Inside WeChat, long press the code. On a computer, scan it with WeChat on your phone."
-      }
+      },
+      "home": 2
+    },
+    {
+      "id": "hamilton-budget-rates-2027",
+      "cover": "/covers/hamilton-budget-rates-2027.png",
+      "coverAltZh": "汉密尔顿市长预算草案：rates 涨幅",
+      "coverAltEn": "Hamilton mayor's draft budget: rates rises",
+      "board": "council",
+      "published": "2026-12-10",
+      "checked": "2026-12-10",
+      "validUntil": "2027-03-31",
+      "titleZh": "市长预算草案出炉：rates 明年涨 4.8%，3 月起可以提意见",
+      "titleEn": "Mayor's draft budget: rates up 4.8% next year, feedback from March",
+      "answerZh": "按市长的预算草案，普通住宅的 rates 第一年（2027/28）涨 4.8%，第二年涨 4%，之后八年每年涨 3.5%。这还是草案，2027 年 3 月 5 日起公开征求意见。",
+      "answerEn": "Under the mayor's draft budget, rates for a median existing home rise 4.8% in 2027/28, 4% the year after, then 3.5% a year for eight years. It is still a draft; public consultation is due to start on 5 March 2027.",
+      "whoZh": "在汉密尔顿有房、要交 rates 的人；租房的也可能间接受影响。",
+      "whoEn": "Anyone who owns property and pays rates in Hamilton; renters may feel it indirectly.",
+      "factsZh": [
+        "涨幅（中位数现有住宅）：2027/28 年 4.8%，2028/29 年 4%，之后八年每年 3.5%。",
+        "市长 Tim Macindoe 说，这比 2024 年那版预算原本计划的涨幅低得多。",
+        "草案提出精简人员，预计每年省下约 670 万纽币；具体哪些岗位还没定，明年初开始和员工协商。",
+        "议员 12 月 8 日到 10 日开会讨论草案和十年规划，并决定哪些议题拿出来征求意见。",
+        "拟征求意见的议题：市议会怎么管理债务、人行道和路边草地维护投入多少、路面用什么材料、市中心停车位够不够、游泳池和室内运动场地不足。",
+        "公开征求意见预计 2027 年 3 月 5 日开始，可以对预算和规划的任何部分提意见。"
+      ],
+      "factsEn": [
+        "Increases for a median existing home: 4.8% in 2027/28, 4% in 2028/29, then 3.5% a year for eight years.",
+        "Mayor Tim Macindoe says this is significantly lower than planned in the 2024 budget.",
+        "A proposed staff reduction would save about $6.7m a year; which roles is not decided, and staff consultation starts early next year.",
+        "Councillors discuss the draft budget and 10-year plan on 8, 9 and 10 December and choose the consultation topics.",
+        "Proposed topics: debt management, spending on footpaths and berms, road surface materials, central city parking, and shortages of pool and indoor recreation space.",
+        "Public consultation is due to begin on 5 March 2027, with feedback welcome on any part of the plans."
+      ],
+      "actionsZh": [
+        "现在不用做什么，先心里有数：草案涨幅是 4.8%，最终数字以议会通过的为准。",
+        "3 月 5 日征求意见开始后，到市议会网站提意见，尤其是你关心停车、游泳池或人行道的话。",
+        "自己算一下：去年 rates 账单乘以 1.048，大概就是明年草案下的数字（中位数住宅）。"
+      ],
+      "actionsEn": [
+        "Nothing to do yet: the draft figure is 4.8%, and the final number is whatever council adopts.",
+        "When consultation opens on 5 March, give feedback on the council website, especially on parking, pools or footpaths.",
+        "Rough check: last year's rates bill times 1.048 is about next year's figure under the draft (for a median home)."
+      ],
+      "sources": [
+        {
+          "label": "Hamilton City Council",
+          "url": "https://hamilton.govt.nz/your-council/news/mayors-budget-for-hamilton-released"
+        }
+      ],
+      "topics": [
+        "money"
+      ],
+      "home": 3
     },
     {
       "id": "ai-storytelling-10-minutes",
+      "cover": "/covers/ai-storytelling-10-minutes.png",
+      "coverAltZh": "每天 10 分钟陪孩子用 AI 讲故事",
+      "coverAltEn": "Ten minutes a day of AI storytelling with your child",
       "board": "tips",
       "topics": [
         "kids"
@@ -353,11 +423,13 @@
           "label": "OpenAI Help",
           "url": "https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages"
         }
-      ],
-      "home": 3
+      ]
     },
     {
       "id": "fairfield-wastewater-tanks",
+      "cover": "/covers/fairfield-wastewater-tanks.png",
+      "coverAltZh": "Fairfield Park 地下污水池项目",
+      "coverAltEn": "Fairfield Park underground wastewater tanks",
       "board": "council",
       "published": "2026-11-23",
       "checked": "2026-11-23",
@@ -411,6 +483,9 @@
     },
     {
       "id": "level-1-just-landed",
+      "cover": "/covers/level-1-just-landed.png",
+      "coverAltZh": "刚落地先办的 5 件事",
+      "coverAltEn": "Five things to sort first after landing",
       "board": "levels",
       "level": 1,
       "published": "2026-11-23",
@@ -437,18 +512,11 @@
         "Community Services Card: depends on residence and household income."
       ],
       "actionsZh": [
-        "打开网站的「新移民清单」，每一步要带什么材料都写好了。",
         "办完一件划掉一件，优先把税号给雇主。"
       ],
       "actionsEn": [
-        "Open the Arrival checklist on this site for the documents each step needs.",
         "Tick them off as you go, and give your employer your IRD number first."
       ],
-      "cta": {
-        "href": "/tools/checklist/",
-        "zh": "打开新移民清单",
-        "en": "Open the Arrival checklist"
-      },
       "sources": [
         {
           "label": "Inland Revenue",
@@ -478,6 +546,9 @@
     },
     {
       "id": "festive-free-parking",
+      "cover": "/covers/festive-free-parking.png",
+      "coverAltZh": "圣诞季市中心免费停车",
+      "coverAltEn": "Free festive parking in the city centre",
       "board": "frugal",
       "published": "2026-11-23",
       "checked": "2026-11-23",
@@ -522,6 +593,70 @@
     }
   ],
   "news": [
+    {
+      "id": "waikato-economy-dec",
+      "date": "2026-12-08",
+      "until": "2027-02-28",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "怀卡托经济增速全国第五，房价基本持平",
+      "titleEn": "Waikato economy fifth-fastest, house values flat",
+      "bodyZh": "怀卡托商会引用 Infometrics 数据：截至 2026 年 9 月的一年里，怀卡托 GDP 增长 2.6%，在全国各大区排第五；住宅建筑许可增加 13%。怀卡托平均房价约 71.1 万纽币，一年下跌 0.4%。",
+      "bodyEn": "Citing Infometrics, the Waikato Chamber of Commerce says regional GDP grew 2.6% in the year to September 2026, fifth-fastest of all regions, and residential building consents rose 13%. The average Waikato house value is about $711,000, down 0.4% over the year.",
+      "takeZh": "想买房的，价格这一年没怎么动；新房许可多了，可选的新盘也会多一些。",
+      "takeEn": "Prices barely moved this year, and more consents mean more new builds to choose from.",
+      "source": "Waikato Chamber of Commerce",
+      "url": "https://www.waikatochamber.co.nz/blog/post/174088/ceo-thoughts-december-2026/"
+    },
+    {
+      "id": "illegal-dumping-bill",
+      "date": "2026-12-05",
+      "until": "2027-02-28",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "汉密尔顿乱倒垃圾清理费超过 22 万纽币，罚单翻倍",
+      "titleEn": "Hamilton's illegal dumping clean-up bill tops $226,000",
+      "bodyZh": "今年 1 月 1 日到 11 月 1 日，市议会清理乱倒垃圾花了 226,884 纽币，比去年同期多 26.7%。同期乱扔垃圾罚单从 98 张增加到 201 张。市议会新招了一名全职执法人员，点名的高发地点有 Five Cross Roads、Porritt Stadium 和 Pukete Park。",
+      "bodyEn": "From 1 January to 1 November, council contractors spent $226,884 cleaning up illegal dumping, up 26.7% on last year. Litter fines rose from 98 to 201. A full-time enforcement officer has been hired; named hotspots include Five Cross Roads, Porritt Stadium and Pukete Park.",
+      "takeZh": "大件垃圾别图省事扔路边，Hamilton 垃圾转运站 20 公斤以内一袋 8.50 纽币，比罚款便宜得多。",
+      "takeEn": "Don't leave rubbish on the roadside: a bag up to 20kg costs $8.50 at the Hamilton transfer station, far less than a fine.",
+      "source": "RNZ（Local Democracy Reporting）",
+      "url": "https://www.rnz.co.nz/news/regions_waikato/3027895/hamilton-s-illegal-dumping-clean-up-bill-soars-past-200-000"
+    },
+    {
+      "id": "waikato-clams-controlled-area",
+      "date": "2026-12-05",
+      "until": "2027-03-31",
+      "topics": [
+        "travel"
+      ],
+      "titleZh": "怀卡托河上游发现入侵淡水蛤，划船钓鱼要注意",
+      "titleEn": "Invasive clams found further up the Waikato River",
+      "bodyZh": "生物安全局确认在 Ātiamuri 水电站发现入侵淡水蛤（Corbicula），这是第一次在原管控区外发现。新的管控通知已于 12 月 3 日生效，范围是 Aratiatia 大坝到 Whakamaru 大坝之间的河段，包括 Ōhākuri、Ātiamuri 和 Whakamaru 湖。",
+      "bodyEn": "Biosecurity New Zealand confirmed invasive Corbicula clams at Ātiamuri Hydro Station, the first find outside the existing controlled area. A new Controlled Area Notice took effect on 3 December, covering the river from Aratiatia Dam to Whakamaru Dam, including lakes Ōhākuri, Ātiamuri and Whakamaru.",
+      "takeZh": "夏天去河上湖上玩，船和装备离开前要「检查、清洗、晾干」；看到这种蛤别带走、别吃，打 0800 809 966 报告。",
+      "takeEn": "Check, clean and dry boats and gear before moving on. Don't take or eat the clams; report them on 0800 809 966.",
+      "source": "Te Awamutu News",
+      "url": "https://www.teawamutunews.nz/2026/12/news-in-brief-142/"
+    },
+    {
+      "id": "karapiro-alcohol-ban",
+      "date": "2026-12-05",
+      "until": "2027-06-30",
+      "topics": [
+        "travel"
+      ],
+      "titleZh": "Karāpiro 湖畔公园 12 月 10 日起恢复临时禁酒",
+      "titleEn": "Temporary alcohol ban returns at Karāpiro Lake Domain",
+      "bodyZh": "Waipā 区议会决定，从 12 月 10 日到明年 6 月，在 Karāpiro Lake Domain 恢复临时禁酒令。",
+      "bodyEn": "Waipā District Council will reinstate temporary alcohol bans at Karāpiro Lake Domain from 10 December through to June.",
+      "takeZh": "夏天去 Karāpiro 野餐、看划船比赛，酒就别带了。",
+      "takeEn": "Heading to Karāpiro for a picnic or the rowing this summer? Leave the alcohol at home.",
+      "source": "Te Awamutu News",
+      "url": "https://www.teawamutunews.nz/2026/12/news-in-brief-142/"
+    },
     {
       "id": "school-camp-gastro",
       "date": "2026-11-27",
@@ -571,144 +706,6 @@
       "takeEn": "If you need cash, get it elsewhere before you go shopping.",
       "source": "Waikato Times",
       "url": "https://www.waikatotimes.co.nz/business/361123961/why-woolworths-atms-have-disappeared"
-    },
-    {
-      "id": "el-nino-water",
-      "date": "2026-11-23",
-      "until": "2027-03-31",
-      "topics": [
-        "money",
-        "health"
-      ],
-      "titleZh": "严重厄尔尼诺可能要来，怀卡托提前备水",
-      "titleEn": "Waikato prepares its water supply for El Niño",
-      "bodyZh": "水务公司 IAWAI 担心干旱让怀卡托河水位下降，已备好一艘驳船当浮动泵站，也准备了限水方案，必要时家庭用水也要配合。",
-      "bodyEn": "Water company IAWAI is preparing for low river levels, with a barge ready as a floating pump station and water restriction plans that could include households.",
-      "takeZh": "今年夏天洗车、浇花可以先省着点，别等限水了才改习惯。",
-      "takeEn": "Go easy on car washing and garden watering before restrictions force the change.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/regions/2752046/waikato-water-company-has-a-barge-on-stand-by-in-preparation-for-el-nino",
-      "home": 2
-    },
-    {
-      "id": "christmas-tree",
-      "date": "2026-11-23",
-      "until": "2026-12-26",
-      "topics": [
-        "kids",
-        "travel"
-      ],
-      "titleZh": "Garden Place 的 27 米圣诞树，今年可能是最后一次",
-      "titleEn": "Garden Place's 27 m Christmas tree may be in its last year",
-      "bodyZh": "支撑圣诞树的钢架已焊修多次，专家认为不能继续用。更换报价约 22 万到 25 万纽币，除非有人出资，今年可能就是最后一次。今年的点灯节在 11 月 28 日（周六）下午 5 点到 9 点，地点花园广场（Garden Place）；当天下午 3 点到午夜，市议会的 Garden Place 停车场免费。",
-      "bodyEn": "Experts say the repeatedly welded steel frame is no longer safe to reuse. A replacement is quoted at NZ$220,000 to NZ$250,000, so this may be its last year unless someone funds it. This year's lighting festival is in Garden Place on Saturday 28 November, 5pm to 9pm, and the council's Garden Place Car Park is free from 3pm to midnight that day.",
-      "takeZh": "想带孩子看点灯的，3 点后开进 Garden Place 停车场，停车不花钱。",
-      "takeEn": "Taking the kids to the lighting? Park at Garden Place after 3pm for free.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/community/2751782/hamilton-s-christmas-wish-someone-to-save-its-giant-christmas-tree",
-      "home": 1
-    },
-    {
-      "id": "hillcrest-library",
-      "date": "2026-11-23",
-      "until": "2027-01-31",
-      "topics": [
-        "kids",
-        "money"
-      ],
-      "titleZh": "Hillcrest 图书馆开始招设计团队，目标 2028 年重开",
-      "titleEn": "Hillcrest Library seeks a design team, aiming to reopen in 2028",
-      "bodyZh": "图书馆去年因火灾受损。市议会正在招标设计，项目估算 500 万到 700 万纽币，12 月 11 日截标，预计 2027 年动工。",
-      "bodyEn": "The library was damaged by fire last year. The council is tendering for design on a project estimated at NZ$5 million to NZ$7 million. Tenders close on 11 December, with construction expected in 2027.",
-      "takeZh": "这还只是估算，等设计出来才知道最后要花多少。",
-      "takeEn": "This is still an estimate. The real bill comes after the design.",
-      "source": "Waikato Times",
-      "url": "https://www.waikatotimes.co.nz/nz-news/361119370/hamilton-city-council-hunt-design-team-resurrect-hillcrest-library",
-      "home": 6
-    },
-    {
-      "id": "sh1-ngaruawahia",
-      "date": "2026-11-23",
-      "until": "2026-12-07",
-      "topics": [
-        "travel"
-      ],
-      "titleZh": "Ngāruawāhia 段高速施工，去奥克兰多留时间",
-      "titleEn": "Expressway works at Ngāruawāhia: allow extra time",
-      "bodyZh": "SH1 Waikato Expressway 的 Ngaruawahia 路段因路面修复，双向各缩为 1 条车道，限速 50 和 70 公里。预计从 11 月 23 日起持续约 2 周。",
-      "bodyEn": "Pavement repairs have reduced the SH1 Ngaruawahia section to one lane each way, with 50 and 70 km/h limits, for about two weeks from 23 November.",
-      "takeZh": "高峰期去奥克兰或赶飞机，记得早点出门。",
-      "takeEn": "Leave earlier for Auckland or the airport at peak times.",
-      "source": "NZTA Journeys",
-      "url": "https://www.journeys.nzta.govt.nz/traffic/regions/waikato#event-568471"
-    },
-    {
-      "id": "sh23-raglan",
-      "date": "2026-11-23",
-      "until": "2026-11-30",
-      "topics": [
-        "travel"
-      ],
-      "titleZh": "去 Raglan 的路上有施工",
-      "titleEn": "Roadworks on the way to Raglan",
-      "bodyZh": "SH23 Whatawhata 的 Ferguson Road 和 Wallace Road 路口附近有停走管制，临时限速 30 公里。",
-      "bodyEn": "SH23 at Whatawhata has stop/go traffic management near Ferguson Road and Wallace Road, with a temporary 30 km/h limit.",
-      "takeZh": "周末去海边，出发前看一眼路况。",
-      "takeEn": "Check the road before a weekend beach trip.",
-      "source": "NZTA Journeys",
-      "url": "https://www.journeys.nzta.govt.nz/traffic/regions/waikato#event-568230"
-    },
-    {
-      "id": "food-insecurity",
-      "date": "2026-11-22",
-      "until": "2026-12-31",
-      "topics": [
-        "money",
-        "health"
-      ],
-      "titleZh": "产粮大区，却有三分之一的人吃饭成问题",
-      "titleEn": "A food-producing region where a third struggle to eat",
-      "bodyZh": "NZ Food Network 的报告显示，怀卡托有 36% 的人更容易面临食物短缺。Vinnies Hamilton 今年开了社会超市，这家机构每年为近 5 万人提供食物。",
-      "bodyEn": "A NZ Food Network report found 36% of people in Waikato are more likely to face food insecurity. Vinnies Hamilton opened a social supermarket this year and feeds almost 50,000 people annually.",
-      "takeZh": "手头紧不丢人，真有需要可以找这类机构。",
-      "takeEn": "There is no shame in asking for help when money is tight.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/regions_waikato/2737520/more-than-a-third-struggling-to-put-food-on-the-table-in-waikato"
-    },
-    {
-      "id": "regional-spatial-plan",
-      "date": "2026-11-21",
-      "until": "2027-03-31",
-      "topics": [
-        "money"
-      ],
-      "titleZh": "30 年区域规划要来，账单可能落到 rates 上",
-      "titleEn": "A 30-year regional plan could land on ratepayers",
-      "bodyZh": "政府要求怀卡托 11 个议会共同做区域空间规划，费用可能达 3000 万纽币。汉密尔顿议员担心时间太赶，也担心本市分摊最多。草案须在 2028 年 6 月前公布。",
-      "bodyEn": "Eleven Waikato councils must produce a regional spatial plan that could cost NZ$30 million. Hamilton councillors are worried about the timeline and the city's share. A draft is due by June 2028.",
-      "takeZh": "有房的朋友可以留意后面的 rates 讨论。",
-      "takeEn": "Homeowners should watch the coming rates discussion.",
-      "source": "Waikato Times",
-      "url": "https://www.waikatotimes.co.nz/nz-news/361121266/mutiny-brewing-city-leaders-concerned-over-regional-spatial-plan-costs"
-    },
-    {
-      "id": "beach-water-testing",
-      "date": "2026-11-21",
-      "until": "2027-03-31",
-      "topics": [
-        "health",
-        "kids",
-        "travel"
-      ],
-      "titleZh": "夏季海滩水质检测开始了，下水前先查",
-      "titleEn": "Summer beach water testing has begun",
-      "bodyZh": "怀卡托地区议会到明年 3 月底检测 9 处海滩和 4 个河口，包括 Raglan 的 Ngarunui Beach。议会提醒河口水质波动更大，下雨后尤其要注意。",
-      "bodyEn": "Waikato Regional Council will test nine beaches and four estuaries until the end of March, including Ngarunui Beach in Raglan. Estuaries vary more, especially after rain.",
-      "takeZh": "带孩子玩水前看一眼 LAWA，下过雨就更要查。",
-      "takeEn": "Check LAWA before the kids swim, especially after rain.",
-      "source": "NZ Herald",
-      "url": "https://www.nzherald.co.nz/nz/waikato-water-testing-which-beaches-and-estuaries-are-being-monitored/PM5HHPH3FBA63KMPS3WDPBISYQ/",
-      "home": 5
     }
   ]
 }

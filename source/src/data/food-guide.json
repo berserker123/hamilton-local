@@ -3,10 +3,12 @@
   "places": [
     {
       "id": "banh-mi-caphe",
+      "photo": "food-banh-mi-caphe.webp",
       "name": "Banh Mi Caphe",
       "nameZh": null,
       "cuisineZh": "越南菜",
       "cuisineEn": "Vietnamese",
+      "cuisines": ["southeast-asian"],
       "suburb": "Hamilton Central",
       "address": "Shop 8, Riverbank Lane, 298 Victoria street, Hamilton 3210",
       "website": "https://www.banhmicaphe.co.nz/",
@@ -80,6 +82,7 @@
       "nameZh": null,
       "cuisineZh": "咖啡馆早午餐",
       "cuisineEn": "Cafe breakfast and lunch",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hamilton Lake",
       "address": "78 Alison Street, Hamilton, 3204",
       "website": "https://www.cafefresca.co.nz/cafe-hamilton",
@@ -115,14 +118,18 @@
           "en": "The linked June 2026 menu lists eggs on toast, pancakes, burgers and a kids' menu.",
           "url": "https://www.cafefresca.co.nz/media/1/FINAL_Menu_JUNE_2026.pdf"
         }
-      ]
+      ],
+      "photo": "food-cafe-fresca.webp"
     },
     {
       "id": "canton-hong-kong",
+      "photo": "food-canton-hong-kong.webp",
+      "photoPosition": "center 12%",
       "name": "Canton Hong Kong Restaurant",
       "nameZh": "京宴餐厅",
       "cuisineZh": "中餐、港式烧味及点心",
       "cuisineEn": "Chinese; Cantonese roast meats and dim sum",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "32 Alexandra Street, Hamilton Central, Hamilton 3204, New Zealand",
       "website": "https://cantonhongkonghamilton.booknorder.co.nz/",
@@ -201,6 +208,7 @@
       "nameZh": null,
       "cuisineZh": "新西兰及欧洲融合菜",
       "cuisineEn": "New Zealand and European fusion",
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton Central",
       "address": "14 Anzac Parade, Hamilton Central, Waikato, 3204",
       "website": "https://www.chimchooreehamilton.com/",
@@ -252,14 +260,19 @@
           "en": "The restaurant occupies the historic Waikato Brewery Building, built in 1887.",
           "url": "https://www.chimchooreehamilton.com/"
         }
-      ]
+      ],
+      "photo": "food-chim-choo-ree.webp",
+      "photoPosition": "center 42%"
     },
     {
       "id": "chim-thai",
+      "photo": "food-chim-thai.webp",
+      "photoPosition": "center 38%",
       "name": "Chim Thai",
       "nameZh": null,
       "cuisineZh": "泰餐及分享小盘",
       "cuisineEn": "Thai; tapas and sharing plates",
+      "cuisines": ["southeast-asian"],
       "suburb": "Rototuna",
       "address": "Unit 9/111 Thomas Road, Rototuna, Hamilton",
       "website": "https://www.chimthai.co.nz/",
@@ -311,10 +324,13 @@
     },
     {
       "id": "lai-lai-restaurant",
+      "photo": "food-lai-lai-restaurant.webp",
+      "photoPosition": "center 34%",
       "name": "China Canteen",
       "nameZh": "来来餐厅",
       "cuisineZh": "中餐，家常炒菜、煲仔和面饭",
       "cuisineEn": "Chinese home-style dishes, clay pots, noodles and rice",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "135 Ward Street, Hamilton Central, Hamilton 3204",
       "website": "https://www.ubereats.com/nz/store/china-canteen/hkzddYyxTgGL7ZqNRYceew",
@@ -369,6 +385,7 @@
       "nameZh": null,
       "cuisineZh": "咖啡馆餐、蛋糕及咖啡",
       "cuisineEn": "Cafe, cakes and coffee",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hamilton Central",
       "address": "14 Garden Place, Hamilton",
       "website": "https://www.creameatery.nz/",
@@ -415,7 +432,9 @@
           "en": "The official site lists coffee, lunch and cakes, with tables for walk-in guests.",
           "url": "https://www.creameatery.nz/"
         }
-      ]
+      ],
+      "photo": "food-cream-eatery.webp",
+      "photoPosition": "center 45%"
     },
     {
       "id": "dagu-rice-noodle-hamilton",
@@ -423,6 +442,7 @@
       "nameZh": "大鼓米线",
       "cuisineZh": "云南风味米线",
       "cuisineEn": "Yunnan-style rice noodles",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "36 Bryce Street, Hamilton Central, Hamilton",
       "website": "https://www.daguricenoodle.co.nz/",
@@ -451,7 +471,9 @@
           "en": "The brand's rice-noodle menu lists tomato beef, pickled-cabbage fish and wild mushroom soup rice noodles.",
           "url": "https://www.daguricenoodle.co.nz/menu-2"
         }
-      ]
+      ],
+      "photo": "food-dagu-rice-noodle-hamilton.webp",
+      "photoPosition": "center 28%"
     },
     {
       "id": "daikoku-hamilton",
@@ -459,6 +481,7 @@
       "nameZh": null,
       "cuisineZh": "日式铁板烧",
       "cuisineEn": "Japanese teppanyaki",
+      "cuisines": ["japanese-korean"],
       "suburb": null,
       "address": "65 Bryce Street, Centre Place, Hamilton",
       "website": "https://www.daikoku.co.nz/hamilton/",
@@ -538,7 +561,9 @@
           "en": "The Hamilton page repeats inconsistent hours lower down; 'till late' has no verified closing time.",
           "url": "https://www.daikoku.co.nz/hamilton/"
         }
-      ]
+      ],
+      "photo": "food-daikoku-hamilton.webp",
+      "photoPosition": "center 12%"
     },
     {
       "id": "duck-island-grey-street",
@@ -546,6 +571,7 @@
       "nameZh": null,
       "cuisineZh": "冰淇淋",
       "cuisineEn": "Ice cream",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hamilton East",
       "address": "300A Grey Street, Hamilton East",
       "website": "https://www.duckislandicecream.co.nz/store-location/grey-street",
@@ -578,14 +604,18 @@
           "en": "Dairy-free and gluten-free options are available daily, along with take-home pints.",
           "url": "https://www.duckislandicecream.co.nz/store-location/grey-street"
         }
-      ]
+      ],
+      "photo": "food-duck-island-grey-street.webp",
+      "photoPosition": "center 58%"
     },
     {
       "id": "ducky-chinese",
+      "photo": "food-ducky-chinese.webp",
       "name": "Ducky Chinese Restaurant",
       "nameZh": "有鸭餐馆",
       "cuisineZh": "中餐，主打鸭菜",
       "cuisineEn": "Chinese, duck dishes a speciality",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "242 Victoria Street, Hamilton Central, Hamilton",
       "website": "https://www.instagram.com/duckychinese/",
@@ -634,6 +664,7 @@
       "nameZh": "香饽饽",
       "cuisineZh": "东北风味中餐、饺子和面食",
       "cuisineEn": "Northeastern Chinese-style dishes, dumplings and noodles",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "44 Bryce Street, Hamilton Central, Hamilton 3204",
       "website": "https://www.dumplinghouse-online.co.nz/cbdexpress",
@@ -667,7 +698,9 @@
           "en": "Noodle soups include wonton, gravy beef, lamb rib and chicken.",
           "url": "https://www.dumplinghouse-online.co.nz/cbdexpress/menu"
         }
-      ]
+      ],
+      "photo": "food-dumpling-house-cbd-express.webp",
+      "photoPosition": "center 12%"
     },
     {
       "id": "dumpling-house-grey-street",
@@ -675,6 +708,7 @@
       "nameZh": "香饽饽",
       "cuisineZh": "中式饺子、饭类及面食",
       "cuisineEn": "Chinese dumplings, rice and noodles",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton East",
       "address": "698 Grey St, Hamilton East, Hamilton 3216",
       "website": "https://www.dumplinghouse-online.co.nz/greystreet",
@@ -711,7 +745,9 @@
           "en": "Sizzling vegetarian noodles are explicitly named on the menu; a dedicated vegetarian section was not verified.",
           "url": "https://www.dumplinghouse-online.co.nz/greystreet/menu"
         }
-      ]
+      ],
+      "photo": "food-dumpling-house-grey-street.webp",
+      "photoPosition": "center 10%"
     },
     {
       "id": "eden-noodles-hamilton",
@@ -719,6 +755,7 @@
       "nameZh": null,
       "cuisineZh": "川味面食、饺子及抄手",
       "cuisineEn": "Sichuan noodles, dumplings and wontons",
+      "cuisines": ["chinese"],
       "suburb": null,
       "address": "Shop SH0055A, Te Awa Shopping Centre, Corner of Te Rapa Road & Wairere Drive, Hamilton 3200",
       "website": "https://www.edennoodleshamilton.co.nz/",
@@ -760,7 +797,9 @@
           "en": "Vegetarian noodles and hot-and-sour noodles are marked V; dumplings can have a vegetarian filling for NZ$1 extra.",
           "url": "https://www.edennoodleshamilton.co.nz/menu"
         }
-      ]
+      ],
+      "photo": "food-eden-noodles-hamilton.webp",
+      "photoPosition": "center 34%"
     },
     {
       "id": "edo-japanese",
@@ -768,6 +807,7 @@
       "nameZh": null,
       "cuisineZh": "日料、拉面、寿司及盖饭",
       "cuisineEn": "Japanese; ramen, sushi and donburi",
+      "cuisines": ["japanese-korean"],
       "suburb": null,
       "address": "711 Victoria St, Hamilton 3204",
       "website": "https://www.edojapanese-online.co.nz/",
@@ -828,7 +868,8 @@
           "en": "The operating-hours table is on a pickup/delivery page; independent dine-in hours were not verified.",
           "url": "https://www.edojapanese-online.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-edo-japanese.webp"
     },
     {
       "id": "ethos",
@@ -836,6 +877,7 @@
       "nameZh": null,
       "cuisineZh": "咖啡馆餐及柜台餐食",
       "cuisineEn": "Cafe meals and cabinet food",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hillcrest",
       "address": "Te Ara Hou, 100 Morrinsville Road, Hillcrest, Kirikiriroa",
       "website": "https://www.ethos.org.nz/",
@@ -864,7 +906,8 @@
           "en": "The cafe is at Te Ara Hou, 100 Morrinsville Road, Hillcrest.",
           "url": "https://www.ethos.org.nz/"
         }
-      ]
+      ],
+      "photo": "food-ethos.webp"
     },
     {
       "id": "garden-place-noodle-bar",
@@ -872,6 +915,7 @@
       "nameZh": "里面",
       "cuisineZh": "中式手工面和米粉",
       "cuisineEn": "Chinese handmade noodles and rice noodles",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "21 Worley Place, Hamilton Central, Hamilton 3204",
       "website": "https://www.lovethecentre.co.nz/directory/garden-place-noodle-bar/",
@@ -905,7 +949,9 @@
           "en": "Rice noodles come dry or in soup, with options including minced pork, seafood and a vegetarian choice.",
           "url": "https://www.lovethecentre.co.nz/directory/garden-place-noodle-bar/"
         }
-      ]
+      ],
+      "photo": "food-garden-place-noodle-bar.webp",
+      "photoPosition": "center 6%"
     },
     {
       "id": "gather-food-house",
@@ -913,6 +959,7 @@
       "nameZh": null,
       "cuisineZh": "早午餐、汉堡及烘焙",
       "cuisineEn": "Cafe brunch, burgers and baking",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Frankton",
       "address": "5 Somerset Street, Frankton, Hamilton, NZ",
       "website": "https://www.gatherfoodhouse.co.nz/",
@@ -941,14 +988,18 @@
           "en": "The official cafe page offers table bookings and gives its Frankton address.",
           "url": "https://www.gatherfoodhouse.co.nz/cafe"
         }
-      ]
+      ],
+      "photo": "food-gather-food-house.webp",
+      "photoPosition": "center 42%"
     },
     {
       "id": "good-george-dining-hall",
+      "photo": "food-good-george-dining-hall.webp",
       "name": "Good George Dining Hall",
       "nameZh": null,
       "cuisineZh": "汉堡、披萨及酒馆餐",
       "cuisineEn": "Burgers, pizza and pub food",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Frankton",
       "address": "32a Somerset Street, Frankton, Hamilton",
       "website": "https://dininghall.co.nz/",
@@ -990,10 +1041,13 @@
     },
     {
       "id": "gothenburg",
+      "photo": "food-gothenburg.webp",
+      "photoPosition": "center 30%",
       "name": "Gothenburg",
       "nameZh": null,
       "cuisineZh": "多国风味分享小盘",
       "cuisineEn": "International tapas",
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton Central",
       "address": "ANZ Centre, 17 Grantham Street, Hamilton, New Zealand",
       "website": "https://gothenburg.co.nz/",
@@ -1069,6 +1123,7 @@
       "nameZh": null,
       "cuisineZh": "新西兰小酒馆菜及酒吧餐",
       "cuisineEn": "New Zealand bistro and pub food",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Hamilton Central",
       "address": "170 Victoria Street, Hamilton Central",
       "website": "https://www.hamiltonhotel.nz/",
@@ -1101,7 +1156,9 @@
           "en": "The public bar welcomes walk-ins, and all venue spaces are wheelchair-accessible.",
           "url": "https://www.hamiltonhotel.nz/before-you-visit"
         }
-      ]
+      ],
+      "photo": "food-hamilton-hotel-public-bar-bistro.webp",
+      "photoPosition": "center 42%"
     },
     {
       "id": "hayes-common",
@@ -1109,6 +1166,7 @@
       "nameZh": null,
       "cuisineZh": "时令早午餐",
       "cuisineEn": "Seasonal cafe breakfast and lunch",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hamilton East",
       "address": "33 Jellicoe Drive, Hamilton East",
       "website": "https://www.hayescommon.co.nz/",
@@ -1142,14 +1200,17 @@
           "en": "The drinks list includes Atomic coffee, cocktails, craft beer and wine.",
           "url": "https://www.hayescommon.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-hayes-common.webp"
     },
     {
       "id": "iguana",
+      "photo": "food-iguana.webp",
       "name": "Iguana Street Bar & Restaurant",
       "nameZh": null,
       "cuisineZh": null,
       "cuisineEn": null,
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton Central",
       "address": "203 Victoria Street, Hamilton Central, Hamilton, Waikato 3204, New Zealand",
       "website": "https://iguana.co.nz/",
@@ -1224,10 +1285,13 @@
     },
     {
       "id": "jukebox-diner",
+      "photo": "food-jukebox-diner.webp",
+      "photoPosition": "center 32%",
       "name": "Jukebox Diner",
       "nameZh": null,
       "cuisineZh": "汉堡及咖啡馆餐",
       "cuisineEn": "Diner burgers and cafe food",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Dinsdale",
       "address": "11 Railside Place, Hamilton, NZ",
       "website": "https://www.jukeboxdiner.net.nz/",
@@ -1288,6 +1352,7 @@
       "nameZh": "签王串串香火锅",
       "cuisineZh": "四川风味串串火锅",
       "cuisineEn": "Sichuan-style skewer hot pot",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "68 Bryce Street, Hamilton Central, Hamilton 3204",
       "website": "https://kingofskewershamilton.booknorder.co.nz/",
@@ -1333,6 +1398,7 @@
       "nameZh": null,
       "cuisineZh": "汉堡及酒吧小食",
       "cuisineEn": "Burgers and bar snacks",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Hamilton Central",
       "address": "54 Collingwood Street, Hamilton Central, New Zealand",
       "website": "https://lastplacedivebar.co.nz/",
@@ -1369,14 +1435,18 @@
           "en": "Smash burgers come in single, double and triple versions; the menu also lists fried-chicken, fish and tofu burgers.",
           "url": "https://lastplacedivebar.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-last-place.webp",
+      "photoPosition": "center 45%"
     },
     {
       "id": "little-honey",
+      "photo": "food-little-honey.webp",
       "name": "Little Honey",
       "nameZh": null,
       "cuisineZh": "现代咖啡馆餐及多国分享小盘",
       "cuisineEn": "Modern cafe and international share plates",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hamilton Central",
       "address": "217 Victoria Street, Hamilton Central.",
       "website": "https://www.littlehoney.nz/",
@@ -1466,6 +1536,7 @@
       "nameZh": null,
       "cuisineZh": "牛排、排骨及汉堡",
       "cuisineEn": "Steaks, ribs and burgers",
+      "cuisines": ["burgers-pizza-pub", "western-steak"],
       "suburb": "Rototuna",
       "address": "Unit E, 16 Horsham Downs Road Hamilton",
       "website": "https://www.lonestar.co.nz/restaurants/rototuna/",
@@ -1543,7 +1614,9 @@
           "en": "The food menu includes steaks, ribs and burgers; ordinary set menus require at least 12 diners and advance booking.",
           "url": "https://www.lonestar.co.nz/menu"
         }
-      ]
+      ],
+      "photo": "food-lone-star-rototuna.webp",
+      "photoPosition": "center 18%"
     },
     {
       "id": "mala-one-hamilton",
@@ -1551,6 +1624,7 @@
       "nameZh": "一锅端",
       "cuisineZh": "麻辣烫、麻辣香锅",
       "cuisineEn": "Malatang and mala dry pot",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "27C Collingwood Street, Hamilton Central, Hamilton 3204",
       "website": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton",
@@ -1583,14 +1657,19 @@
           "en": "It is at 27C Collingwood Street in the city centre.",
           "url": "https://www.google.com/maps/search/?api=1&query=MALA%20ONE%2C%2027C%20Collingwood%20Street%2C%20Hamilton"
         }
-      ]
+      ],
+      "photo": "food-mala-one-hamilton.webp",
+      "photoPosition": "center 62%"
     },
     {
       "id": "master-house",
+      "photo": "food-master-house.webp",
+      "photoPosition": "center 34%",
       "name": "Master House Chinese Restaurant",
       "nameZh": "美味居酒家",
       "cuisineZh": "粤菜、饮茶点心",
       "cuisineEn": "Cantonese; yum cha",
+      "cuisines": ["chinese"],
       "suburb": null,
       "address": "303 Victoria Street, Hamilton 3204, New Zealand",
       "website": "https://www.masterhouse.co.nz/",
@@ -1655,6 +1734,7 @@
       "nameZh": null,
       "cuisineZh": "麻辣烫",
       "cuisineEn": "Malatang",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "575A Victoria Street, Hamilton Central, Hamilton 3204",
       "website": "https://www.instagram.com/minihotpot888/",
@@ -1697,7 +1777,9 @@
           "en": "In 2025 it listed five flavours: collagen bone broth, dry mix, sour bone broth, tomato and special peppers.",
           "url": "https://www.instagram.com/minihotpot888/p/DHwxqqWSIQq/"
         }
-      ]
+      ],
+      "photo": "food-mini-hotpot-hamilton.webp",
+      "photoPosition": "center 5%"
     },
     {
       "id": "mizzoni-hamilton",
@@ -1705,6 +1787,7 @@
       "nameZh": null,
       "cuisineZh": "柴火披萨及意式面食",
       "cuisineEn": "Woodfired pizza and Italian-style pasta",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Pukete",
       "address": "8a Maui Street, Pukete, Hamilton 3200",
       "website": "https://www.terapamizzoni.co.nz/",
@@ -1733,14 +1816,19 @@
           "en": "Pizza is made to order in a wood-fired oven; the menu also includes pasta, antipasti, sides and desserts.",
           "url": "https://www.terapamizzoni.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-mizzoni-hamilton.webp",
+      "photoPosition": "center 36%"
     },
     {
       "id": "nan-hotpot-hamilton",
+      "photo": "food-nan-hotpot-hamilton.webp",
+      "photoPosition": "center 30%",
       "name": "Nan Hotpot Hamilton",
       "nameZh": "楠火锅",
       "cuisineZh": "中式火锅、冷锅鱼",
       "cuisineEn": "Chinese hot pot and fish hot pot",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "232 Victoria Street, Hamilton Central, Hamilton 3204",
       "website": "https://www.facebook.com/profile.php?id=61575673568927",
@@ -1791,6 +1879,7 @@
       "nameZh": null,
       "cuisineZh": "泰餐",
       "cuisineEn": "Thai",
+      "cuisines": ["southeast-asian"],
       "suburb": null,
       "address": "337 Victoria Street, Hamilton",
       "website": "https://www.nua.nz/",
@@ -1828,7 +1917,9 @@
           "en": "The header gives Sunday service to 8.30PM but prints overlapping weekend intervals; no alternative interval has been inferred.",
           "url": "https://www.nua.nz/"
         }
-      ]
+      ],
+      "photo": "food-nua-thai.webp",
+      "photoPosition": "center 52%"
     },
     {
       "id": "on-a-roll-vialou",
@@ -1836,6 +1927,7 @@
       "nameZh": null,
       "cuisineZh": "亚洲风味刈包及越南法棍",
       "cuisineEn": "Asian street-food-inspired bao and banh mi",
+      "cuisines": ["southeast-asian"],
       "suburb": "Hamilton Central",
       "address": "1/7 Vialou Street, Hamilton Central, Hamilton 3204, New Zealand",
       "website": "https://www.onaroll.co.nz/",
@@ -1872,7 +1964,9 @@
           "en": "The booking page gives 1/7 Vialou Street, Hamilton Central as the restaurant address.",
           "url": "https://onarollhamilton.booknorder.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-on-a-roll-vialou.webp",
+      "photoPosition": "center 14%"
     },
     {
       "id": "palate",
@@ -1880,6 +1974,7 @@
       "nameZh": null,
       "cuisineZh": "新西兰时令菜",
       "cuisineEn": "Seasonal New Zealand",
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton Central",
       "address": "SKYCITY HAMILTON, 346 VICTORIA STREET, HAMILTON",
       "website": "https://palaterestaurant.co.nz/",
@@ -1944,14 +2039,19 @@
           "en": "Kitchen Table: bespoke seven courses, 2–8 guests, essential phone booking and NZ$70 per person deposit.",
           "url": "https://palaterestaurant.co.nz/kitchen-table/"
         }
-      ]
+      ],
+      "photo": "food-palate.webp",
+      "photoPosition": "center 45%"
     },
     {
       "id": "regal-chinese-restaurant",
+      "photo": "food-regal-chinese-restaurant.webp",
+      "photoPosition": "center 30%",
       "name": "Regal Chinese Restaurant",
       "nameZh": "富豪酒楼",
       "cuisineZh": "粤菜、饮茶点心及烧味",
       "cuisineEn": "Cantonese, yum cha and roast meats",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "62 Bryce Street, Hamilton Central, Hamilton 3204",
       "website": "https://regalchineserestaurant.booknorder.co.nz/",
@@ -2003,6 +2103,7 @@
       "nameZh": null,
       "cuisineZh": "新西兰餐",
       "cuisineEn": "New Zealand",
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton Central",
       "address": "154 Grantham Street, Hamilton Central",
       "website": "https://www.regatta.nz/",
@@ -2031,7 +2132,9 @@
           "en": "The dining space is in the former riverside boathouse of the Hamilton Rowing Club.",
           "url": "https://www.daymark.co.nz/projects/regatta"
         }
-      ]
+      ],
+      "photo": "food-regatta.webp",
+      "photoPosition": "center 15%"
     },
     {
       "id": "reggies",
@@ -2039,6 +2142,7 @@
       "nameZh": null,
       "cuisineZh": "意式披萨及意面",
       "cuisineEn": "Italian-style pizza and pasta",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Hamilton East",
       "address": "401 Grey Street, Hamilton",
       "website": "https://www.reggies.co.nz/",
@@ -2075,6 +2179,7 @@
       "nameZh": null,
       "cuisineZh": "越南菜",
       "cuisineEn": "Vietnamese",
+      "cuisines": ["southeast-asian"],
       "suburb": "Hamilton East",
       "address": "Grey Street Hamilton East Waikato",
       "website": "https://ricericebaby.co.nz/",
@@ -2111,7 +2216,9 @@
           "en": "The menu includes traditional beef noodle soup, chicken noodle soup and banh mi with pork, chicken or tofu-and-avocado options.",
           "url": "https://ricericebaby.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-rice-rice-baby-hamilton.webp",
+      "photoPosition": "center 36%"
     },
     {
       "id": "saigon-noon-cbd",
@@ -2119,6 +2226,7 @@
       "nameZh": null,
       "cuisineZh": "越南菜",
       "cuisineEn": "Vietnamese",
+      "cuisines": ["southeast-asian"],
       "suburb": "Hamilton Central",
       "address": "103 Alexandra Street, Hamilton Central 3204",
       "website": "https://saigonnoon.co.nz/",
@@ -2150,14 +2258,19 @@
           "en": "Walk-ins welcome; the CBD branch is described as a quick lunch venue.",
           "url": "https://saigonnoon.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-saigon-noon-cbd.webp",
+      "photoPosition": "center 6%"
     },
     {
       "id": "shang-hai-chinese-rototuna",
+      "photo": "food-shang-hai-chinese-rototuna.webp",
+      "photoPosition": "center 78%",
       "name": "Shang Hai Chinese Restaurant — Rototuna",
       "nameZh": "一品家常菜",
       "cuisineZh": "中餐、炒菜和饺子",
       "cuisineEn": "Chinese stir-fries and dumplings",
+      "cuisines": ["chinese"],
       "suburb": "Rototuna North",
       "address": "6B/44 Horsham Downs Road, Rototuna, Hamilton",
       "website": "https://www.shanghaihamilton.co.nz/rototuna.html",
@@ -2198,10 +2311,12 @@
     },
     {
       "id": "shanghai-skycity",
+      "photo": "food-shanghai-skycity.webp",
       "name": "Shanghai Restaurant — SkyCity Hamilton",
       "nameZh": "一品家常菜",
       "cuisineZh": "中餐及亚洲融合菜、饮茶点心",
       "cuisineEn": "Chinese and Asian fusion; yum cha",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "SkyCity Hamilton, Ground Floor, 346 Victoria Street, Hamilton, New Zealand",
       "website": "https://www.shanghaihamilton.co.nz/skycity-hamilton.html",
@@ -2273,10 +2388,13 @@
     },
     {
       "id": "shinjuku",
+      "photo": "food-shinjuku.webp",
+      "photoPosition": "center 15%",
       "name": "Shinjuku Japanese Restaurant",
       "nameZh": null,
       "cuisineZh": "日料",
       "cuisineEn": "Japanese",
+      "cuisines": ["japanese-korean"],
       "suburb": "Hamilton Central",
       "address": "7 Alexandra Street, Hamilton Central, Hamilton",
       "website": "https://www.shinjukunz.com/",
@@ -2336,42 +2454,12 @@
       ]
     },
     {
-      "id": "shivani-hamilton",
-      "name": "Shivani Hamilton",
-      "nameZh": null,
-      "cuisineZh": "印度素食",
-      "cuisineEn": "Vegetarian Indian",
-      "suburb": "Melville",
-      "address": "1 Normandy Ave, Melville, Hamilton",
-      "website": "https://shivani.co.nz/",
-      "hours": [
-        {
-          "text": "Tue–Sun 10 am–9 pm",
-          "url": "https://www.dinefind.co.nz/listing/shivani-melville"
-        }
-      ],
-      "price": null,
-      "occasions": [
-        {
-          "id": "vegetarian",
-          "whyZh": "官网标示素食餐饮，并列有汉密尔顿分店。",
-          "whyEn": "The official site advertises pure-vegetarian food and lists its Hamilton branch."
-        }
-      ],
-      "facts": [
-        {
-          "zh": "官网标示素食餐饮，并列汉密尔顿店地址为 Melville 的 Normandy Ave 1 号。",
-          "en": "The official site advertises 100% pure vegetarian food and lists Hamilton at 1 Normandy Ave, Melville.",
-          "url": "https://www.shivani.co.nz/deals"
-        }
-      ]
-    },
-    {
       "id": "sichuan-style-hamilton",
       "name": "Sichuan Style — Hamilton",
       "nameZh": "重庆味道",
       "cuisineZh": "川菜",
       "cuisineEn": "Sichuan Chinese",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "24 Collingwood St, Hamilton",
       "website": "https://sichuanstyle.co.nz/",
@@ -2422,45 +2510,19 @@
           "en": "The official site lists cumin lamb and sizzling eggplant with pork mince, and identifies its Hamilton restaurant at 24 Collingwood Street.",
           "url": "https://sichuanstyle.co.nz/"
         }
-      ]
-    },
-    {
-      "id": "singh-sweets",
-      "name": "Singh Sweets",
-      "nameZh": null,
-      "cuisineZh": "印度素食",
-      "cuisineEn": "Vegetarian Indian",
-      "suburb": null,
-      "address": "83 Commerce Street, Hamilton, NI 3204",
-      "website": "https://www.singhsweets.co.nz/",
-      "hours": [
-        {
-          "text": "Mon–Sun 10:00 am–9:00 pm",
-          "url": "https://www.google.com/maps/search/?api=1&query=Singh%20Sweets%2C%2083%20Commerce%20Street%2C%20Hamilton"
-        }
       ],
-      "price": null,
-      "occasions": [
-        {
-          "id": "vegetarian",
-          "whyZh": "这家汉密尔顿餐厅明确标示只供应素食。",
-          "whyEn": "The Hamilton restaurant explicitly describes itself as pure vegetarian."
-        }
-      ],
-      "facts": [
-        {
-          "zh": "官网说明 Singh Sweets 是汉密尔顿的印度素食餐厅，有旁遮普菜、塔利套餐和南印度菜。",
-          "en": "The official site identifies Singh Sweets as a Hamilton pure-vegetarian Indian restaurant, with Punjabi dishes, thalis and South Indian food.",
-          "url": "https://www.singhsweets.co.nz/"
-        }
-      ]
+      "photo": "food-sichuan-style-hamilton.webp",
+      "photoPosition": "center 30%"
     },
     {
       "id": "smith-and-mckenzie",
+      "photo": "food-smith-and-mckenzie.webp",
+      "photoPosition": "center 18%",
       "name": "Smith & McKenzie Steak House",
       "nameZh": null,
       "cuisineZh": "牛排馆",
       "cuisineEn": "Steakhouse",
+      "cuisines": ["western-steak"],
       "suburb": "Chartwell",
       "address": "13 Lynden Court, Chartwell, Hamilton 3210",
       "website": "https://www.smithandmckenzie.co.nz/",
@@ -2556,6 +2618,7 @@
       "nameZh": null,
       "cuisineZh": "思慕雪碗、巴西莓碗及吐司",
       "cuisineEn": "Smoothie bowls, acai bowls and toast",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Hamilton East",
       "address": "401 Grey Street, Hamilton East",
       "website": "https://www.soulboul.com/hamilton",
@@ -2592,14 +2655,19 @@
           "en": "Its FAQ says the cafes mainly accept walk-ins and can accommodate larger groups by arrangement.",
           "url": "https://www.soulboul.com/faq"
         }
-      ]
+      ],
+      "photo": "food-soul-boul-hamilton.webp",
+      "photoPosition": "center 24%"
     },
     {
       "id": "tasty-garden",
+      "photo": "food-tasty-garden.webp",
+      "photoPosition": "center 22%",
       "name": "Tasty Garden",
       "nameZh": null,
       "cuisineZh": "中餐、饮茶点心及粤式菜",
       "cuisineEn": "Chinese; yum cha and Cantonese-style dishes",
+      "cuisines": ["chinese"],
       "suburb": "Chartwell",
       "address": "2/4 Gordonton Road, Chartwell, Hamilton 3281, New Zealand",
       "website": "https://tastygarden.booknorder.co.nz/",
@@ -2659,6 +2727,7 @@
       "nameZh": null,
       "cuisineZh": "泰餐",
       "cuisineEn": "Thai",
+      "cuisines": ["southeast-asian"],
       "suburb": null,
       "address": "783 Victoria St, Hamilton",
       "website": "https://www.thaiclassic.co.nz/",
@@ -2692,14 +2761,18 @@
           "en": "Dine-in hours are Monday–Sunday 11:00 AM–2:00 PM and 4:00 PM–9:00 PM.",
           "url": "https://www.thaiclassic.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-thai-classic.webp",
+      "photoPosition": "center 36%"
     },
     {
       "id": "the-chilli-house-hamilton",
+      "photo": "food-the-chilli-house-hamilton.webp",
       "name": "The Chilli House — Hamilton",
       "nameZh": "川妹子",
       "cuisineZh": "川菜、饺子、面食及锅类",
       "cuisineEn": "Sichuan Chinese; dumplings, noodles and hot pot",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "237 Victoria Street, Hamilton Central, Hamilton 3204",
       "website": "https://chillihouse.co.nz/",
@@ -2768,6 +2841,7 @@
       "nameZh": null,
       "cuisineZh": "酒馆餐、汉堡及披萨",
       "cuisineEn": "Pub meals, burgers and pizza",
+      "cuisines": ["burgers-pizza-pub"],
       "suburb": "Hamilton East",
       "address": "7 Cook Street, Hamilton, New Zealand",
       "website": "https://thecook.co.nz/",
@@ -2804,7 +2878,9 @@
           "en": "The site provides table booking and lists a kids' bento box with fries, fruit, vegetable sticks and brownie.",
           "url": "https://thecook.co.nz/view-menus/"
         }
-      ]
+      ],
+      "photo": "food-the-cook.webp",
+      "photoPosition": "center 22%"
     },
     {
       "id": "the-green",
@@ -2812,6 +2888,7 @@
       "nameZh": null,
       "cuisineZh": "新西兰时令品尝套餐",
       "cuisineEn": "Seasonal New Zealand tasting menu",
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton East",
       "address": "Unit 2, Made Sheds, 401 Grey Street, Hamilton East",
       "website": "https://thegreenrestaurant.co.nz/",
@@ -2843,7 +2920,9 @@
           "en": "Sample dishes include local honey bread with cultured butter and kingfish and eel with miso and dashi.",
           "url": "https://thegreenrestaurant.co.nz/our-food/"
         }
-      ]
+      ],
+      "photo": "food-the-green.webp",
+      "photoPosition": "center 58%"
     },
     {
       "id": "thyme-square",
@@ -2851,6 +2930,7 @@
       "nameZh": null,
       "cuisineZh": "素食晚餐菜",
       "cuisineEn": "Vegetarian dinner dishes",
+      "cuisines": ["western-steak"],
       "suburb": "Hamilton East",
       "address": "259 Grey Street, Hamilton East",
       "website": "https://www.thymesquare.co.nz/",
@@ -2887,7 +2967,9 @@
           "en": "Trust The Chefs offers two, three or five courses for the whole table; plant-based alternatives available for most dishes.",
           "url": "https://www.thymesquare.co.nz/vegetarian-menu/"
         }
-      ]
+      ],
+      "photo": "food-thyme-square.webp",
+      "photoPosition": "center 22%"
     },
     {
       "id": "tongkun",
@@ -2895,6 +2977,7 @@
       "nameZh": null,
       "cuisineZh": "韩式炭火烤肉自助及炸鸡",
       "cuisineEn": "Korean charcoal BBQ buffet and fried chicken",
+      "cuisines": ["japanese-korean"],
       "suburb": "Hamilton Central",
       "address": "161 Victoria Street Hamilton Central 3204",
       "website": "https://tongkun.co.nz/",
@@ -2955,7 +3038,9 @@
           "en": "The site also lists an environmental surcharge of NZ$10 per person without fully explaining its charging trigger.",
           "url": "https://tongkun.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-tongkun.webp",
+      "photoPosition": "center 24%"
     },
     {
       "id": "valentines-hamilton",
@@ -2963,6 +3048,7 @@
       "nameZh": null,
       "cuisineZh": "自助餐",
       "cuisineEn": "Buffet",
+      "cuisines": ["southeast-asian"],
       "suburb": "Hamilton Central",
       "address": "563 Victoria Street, Hamilton Central, Hamilton 3204",
       "website": "https://valentines.co.nz/pages/hamilton",
@@ -3008,14 +3094,17 @@
           "en": "Birthday offer requires birthday proof, loyalty membership and three other full-paying guests; no booking required.",
           "url": "https://valentines.co.nz/pages/promotions"
         }
-      ]
+      ],
+      "photo": "food-valentines-hamilton.webp"
     },
     {
       "id": "victors-place",
+      "photo": "food-victors-place.webp",
       "name": "Victor's Place",
       "nameZh": "福滿樓酒家",
       "cuisineZh": "马来西亚菜及中餐、饮茶点心",
       "cuisineEn": "Malaysian and Chinese; yum cha",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "3 Collingwood Street, Hamilton Central, Hamilton 3204, New Zealand",
       "website": "https://www.victorsplace.co.nz/",
@@ -3057,7 +3146,8 @@
           "en": "The homepage publishes Tuesday–Sunday 11 am–3 pm and 5–10 pm; yum cha hours and private-room capacity are unverified.",
           "url": "https://www.victorsplace.co.nz/"
         }
-      ]
+      ],
+      "photoPosition": "center 45%"
     },
     {
       "id": "weave-eatery",
@@ -3065,6 +3155,7 @@
       "nameZh": null,
       "cuisineZh": "时令咖啡馆餐及烘焙",
       "cuisineEn": "Seasonal cafe meals and baking",
+      "cuisines": ["cafe-dessert"],
       "suburb": "Ruakura",
       "address": "Sky Point Building, Waikato Innovation Park, 3 Melody Lane, Ruakura",
       "website": "https://weaveeatery.co.nz/",
@@ -3093,7 +3184,9 @@
           "en": "The cabinet changes daily and includes fresh bakes, sweets and quicker lunch options.",
           "url": "https://weaveeatery.co.nz/"
         }
-      ]
+      ],
+      "photo": "food-weave-eatery.webp",
+      "photoPosition": "center 38%"
     },
     {
       "id": "xian-food-bar-hamilton",
@@ -3101,6 +3194,7 @@
       "nameZh": "西安饭庄",
       "cuisineZh": "陕西西安风味面食和小吃",
       "cuisineEn": "Xi’an-style Shaanxi noodles and snacks",
+      "cuisines": ["chinese"],
       "suburb": "Hamilton Central",
       "address": "7 Collingwood Street, Hamilton Central, Hamilton",
       "website": "https://xianfoods.co.nz/hamilton/",
@@ -3134,7 +3228,9 @@
           "en": "The Hamilton branch lists a combo of a Chinese burger, Xi’an-style cold noodles and Ice Peak soda.",
           "url": "https://xianfoods.co.nz/hamilton/"
         }
-      ]
+      ],
+      "photo": "food-xian-food-bar-hamilton.webp",
+      "photoPosition": "center 42%"
     }
   ],
   "perks": [

@@ -123,12 +123,10 @@
       "hours": "Mon–Wed & Fri 9:30–17:30; Thu 9:30–20:00; Sat & Sun 9:30–17:00 (public holidays may differ)",
       "price": "Free entry",
       "area": "Hamilton Central",
-      "photoAlt": "Hamilton Central Library entrance and colourful facade (taken before 6 October 2026; exact date unconfirmed)"
+      "photoAlt": "The glass facade of Hamilton Central Library seen from the brick plaza at Garden Place"
     },
     "photo": "central-library-v25e.webp",
-    "photoAlt": "汉密尔顿中央图书馆入口与彩色外墙（拍摄于2026年10月6日之前；确切日期待确认）",
-    "photoTaken": "before 2026-10-06 (exact date unconfirmed)",
-    "photoUploaded": "2026-10-11T15:29:34Z"
+    "photoAlt": "从 Garden Place 砖地广场看汉密尔顿中央图书馆的玻璃幕墙"
   },
   {
     "id": "magical-bridge",
@@ -145,12 +143,15 @@
     "url": "https://hamilton.govt.nz/community-spaces/playgrounds/detail/magical-bridge-playground/",
     "source": "https://hamilton.govt.nz/community-spaces/playgrounds/detail/magical-bridge-playground/",
     "km": 2,
+    "photo": "magical-bridge.webp",
+    "photoAlt": "Magical Bridge 入口处的彩色标识墙和一棵大树",
     "en": {
       "tag": "Accessible for all ages",
       "description": "Hamilton's first fully accessible playground, with slides, swings, a spinning zone and water play.",
       "hours": "Outdoor public playground; opening hours to be confirmed",
       "price": "Free",
-      "area": "Claudelands"
+      "area": "Claudelands",
+      "photoAlt": "Colourful sign wall at the entrance of Magical Bridge, with a large tree"
     }
   },
   {
@@ -228,12 +229,15 @@
     "url": "https://hamilton.govt.nz/community-spaces/parks/detail/taitua-arboretum/",
     "source": "https://hamilton.govt.nz/community-spaces/parks/detail/taitua-arboretum/",
     "km": 7,
+    "photo": "taitua.webp",
+    "photoAlt": "Taitua 植物园里的竹拱步道，尽头是一座白色雕塑",
     "en": {
       "tag": "Woodland picnic",
       "description": "About 20 hectares of trees and lawns for walks, picnics and duck spotting; dogs on a lead.",
       "hours": "Opening hours to be confirmed",
       "price": "Free",
-      "area": "Hamilton West"
+      "area": "Hamilton West",
+      "photoAlt": "Bamboo arch path at Taitua Arboretum with a white sculpture at the end"
     }
   },
   {
@@ -251,12 +255,15 @@
     "url": "https://www.hamiltonpools.co.nz/facilities/waterworld",
     "source": "https://www.hamiltonpools.co.nz/facilities/waterworld",
     "km": 4,
+    "photo": "waterworld.webp",
+    "photoAlt": "Waterworld 的室内泳道泳池",
     "en": {
       "tag": "Swimming",
       "description": "The city's aquatic centre — water fun for the kids even on rainy days.",
       "hours": "Mon–Fri 5:30–20:00; Sat 7:00–20:00; Sun 9:00–20:00",
       "price": "Adult NZ$8.80; child (5–15) NZ$5.00; under 5 free with a paying adult in the water",
-      "area": "Te Rapa"
+      "area": "Te Rapa",
+      "photoAlt": "Indoor lane pool at Waterworld"
     }
   },
   {
@@ -360,12 +367,15 @@
     "url": "https://tamuseum.org.nz/",
     "source": "https://tamuseum.org.nz/visit/",
     "km": 25,
+    "photo": "ta-museum.webp",
+    "photoAlt": "Te Awamutu 博物馆的大门和两面旗帜",
     "en": {
       "tag": "Open Saturdays",
       "description": "A small-town museum telling the history of the Waipā area — good for a short stop.",
       "hours": "Mon–Fri 10:00–16:00; Sat and public holidays 10:00–14:00; closed Sundays",
       "price": "Free (donations welcome)",
-      "area": "Te Awamutu"
+      "area": "Te Awamutu",
+      "photoAlt": "Front door and two flags at Te Awamutu Museum"
     }
   },
   {
@@ -997,12 +1007,15 @@
     "url": "https://www.waikatodistrict.govt.nz/recreation/trails-and-walks",
     "source": "https://www.waikatodistrict.govt.nz/recreation/trails-and-walks",
     "km": 50,
+    "photo": "wainui-reserve.webp",
+    "photoAlt": "Wainui Reserve 的海滩木栈道和海浪",
     "en": {
       "tag": "Bush loop",
       "area": "Raglan",
       "description": "An easy 2.9 km loop near Raglan, good for birding and walking, about 51 min. Dogs on a leash.",
       "hours": "Opening hours to be confirmed",
-      "price": "To be confirmed"
+      "price": "To be confirmed",
+      "photoAlt": "Beach boardwalk and waves at Wainui Reserve"
     }
   },
   {
@@ -1166,12 +1179,15 @@
     "url": "https://okohotel.co.nz/experiences/hot-springs/",
     "source": "https://okohotel.co.nz/experiences/hot-springs/",
     "km": 60,
+    "photo": "okoroire-hot-springs.webp",
+    "photoAlt": "蕨类环绕、冒着热气的 Okoroire 石砌温泉池",
     "en": {
       "tag": "Natural hot springs",
       "area": "Okoroire, near Tīrau",
       "description": "About 1 hour's drive. Three natural thermal pools with a sand bottom, surrounded by forest, at the Okoroire hotel. Free for hotel guests; walk-ins pay at reception.",
       "hours": "Daily 9am–9pm; closed Mondays and Thursdays for cleaning. The website asks you to ring ahead if driving a long way",
-      "price": "Adults $20; children 10–15 $10; under 10 $5; complimentary for hotel guests"
+      "price": "Adults $20; children 10–15 $10; under 10 $5; complimentary for hotel guests",
+      "photoAlt": "Steaming stone-walled hot pool surrounded by ferns at Okoroire Hot Springs"
     }
   },
   {
@@ -1212,6 +1228,8 @@
     "address": "495 Gordonton Road, Gordonton",
     "indoor": false,
     "km": null,
+    "photo": "zealong.webp",
+    "photoAlt": "Zealong 茶园的白色主楼和花瓣造型喷泉雕塑",
     "tag": "茶园与品茶",
     "description": "位于 Hamilton 北侧 Gordonton 的茶园，可以参加茶园导览，或在茶室坐下来喝茶。",
     "sourceId": "zealong",
@@ -1219,7 +1237,8 @@
     "en": {
       "tag": "Tea estate",
       "description": "A tea estate in Gordonton, north of Hamilton. Join a guided tour or sit down for tea in the Tea Room.",
-      "area": "Gordonton"
+      "area": "Gordonton",
+      "photoAlt": "The white main building and petal-shaped fountain sculpture at Zealong Tea Estate"
     }
   },
   {

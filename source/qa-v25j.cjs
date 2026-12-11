@@ -17,7 +17,7 @@ const targets=[
  ['home-tools','','.v25g-shortcut'],['home-teaser','','.v23-preview-shell']
 ];
 const tabs=['bins','urgent','pay','checklist','gst','units','seasonal','other'];
-const zh=['垃圾清运','急诊信息','税后收入','新移民清单','GST计算','单位换算','季节提醒','其他'];
+const zh=['垃圾清运','急诊信息','税后收入','留学生清单','GST计算','单位换算','季节提醒','其他'];
 const otherIds=['tool-weather','tool-school-terms','tool-find-school','tool-outages','tool-government','tool-fuel','tool-transport'];
 (async()=>{
  fs.mkdirSync(shots,{recursive:true});

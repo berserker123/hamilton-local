@@ -3,10 +3,11 @@ import riverTalkData from './data/river-talk.json' with { type: 'json' };
 import { liveArticles, talkHref, talkIdFromPath } from './river-talk.mjs';
 import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
-export const SECTION_ORDER = ['home','tools','living','weekend','kids','services'];
+// Frank 2026-12-10: 实用工具 after 亲子遛娃, before 便民黄页.
+export const SECTION_ORDER = ['home','living','weekend','kids','tools','services'];
 export const TOOL_TABS = [
   ['lookup','一键查','Address lookup'], ['bins','垃圾分类与收运','Rubbish & recycling'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
-  ['pay','税后收入','Pay calculator'], ['checklist','新移民清单','Arrival checklist'],
+  ['pay','税后收入','Pay calculator'], ['checklist','留学生清单','Student checklist'], ['benefits','家庭补贴','Family benefits'],
   ['gst','GST计算','GST calculator'], ['units','单位换算','Unit converter'],
   ['seasonal','季节提醒','Seasonal'], ['other','其他工具','Other tools'],
 ];
@@ -48,10 +49,12 @@ export function canonicalHash(hash) {
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
 export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
 export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
-const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '精选住宿', 'Stays'], ['travel', '出行', 'Getting around']];
+const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '亲友住宿', 'Family stays'], ['travel', '出行', 'Getting around']];
 const DEAL_TABS = new Set(['blackfriday', 'festive']);
+// Seasonal deals sit before 精选住宿 (Frank 2026-12-08).
+const withDeal = deal => { const at = LIVING_CORE.findIndex(([id]) => id === 'stays'); return [...LIVING_CORE.slice(0, at), deal, ...LIVING_CORE.slice(at)]; };
 export const TABS = {
-  living: [...LIVING_CORE, FESTIVE_TAB],
+  living: withDeal(FESTIVE_TAB),
   weekend: [['picks', '活动日历', 'Events Calendar'], ['markets', '周末集市', 'Weekend markets']],
   kids: [['map', 'Playground 地图', 'Playground map'], ['places', '遛娃好去处', 'Family outings'], ['parties', '派对与场地', 'Parties & venues']],
   services: [['daily', '生活便民', 'Everyday services'], ['home', '房屋维护', 'Home maintenance'], ['trades', '专业工种', 'Skilled trades'], ['pets', '宠物指南', 'Pet Guide'], ['advisors', '专业顾问', 'Professional Advice']],
@@ -93,10 +96,12 @@ export function href(route, tab, q, at) {
   return path + (params.size ? '?' + params : '');
 }
 
+// 本地生活 tab bar (Frank 2026-12-09 redesign): overview plus four core lists. U-Pick, seasonal deals and
+// getting around left the bar; their pages still work and the overview links to them.
+// Frank 2026-12-10 mockup: no overview; 屯里二三事 first (and the /living/ landing), festive deals last while in season.
+export const LIVING_NAV = [['talk', '屯里二三事', 'Tron Talk'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['grocers', '亚超与杂货', 'Asian grocers'], ['stays', '亲友住宿', 'Family stays']];
 export function livingNavTabs(opts = {}) {
-  if (showFestive(opts)) return [...LIVING_CORE, FESTIVE_TAB];
-  if (showDealsTab(opts)) return [...LIVING_CORE, BLACKFRIDAY_TAB];
-  return LIVING_CORE;
+  return showFestive(opts) ? [...LIVING_NAV, FESTIVE_TAB] : LIVING_NAV;
 }
 
 export function navTabs(route, opts = {}) {
@@ -119,8 +124,8 @@ const BF_META = {
   en: { title: 'Black Friday · Local Living · Hamilton Local', description: 'Hamilton Local · Local Living · Black Friday: compare NZ retailer Black Friday offers with typical prices from the last 90 days. Prices come from retailer pages; unverified offers are left out.' },
 };
 
-// Landing tab when a section URL names none. 便民黄页 opens on 生活便民 (Frank 2026-12-08).
-const DEFAULT_TAB = { services: 'daily' };
+// Landing tab when a section URL names none. 便民黄页 opens on 生活便民 (Frank 2026-12-08); 本地生活 on its overview (Frank 2026-12-09).
+const DEFAULT_TAB = { services: 'daily', living: 'talk' };
 export const defaultTab = route => DEFAULT_TAB[route] || TABS[route]?.[0][0] || '';
 
 const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
@@ -137,6 +142,12 @@ const CORE_PAGES = [...SECTION_ORDER, 'privacy', 'search'].flatMap(route => {
   };
   return [make(), ...(TABS[route] || []).map(([tab]) => make(tab))];
 });
+// 家庭补贴导航：中文搜索流量的入口，给它自己的标题和描述。
+const benefitsPage = CORE_PAGES.find(page => page.path === '/tools/benefits/');
+if (benefitsPage) {
+  benefitsPage.zh = { title: '我家能领哪些补贴：20小时免费、FamilyBoost、Best Start 中文自测 · Hamilton Local', description: '6 道题中文自测，看看你家可能符合哪些新西兰育儿和托儿补贴：20 小时免费早教、FamilyBoost、Best Start、托儿补贴和 OSCAR。附中文申请步骤和官网链接，持工签也能先看清自己能领哪几项。' };
+  benefitsPage.en = { title: 'Family Benefits Navigator: 20 Hours ECE, FamilyBoost, Best Start · Hamilton Local', description: 'Six questions to see which NZ childcare and family payments you may qualify for, with how to apply and official links: 20 Hours ECE, FamilyBoost, Best Start, Childcare Subsidy and OSCAR.' };
+}
 const festivePage = CORE_PAGES.find(page => page.path === '/living/festive/');
 if (festivePage) {
   festivePage.zh = { title: FESTIVE_META.zh.title, description: FESTIVE_META.zh.description };

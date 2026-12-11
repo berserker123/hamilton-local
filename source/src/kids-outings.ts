@@ -67,8 +67,6 @@ const SPECS: Spec[] = [
   { id: 'melville-park', category: 'skate', name: 'Melville Park', zh: 'Melville 公园', area: 'Melville', areaEn: 'Melville', address: 'Melville Park, Bader Street, Hamilton', phone: '+64 7 838 6699', hours: '公园开关时间未写明。周日 10:00–12:00 为轮滑俱乐部公众场。', hoursEn: 'Park gate hours are not stated. Sunday 10:00am–12:00pm is the roller-skating club’s public session.', price: '公园免费。轮滑票价请以官网为准。', priceEn: 'The park is free. Roller-skating admission: check the official website.', ages: '请以官网为准', agesEn: 'Check the official website.', url: 'https://hamilton.govt.nz/community-spaces/sports-parks/detail/melville-park/', description: '滑板碗、泵道和游乐场。带小朋友时注意免牵引遛狗区是分开的。', descriptionEn: 'A skate bowl, pump track and playground. The off-leash dog area is separate, so keep children clear of it.' },
   { id: 'hillcrest-pump', category: 'skate', name: 'Hillcrest Stadium pump track', zh: 'Hillcrest Stadium 泵道', area: 'Hillcrest', areaEn: 'Hillcrest', address: 'Cambridge Road, Hillcrest, Hamilton', phone: '+64 7 838 6699', hours: '请以官网为准', hoursEn: 'Check the official website.', price: '免费', priceEn: 'Free', ages: '请以官网为准', agesEn: 'Check the official website.', url: 'https://hamilton.govt.nz/community-spaces/parks/detail/hillcrest-stadium', description: '柏油自行车道和泵道，适合学骑车、滑步车。', descriptionEn: 'A sealed bike track and pump track for learning to ride or scoot.' },
   { id: 'elliott-park', category: 'skate', name: 'Elliott Park', zh: 'Elliott 公园', area: 'Nawton', areaEn: 'Nawton', address: 'Elliott Park, Nawton, Hamilton', phone: '+64 7 838 6699', hours: '请以官网为准', hoursEn: 'Check the official website.', price: '免费', priceEn: 'Free', ages: '请以官网为准', agesEn: 'Check the official website.', url: 'https://hamilton.govt.nz/community-spaces/playgrounds/detail/elliott-park', description: '滑板场、半场篮球和游乐场。', descriptionEn: 'A skatepark, half-court basketball and a playground.' },
-  { id: 'chedworth-bowl', category: 'skate', name: 'Chedworth mini bowl', zh: 'Chedworth 迷你碗池', area: 'Chedworth', areaEn: 'Chedworth', address: 'Chedworth Avenue, Chedworth, Hamilton', phone: '+64 7 838 6699', hours: '请以官网为准', hoursEn: 'Check the official website.', price: '免费', priceEn: 'Free', ages: '请以官网为准', agesEn: 'Check the official website.', url: 'https://hamilton.govt.nz/community-spaces/playgrounds/detail/chedworth-park/', description: '小型游乐场和迷你滑板碗，适合初学。', descriptionEn: 'A small playground and mini skate bowl for beginners.' },
-  { id: 'fairfield-skatepark', category: 'skate', name: 'Fairfield Skatepark', zh: 'Fairfield 滑板场', area: 'Fairfield', areaEn: 'Fairfield', address: 'Fairfield Park, Fairfield, Hamilton', phone: '+64 7 838 6699', hours: '请以官网为准', hoursEn: 'Check the official website.', price: '免费', priceEn: 'Free', ages: '面向各级骑手，含初学者', agesEn: 'For riders of all levels, including beginners', url: 'https://hamilton.govt.nz/strategies-plans-and-projects/projects/city-wide-community/fairfield-skate-park-refresh', description: '刷新后的滑板场，也有半场篮球和遮荫。', descriptionEn: 'The refreshed skatepark, with half-court basketball and shade.' },
 ];
 
 export const OUTING_CARD_PHOTOS = [
@@ -110,9 +108,45 @@ export const OUTING_CARD_PHOTOS = [
   },
 ] as const;
 
+// Photos Frank supplied himself (2026-12-10). No author, licence or source fields: the credit lists above only walk OUTING_CARD_PHOTOS, so these stay out of them.
+// photoPosition is the CSS object-position used when the card crops the image (the media box is portrait-ish beside the text).
+export const OUTING_OWN_PHOTOS: ReadonlyArray<{ id: string; photo: string; photoPosition?: string; photoAlt: string; photoAltEn: string }> = [
+  { id: 'jago-town', photo: 'jago-town.webp', photoAlt: 'Jago Town 室内游乐场里的滑梯和攀爬架', photoAltEn: 'Slides and climbing frames inside Jago Town' },
+  { id: 'chipmunks-hamilton', photo: 'chipmunks-hamilton.webp', photoPosition: '72% 50%', photoAlt: 'Chipmunks 室内乐园的紫色门面和招牌', photoAltEn: 'The purple Chipmunks Playland & Cafe frontage and sign' },
+  { id: 'timezone-the-base', photo: 'timezone-the-base.webp', photoAlt: 'Timezone The Base 店的入口和招牌', photoAltEn: 'Timezone The Base entrance and sign' },
+  { id: 'timezone-victoria', photo: 'timezone-victoria.webp', photoAlt: 'Timezone 维多利亚街店的门面', photoAltEn: 'Timezone Victoria Street shopfront' },
+  { id: 'fun-zone-hamilton', photo: 'fun-zone-hamilton.webp', photoPosition: '50% 45%', photoAlt: 'Fun Zone 的墙面招牌', photoAltEn: 'Fun Zone wall sign' },
+  { id: 'inflatable-world', photo: 'inflatable-world.webp', photoAlt: 'Inflatable World 的充气游乐场地', photoAltEn: 'Inflatable World play hall with inflatables' },
+  { id: 'gallagher-aquatic', photo: 'gallagher-aquatic.webp', photoPosition: '50% 0%', photoAlt: 'Gallagher 水上中心的入口', photoAltEn: 'Gallagher Aquatic Centre entrance' },
+  { id: 'the-peak', photo: 'the-peak.webp', photoPosition: '70% 50%', photoAlt: 'The Peak 运动中心的外观', photoAltEn: 'The Peak sports centre exterior' },
+  { id: 'the-y-hamilton', photo: 'the-y-hamilton.webp', photoPosition: '45% 50%', photoAlt: 'The Y Hamilton 的外观', photoAltEn: 'The Y Hamilton building' },
+  { id: 'waikato-tennis', photo: 'waikato-tennis.webp', photoAlt: '怀卡托网球中心的球场', photoAltEn: 'Courts at Waikato Tennis Centre' },
+  { id: 'topspin-pickleball', photo: 'topspin-pickleball.webp', photoAlt: 'Topspin 匹克球的室内球场', photoAltEn: 'Indoor court at Topspin Pickleball' },
+  { id: 'porritt-stadium', photo: 'porritt-stadium.webp', photoPosition: '50% 0%', photoAlt: 'Porritt 体育场的指示牌', photoAltEn: 'Porritt Stadium sign' },
+  { id: 'bowl-and-social', photo: 'bowl-and-social.webp', photoAlt: 'Bowl & Social 的保龄球道', photoAltEn: 'Bowling lanes at Bowl & Social' },
+  { id: 'extreme-edge', photo: 'extreme-edge.webp', photoAlt: 'Extreme Edge ClimbZone 的彩色攀岩墙', photoAltEn: 'Colourful climbing walls at Extreme Edge ClimbZone' },
+  { id: 'boulder-co', photo: 'boulder-co.webp', photoAlt: 'Boulder Co. 抱石馆内的攀岩墙', photoAltEn: 'Bouldering walls inside Boulder Co.' },
+  { id: 'ninja-valley', photo: 'ninja-valley.webp', photoAlt: 'Ninja Valley 的橙黄色建筑外观', photoAltEn: 'Ninja Valley building exterior' },
+  { id: 'prodrive-golf', photo: 'prodrive-golf.webp', photoAlt: 'Prodrive Golf 的路边招牌', photoAltEn: 'Prodrive Golf roadside sign' },
+  { id: 'kaipaki-farmyard', photo: 'kaipaki-farmyard.webp', photoAlt: 'Kaipaki 农场的拖拉机滑梯', photoAltEn: 'Tractor slide at Kaipaki Farmyard' },
+  { id: 'melville-park', photo: 'melville-park.webp', photoAlt: 'Melville 公园的滑板碗池', photoAltEn: 'Skate bowl at Melville Park' },
+  { id: 'elliott-park', photo: 'elliott-park.webp', photoAlt: 'Elliott 公园的入口标牌', photoAltEn: 'Elliott Park entrance sign' },
+  { id: 'hillcrest-pump', photo: 'hillcrest-pump.webp', photoAlt: 'Hillcrest Stadium 的泵道', photoAltEn: 'Pump track at Hillcrest Stadium' },
+];
+
 function withCardPhoto<T extends { en: object }>(place: T, id: string): T {
   const photo = OUTING_CARD_PHOTOS.find(item => item.id === id);
-  if (!photo) return place;
+  if (!photo) {
+    const own = OUTING_OWN_PHOTOS.find(item => item.id === id);
+    if (!own) return place;
+    return {
+      ...place,
+      photo: own.photo,
+      photoAlt: own.photoAlt,
+      ...(own.photoPosition ? { photoPosition: own.photoPosition } : {}),
+      en: { ...place.en, photoAlt: own.photoAltEn },
+    };
+  }
   return {
     ...place,
     photo: photo.photo,

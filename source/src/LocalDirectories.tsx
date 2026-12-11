@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BedDouble, Cherry, Info, MapPin, PawPrint, X } from 'lucide-react';
 import { FeedbackLink } from './Feedback';
 import STAYS from './stays-v25.json';
+import { CopyAddress, openCardOnClick, stayScenes } from './CardBits';
 import PETS from './pets-v25.json';
 import UPICK from './upick-v25.json';
 import { CardKind } from './card-style';
@@ -31,14 +32,16 @@ function StayDetail({ item, t, close }: { item: Item; t: T; close: () => void })
     dialog.showModal(); document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = old; dialog.close(); opener.current?.focus({ preventScroll: true }); };
   }, []);
-  return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-stay-detail" aria-labelledby="stay-detail-title" onCancel={e => { e.preventDefault(); close(); }}><div className="sb-modal-heading"><h2 id="stay-detail-title">{t(item.zh, item.name)}</h2><button autoFocus className="sb-action" aria-label={t('关闭', 'Close')} onClick={close}><X /></button></div><p className="ia-secondary-name">{item.name}</p>{item.photo && <figure className="ia-detail-photo"><img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /><DirectoryPhotoCredit item={item} t={t} /></figure>}<p>{t(item.introZh, item.introEn)}</p>{item.phone && <p><a href={"tel:" + item.phone.replace(/\s/g, "")}>{item.phone}</a>{item.mobile && <> · <a href={"tel:" + item.mobile.replace(/\s/g, "")}>{item.mobile}</a></>}</p>}<p className="sb-icon-line"><MapPin aria-hidden="true" />{item.address}</p><a className="sb-action" href={item.url} target="_blank" rel="noopener noreferrer">{t('住宿详情与预订', 'Property details & booking')}<ArrowUpRight aria-hidden="true" /></a><FeedbackLink section={item.name} /></dialog>;
+  return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-stay-detail" aria-labelledby="stay-detail-title" onCancel={e => { e.preventDefault(); close(); }}><div className="sb-modal-heading"><h2 id="stay-detail-title">{t(item.zh, item.name)}</h2><button autoFocus className="sb-action" aria-label={t('关闭', 'Close')} onClick={close}><X /></button></div><p className="ia-secondary-name">{item.name}</p>{item.photo && <figure className="ia-detail-photo"><img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /></figure>}<p>{t(item.introZh, item.introEn)}</p>{item.phone && <p><a href={"tel:" + item.phone.replace(/\s/g, "")}>{item.phone}</a>{item.mobile && <> · <a href={"tel:" + item.mobile.replace(/\s/g, "")}>{item.mobile}</a></>}</p>}<p className="sb-icon-line"><MapPin aria-hidden="true" />{item.address}</p><a className="sb-action" href={item.url} target="_blank" rel="noopener noreferrer">{t('住宿详情与预订', 'Property details & booking')}<ArrowUpRight aria-hidden="true" /></a><FeedbackLink section={item.name} /></dialog>;
 }
 function DirectoryCard({ item, t, label, kind, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; official?: boolean; kind: CardKind; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
   const chinese = t('中', 'en') !== 'en';
   const Icon = kind === 'stay' ? BedDouble : kind === 'pet' ? PawPrint : Cherry;
   const pill = label ? `${label} · ${item.area}` : item.area;
   const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name + ' ' + item.address);
-  return <article className="hl-spot" data-directory-id={item.id} data-card-kind={kind}>
+  const scenes = kind === 'stay' ? stayScenes(item.introZh, t) : [];
+  const open = () => { if (onDetails) onDetails(); else if (item.url) window.open(item.url, '_blank', 'noopener'); };
+  return <article className="hl-spot hl-spot-tap" data-directory-id={item.id} data-card-kind={kind} onClick={openCardOnClick(open)}>
     <div className="hl-spot-media">
       {item.photo ? <img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /> : <div className="hl-spot-fallback" aria-hidden="true"><Icon /><PhotoPlaceholderCaption id={item.id} index={placeholderIndex} t={t} /></div>}
       <span className="hl-spot-pill">{pill}</span>
@@ -50,18 +53,25 @@ function DirectoryCard({ item, t, label, kind, placeholderIndex, children, onDet
       <p className="hl-spot-copy">{t(item.introZh, item.introEn)}</p>
       {children}
       {item.phone && <p className="hl-spot-phone"><a href={'tel:' + item.phone.replace(/\s/g, '')}>{item.phone}</a></p>}
-      <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
-      <div className="hl-spot-tools">
+      {scenes.length > 0 && <div className="hl-spot-scenes">{scenes.slice(0, 2).map(x => <span key={x}>{x}</span>)}{scenes.length > 2 && <em>+{scenes.length - 2}</em>}</div>}
+      <div className="hl-spot-foot">
+        <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
         <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
+        <CopyAddress address={item.address} t={t} />
+        {onDetails ? <button type="button" className="hl-spot-cta hl-sr-only" onClick={() => onDetails()}>{t('查看详情', 'View details')}</button> : <a className="hl-spot-cta hl-sr-only" href={item.url} target="_blank" rel="noopener noreferrer">{t('查看详情', 'View details')}</a>}
       </div>
-      {onDetails ? <button type="button" className="hl-spot-cta" onClick={() => onDetails()}>{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></button> : <a className="hl-spot-cta" href={item.url} target="_blank" rel="noopener noreferrer">{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></a>}
       <FeedbackLink section={item.name} />
     </div>
   </article>;
 }
 export function Stays({ t }: { t: T }) {
   const [selected, setSelected] = useState<Item | null>(null);
-  return <section id="stays" className="v25-directory"><div className="v25-directory-heading"><BilingualTitle as="h2" zh="精选住宿" en="Stays" t={t} /><p>{t('按区域找一处落脚点，房型、价格与空房请查看住宿页面。', 'Find a place to stay by area. Check the property page for rooms, prices and availability.')}</p></div><div className="hl-spot-grid" data-accent="living">{STAYS.map((item, index) => <DirectoryCard key={item.id} item={item} label={item.type} kind="stay" t={t} placeholderIndex={index} onDetails={() => setSelected(item)} />)}</div>{selected && <StayDetail item={selected} t={t} close={() => setSelected(null)} />}</section>;
+  const [filter, setFilter] = useState('all');
+  // Frank 2026-12-09: quick filters from each stay's own description.
+  const FILTERS: [string, string, string, string | null][] = [['all', '全部', 'All', null], ['kitchen', '带厨房', 'Kitchen', '厨房'], ['hospital', '邻近医院', 'Near hospital', '医院'], ['base', '靠近 The Base', 'Near The Base', 'The Base']];
+  const word = FILTERS.find(f => f[0] === filter)?.[3];
+  const shown = word ? STAYS.filter(s => s.introZh.includes(word)) : STAYS;
+  return <section id="stays" className="v25-directory"><div className="v25-directory-heading"><BilingualTitle as="h2" zh={`亲友住宿 · ${STAYS.length} 家`} en={`Family stays · ${STAYS.length}`} t={t} /><p>{t('按区域找一处落脚点，房型、价格与空房请查看住宿页面。', 'Find a place to stay by area. Check the property page for rooms, prices and availability.')}</p></div><div className="hl-filter-chips" role="group" aria-label={t('筛选住宿', 'Filter stays')}>{FILTERS.map(([id, zh, en, w]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{t(zh, en)}<span>{w ? STAYS.filter(s => s.introZh.includes(w)).length : STAYS.length}</span></button>)}</div><div className="hl-spot-grid" data-accent="living">{shown.map((item, index) => <DirectoryCard key={item.id} item={item} label={item.type} kind="stay" t={t} placeholderIndex={index} onDetails={() => setSelected(item)} />)}</div>{selected && <StayDetail item={selected} t={t} close={() => setSelected(null)} />}</section>;
 }
 // Frank 2026-12-08: pet shops removed; the guide keeps pet services only. Shop data stays in pets-v25.json.
 const PET_ORDER = ['vets', 'dog-parks', 'boarding', 'grooming', 'daycare'];

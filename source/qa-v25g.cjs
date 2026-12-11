@@ -52,8 +52,8 @@ const report={url:base,browser:'Chromium 1254',browserPlugin:'Browser plugin not
   await p.locator('#pay-hourly').fill('25');await p.locator('#pay-kiwi').selectOption('0');assert.equal(await p.getByTestId('pay-net').innerText(),'$828.50');
   report.checks.push('Pay defaults, $25 × 40h M/M SL, PAYE/ACC no double deduction, no-KiwiSaver, empty/negative/zero inputs');
 
-  await open('#/tools?tab=checklist');assert.equal(await p.locator('.v25g-check-card').count(),5);
-  const bank=p.locator('#arrival-bank');await bank.locator('summary').focus();await p.keyboard.press('Enter');assert.equal(await bank.getAttribute('open'),'');assert.equal(await bank.locator('ol li').count(),4);
+  await open('#/tools?tab=checklist');assert.equal(await p.locator('.v25g-check-card').count(),14);
+  const bank=p.locator('#arrival-bank');await bank.locator('summary').focus();await p.keyboard.press('Enter');assert.equal(await bank.getAttribute('open'),'');assert.equal(await bank.locator('ol li').count(),3);
   await snap('checklist.png','#tool-checklist');
   for(const card of await p.locator('.v25g-check-card').all())assert.equal(await card.locator('.v25g-sources a').count()>0,true);
   report.checks.push('Five numbered arrival accordions with materials/time/cost, keyboard expansion and dated official links');

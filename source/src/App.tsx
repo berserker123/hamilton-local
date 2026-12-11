@@ -6,6 +6,7 @@ import { LogoMark } from './Logo';
 import { BlurText, Reveal, HeroMedia } from './Motion';
 import { SUPERMARKETS, URGENT, ROUTES, TEXT, LAKE_BAND } from './local-data';
 import { LookupTool } from './LookupTool';
+import { BenefitsTool } from './BenefitsTool';
 import PLACES from './places.json';
 import { OUTING_CATEGORIES, OUTING_CARD_PHOTOS, familyOutings } from './kids-outings';
 import MARKET_STREET_VIEW from './market-street-view.json';
@@ -22,7 +23,7 @@ import { CordResult } from './CordResult';
 import { CordPick } from './cord-picks';
 import WINDOW_CREDITS from './window-scene-credits.json';
 import { SCENES } from './experience-model';
-import { FeedbackProvider, FeedbackLauncher, FeedbackFooter, FeedbackLink } from './Feedback';
+import { FeedbackProvider, FeedbackLauncher, FeedbackLink } from './Feedback';
 import { Stays, Pets, UPick, PETS_NAME, STAY_PHOTOS, DirectoryPhotoCredit } from './LocalDirectories';
 import { installCardStyle, placeQuickInfo } from './card-style';
 import { PhotoFlip } from './PhotoFlip';
@@ -33,8 +34,13 @@ import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
 import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab } from './site-routes.mjs';
 import { navigate } from './navigate';
 import { RiverTalkPage, TalkFeatureBanner } from './RiverTalk';
+import { talkHref } from './river-talk.mjs';
 import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
 import { FoodGuide } from './FoodGuide';
+import { LivingMeta } from './LivingHub';
+import { CopyAddress, openCardOnClick } from './CardBits';
+import FOOD_DATA from './data/food-guide.json';
+import STAYS_DATA from './stays-v25.json';
 import { BlackFriday } from './BlackFriday';
 import { servicePlaceholderLine } from './service-placeholders';
 import { HomeDirectory } from './HomeDirectory';
@@ -59,7 +65,7 @@ const SECTIONS = [
   { id: 'tools', zh: '实用工具', en: 'Daily Essentials', Icon: ShieldCheck },
   { id: 'services', zh: '便民黄页', en: 'Local Services', Icon: Wrench },
 ] .sort((a, b) => SECTION_ORDER.indexOf(a.id as Route) - SECTION_ORDER.indexOf(b.id as Route));
-// 屯里二三事 left the top nav on 2026-11-29 (Frank); it is reached from its homepage section.
+// 屯里二三事 left the top nav on 2026-11-29 (Frank). Since 2026-12-08 it sits under 本地生活: a tab there, and the nav marks 本地生活 on its pages.
 const NAV_ITEMS = SECTIONS;
 const MARKET_CHECKED = SUPERMARKETS.filter(s => s.verificationStatus === 'verified').length;
 const MARKET_PENDING = SUPERMARKETS.length - MARKET_CHECKED;
@@ -78,6 +84,8 @@ function OutLink({ id, children, className = 'sb-action' }: { id: string; childr
 function Empty({ t, title, detail }: { t: T; title?: string; detail?: string }) {
   return <div className="ia-empty sb-card" data-testid="empty-state"><span className="sb-icon-disc"><BookOpen /></span><p className="ia-kicker">{t('慢慢整理，认真收录', 'A guide worth taking time over')}</p><h2>{title || t('内容整理中', 'Coming soon')}</h2><p>{detail || t('确认好实用的信息，再和你分享。', 'We’re gathering useful local information to share here.')}</p></div>;
 }
+// Counts on the 本地生活 tabs (Frank 2026-12-09 mockup), straight from the lists.
+const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
 function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 'search'>; tab: string; t: T }) {
   const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
   const tabs = navTabs(route, opts);
@@ -88,7 +96,7 @@ function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 's
     if (next < 0) return;
     e.preventDefault(); navigate(href(route, tabs[next][0]));
     requestAnimationFrame(() => document.getElementById('tab-' + tabs[next][0])?.focus());
-  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}</a>)}</div>;
+  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}{route === 'living' && livingCount(id) != null && <span className="hl-tab-count">{livingCount(id)}</span>}</a>)}</div>;
 }
 type Place = typeof PLACES[number];
 function placeHref(p: Place) {
@@ -104,7 +112,7 @@ function PlaceDetail({ place: p, lang, t, close, separateName = false }: { place
   useEffect(() => { const dialog = ref.current!; dialog.showModal(); const old = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = old; dialog.close(); opener.current?.focus({ preventScroll: true }); }; }, []);
   const title = lang === 'zh' ? p.zh : p.name;
   return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-place-detail" aria-labelledby="place-detail-title" onCancel={e => { e.preventDefault(); close(); }} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } }}><div className="sb-modal-heading"><h2 id="place-detail-title">{title}</h2><button autoFocus className="sb-action" onClick={close} aria-label={t('关闭', 'Close')}><X /></button></div>
-    {'photo' in p && p.photo && <figure className="ia-detail-photo"><img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} />{p.photoCredit && <figcaption className="ia-detail-credit">{t('照片', 'Photo')} · {p.photoCredit} · <a href={p.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{p.photoLicense}</a> · <a href={p.photoSource} target="_blank" rel="noopener noreferrer">{t('原图与出处', 'Original photograph')}</a></figcaption>}</figure>}
+    {'photo' in p && p.photo && <figure className="ia-detail-photo"><img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} style={'photoPosition' in p && p.photoPosition ? { objectPosition: p.photoPosition } : undefined} /></figure>}
     {lang === 'zh' && <p className="ia-secondary-name">{p.name}</p>}
     <p>{t(p.description, p.en.description)}</p>
     <PlaceHighlights place={p} t={t} />
@@ -114,22 +122,24 @@ function PlaceDetail({ place: p, lang, t, close, separateName = false }: { place
     <p>{('url' in p && p.url) || ('sourceId' in p && URLS[p.sourceId]) ? <a className="sb-action" href={placeHref(p)} target="_blank" rel="noopener noreferrer">{p.id === 'hamilton-gardens' ? t('访问花园官网', 'Visit Hamilton Gardens') : t('打开来源', 'Open source')}<ArrowUpRight aria-hidden="true" /></a> : t('请以官网为准', 'Check the official website.')}</p>
   </dialog>;
 }
-function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', showFacts = false }: { places: Array<typeof PLACES[number] & { categoryZh?: string; categoryEn?: string; ages?: string; agesEn?: string; phone?: string }>; lang: Lang; t: T; separateName?: boolean; accent?: 'living' | 'kids'; showFacts?: boolean }) {
+function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', showFacts = false, classic = false }: { classic?: boolean;  places: Array<typeof PLACES[number] & { categoryZh?: string; categoryEn?: string; ages?: string; agesEn?: string; phone?: string }>; lang: Lang; t: T; separateName?: boolean; accent?: 'living' | 'kids'; showFacts?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const open = places.find(p => p.id === openId);
   const openPlace = (id: string) => setOpenId(id);
   let placeholderIndex = 0;
-  return <><div className="hl-spot-grid" data-accent={accent}>{places.map(p => {
+  return <><div className="hl-spot-grid" data-accent={accent} data-classic={classic ? '' : undefined}>{places.map(p => {
     const area = t(p.area, p.en.area);
     const pill = showFacts && p.categoryZh ? t(p.categoryZh, p.categoryEn || p.categoryZh) : p.km != null ? `${area} · ${t('约', '~')}${p.km} km` : area;
     const address = p.address ? t(p.address, p.id === 'te-awa' ? p.en.area : p.address) : '';
+    const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address);
     const hours = 'hours' in p && p.hours ? t(p.hours, 'hours' in p.en && p.en.hours ? p.en.hours : p.hours) : '';
     const price = 'price' in p && p.price ? t(p.price, 'price' in p.en && p.en.price ? p.en.price : p.price) : '';
     const ages = p.ages ? t(p.ages, p.agesEn || p.ages) : '';
     const phone = p.phone || '';
-    return <article className="hl-spot" key={p.id} data-place-id={p.id}>
+    const scenes = [p.tag ? t(p.tag, p.en.tag || p.tag) : '', p.free ? t('免费开放', 'Free') : ''].filter(Boolean);
+    return <article className="hl-spot hl-spot-tap" key={p.id} data-place-id={p.id} onClick={openCardOnClick(() => openPlace(p.id))}>
       <div className="hl-spot-media">
-        {'photo' in p && p.photo ? <img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} /> : <div className="hl-spot-fallback" aria-hidden="true"><Trees /><PhotoPlaceholderCaption id={p.id} index={placeholderIndex++} t={t} /></div>}
+        {'photo' in p && p.photo ? <img src={'./photos/' + p.photo} alt={lang === 'zh' ? p.photoAlt : p.en.photoAlt} style={'photoPosition' in p && p.photoPosition ? { objectPosition: p.photoPosition } : undefined} /> : <div className="hl-spot-fallback" aria-hidden="true"><Trees /><PhotoPlaceholderCaption id={p.id} index={placeholderIndex++} t={t} /></div>}
         <span className="hl-spot-pill">{pill}</span>
         <button type="button" className="hl-spot-info" aria-label={t('查看来源与详情', 'View source and details')} onClick={() => openPlace(p.id)}><Info aria-hidden="true" /></button>
       </div>
@@ -142,11 +152,16 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
         {showFacts && price && <p className="hl-spot-copy">{price}</p>}
         {showFacts && ages && <p className="hl-spot-copy">{ages}</p>}
         {showFacts && phone && <p className="hl-spot-copy">{phone}</p>}
-        {address && <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>}
-        <div className="hl-spot-tools">
-          <a className="hl-spot-icon" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address)} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
+        {scenes.length > 0 && <div className="hl-spot-scenes">{scenes.slice(0, 2).map(x => <span key={x}>{x}</span>)}</div>}
+        <div className="hl-spot-foot">
+          {address && (classic
+            // 日常好去处 big cards (Frank 2026-12-10): the address line itself is the Google Maps link.
+            ? <a className="hl-spot-address" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /><span>{address}</span></a>
+            : <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{address}</span></p>)}
+          {!(classic && address) && <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>}
+          {address && <CopyAddress address={address} t={t} />}
+          <button type="button" className="hl-spot-cta hl-sr-only" onClick={() => openPlace(p.id)}>{t('查看详情', 'View details')}</button>
         </div>
-        <button type="button" className="hl-spot-cta" onClick={() => openPlace(p.id)}>{t('查看详情', 'View details')}<ArrowUpRight aria-hidden="true" /></button>
         <FeedbackLink section={p.name} />
       </div>
     </article>;
@@ -157,19 +172,49 @@ const FAMILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && p.km != nu
 // Everyday outings: every outdoor place, plus out-of-town day trips (km > 10) even when indoor.
 // City indoor spots (museum, library, Waterworld) and Magical Bridge stay in Kids & Family.
 const DAILY_PLACES = PLACES.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
+const livingListed = () => FOOD_DATA.places.length + DAILY_PLACES.length + SUPERMARKETS.length + STAYS_DATA.length;
 function Living({ tab, query, lang, t, toast }: { tab: string; query: string; lang: Lang; t: T; toast: (text: string) => void }) {
   const [q, setQ] = useState(query);
+  const [placeFilter, setPlaceFilter] = useState('all');
+  const [placeType, setPlaceType] = useState('all');
+  if (tab === 'talk' || tab === 'hub' || !tab) return <RiverTalkPage t={t} pathname="/talk/" />;
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'stays') return <Stays t={t} />;
   if (tab === 'travel') return <TravelHub t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;
   if (tab === 'places') {
-    const places = DAILY_PLACES.filter(p => !q || [p.zh, p.name, p.area, p.description, p.en.description].join(' ').toLowerCase().includes(q.toLowerCase()));
-    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh="日常好去处" en="Everyday outings" introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
+    const searched = DAILY_PLACES.filter(p => !q || [p.zh, p.name, p.area, p.description, p.en.description].join(' ').toLowerCase().includes(q.toLowerCase()));
+    // Frank 2026-12-09: quick filters from the place data (free flag, distance from the city centre).
+    const PLACE_FILTERS: [string, string, string, (p: typeof DAILY_PLACES[number]) => boolean][] = [
+      ['all', '全部', 'All', () => true],
+      ['free', '免费', 'Free', p => !!p.free],
+      ['city', '市区 10 km 内', 'Within 10 km', p => p.km != null && p.km <= 10],
+      ['near', '10–30 km', '10–30 km', p => p.km != null && p.km > 10 && p.km <= 30],
+      ['far', '30 km 以上', 'Over 30 km', p => p.km != null && p.km > 30],
+    ];
+    // Frank 2026-12-10: filter by kind too, grouped from each place's own tag (a place can sit in more than one group).
+    const kindText = (p: typeof DAILY_PLACES[number]) => p.tag + ' ' + p.en.tag + ' ' + p.en.description;
+    const PLACE_TYPES: [string, string, string, RegExp][] = [
+      ['walk', '步道徒步', 'Walks', /步道|环线|步行|栈道|山顶|观景|悬索桥|森林|丛林/],
+      ['water', '湖边水边', 'Lakes & water', /湖|海滩|瀑布|海边|溪|清泉/],
+      ['garden', '花园草地', 'Gardens & lawns', /花园|草地|野餐|庄园/],
+      ['kids', '亲子遛娃', 'With kids', /游乐场|动物|奇异鸟|亲子|小小孩|kids|children|family|toddler/i],
+      ['spa', '温泉', 'Hot pools', /温泉/],
+      ['town', '小镇与博物馆', 'Towns & museums', /博物馆|历史|小镇|电影|茶园|遗址/],
+    ];
+    const activeFilter = PLACE_FILTERS.find(f => f[0] === placeFilter) || PLACE_FILTERS[0];
+    const activeType = PLACE_TYPES.find(f => f[0] === placeType);
+    const ofType = activeType ? searched.filter(p => activeType[3].test(kindText(p))) : searched;
+    const places = ofType.filter(activeFilter[3]);
+    const filterBar = <div className="hl-filter-rows">
+      <div className="hl-filter-chips" role="group" aria-label={t('按类型筛选', 'Filter by kind')}><span className="hl-filter-label">{t('类型', 'Kind')}</span><button type="button" aria-pressed={placeType === 'all'} onClick={() => setPlaceType('all')}>{t('全部', 'All')}<span>{searched.filter(activeFilter[3]).length}</span></button>{PLACE_TYPES.map(([id, zh, en, re]) => <button key={id} type="button" aria-pressed={placeType === id} onClick={() => setPlaceType(id)}>{t(zh, en)}<span>{searched.filter(p => re.test(kindText(p)) && activeFilter[3](p)).length}</span></button>)}</div>
+      <div className="hl-filter-chips" role="group" aria-label={t('按距离筛选', 'Filter by distance')}><span className="hl-filter-label">{t('距离', 'Distance')}</span>{PLACE_FILTERS.map(([id, zh, en, test]) => <button key={id} type="button" aria-pressed={placeFilter === id} onClick={() => setPlaceFilter(id)}>{t(zh, en)}<span>{ofType.filter(test).length}</span></button>)}</div>
+    </div>;
+    return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh={`日常好去处 · ${DAILY_PLACES.length} 处`} en={`Everyday outings · ${DAILY_PLACES.length}`} introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" classic /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
   }
   const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
-  return <><DirectoryHeading eyebrow="GROCERY" zh="亚超与杂货" en="Asian grocers" introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
+  return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
   <div className="hl-spot-grid" data-accent="living">{markets.map((s, index) => {
     const viewpoint = MARKET_STREET_VIEW[s.id as keyof typeof MARKET_STREET_VIEW];
     return <article key={s.id} data-market-id={s.id} className="hl-spot">
@@ -199,10 +244,16 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
 function Weekend({ tab, t }: { tab: string; t: T }) {
   return <WeekendAgenda key={tab === 'festivals' ? 'picks' : tab} mode={tab === 'markets' ? 'markets' : 'picks'} t={t} />;
 }
+// Photo credits for the cards on the current page. They are listed in the footer's last line instead of in each detail dialog.
+type FootCredit = { id: string; zh: string; name: string; photoCredit?: string; photoLicense?: string; photoLicenseUrl?: string; photoSource?: string };
+function footerCredits(route: string, tab: string): FootCredit[] {
+  const shown: FootCredit[] = route === 'kids' && tab === 'places' ? familyOutings() : route === 'living' && tab === 'places' ? DAILY_PLACES : route === 'living' && tab === 'stays' ? STAY_PHOTOS : [];
+  return shown.filter(p => p.photoCredit);
+}
 function FamilyOutings({ lang, t }: { lang: Lang; t: T }) {
   const [category, setCategory] = useState('all');
   const places = familyOutings().filter(place => category === 'all' || place.categoryId === category);
-  return <><div role="tablist" aria-label={t('去处分类', 'Outing categories')} className="sb-tabs ia-tabs ia-tabs-compact">{[[ 'all', '全部', 'All' ] as const, ...OUTING_CATEGORIES.map(item => [item.id, item.zh, item.en] as const)].map(([id, zh, en]) => <button type="button" key={id} className={'sb-tab' + (category === id ? ' sb-tab-on' : '')} aria-selected={category === id} onClick={() => setCategory(id)}>{t(zh, en)}</button>)}</div><PlaceGrid places={places} lang={lang} t={t} separateName accent="kids" showFacts /></>;
+  return <><div role="tablist" aria-label={t('去处分类', 'Outing categories')} className="sb-tabs ia-tabs ia-tabs-compact">{[[ 'all', '全部', 'All' ] as const, ...OUTING_CATEGORIES.map(item => [item.id, item.zh, item.en] as const)].map(([id, zh, en]) => <button type="button" key={id} className={'sb-tab' + (category === id ? ' sb-tab-on' : '')} aria-selected={category === id} onClick={() => setCategory(id)}>{t(zh, en)}</button>)}</div><PlaceGrid places={places} lang={lang} t={t} separateName accent="kids" showFacts classic /></>;
 }
 function Kids({ tab, lang, t }: { tab: string; lang: Lang; t: T }) {
   if (tab === 'places') return <FamilyOutings lang={lang} t={t} />;
@@ -256,6 +307,7 @@ const TOOL_PICKS: CordPick[] = [
 function Tools({ tab, lang, t }: { tab: string; lang: Lang; t: T }) {
   if (['pay','checklist','gst','units','seasonal'].includes(tab)) return <PracticalTools tab={tab} t={t} />;
   if (tab === 'lookup') return <LookupTool t={t} />;
+  if (tab === 'benefits') return <BenefitsTool t={t} />;
   const text = TEXT[lang];
   const bins = [{ color: 'red', label: text.red, note: text.redNote }, { color: 'yellow', label: text.yellow, note: text.yellowNote }, { color: 'glass', label: text.glass, note: text.glassNote }, { color: 'food', label: text.food, note: text.foodNote }];
   return <>{tab === 'bins' && <div id="tool-bins" className="sb-card sb-panel"><div className="sb-panel-heading"><span className="sb-icon-disc"><Trash2 /></span><div><h2>{text.binH}</h2><p>{text.binP}</p></div></div><div className="sb-bin-schedules">{[{ label: text.redWeek, items: [bins[0], bins[3]] }, { label: text.yellowWeek, items: [bins[1], bins[2], bins[3]] }].map(col => <div className="sb-bin-week" key={col.label}><h3><Calendar />{col.label}</h3>{col.items.map(b => <div className="sb-bin-row" key={b.color}><span className={'sb-bin-dot sb-dot-' + b.color} /><div><strong>{b.label}</strong><p>{b.note}</p></div></div>)}</div>)}</div><div className="sb-bin-lookup"><p>{text.binDay}</p><OutLink id="hcc-bins">{text.lookup}</OutLink></div><p className="sb-icon-line ia-section-note"><Clock /><span>{text.binTip}</span></p></div>}
@@ -291,9 +343,9 @@ function Home({ lang, t, scene }: { lang: Lang; t: T; scene: number }) {
 
 
   }
-  return <><section className="sb-hero"><HeroMedia scene={scene} /><div className="sb-hero-shade" />{readHeroMode() === "window" && <span className="v22-scene-label" aria-hidden="true">{lang === 'zh' ? SCENES[scene].zh + ' · ' + SCENES[scene].en : SCENES[scene].en}</span>}<div className="sb-hero-content"><div className="sb-sticker"><Sparkles size={14} />{t('Hamilton 与 Waikato 的日常生活指南', 'Your everyday guide to Hamilton & Waikato')}</div><h1 className="sb-h1" tabIndex={-1} key={lang}><BlurText className="sb-h1a" text={t('在汉密尔顿，', 'Life in Hamilton,')} /><BlurText className="sb-h1b" delay={120} text={t('把日子过得更顺手', 'made a little easier')} /></h1><p className="sb-lead">{t('从一日三餐到周末时光，从带娃出门到日常琐事。\n在这里，找到离生活近一点的信息。', 'From the weekly shop to a weekend outside. Find the local information that makes everyday life a little easier.')}</p><form className="sb-search ia-hero-search" onSubmit={search}><Search /><input type="search" aria-label={t('搜索本地信息', 'Search local information')} placeholder={dealsSearchPlaceholder('home', t, dealsOpts)} value={query} onChange={e => setQuery(e.target.value)} /><button className="sb-btn" type="submit">{t('搜索', 'Search')}</button></form><div className="ia-quick-links"><a className="ia-quick-lookup" href={href('tools', 'lookup')}>{t('一键查：输入地址看学区、急诊、家庭医生', 'Address lookup: zones, urgent care, GPs')}</a><a href={href('tools', 'bins')}>{t('垃圾分类与收运', 'Rubbish & recycling')}</a><a href={href('tools', 'urgent', undefined, 'urgent-clinics')}>{t('急诊诊所查询', 'Urgent care')}</a><a href={href('tools', 'other', undefined, 'tool-school-terms')}>{t('学期与假期', 'Terms & holidays')}</a><a href={href('tools', 'other', undefined, 'tool-find-school')}>{t('学区查询', 'School zones')}</a><a href="https://www.gaspy.nz/stats.html" target="_blank" rel="noopener noreferrer">{t('油价查询', 'Fuel prices')}</a></div><a href="#overview" onClick={e => { e.preventDefault(); document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' }); }} className="sb-ghost ia-explore">{t('看看本地生活', 'Explore local life')}<ArrowDown /></a></div><div className="sb-hero-weather"><OutLink id="metservice-hamilton" className="sb-pill ia-weather"><Sun />{t('Hamilton 天气 · 查看预报', 'Hamilton weather · View forecast')}</OutLink></div><span className="sb-hero-location">Hamilton · Waikato · New Zealand</span></section>
+  return <><section className="sb-hero"><HeroMedia scene={scene} /><div className="sb-hero-shade" />{readHeroMode() === "window" && <span className="v22-scene-label" aria-hidden="true">{lang === 'zh' ? SCENES[scene].zh + ' · ' + SCENES[scene].en : SCENES[scene].en}</span>}<div className="sb-hero-content"><div className="sb-sticker"><Sparkles size={14} />{t('Hamilton 与 Waikato 的日常生活指南', 'Your everyday guide to Hamilton & Waikato')}</div><h1 className="sb-h1" tabIndex={-1} key={lang}><BlurText className="sb-h1a" text={t('在汉密尔顿，', 'Life in Hamilton,')} /><BlurText className="sb-h1b" delay={120} text={t('把日子过得更顺手', 'made a little easier')} /></h1><p className="sb-lead">{t('从一日三餐到周末时光，从带娃出门到日常琐事。\n在这里，找到离生活近一点的信息。', 'From the weekly shop to a weekend outside. Find the local information that makes everyday life a little easier.')}</p><form className="sb-search ia-hero-search" onSubmit={search}><Search /><input type="search" aria-label={t('搜索本地信息', 'Search local information')} placeholder={dealsSearchPlaceholder('home', t, dealsOpts)} value={query} onChange={e => setQuery(e.target.value)} /><button className="sb-btn" type="submit">{t('搜索', 'Search')}</button></form><div className="ia-quick-links"><a className="ia-quick-lookup" href={href('tools', 'lookup')}>{t('一键查：输入地址看学区、急诊、家庭医生', 'Address lookup: zones, urgent care, GPs')}</a><a href={href('tools', 'pay')}>{t('税后收入计算', 'Take-home pay')}</a><a href={href('tools', 'checklist')}>{t('留学生到达清单', 'Student arrival checklist')}</a><a href={href('tools', 'urgent', undefined, 'urgent-clinics')}>{t('急诊与健康', 'Urgent care')}</a><a href={href('tools', 'other', undefined, 'tool-school-terms')}>{t('学期与假期', 'Terms & holidays')}</a><a href={href('tools', 'other', undefined, 'tool-find-school')}>{t('学区查询', 'School zones')}</a></div><a href="#overview" onClick={e => { e.preventDefault(); document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' }); }} className="sb-ghost ia-explore">{t('看看本地生活', 'Explore local life')}<ArrowDown /></a></div><div className="sb-hero-weather"><OutLink id="metservice-hamilton" className="sb-pill ia-weather"><Sun />{t('Hamilton 天气 · 查看预报', 'Hamilton weather · View forecast')}</OutLink></div><span className="sb-hero-location">Hamilton · Waikato · New Zealand</span></section>
   {/* Frank 2026-11-30: six blocks, no repeats. The stats and scrolling shortcuts were dropped as duplicates. */}
-  <div id="overview"><TalkFeatureBanner t={t} /></div><CommonTools t={t}><HomeLookup t={t} /><TravelLink t={t} /></CommonTools><HomeDirectory t={t} cats={SERVICE_CATS} /><HomeWeek t={t} /><HomeFood t={t} /></>;
+  <div id="overview"><TalkFeatureBanner t={t} /></div><HomeWeek t={t} /><HomeDirectory t={t} cats={SERVICE_CATS} /><HomeFood t={t} /></>;
 }
 export default function App() {
   const [state, setState] = useState(readRoute);
@@ -308,6 +360,7 @@ export default function App() {
   const t: T = (zh, en) => lang === 'zh' ? placeNames(zh) : en;
   const current = SECTIONS.find(s => s.id === state.route) || (state.route === 'search' ? { id: 'search', zh: '搜索结果', en: 'Search' } : state.route === 'talk' ? { id: 'talk', zh: '屯里二三事', en: 'Tron Talk' } : state.route === 'travel' ? { id: 'travel', zh: '出行', en: 'Travel' } : { id: 'privacy', zh: '隐私政策', en: 'Privacy Policy' });
   const sectionPhoto = SECTION_PHOTOS.find(photo => photo.route === (state.route === 'privacy' || state.route === 'search' ? 'living' : state.route));
+  const footCredits = footerCredits(state.route, state.tab);
   function toast(text: string) { setMessage(text); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setMessage(''), 3200); }
   useEffect(() => { const change = () => { setState(readRoute()); setModal(null); }; window.addEventListener('hl-navigate', change); return () => { window.removeEventListener('hl-navigate', change); clearTimeout(toastTimer.current); }; }, []);
   useEffect(() => { try { localStorage.setItem('hl-lang', lang); } catch {} applyDocumentMeta(location.pathname, lang, location.search, location.hostname); }, [lang, state]);
@@ -325,15 +378,15 @@ export default function App() {
     }
     if (routeChanged) { window.scrollTo({ top: 0, behavior: 'instant' }); document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }); }
   }, [state.route, state.tab, state.at]);
-  return <FeedbackProvider lang={lang} section={t(current.zh, current.en) + (state.tab ? " / " + state.tab : "")}><div className={'sb-root sb-dark ia-root' + (sectionPhoto ? ' ia-photo-page' : '')} data-route={state.route}>{sectionPhoto && <div className="ia-fixed-photo" aria-hidden="true"><img src={'./photos/' + sectionPhoto.file} alt="" /></div>}<a className="ia-skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t('跳转到内容', 'Skip to content')}</a><header className="sb-header"><div className="sb-header-inner"><a href={href('home')} className="sb-brand"><span className="sb-logo"><LogoMark /></span><span><span className="sb-brand-name">Hamilton Local</span><span className="sb-brand-sub">{lang === 'zh' ? '汉密尔顿生活指南' : 'Your local field guide'}</span></span></a><nav className="sb-desktop-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-nav ' + (s.id === state.route ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav><div className="sb-header-actions"><span className="ia-preview">{t('预览', 'Preview')}</span><ThemeToggle t={t} /><button data-testid="lang" className="sb-pill sb-language" aria-label={t('切换到英文', 'Switch to Chinese')} onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}><Globe />{lang === 'zh' ? 'EN' : '中文'}</button>{hasCord && <PullCord key={state.route} lang={lang} label={experience.label} status={experience.status} badge={experience.badge} onActivate={experience.activate} />}</div></div><nav className="sb-mobile-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-mnav ' + (s.id === state.route ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav></header>
-  <main id="main" tabIndex={-1}>{state.route === 'home' ? <Home lang={lang} t={t} scene={experience.scene} /> : state.route === 'privacy' ? <Privacy t={t} /> : state.route === 'search' ? <SearchResults query={state.q} t={t} /> : state.route === 'talk' ? <RiverTalkPage t={t} /> : state.route === 'travel' ? <TravelAuckland t={t} /> : <><div className={"ia-section-media" + (state.route === "weekend" ? " v25g-weekend-media" : "")} aria-hidden="true"><img src={'./photos/' + PAGE[state.route].photo} alt="" /></div><div className="sb-container ia-page-intro"><div className="ia-breadcrumb"><a href={href('home')}>{t('首页', 'Home')}</a><span>/</span><span>{t(current.zh, current.en)}</span></div><h1 className="ia-page-title" tabIndex={-1} key={current.id + lang}><BlurText text={t(current.zh, current.en)} /></h1><p className="ia-page-en">{lang === 'zh' ? current.en : current.zh}</p><div className="ia-intro-bottom"><p>{t(PAGE[state.route].zh, PAGE[state.route].en)}</p><button data-testid="sources-btn" className="sb-action" onClick={() => setModal('sources')}><BookOpen />{t('资料来源', 'Sources')}</button></div></div><Reveal className="ia-content" key={state.route}><div className="sb-container"><Tabs route={state.route} tab={state.tab} t={t} />{state.route === 'weekend' && <TravelLink t={t} variant="events" />}<div id="section-panel" role="tabpanel" aria-labelledby={'tab-' + state.tab} tabIndex={0}>
+  return <FeedbackProvider lang={lang} section={t(current.zh, current.en) + (state.tab ? " / " + state.tab : "")}><div className={'sb-root sb-dark ia-root' + (sectionPhoto ? ' ia-photo-page' : '')} data-route={state.route}>{sectionPhoto && <div className="ia-fixed-photo" aria-hidden="true"><img src={'./photos/' + sectionPhoto.file} alt="" /></div>}<a className="ia-skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t('跳转到内容', 'Skip to content')}</a><header className="sb-header"><div className="sb-header-inner"><a href={href('home')} className="sb-brand"><span className="sb-logo"><LogoMark /></span><span><span className="sb-brand-name">Hamilton Local</span><span className="sb-brand-sub">{lang === 'zh' ? '汉密尔顿生活指南' : 'Your local field guide'}</span></span></a><nav className="sb-desktop-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-nav ' + (s.id === state.route || (s.id === 'living' && state.route === 'talk') ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav><div className="sb-header-actions"><span className="ia-preview">{t('预览', 'Preview')}</span><ThemeToggle t={t} /><button data-testid="lang" className="sb-pill sb-language" aria-label={t('切换到英文', 'Switch to Chinese')} onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}><Globe />{lang === 'zh' ? 'EN' : '中文'}</button>{hasCord && <PullCord key={state.route} lang={lang} label={experience.label} status={experience.status} badge={experience.badge} onActivate={experience.activate} />}</div></div><nav className="sb-mobile-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-mnav ' + (s.id === state.route || (s.id === 'living' && state.route === 'talk') ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav></header>
+  <main id="main" tabIndex={-1}>{state.route === 'home' ? <Home lang={lang} t={t} scene={experience.scene} /> : state.route === 'privacy' ? <Privacy t={t} /> : state.route === 'search' ? <SearchResults query={state.q} t={t} /> : state.route === 'talk' ? <RiverTalkPage t={t} /> : state.route === 'travel' ? <TravelAuckland t={t} /> : <><div className={"ia-section-media" + (state.route === "weekend" ? " v25g-weekend-media" : "")} aria-hidden="true"><img src={'./photos/' + PAGE[state.route].photo} alt="" /></div><div className="sb-container ia-page-intro"><div className="ia-breadcrumb"><a href={href('home')}>{t('首页', 'Home')}</a><span>/</span><span>{t(current.zh, current.en)}</span></div><h1 className="ia-page-title" tabIndex={-1} key={current.id + lang}><BlurText text={t(current.zh, current.en)} /></h1><p className="ia-page-en">{lang === 'zh' ? current.en : current.zh}</p><div className="ia-intro-bottom"><p>{t(PAGE[state.route].zh, PAGE[state.route].en)}</p><button data-testid="sources-btn" className="sb-action" onClick={() => setModal('sources')}><BookOpen />{t('资料来源', 'Sources')}</button></div></div><Reveal className="ia-content" key={state.route}><div className="sb-container">{state.route === 'living' && <LivingMeta t={t} listed={livingListed()} />}<Tabs route={state.route} tab={state.tab} t={t} />{state.route === 'weekend' && <TravelLink t={t} variant="events" />}<div id="section-panel" role="tabpanel" aria-labelledby={'tab-' + state.tab} tabIndex={0}>
   {state.route === 'living' && <Living key={state.tab + state.q} tab={state.tab} query={state.q} lang={lang} t={t} toast={toast} />}
   {state.route === 'weekend' && <Weekend tab={state.tab} t={t} />}
   {state.route === 'kids' && <Kids tab={state.tab} lang={lang} t={t} />}
   {state.route === 'services' && <Services tab={state.tab} t={t} toast={toast} />}
   {state.route === 'tools' && <Tools tab={state.tab} lang={lang} t={t} />}
   <FeedbackLink section={t(current.zh, current.en)} /></div></div></Reveal></>}</main>
-  <footer className="sb-footer ia-footer"><div className="sb-container"><section className="hl-contact"><ContactCard t={t} /><FeedbackFooter /></section><div className="ia-footer-top"><div><a href={href('home')} className="sb-footer-brand"><LogoMark /><span>Hamilton Local</span></a><p>{t('离生活近一点。', 'A little closer to everyday life.')}</p></div><div className="ia-footer-actions"><button data-testid="credits-btn" className="sb-action" onClick={() => setModal('credits')}>{t('图片来源与授权', 'Photo credits')}<ArrowUpRight /></button><button className="sb-action" onClick={() => setModal('sources')}>{t('资料来源', 'Sources')}<BookOpen /></button></div></div><p className="ia-footer-note">{t('独立整理的本地生活指南，与所列机构及商家无关联。资料核对于', 'An independent local guide, unaffiliated with listed organisations and businesses. Records checked')} {CHECKED}。{t('信息可能变化，请以官方渠道为准。', ' Details may change; confirm with official sources.')} <a className="hl-privacy-link" href={href('travel')}>{t('去奥克兰怎么走', 'Getting to Auckland')}</a> <a className="hl-privacy-link" href={href('privacy')}>{t('隐私政策', 'Privacy')}</a></p><div className="hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div><div className="ia-footer-bottom"><span>© 2026 Hamilton Local</span>{sectionPhoto && <span className="ia-bg-credit">{t('背景', 'Photo')} · {sectionPhoto.author} · <a href={sectionPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">{sectionPhoto.license}</a> · <a href={sectionPhoto.source} target="_blank" rel="noopener noreferrer">{t(sectionPhoto.zh, sectionPhoto.en)}</a>{state.route === 'kids' && OUTING_CARD_PHOTOS.map(photo => <span key={photo.id}> · {t(photo.zh, photo.en)} · {photo.photoCredit} · <a href={photo.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{photo.photoLicense}</a></span>)}</span>}<span>{t('汉密尔顿 · 怀卡托', 'Hamilton · Waikato')}</span><span>Hamilton · Waikato · New Zealand</span></div></div></footer>
+  <footer className="sb-footer ia-footer hl-ft"><div className="sb-container"><div className="hl-ft-grid"><ContactCard t={t} /><div className="hl-ft-card hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div></div><div className="hl-ft-bar"><div className="hl-ft-brand"><a href={href('home')} className="sb-footer-brand"><LogoMark /><span>Hamilton Local</span></a><p className="hl-ft-note">{t('离生活近一点 · 独立整理，与所列机构及商家无关联（资料核对于 ', 'A little closer to everyday life · An independent guide, unaffiliated with listed organisations and businesses (records checked ')}{CHECKED}{t('）。信息可能变化，请以官方渠道为准。', '). Details may change; confirm with official sources.')}</p></div><div className="hl-ft-links"><button data-testid="credits-btn" type="button" className="hl-ft-pill" onClick={() => setModal('credits')}>{t('图片来源与授权', 'Photo credits')}<ArrowUpRight aria-hidden="true" /></button><button type="button" className="hl-ft-pill" onClick={() => setModal('sources')}>{t('资料来源', 'Sources')}<BookOpen aria-hidden="true" /></button><a className="hl-ft-pill" href={href('travel')}>{t('去奥克兰怎么走', 'Getting to Auckland')}</a></div></div><div className="ia-footer-bottom hl-ft-bottom"><span>© 2026 Hamilton Local</span><span>{t('汉密尔顿 Hamilton · 怀卡托 Waikato · New Zealand', 'Hamilton · Waikato · New Zealand')}</span></div>{(sectionPhoto || footCredits.length > 0) && <div className="hl-ft-credits">{sectionPhoto && <span className="ia-bg-credit">{t('背景', 'Photo')} · {sectionPhoto.author} · <a href={sectionPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">{sectionPhoto.license}</a> · <a href={sectionPhoto.source} target="_blank" rel="noopener noreferrer">{t(sectionPhoto.zh, sectionPhoto.en)}</a></span>}{footCredits.map(c => <span key={c.id} data-foot-credit={c.id}> · {t(c.zh, c.name)} · {c.photoCredit} · <a href={c.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{c.photoLicense}</a> · <a href={c.photoSource} target="_blank" rel="noopener noreferrer">{t('原图', 'Original')}</a></span>)}</div>}</div></footer>
   <FeedbackLauncher />
   <CordResult result={experience.result} dismiss={experience.dismiss} lang={lang} />
   <PageEffects route={state.route} season={experience.season} active={experience.active} burst={experience.burst} />

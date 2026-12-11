@@ -14,7 +14,7 @@ export function Privacy({ t }: { t: T }) {
     <div className="ia-content hl-privacy">
       <article className="sb-container" aria-label={t('隐私政策正文', 'Privacy policy details')}>
         <div className="hl-privacy-copy">
-          <p className="ia-section-note">{t('最后更新：', 'Last updated: ')}<time dateTime="2026-11-18">{t('2026年11月18日', '18 November 2026')}</time></p>
+          <p className="ia-section-note">{t('最后更新：', 'Last updated: ')}<time dateTime="2026-12-08">{t('2026年12月8日', '8 December 2026')}</time></p>
           <section aria-labelledby="privacy-who"><h2 id="privacy-who">{t('我们是谁', 'Who we are')}</h2>
             <p>{t('Hamilton Local 是独立运营的新西兰汉密尔顿本地信息网站。本政策说明我们如何按照新西兰《2020年隐私法》（Privacy Act 2020）处理个人信息。', 'Hamilton Local is an independently run local information website for Hamilton, New Zealand. This policy explains how we handle personal information under New Zealand’s Privacy Act 2020.')}</p>
             <p>{t('隐私问题请联系：', 'For privacy questions, email: ')}<a href="mailto:adminhamiltonlocal@gmail.com">adminhamiltonlocal@gmail.com</a>{t('。', '.')}</p>
@@ -34,6 +34,10 @@ export function Privacy({ t }: { t: T }) {
               <li>{t('每封邮件都附有退订链接，你可以随时退订。', 'Every email includes an unsubscribe link, so you can leave at any time.')}</li>
               <li>{t('RSS 订阅（/feed.xml）不需要任何个人信息。', 'The RSS feed (/feed.xml) needs no personal data.')}</li>
             </ul>
+          </section>
+          <section aria-labelledby="privacy-benefits"><h2 id="privacy-benefits">{t('家庭补贴自测问卷', 'Family benefits questionnaire')}</h2>
+            <p>{t('「家庭补贴」页的问卷（签证身份、居住时间、孩子年龄、托儿情况、是否工作、收入区间）只在你的浏览器里计算结果，不会发送给我们或任何第三方，也不会保存；关闭或刷新页面后答案就会清空。', 'The questionnaire on the Family benefits page (immigration status, time in NZ, children’s ages, childcare, work and income range) is worked out in your browser only. Your answers are not sent to us or anyone else and are not saved; they are cleared when you close or reload the page.')}</p>
+            <p>{t('同一页的「补贴规则提醒」订阅只收集你的邮箱，按上面「邮件订阅」一节处理；只有勾选「也想收每周一的本周活动」，才会同时订阅每周一的邮件。', 'The benefit-rules reminder on that page collects only your email address, handled as described under Email newsletter above. You also get the Monday email only if you tick that box.')}</p>
           </section>
           <section aria-labelledby="privacy-technical"><h2 id="privacy-technical">{t('地图、网站运行与偏好设置', 'Maps, site delivery and preferences')}</h2>
             <p>{t('游乐场地图使用本站打包的 Leaflet 地图库，并从 OpenStreetMap 加载地图图块。打开或移动地图时，图块服务商会收到 IP 地址、所请求的地图区域等技术请求数据；我们不请求你的设备定位。', 'The playground map uses locally bundled Leaflet and loads map tiles from OpenStreetMap. Opening or moving the map sends technical request data, such as your IP address and the requested map area, to the tile provider. We do not request your device location.')}</p>

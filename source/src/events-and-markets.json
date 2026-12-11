@@ -86,10 +86,13 @@
       "price_zh": "免费",
       "price_en": "Free entry",
       "source_url": "https://tewharetaonga.nz/whats-on/exhibitions/diane-prince-activist-artist",
+      "also": [
+        "https://hamilton.govt.nz/your-council/news/statement-on-removal-of-the-flag-from-diane-prince-activist-artist-exhibition"
+      ],
       "source_kind": "Official museum",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "毛利艺术家 Diane Prince 的绘画、编织和装置；展期 12/4–2027-07-11，每天 10am–5pm。",
+      "notes_zh": "毛利艺术家 Diane Prince 的绘画、编织和装置；展期 12/4–2027-07-11，每天 10am–5pm。博物馆和市政府已发声明，撤下了展览里的国旗作品 Flagging the Future，其余展品照常展出。",
       "http_status": 200
     },
     {
@@ -557,7 +560,7 @@
       "source_kind": "Official venue (Cambridge Town Hall) + Destination Cambridge",
       "from_facebook": false,
       "family_friendly": true,
-      "notes_zh": "第 25 届：圣诞树展、礼品店、茶室和合唱；周末 12:00–13:00 圣诞老人到场。展期 11/27–12/12，12/6–12 每天 10:00–17:30（剑桥官方周历）；合唱时刻表见官网日历页。",
+      "notes_zh": "第 25 届：圣诞树展、礼品店、茶室和合唱；周末 12:00–13:00 圣诞老人到场。展期 11/27–12/12，12/12（周六）是最后一天，当晚 18:00–20:00 有圣诞酒会和现场音乐。12/6–12 每天 10:00–17:30（剑桥官方周历）；合唱时刻表见官网日历页。",
       "http_status": 200
     },
     {
@@ -1434,6 +1437,257 @@
       "from_facebook": false,
       "family_friendly": true,
       "notes_zh": "每月第二个周日。",
+      "http_status": 200
+    },
+    {
+      "id": "christmas-creative-market-claudelands-2026-12-13",
+      "title_zh": "圣诞创意市集 Christmas Creative Market",
+      "title_en": "Christmas Creative Market 2026",
+      "dates": [
+        "2026-12-13"
+      ],
+      "time": "08:00–12:00",
+      "venue": "The Barn, Claudelands, Gate 3, Brooklyn Rd",
+      "town": "Hamilton",
+      "price_zh": "免费",
+      "price_en": "Free admission",
+      "source_url": "https://www.eventfinda.co.nz/2026/hamilton-christmas-creative-market-2026/hamilton",
+      "source_kind": "Eventfinda (Waikato Farmers Markets)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "跟周日汉密尔顿农夫市集一起办，摊主都是本地手作人，卖自己做的东西，适合买圣诞礼物。圣诞老人会到场，还有小礼物派发。",
+      "http_status": 200
+    },
+    {
+      "id": "te-miro-mtb-family-ride-day-2026-12-13",
+      "title_zh": "Te Miro 山地车家庭骑行日 Family Ride Day",
+      "title_en": "Te Miro MTB Club Family Ride Day",
+      "dates": [
+        "2026-12-13"
+      ],
+      "time": "10:00–13:00",
+      "venue": "Te Miro Mountain Bike Park, Waterworks Rd",
+      "town": "Te Miro",
+      "price_zh": "会员免费，非会员每家 10 纽币",
+      "price_en": "Members free; non-members $10 per family",
+      "source_url": "https://www.temiromtbclub.co.nz/",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Destination Cambridge (official weekly calendar) + official club",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "全家一起骑车的圣诞活动：给车做装饰、分不同水平的团体骑行，12:00–12:30 回营地烧烤。有最佳装扮车和车手奖，来的每个孩子都有一个巧克力圣诞老人。",
+      "http_status": 200
+    },
+    {
+      "id": "payne-park-disc-golf-opening-2026-12-13",
+      "title_zh": "Payne Park 飞盘高尔夫球场开幕",
+      "title_en": "Payne Park Disc Golf Course Official Opening",
+      "dates": [
+        "2026-12-13"
+      ],
+      "time": "11:00–14:00",
+      "venue": "Payne Park, 6 Vogel St",
+      "town": "Cambridge",
+      "price_zh": "免费",
+      "price_en": "Free",
+      "source_url": "https://udisc.com/events/payne-park-disc-golf-course-official-opening-g9JMGh",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "UDisc + Destination Cambridge (official weekly calendar)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "剑桥新建的 9 洞飞盘高尔夫球场正式开幕，新手可以免费试玩，天气好的话有香肠烧烤。自带飞盘、水壶和防晒霜，8 号洞旁边有饮水机。",
+      "http_status": 200
+    },
+    {
+      "id": "cambridge-brass-band-christmas-concert-2026-12-13",
+      "title_zh": "剑桥铜管乐队圣诞音乐会 Christmas Concert",
+      "title_en": "Christmas Concert @ St Andrews Church",
+      "dates": [
+        "2026-12-13"
+      ],
+      "time": "14:00–15:00",
+      "venue": "St Andrew's Church, 85 Hamilton Rd",
+      "town": "Cambridge",
+      "price_zh": "活动单没写票价",
+      "price_en": "Price not listed",
+      "source_url": "https://www.cambridge.co.nz/events/",
+      "source_kind": "Destination Cambridge (official weekly calendar)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "Cambridge Brass Band 在 St Andrew's 教堂里演出圣诞曲目，14:00 开始。",
+      "http_status": 200
+    },
+    {
+      "id": "christmas-gems-paint-date-2026-12-13",
+      "title_zh": "Christmas Gems 亲子画画",
+      "title_en": "'Christmas Gems' Family Fun Paint Date",
+      "dates": [
+        "2026-12-13"
+      ],
+      "time": "10:00–12:00",
+      "venue": "Cambridge Art House, 3165 Ohaupo Road",
+      "town": "Hamilton",
+      "price_zh": "45 纽币起，一大一小 72 纽币",
+      "price_en": "From $45; adult & child $72",
+      "source_url": "https://www.cambridgearthouse.com/event-details/christmas-gems-family-fun-paint-date",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Official venue (Cambridge Art House) + Destination Cambridge (official weekly calendar)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "大人陪孩子一起用丙烯画圣诞装饰，两小时有老师带，材料全包，零基础也行，最适合 8–14 岁。官网目前显示「暂未开售」，想去最好先联系场地。",
+      "http_status": 200
+    },
+    {
+      "id": "cambridge-repair-cafe-2026-12-13",
+      "title_zh": "剑桥修理咖啡馆 Cambridge Repair Café",
+      "title_en": "Cambridge Repair Café",
+      "dates": [
+        "2026-12-13"
+      ],
+      "time": "10:00–12:00",
+      "venue": "Cambridge Brass Bandroom, 26 Vogel St",
+      "town": "Cambridge",
+      "price_zh": "活动单没写费用",
+      "price_en": "Price not listed",
+      "source_url": "https://www.cambridge.co.nz/events/",
+      "source_kind": "Destination Cambridge (official weekly calendar)",
+      "from_facebook": false,
+      "family_friendly": false,
+      "notes_zh": "带坏了的东西来请志愿者帮忙修，也欢迎带工具和手艺来帮忙。东西要拿得动（不收大家电），修的时候本人要在场。",
+      "http_status": 200
+    },
+    {
+      "id": "overdale-pony-open-day-2026-12-12",
+      "title_zh": "Overdale 小马开放日 Open Day",
+      "title_en": "Open Day – $5 Pony Rides, Overdale Riding Centre",
+      "dates": [
+        "2026-12-12"
+      ],
+      "time": "09:00–11:00",
+      "venue": "Overdale Riding Centre, 1835 Cambridge Rd",
+      "town": "Cambridge",
+      "price_zh": "骑小马 5 纽币",
+      "price_en": "$5 pony rides",
+      "source_url": "https://www.overdaleriding.co.nz/",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Destination Cambridge (official weekly calendar) + official organiser",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "马术中心开放参观：看小马、骑一圈、喂胡萝卜，也可以顺便问问孩子学骑马的课程。",
+      "http_status": 200
+    },
+    {
+      "id": "pony-tales-open-day-2026-12-12",
+      "title_zh": "Pony Tales 小马开放日 Open Day",
+      "title_en": "Pony Tales Open Day",
+      "dates": [
+        "2026-12-12"
+      ],
+      "time": "09:00–11:00",
+      "venue": "Pony Tales, 1/1715 Cambridge Rd",
+      "town": "Cambridge",
+      "price_zh": "牵马骑一圈 10 纽币",
+      "price_en": "$10 lead-rein pony ride",
+      "source_url": "https://ponytalesriding.co.nz/",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Destination Cambridge (official weekly calendar) + official organiser",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "有人牵着骑一圈小马，近距离看小马和教学用马，适合第一次骑的小朋友。不用预约，直接去。",
+      "http_status": 200
+    },
+    {
+      "id": "kri-christmas-rowing-regatta-2026",
+      "title_zh": "Karāpiro 圣诞赛艇赛 KRI Christmas Rowing Regatta",
+      "title_en": "KRI Christmas Rowing Regatta",
+      "dates": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "time": "Thu 10:00–17:00; Fri–Sun 05:00–18:00",
+      "venue": "Mighty River Domain, 601 Maungatautari Rd, Lake Karāpiro",
+      "town": "Karāpiro",
+      "price_zh": "活动单没写票价",
+      "price_en": "Price not listed",
+      "source_url": "https://www.lakekarapiro.co.nz",
+      "also": [
+        "https://www.cambridge.co.nz/events/"
+      ],
+      "source_kind": "Destination Cambridge (official weekly calendar) + official venue",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "卡拉皮罗湖上的圣诞赛艇比赛，周四到周日四天，周五到周日一早 5 点就开始。可以去湖边看比赛。",
+      "http_status": 200
+    },
+    {
+      "id": "christmas-at-st-andrews-cambridge-2026",
+      "title_zh": "St Andrew's 教堂圣诞参观 Christmas at St Andrew's",
+      "title_en": "Christmas at St Andrew's Church",
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "time": "Sat/Sun 13:00–15:00",
+      "venue": "St Andrew's Church, 85 Hamilton Rd",
+      "town": "Cambridge",
+      "price_zh": "活动单没写费用",
+      "price_en": "Price not listed",
+      "source_url": "https://www.cambridge.co.nz/events/",
+      "source_kind": "Destination Cambridge (official weekly calendar)",
+      "from_facebook": false,
+      "family_friendly": true,
+      "notes_zh": "教堂里布置了将临期花园、圣诞树和天使，可以进去参观。周一到周五 11:00–13:00 也开放，一直到 2027 年 1 月 6 日。",
+      "http_status": 200
+    },
+    {
+      "id": "disenchanted-riverlea-2026",
+      "title_zh": "音乐剧 Disenchanted!",
+      "title_en": "Disenchanted!",
+      "dates": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "time": "19:30–21:30",
+      "venue": "Riverlea Theatre, 83 Riverlea Road",
+      "town": "Hamilton",
+      "price_zh": "45 纽币，部分场次优惠票 35 纽币",
+      "price_en": "$45; $35 concession at selected shows",
+      "source_url": "https://www.eventfinda.co.nz/2026/disenchanted/waikato",
+      "source_kind": "Eventfinda",
+      "from_facebook": false,
+      "family_friendly": false,
+      "notes_zh": "白雪公主、灰姑娘这些童话公主跳出故事书讲自己的版本，搞笑的外百老汇音乐剧，Riverlea 剧院的筹款演出。有成人内容和粗口，建议 13 岁以上。本周五、周六是最后两场。另付手续费。",
+      "http_status": 200
+    },
+    {
+      "id": "jokers-wild-comedy-night-2026-12-12",
+      "title_zh": "Jokers Wild 喜剧之夜",
+      "title_en": "Jokers Wild Comedy Night",
+      "dates": [
+        "2026-12-12"
+      ],
+      "time": "19:00–20:30",
+      "venue": "Hamilton Workingmen's Club, 45 Commerce Street",
+      "town": "Hamilton",
+      "price_zh": "13 纽币（含手续费）",
+      "price_en": "$13 + $0.33 fee",
+      "source_url": "https://www.eventfinda.co.nz/2026/jokers-wild-comedy-night/hamilton",
+      "source_kind": "Eventfinda",
+      "from_facebook": false,
+      "family_friendly": false,
+      "notes_zh": "六位喜剧演员轮流上台讲脱口秀，中间休息一次，有酒吧和吃的。限 18 岁以上。Eventfinda 上的票已经卖完。",
       "http_status": 200
     }
   ],

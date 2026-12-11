@@ -55,8 +55,8 @@ const POPULAR_HEAD: readonly SearchResultItem[] = [
   {
     id: 'checklist', href: href('tools', 'checklist', undefined, 'tool-checklist'),
     tagZh: '实用工具', tagEn: 'Daily Essentials',
-    titleZh: '新移民办事清单（含登记家庭医生）', titleEn: 'New Arrival Checklist (incl. GP enrolment)',
-    descZh: '税号 IRD、银行开户、海外驾照转换、登记家庭医生与社区服务卡', descEn: 'IRD number, bank account, licence conversion, GP enrolment & CSC',
+    titleZh: '留学生到达清单', titleEn: 'Student arrival checklist',
+    descZh: '从签证、保险到开户报到，按出发前、到达第一周和第一个月安排', descEn: 'Visas, insurance, banking and enrolment, from departure through your first month',
   },
 ];
 
@@ -174,7 +174,7 @@ function foodMatches(q: string): SearchResultItem[] {
   return results;
 }
 
-/** Multi-destination matches displayed on the /search/ page (e.g. GP -> Urgent care + Arrival checklist). */
+/** Multi-destination matches displayed on the /search/ page (e.g. GP -> Urgent care). */
 export function searchMatches(query: string): SearchResultItem[] {
   const q = query.trim();
   if (!q) return [];
@@ -190,16 +190,7 @@ export function searchMatches(query: string): SearchResultItem[] {
         descZh: '查看 Anglesea 等急诊诊所营业时间与地址，或拨打免费 24/7 Healthline（0800 611 116）咨询就医建议。',
         descEn: 'Check Hamilton urgent care clinics and hours, or call free 24/7 Healthline (0800 611 116) for medical advice.',
       },
-      {
-        id: 'arrival-gp',
-        href: href('tools', 'checklist', undefined, 'tool-checklist'),
-        tagZh: '实用工具 · 新移民办事清单',
-        tagEn: 'Daily Essentials · Arrival Checklist',
-        titleZh: '新移民办事清单 · 登记家庭医生（GP）',
-        titleEn: 'New Arrival Checklist · Enrol with a GP',
-        descZh: '包含「04 · 登记家庭医生」完整步骤：确认公共医疗资助资格、联系接收新病人的诊所及准备材料。',
-        descEn: 'Includes step “04 · Enrol with a GP”: check publicly funded eligibility, find a practice accepting new patients and prepare documents.',
-      },
+
     ];
   }
   return [...talkMatches(q), ...talkNewsMatches(q), ...foodMatches(q)];
@@ -217,7 +208,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
 
   if (TALK_COLUMN.test(q)) return talkHref();
   if (/床垫|床单|床笠|床尺寸|bed\s*sizes?|mattress\s*sizes?/i.test(q)) return href('tools', 'units', undefined, 'tool-beds');
-  if (GP_PATTERN.test(q)) return href('search', undefined, q);
+  if (GP_PATTERN.test(q)) return href('tools', 'urgent');
   if (PLAYGROUND_PATTERN.test(q)) return href('kids', 'map');
   if (isMeaningfulToken(q) && PLAYGROUNDS.some(p => [p.zh, p.name, p.area].join(' ').toLowerCase().includes(q.toLowerCase()))) {
     return href('kids', 'map');
@@ -229,6 +220,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
     return dealsPath(opts, q);
   }
 
+  if (/补贴|育儿补助|托儿费|familyboost|family\s*boost|best\s*start|20\s*(小时|hours?)\s*(免费|ece)?|childcare\s*subsidy|oscar|working\s*for\s*families/i.test(q)) return href('tools', 'benefits');
   if (/一键查|地址查询|查地址|address\s*lookup/i.test(q)) return href('tools', 'lookup');
   if (/活动日历|events?\s*calendar|周末活动|what'?s\s*on/i.test(q)) return href('weekend', 'picks');
   if (/周末集市|集市|farmers?\s*market|weekend\s*market/i.test(q)) return href('weekend', 'markets');
@@ -240,7 +232,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
   if (/pay|tax|salary|kiwi|税后|工资|时薪|最低工资/i.test(q)) return href('tools', 'pay');
   if (/gst|消费税/i.test(q)) return href('tools', 'gst');
   if (/unit|convert|换算|温度|公斤|市斤|面积/i.test(q)) return href('tools', 'units');
-  if (/arrival|移民|清单|ird|税号|驾照|社区服务卡/i.test(q)) return href('tools', 'checklist');
+  if (/arrival|留学生|学生签证|开学|student|清单|ird|税号|驾照/i.test(q)) return href('tools', 'checklist');
   if (/fish|shellfish|pollen|flu|钓鱼|采集|贝类|花粉|流感/i.test(q)) return href('tools', 'seasonal');
   if (/bin|rubbish|recycl|垃圾/i.test(q)) return href('tools', 'bins');
   if (/bus|公交|巴士|orbiter|comet|meteor/i.test(q)) return href('tools', 'bus');

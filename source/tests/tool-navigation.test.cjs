@@ -17,7 +17,7 @@ test('legacy pets tab, category and bare hashes redirect into directory and pres
 });
 test('home and top navigation put tools first; pet guide remains reachable',()=>{
   const {SECTION_ORDER}=load();
-  assert.deepEqual(SECTION_ORDER,['home','tools','living','weekend','kids','services']);
+  assert.deepEqual(SECTION_ORDER,['home','living','weekend','kids','tools','services']);
   const app=fs.readFileSync('src/App.tsx','utf8'),home=fs.readFileSync('src/HomeGuide.tsx','utf8');
   assert.match(fs.readFileSync('src/site-routes.mjs','utf8'),/\['pets', '宠物指南', 'Pet Guide'\]/);
   assert.doesNotMatch(home,/#\/living\?tab=pets/);
@@ -29,7 +29,7 @@ test('toolbox splits buses and other tools into their own tabs',()=>{
   const {TOOL_TABS}=load();
   assert.deepEqual(TOOL_TABS,[
     ['lookup','一键查','Address lookup'],['bins','垃圾分类与收运','Rubbish & recycling'],['urgent','急诊信息','Urgent care'],['bus','市区公交','City buses'],
-    ['pay','税后收入','Pay calculator'],['checklist','新移民清单','Arrival checklist'],
+    ['pay','税后收入','Pay calculator'],['checklist','留学生清单','Student checklist'],['benefits','家庭补贴','Family benefits'],
     ['gst','GST计算','GST calculator'],['units','单位换算','Unit converter'],
     ['seasonal','季节提醒','Seasonal'],['other','其他工具','Other tools'],
   ]);

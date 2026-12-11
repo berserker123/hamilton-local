@@ -5,16 +5,24 @@ type FetchLike = (url: string, init: { method: string; body: FormData }) => Prom
 export function validEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
-/** MailerLite embedded-form style POST. With no formAction nothing is sent. */
+/**
+ * MailerLite embedded-form style POST. With no formAction nothing is sent.
+ * A requested topic with no MailerLite group yet also sends nothing ('soon'),
+ * so nobody signs up for a reminder that has nowhere to go.
+ * `includeBase: false` leaves out baseGroups (the Monday email): the family-benefits
+ * form adds it only when the reader ticks the box.
+ */
 export async function submitSubscription(
   config: SubscribeConfig, email: string, topics: string[], fetchImpl: FetchLike = fetch as unknown as FetchLike,
+  { includeBase = true }: { includeBase?: boolean } = {},
 ): Promise<SubscribeResult> {
   if (!validEmail(email)) return 'invalid';
   if (!config.formAction) return 'soon';
+  if (topics.some(id => !config.groups[id])) return 'soon';
   const body = new FormData();
   body.append('fields[email]', email.trim());
-  // baseGroups is the Hamilton Local group, which receives the Monday email whatever topics are ticked.
-  const groupIds = [...topics.map(id => config.groups[id]).filter(Boolean), ...(config.baseGroups || [])];
+  // baseGroups is the Hamilton Local group, which receives the Monday email.
+  const groupIds = [...topics.map(id => config.groups[id]), ...(includeBase ? config.baseGroups || [] : [])];
   for (const groupId of new Set(groupIds)) body.append('groups[]', groupId);
   body.append('ml-submit', '1');
   body.append('anticsrf', 'true');
