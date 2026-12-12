@@ -276,7 +276,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
       <h1 id="hl-talk-title" className="hl-news-title" tabIndex={-1}>{text(article.titleZh, article.titleEn)}</h1>
       <p className="hl-talk-meta">{t('发布于 ', 'Published ')}{formatTalkDate(article.published, lang)}{t(' · 数据核对于 ', ' · Data checked ')}{formatTalkDate(article.checked, lang)}</p>
       {!isCurrent(article.validUntil, now) && <p className="hl-talk-expired" role="status">{t('这篇已过有效期，数据可能更新了，请以官方信息为准。', 'This article has passed its review date. Check official sources.')}</p>}
-      {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English; the tables use school names as they appear in official records.</p>}
+      {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English{article.topics.includes('kids') ? '; the tables use school names as they appear in official records' : ''}.</p>}
       <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
       <div lang="zh-CN"><LongRead source={body} labels={{
         table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),

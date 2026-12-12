@@ -133,12 +133,14 @@ test('home shortcuts are the four Frank kept (2026-12-01); bed sizes stay on the
 test('homepage shows six cards, newest news first, and refills when items expire',async()=>{
   const {homeFeed,HOME_CARD_LIMIT}=await model();
   assert.equal(HOME_CARD_LIMIT,6);
-  const cards=homeFeed(data,at('2026-12-10'));
+  // Content as it stood on 2026-12-10 (later articles would otherwise lead as the newest).
+  const asOf={...data,articles:data.articles.filter(a=>a.published<='2026-12-10')};
+  const cards=homeFeed(asOf,at('2026-12-10'));
   assert.equal(cards.length,6);
   assert.equal(cards[0].item.id,'waikato-economy-dec');
   // Since 2026-12-09 the banner holds up to five articles, so the cards are mostly short news; none repeats the banner.
   const {bannerArticles}=await model();
-  const inBanner=new Set(bannerArticles(data,at('2026-12-10')).map(a=>a.id));
+  const inBanner=new Set(bannerArticles(asOf,at('2026-12-10')).map(a=>a.id));
   assert.ok(cards.some(c=>c.kind==='news')&&cards.every(c=>!inBanner.has(c.item.id)));
   const later=homeFeed(data,at('2027-03-01'));
   assert.ok(!later.some(c=>c.item.id==='waikato-economy-dec'));

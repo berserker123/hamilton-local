@@ -21,18 +21,31 @@ const COVERS = [
   { id: 'festive-free-parking', bg: '#1f3a4d', lines: ['圣诞季', '市中心'], mark: '免费停车',
     sub: 'Garden Place 停车场 · 路边短时车位',
     stats: [['Garden Place', '5 天', '其中 2 天下午 3 点起'], ['路边短时车位', '12.21–24', '每天下午 3 点后']] },
+  { id: 'hamilton-rent-by-suburb', bg: '#3d2f4f', lines: ['汉密尔顿', '24 个区'], mark: '租金一览',
+    sub: '三房 · 四房 · 两房 · 两房 Flat · 合租单间',
+    stats: [['全市中位周租', '570', '纽币，2026 年 10 月'], ['三房最高与最低', '差 150', 'Rototuna North · Bader']] },
+  { id: 'nz-student-part-time-work', bg: '#1f4a4a', lines: ['留学生打工', '先看'], mark: '这几条',
+    sub: '工时 · 最低工资 · IRD 和税码 · 危险信号',
+    stats: [['上课期间每周最多', '25 小时', '以自己的 eVisa 为准'], ['成人最低工资', '23.95', '纽币/小时，税前']] },
+  { id: 'convert-overseas-driver-licence-nz', bg: '#4a3a1f', lines: ['国外驾照', '换新西兰'], mark: '驾照',
+    sub: '能开多久 · 要考什么 · 汉密尔顿在哪办',
+    stats: [['国外驾照最多开', '12 个月', '2026.11.1 起入境'], ['中国驾照换照', '157.70', '纽币，两门一次过']] },
 ];
+// Optional: COVER_IDS=a,b renders only those covers; FONT_CSS_DIR=<@fontsource dir> uses @fontsource
+// Noto fonts instead of the Windows font files (for machines without them).
+const ONLY = process.env.COVER_IDS ? new Set(process.env.COVER_IDS.split(',')) : null;
+const FONT_CSS_DIR = process.env.FONT_CSS_DIR || '';
 
 const logo = 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, 'public/brand/logo-80.webp')).toString('base64');
 const fontUrl = f => 'file:///' + path.join('C:/Windows/Fonts', f).replace(/\\/g, '/');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function html(c) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  return `<!doctype html><html><head><meta charset="utf-8">${FONT_CSS_DIR ? ['noto-serif-sc/900.css', 'noto-sans/700.css', 'noto-sans-sc/700.css'].map(f => `<link rel="stylesheet" href="file://${path.join(FONT_CSS_DIR, f)}">`).join('') : ''}<style>
 @font-face{font-family:S;src:url('${fontUrl('NotoSerifSC-VF.ttf')}')}
 @font-face{font-family:N;src:url('${fontUrl('NotoSansSC-VF.ttf')}')}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:${c.bg};color:#fbf3e4;font-family:N;position:relative;overflow:hidden}
+body{width:1200px;height:630px;background:${c.bg};color:#fbf3e4;font-family:N,'Noto Sans','Noto Sans SC';position:relative;overflow:hidden}
 .brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:26px}
 .brand img{width:56px;height:56px;border-radius:50%}
 h1{position:absolute;left:64px;top:150px;font-family:'Noto Serif SC',S;font-weight:900;font-size:84px;line-height:1.22;letter-spacing:1px}
@@ -54,8 +67,9 @@ h1 em{font-style:normal;background:#a3461e;padding:0 4px}
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const c of COVERS) {
+  for (const c of COVERS.filter(c => !ONLY || ONLY.has(c.id))) {
     await page.setContent(html(c), { waitUntil: 'load' });
+    if (FONT_CSS_DIR) await page.waitForTimeout(1500);
     await page.evaluate(() => document.fonts.ready);
     const out = path.join(__dirname, 'public/covers', c.id + '.png');
     await page.screenshot({ path: out });

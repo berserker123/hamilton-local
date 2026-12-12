@@ -590,6 +590,223 @@
         "travel"
       ],
       "home": 4
+    },
+    {
+      "id": "hamilton-rent-by-suburb",
+      "board": "levels",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-rent-by-suburb.png",
+      "coverAltZh": "汉密尔顿各区租金封面：全市新租约中位周租 570 纽币",
+      "coverAltEn": "Cover: Hamilton rents by suburb, city median NZ$570 a week",
+      "published": "2026-12-12",
+      "checked": "2026-12-12",
+      "validUntil": "2027-04-30",
+      "kickerZh": "各区租金",
+      "kickerEn": "Rents by suburb",
+      "titleZh": "汉密尔顿各区租金：24个区三房、两房、单间中位周租",
+      "titleEn": "Hamilton rents by suburb: median weekly rent in 24 suburbs",
+      "answerZh": "按 Tenancy Services 押金数据，2026 年 10 月汉密尔顿新租约中位周租 570 纽币（一年前 560）。三房独立屋最高的 Rototuna North 660，最低的 Bader 510。本文把 24 个区的三房、四房、两房、两房 Flat 和合租单间中位周租整理成一张表。",
+      "answerEn": "Tenancy Services bond data puts Hamilton's median weekly rent for new tenancies at NZ$570 in October 2026 (NZ$560 a year earlier). A three-bedroom house ranges from NZ$660 in Rototuna North to NZ$510 in Bader. This guide puts median rents for 24 suburbs in one table.",
+      "whoZh": "准备在汉密尔顿租房、换房的家庭和留学生。",
+      "whoEn": "Families and students looking to rent in Hamilton.",
+      "statsZh": [
+        [
+          "全市中位周租",
+          "570 纽币",
+          "2026 年 10 月新租约"
+        ],
+        [
+          "三房最高与最低",
+          "差 150",
+          "Rototuna North 660 · Bader 510"
+        ]
+      ],
+      "statsEn": [
+        [
+          "City median",
+          "NZ$570",
+          "New tenancies, Oct 2026"
+        ],
+        [
+          "3-bed house range",
+          "NZ$150",
+          "Rototuna North 660 · Bader 510"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Tenancy Services · Market rent",
+          "url": "https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"
+        },
+        {
+          "label": "Tenancy Services · Rental bond data (CC BY 3.0 NZ, MBIE)",
+          "url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/"
+        },
+        {
+          "label": "Tenancy Services · Charging a bond",
+          "url": "https://www.tenancy.govt.nz/rent-bond-and-bills/bond/charging-a-bond/charging-a-general-bond/"
+        },
+        {
+          "label": "Tenancy Services · Who tenancy law does not protect",
+          "url": "https://www.tenancy.govt.nz/starting-a-tenancy/who-is-protected/who-tenancy-law-does-not-protect/"
+        }
+      ],
+      "tableLabels": {
+        "searchZh": "搜区名",
+        "searchEn": "Search suburbs",
+        "noteZh": "点表头可以排序，再点反向，第三次恢复默认顺序。数字是中位周租（纽币），不是某套房的报价。",
+        "noteEn": "Tap a column heading to sort; tap again to reverse, a third time to reset. Figures are median weekly rents in NZ$, not the price of any one home.",
+        "unitZh": "个区",
+        "emptyZh": "没有符合条件的区",
+        "emptyEn": "No suburbs match"
+      }
+    },
+    {
+      "id": "nz-student-part-time-work",
+      "board": "levels",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/nz-student-part-time-work.png",
+      "coverAltZh": "留学生打工封面：上课期间每周最多 25 小时，最低工资 23.95 纽币",
+      "coverAltEn": "Cover: student work, up to 25 hours a week in term, minimum wage NZ$23.95",
+      "published": "2026-12-12",
+      "checked": "2026-12-12",
+      "validUntil": "2027-03-31",
+      "kickerZh": "留学生打工",
+      "kickerEn": "Student work",
+      "titleZh": "留学生在新西兰打工：工时、最低工资、税码一篇看懂",
+      "titleEn": "Part-time work on a NZ student visa: hours, minimum wage and tax codes",
+      "answerZh": "符合条件的学生签证上课期间每周最多打工 25 小时，以自己的 eVisa 为准，不能自雇。成人最低工资税前每小时 23.95 纽币。先办 IRD 号码，给老板交 IR330，主要那份工用税码 M，不交要按 45% 扣税。",
+      "answerEn": "Eligible student visas allow up to 25 hours of work a week during study; your own eVisa sets the rules, and self-employment is not allowed. The adult minimum wage is NZ$23.95 an hour before tax. Get an IRD number and give your employer an IR330: main job code M, or 45% tax is deducted.",
+      "whoZh": "在新西兰读书、想找兼职的留学生。",
+      "whoEn": "International students in New Zealand looking for part-time work.",
+      "statsZh": [
+        [
+          "上课期间每周最多",
+          "25 小时",
+          "符合条件的学生签证"
+        ],
+        [
+          "成人最低工资",
+          "23.95",
+          "纽币/小时，税前"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Max during study",
+          "25 hrs",
+          "a week, eligible student visas"
+        ],
+        [
+          "Adult minimum wage",
+          "NZ$23.95",
+          "an hour, before tax"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Immigration NZ · Working on a student visa",
+          "url": "https://www.immigration.govt.nz/study/once-you-have-a-student-visa/working-on-a-student-visa"
+        },
+        {
+          "label": "Employment NZ · Minimum wage rates",
+          "url": "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/minimum-wage/minimum-wage-rates-and-types"
+        },
+        {
+          "label": "IRD · New arrival IRD number application",
+          "url": "https://www.ird.govt.nz/managing-my-tax/ird-numbers/ird-numbers-for-individuals/new-arrival-to-new-zealand---ird-number-application"
+        },
+        {
+          "label": "IRD · Tax codes and tax rates for individuals",
+          "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals"
+        },
+        {
+          "label": "IRD · ACC earners' levy rates",
+          "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates"
+        },
+        {
+          "label": "Employment NZ",
+          "url": "https://www.employment.govt.nz/"
+        }
+      ]
+    },
+    {
+      "id": "convert-overseas-driver-licence-nz",
+      "board": "levels",
+      "topics": [
+        "travel"
+      ],
+      "format": "long",
+      "cover": "/covers/convert-overseas-driver-licence-nz.png",
+      "coverAltZh": "换新西兰驾照封面：国外驾照最多开 12 个月，中国驾照换照共 157.70 纽币",
+      "coverAltEn": "Cover: converting a licence, 12 months on an overseas licence, NZ$157.70 for a China licence",
+      "published": "2026-12-12",
+      "checked": "2026-12-12",
+      "validUntil": "2027-06-30",
+      "kickerZh": "换新西兰驾照",
+      "kickerEn": "Converting your licence",
+      "titleZh": "国外驾照换新西兰驾照：能开多久、要考什么、汉密尔顿在哪办",
+      "titleEn": "Converting an overseas licence in NZ: how long it lasts, tests and where in Hamilton",
+      "answerZh": "2026 年 11 月 1 日起入境的，国外驾照最多开 12 个月。中国驾照换新西兰驾照要考理论和路考，一次都过共 157.70 纽币。汉密尔顿可以在 AA Barton 和 AA Rototuna 办。",
+      "answerEn": "If you arrived on or after 1 November 2026, you can drive on an overseas licence for up to 12 months. Converting a China licence needs a theory test and a practical test, NZ$157.70 in total if you pass both first time. In Hamilton, apply at AA Barton or AA Rototuna.",
+      "whoZh": "拿国外驾照在新西兰开车的新移民、留学生和工签。",
+      "whoEn": "New residents, students and workers driving on an overseas licence.",
+      "statsZh": [
+        [
+          "国外驾照最多开",
+          "12 个月",
+          "2026 年 11 月 1 日起入境"
+        ],
+        [
+          "中国驾照换照",
+          "157.70",
+          "纽币，理论+路考一次过"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Overseas licence",
+          "12 months",
+          "if you arrived from 1 Nov 2026"
+        ],
+        [
+          "China licence",
+          "NZ$157.70",
+          "theory + practical, first time"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "NZTA · Driving on NZ roads",
+          "url": "https://www.nzta.govt.nz/travelling-on-our-roads/visitors-and-new-residents/driving-on-nz-roads"
+        },
+        {
+          "label": "NZTA · Converting a car licence",
+          "url": "https://www.nzta.govt.nz/driver-licences/converting-to-nz-driver-licence/converting-a-car-licence"
+        },
+        {
+          "label": "NZTA · Converting from a non-exempt country",
+          "url": "https://www.nzta.govt.nz/driver-licences/converting-to-nz-driver-licence/converting-a-car-licence/converting-a-car-licence-from-a-non-exempt-country"
+        },
+        {
+          "label": "NZTA · Licence fees",
+          "url": "https://www.nzta.govt.nz/driver-licences/apply-for-a-car-licence/licence-fees"
+        },
+        {
+          "label": "NZTA · Approved translators",
+          "url": "https://www.nzta.govt.nz/driver-licences/converting-to-nz-driver-licence/approved-translators"
+        },
+        {
+          "label": "NZTA · Driver licensing agents in Waikato",
+          "url": "https://www.nzta.govt.nz/driver-licences/agents/waikato"
+        }
+      ]
     }
   ],
   "news": [
