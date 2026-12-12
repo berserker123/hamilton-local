@@ -6479,5 +6479,8 @@ html body footer.hl-ft .hl-ft-app-soon { display: inline-flex; align-items: cent
 }
 html body .sb-hero-weather .ia-app-pill { background: rgba(194, 83, 43, .88); color: #fff; text-decoration: none; }
 html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
-/* Scene caption (Frank 2026-12-12): one language, one line. */
-html body .ia-root .v22-scene-label { white-space: nowrap; width: auto; max-width: none; }
+/* Scene caption on phones (Frank 2026-12-12): one line, centred in the gap between the
+   dark panel (hero padding-bottom 134px) and the window's bottom frame, not stuck to the panel. */
+@media (max-width: 639px) {
+  html body .ia-root[data-route="home"] .v22-scene-label { white-space: nowrap; right: auto; left: 50%; transform: translateX(-50%); max-width: none; line-height: 18px; bottom: calc((134px + var(--window-bottom) + var(--window-border) + var(--window-inner-ring) - 32px) / 2); }
+}
