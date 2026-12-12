@@ -16,7 +16,7 @@ export function AppDownload({t}:{t:T}) {
       </div>
     </div>
     <div className="hl-ft-app-actions">
-      {ios?<a className="hl-ft-app-btn" href={ios} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{t('iPhone 下载','Get it on iPhone')}</a>:<span className="hl-ft-app-soon">{t('iPhone 版即将推出','iPhone: coming soon')}</span>}
+      {ios?<a className="hl-ft-app-btn" href={ios} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{t('App Store 下载','Download on the App Store')}</a>:<span className="hl-ft-app-soon">{t('iPhone 版即将推出','iPhone: coming soon')}</span>}
       {android?<a className="hl-ft-app-btn" href={android} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{t('安卓下载','Get it on Android')}</a>:<span className="hl-ft-app-soon">{t('安卓版测试中，即将上架','Android: in testing, coming soon')}</span>}
     </div>
   </section>;
