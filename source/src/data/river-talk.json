@@ -807,6 +807,365 @@
           "url": "https://www.nzta.govt.nz/driver-licences/agents/waikato"
         }
       ]
+    },
+    {
+      "id": "hamilton-swimming-pools",
+      "board": "frugal",
+      "topics": [
+        "kids",
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-swimming-pools.png",
+      "coverAltZh": "Hamilton Pools 夏天游泳封面：学生 5 纽币，5 岁以下免费",
+      "coverAltEn": "Cover: Hamilton pools, students NZ$5, under-5s free",
+      "published": "2027-01-02",
+      "checked": "2026-12-12",
+      "validUntil": "2027-04-30",
+      "kickerZh": "夏天去哪游泳",
+      "kickerEn": "Where to swim",
+      "titleZh": "汉密尔顿夏天去哪游泳：两个市立泳池票价和玩法",
+      "titleEn": "Swimming in Hamilton this summer: the two city pools, prices and extras",
+      "answerZh": "汉密尔顿有两个市立泳池：Te Rapa 的 Waterworld 成人 8.80 纽币，Melville 的 Gallagher Aquatic Centre 成人 7.50 纽币。学生、65 岁以上和持社区服务卡的都是 5 纽币，5 岁以下免费。去怀卡托河游泳要格外小心。",
+      "answerEn": "Hamilton has two city pools: Waterworld in Te Rapa (adults NZ$8.80) and Gallagher Aquatic Centre in Melville (adults NZ$7.50). Students, over-65s and Community Services Card holders pay NZ$5 at both, and under-5s swim free. Take extra care swimming in the Waikato River.",
+      "whoZh": "想在汉密尔顿游泳、带孩子玩水的家庭和学生。",
+      "whoEn": "Families and students looking for a swim in Hamilton.",
+      "statsZh": [
+        [
+          "学生、65+、CSC",
+          "5 纽币",
+          "两个泳池都一样"
+        ],
+        [
+          "5 岁以下",
+          "免费",
+          "要有付费成人陪同"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Students, 65+, CSC",
+          "NZ$5",
+          "at both pools"
+        ],
+        [
+          "Under 5",
+          "Free",
+          "with a paying adult"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Hamilton Pools · Waterworld",
+          "url": "https://www.hamiltonpools.co.nz/facilities/waterworld"
+        },
+        {
+          "label": "Hamilton Pools · Gallagher Aquatic Centre",
+          "url": "https://www.hamiltonpools.co.nz/facilities/gallagher-aquatic-centre/"
+        },
+        {
+          "label": "NZ Police · Caution urged when swimming in the Waikato River",
+          "url": "https://www.police.govt.nz/news/release/caution-urged-when-swimming-waikato-river"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-second-hand-shops",
+      "board": "frugal",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-second-hand-shops.png",
+      "coverAltZh": "留学生买二手封面：汉密尔顿慈善二手店",
+      "coverAltEn": "Cover: second-hand shopping in Hamilton",
+      "published": "2027-01-09",
+      "checked": "2026-12-12",
+      "validUntil": "2027-06-30",
+      "kickerZh": "留学生买二手",
+      "kickerEn": "Buying second-hand",
+      "titleZh": "留学生搬家买二手：汉密尔顿二手店和网上买二手注意事项",
+      "titleEn": "Buying second-hand in Hamilton: charity shops and tips for private sales",
+      "answerZh": "汉密尔顿的 Hospice、St John 和救世军都有慈善二手店，本文列出地址和营业时间。网上找私人卖家买的东西不受消费者保障法保护，贵的当面验货，家电和二手车先查 PPSR。",
+      "answerEn": "Hospice, St John and the Salvation Army run charity shops in Hamilton; this guide lists addresses and hours. Goods bought from private sellers are not covered by consumer law, so inspect pricey items in person and check PPSR before buying appliances or cars.",
+      "whoZh": "刚到汉密尔顿、要买家具和日用品的留学生和新移民。",
+      "whoEn": "Students and newcomers furnishing a place in Hamilton.",
+      "statsZh": [
+        [
+          "慈善二手店",
+          "5 家",
+          "Hospice 和 St John 门店"
+        ],
+        [
+          "私人卖家",
+          "不受",
+          "消费者保障法保护"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Charity shops",
+          "5",
+          "Hospice and St John stores"
+        ],
+        [
+          "Private sales",
+          "Not covered",
+          "by consumer law"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Hospice Waikato · Shop locations",
+          "url": "https://www.hospicewaikato.org.nz/en/shop-locations"
+        },
+        {
+          "label": "St John · Hamilton retail stores",
+          "url": "https://www.stjohn.org.nz/Shop/retail-stores/Hamilton"
+        },
+        {
+          "label": "The Salvation Army · Family Stores",
+          "url": "https://www.salvationarmy.org.nz/help-us/family-stores/"
+        },
+        {
+          "label": "Commerce Commission · Buying privately",
+          "url": "https://www.comcom.govt.nz/consumers/dealing-with-typical-situations/buying-goods-and-services/buying-privately/"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-student-discounts-2027",
+      "board": "frugal",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-student-discounts-2027.png",
+      "coverAltZh": "汉密尔顿留学生省钱清单封面：公交半价",
+      "coverAltEn": "Cover: student savings in Hamilton, half-price buses",
+      "published": "2027-01-12",
+      "checked": "2026-12-12",
+      "validUntil": "2027-03-31",
+      "kickerZh": "留学生省钱清单",
+      "kickerEn": "Student savings",
+      "titleZh": "汉密尔顿留学生省钱清单（2027 版）：公交、花园、电影、手机",
+      "titleEn": "Student savings in Hamilton 2027: buses, gardens, movies and phones",
+      "answerZh": "怀卡托大学学生用登记过的 Bee Card 坐 BUSIT 半价；汉密尔顿花园居民免费，外地学生 25 纽币；Event Cinemas 学生周一半价不含 Chartwell 店，但周二 Cinebuzz 半价能用。还有学生折扣平台、手机套餐和软件优惠。",
+      "answerEn": "University of Waikato students ride BUSIT at half price with a registered Bee Card; Hamilton Gardens is free for residents and NZ$25 for visiting students; Event Cinemas student Mondays exclude Chartwell, but Cinebuzz half-price Tuesdays work there. Plus student discount platforms, phone plans and software deals.",
+      "whoZh": "在汉密尔顿读书的留学生。",
+      "whoEn": "International students studying in Hamilton.",
+      "statsZh": [
+        [
+          "怀卡托大学学生公交",
+          "半价",
+          "Bee Card 登记后"
+        ],
+        [
+          "汉密尔顿花园",
+          "25 纽币",
+          "外地学生单次，原价 27.50"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Uni of Waikato bus fares",
+          "Half price",
+          "with a registered Bee Card"
+        ],
+        [
+          "Hamilton Gardens",
+          "NZ$25",
+          "non-resident students, usually 27.50"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "BUSIT · Concessions",
+          "url": "https://www.busit.co.nz/fares/concessions/"
+        },
+        {
+          "label": "Hamilton Gardens · MyGardens Pass",
+          "url": "https://hamiltongardens.co.nz/plan-your-visit-to-hamilton-gardens/mygardenspass"
+        },
+        {
+          "label": "Event Cinemas · Cinebuzz Student Mondays",
+          "url": "https://www.eventcinemas.co.nz/Promotions/CinebuzzStudentMondays"
+        },
+        {
+          "label": "Event Cinemas · Cinebuzz Half Price Tuesday",
+          "url": "https://www.eventcinemas.co.nz/promotions/cinebuzzhalfpricetuesday"
+        },
+        {
+          "label": "Spark · Student special",
+          "url": "https://www.spark.co.nz/shop/student-special/"
+        },
+        {
+          "label": "Spotify · Premium Student",
+          "url": "https://www.spotify.com/nz/student/"
+        },
+        {
+          "label": "UNiDAYS",
+          "url": "https://www.myunidays.com/NZ/en-NZ"
+        },
+        {
+          "label": "Student Beans",
+          "url": "https://www.studentbeans.com/nz/about"
+        },
+        {
+          "label": "StudentCard",
+          "url": "https://studentcard.co.nz/discounts/"
+        },
+        {
+          "label": "ISIC",
+          "url": "https://help.isic.totum.com/support/solutions/articles/47001236859-how-much-does-the-isic-card-cost-"
+        },
+        {
+          "label": "Apple Education Store",
+          "url": "https://www.apple.com/nz-hed/store"
+        },
+        {
+          "label": "Westpac · International student account",
+          "url": "https://www.westpac.co.nz/accounts-cards/international-student-account/"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-student-transport",
+      "board": "levels",
+      "topics": [
+        "travel",
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-student-transport.png",
+      "coverAltZh": "没车怎么上学封面：Bee Card 每周封顶，2 小时内换乘免费",
+      "coverAltEn": "Cover: getting to campus, weekly fare caps and free transfers",
+      "published": "2027-01-13",
+      "checked": "2026-12-12",
+      "validUntil": "2027-06-30",
+      "kickerZh": "没车怎么上学",
+      "kickerEn": "Getting to campus",
+      "titleZh": "在汉密尔顿没车怎么上学：去怀卡托大学和 Wintec 坐哪路车",
+      "titleEn": "No car in Hamilton? Buses to the University of Waikato and Wintec",
+      "answerZh": "去怀卡托大学可以坐 13、17、20、22 路和 Orbiter、Meteor；去 Wintec City Campus 在市中心公交总站下车。Bee Card 注册后成人每周封顶，市中心区 13.50 纽币，2 小时内换乘免费；怀卡托大学学生登记后半价。",
+      "answerEn": "Routes 13, 17, 20, 22, the Orbiter and the Meteor serve the University of Waikato; for Wintec City Campus, get off at the Transport Centre. A registered Bee Card caps adult fares each week (NZ$13.50 in the city zone) with free transfers within 2 hours; Waikato students get half price.",
+      "whoZh": "在汉密尔顿读书、没有车的学生。",
+      "whoEn": "Students in Hamilton without a car.",
+      "statsZh": [
+        [
+          "市中心区每周封顶",
+          "13.50",
+          "纽币，注册 Bee Card 成人"
+        ],
+        [
+          "免费换乘",
+          "2 小时",
+          "最多 5 次"
+        ]
+      ],
+      "statsEn": [
+        [
+          "City zone weekly cap",
+          "NZ$13.50",
+          "registered adult Bee Card"
+        ],
+        [
+          "Free transfers",
+          "2 hours",
+          "up to 5"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "BUSIT · Bee Card",
+          "url": "https://www.busit.co.nz/fares/beecard/"
+        },
+        {
+          "label": "BUSIT · Concessions",
+          "url": "https://www.busit.co.nz/fares/concessions/"
+        },
+        {
+          "label": "University of Waikato · Public transport",
+          "url": "https://www.waikato.ac.nz/student-life/transport/public-transport"
+        },
+        {
+          "label": "Wintec",
+          "url": "https://www.wintec.ac.nz/"
+        },
+        {
+          "label": "NZ Transport Agency",
+          "url": "https://www.nzta.govt.nz/"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-libraries-free",
+      "board": "frugal",
+      "topics": [
+        "money",
+        "kids"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-libraries-free.png",
+      "coverAltZh": "汉密尔顿图书馆免费能用什么封面",
+      "coverAltEn": "Cover: what's free at Hamilton libraries",
+      "published": "2027-01-16",
+      "checked": "2026-12-12",
+      "validUntil": "2027-06-30",
+      "kickerZh": "图书馆免费用",
+      "kickerEn": "Free at the library",
+      "titleZh": "汉密尔顿图书馆免费能用什么：借书卡、电子书、打印、太平绅士",
+      "titleEn": "What's free at Hamilton libraries: cards, e-books, printing and JPs",
+      "answerZh": "住在汉密尔顿办借书卡免费，借书、电子书、Mango 语言课、Wi-Fi 和电脑都不要钱；黑白打印 A4 每面 0.20 纽币。中央馆、Te Kete Aronui 和 Glenview 每周有太平绅士（JP）免费签字。",
+      "answerEn": "A library card is free if you live in Hamilton, and so are books, e-books, Mango language courses, Wi-Fi and computers; black-and-white printing is NZ$0.20 a page. Justices of the Peace sign documents free each week at Central, Te Kete Aronui and Glenview.",
+      "whoZh": "住在汉密尔顿的学生、新移民和家庭。",
+      "whoEn": "Students, newcomers and families living in Hamilton.",
+      "statsZh": [
+        [
+          "市立图书馆",
+          "7 家",
+          "住汉密尔顿办卡免费"
+        ],
+        [
+          "黑白打印",
+          "0.20",
+          "纽币，A4 每面"
+        ]
+      ],
+      "statsEn": [
+        [
+          "City libraries",
+          "7",
+          "free card for residents"
+        ],
+        [
+          "B&W printing",
+          "NZ$0.20",
+          "per A4 side"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Hamilton City Libraries · Membership",
+          "url": "https://hamiltonlibraries.co.nz/about/membership"
+        },
+        {
+          "label": "Hamilton City Libraries · Fees and charges",
+          "url": "https://hamiltonlibraries.co.nz/about/fees-and-charges"
+        },
+        {
+          "label": "Hamilton City Libraries · Computers, printing and Wi-Fi",
+          "url": "https://hamiltonlibraries.co.nz/digital-library/technical-support/computers-printing-and-wifi"
+        },
+        {
+          "label": "Hamilton City Libraries · Justice of the Peace",
+          "url": "https://hamiltonlibraries.co.nz/all-events/whats-on/justice-of-the-peace"
+        },
+        {
+          "label": "Hamilton City Libraries · Central Library",
+          "url": "https://hamiltonlibraries.co.nz/location-and-hours/central-library"
+        }
+      ]
     }
   ],
   "news": [

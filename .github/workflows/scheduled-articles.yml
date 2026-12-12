@@ -1,0 +1,61 @@
+# Releases scheduled Tron Talk articles (a future "published" date in source/src/data/river-talk.json).
+# Frank 2026-12-12: articles written ahead for his holiday go live on their day without his computer.
+# Every day just after midnight in New Zealand: if an article is due today, rebuild the site,
+# run the tests and push the built files to main (GitHub Pages serves main).
+name: Release scheduled articles
+on:
+  schedule:
+    - cron: '5 11 * * *'   # 00:05 NZDT (01:05 NZST in winter)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if no article is due today'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: scheduled-articles
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Anything due today?
+        id: due
+        working-directory: source
+        run: |
+          node -e "
+            const d=require('./src/data/river-talk.json');
+            const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland'}).format(new Date());
+            const due=d.articles.filter(a=>!a.draft&&a.published===today).map(a=>a.id);
+            console.log('NZ date',today,'due:',due.join(', ')||'none');
+            require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'due='+(due.length?'yes':'no')+'\n');
+          "
+      - name: Build
+        if: steps.due.outputs.due == 'yes' || inputs.force
+        working-directory: source
+        run: node build.mjs
+      - name: Test
+        if: steps.due.outputs.due == 'yes' || inputs.force
+        working-directory: source
+        run: node --test tests/*.test.cjs
+      - name: Push to main
+        if: steps.due.outputs.due == 'yes' || inputs.force
+        run: |
+          git config user.name "hamilton-local-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!out'
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Release scheduled articles ($(TZ=Pacific/Auckland date +%F))"
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -5,7 +5,7 @@ import LONG from './data/talk-long.json';
 import { LongRead } from './LongRead';
 import { BilingualTitle } from './BilingualTitle';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, activeNews, bannerArticles, featuredArticles, formatTalkDate, hasTopic, isCurrent, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, featuredArticles, formatTalkDate, hasTopic, isCurrent, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -364,7 +364,7 @@ export function RiverTalkPage({ t, now, pathname }: { t: T; now?: number; pathna
     return () => window.clearTimeout(timer);
   }, [id]);
   if (!id) return <TalkIndex t={t} now={clock} />;
-  const article = (DATA.articles as Article[]).find(entry => entry.id === id && !(entry as { draft?: boolean }).draft);
+  const article = (DATA.articles as Article[]).find(entry => entry.id === id && isReleased(entry, clock));
   if (!article) return <TalkMissing t={t} />;
   return article.format === 'long' ? <LongArticle article={article} t={t} now={clock} /> : <TalkArticle article={article} t={t} now={clock} />;
 }

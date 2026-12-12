@@ -42,9 +42,9 @@ test('at most three alerts show, soonest first',async()=>{
 
 test('talk pages are real routes and old news links still work',async()=>{
   const {PAGES,readRoute}=await import('../src/site-routes.mjs');
-  const {talkHref}=await model();
+  const {talkHref,isReleased}=await model();
   assert.deepEqual(readRoute('/talk/'),{route:'talk',tab:'',q:'',at:''});
-  for(const a of data.articles.filter(a=>!a.draft)){
+  for(const a of data.articles.filter(a=>isReleased(a))){
     assert.ok(PAGES.some(p=>p.path===talkHref(a.id)),a.id);
     assert.equal(readRoute(talkHref(a.id)).route,'talk');
   }
@@ -189,7 +189,8 @@ test('featured long reads lead, then stay out of the homepage cards',async()=>{
 test('long reads share their own cover image',async()=>{
   const {PAGES}=await import('../src/site-routes.mjs');
   const {talkHref}=await model();
-  for(const a of data.articles.filter(a=>a.cover&&!a.draft)){
+  const {isReleased}=await model();
+  for(const a of data.articles.filter(a=>a.cover&&isReleased(a))){
     assert.equal(PAGES.find(p=>p.path===talkHref(a.id)).ogImage,a.cover,a.id);
   }
 });
@@ -218,9 +219,10 @@ test('the homepage banner shows up to five articles, featured first (Frank 2026-
   const banner=bannerArticles(data,now), featured=featuredArticles(data,now);
   assert.equal(BANNER_LIMIT,5);
   assert.equal(banner.length,Math.min(BANNER_LIMIT,activeArticles(data,now).length));
-  assert.deepEqual(banner.slice(0,featured.length),featured,'featured lead');
+  // Frank 2026-12-12: newest first, the featured long read second to last.
+  if(banner.length===BANNER_LIMIT)assert.deepEqual(banner.slice(BANNER_LIMIT-1-featured.length,BANNER_LIMIT-1),featured,'featured second to last');
   assert.equal(new Set(banner.map(a=>a.id)).size,banner.length,'no repeats');
-  const rest=banner.slice(featured.length), rank=a=>a.home??Number.MAX_SAFE_INTEGER;
+  const fids=new Set(featured.map(a=>a.id)), rest=banner.filter(a=>!fids.has(a.id)), rank=a=>a.home??Number.MAX_SAFE_INTEGER;
   // Frank 2026-12-12: newest first, so new articles reach the banner; hand-picked breaks ties.
   for(let i=1;i<rest.length;i++)assert.ok(rest[i-1].published>rest[i].published||(rest[i-1].published===rest[i].published&&rank(rest[i-1])<=rank(rest[i])),'newest, then hand-picked');
   const ids=new Set(banner.map(a=>a.id));
@@ -248,4 +250,26 @@ test('follow-up boxes use a real QR file, and a WeChat group code is dated (it l
 test('new-arrival article does not direct general migrants into the student checklist',()=>{
  const a=data.articles.find(a=>a.id==='level-1-just-landed');assert.equal(a.cta,undefined);
  assert.ok(!a.actionsZh.some(x=>x.includes('清单')));assert.ok(!a.actionsEn.some(x=>x.includes('checklist')));
+});
+
+test('scheduled articles (future published date) stay hidden until their day in New Zealand',async()=>{
+  const {isReleased,activeArticles,bannerArticles,talkHref}=await model();
+  const {PAGES,renderSitemap}=await import('../src/site-routes.mjs');
+  const {buildAppData}=await import('../src/app-data.mjs');
+  const a={id:'x',published:'2027-01-13'};
+  assert.equal(isReleased(a,at('2027-01-12','23:59:00')),false);
+  assert.equal(isReleased(a,at('2027-01-13','00:01:00')),true);
+  assert.equal(isReleased({...a,draft:true},at('2027-02-01')),false);
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland'}).format(new Date());
+  const later=data.articles.filter(x=>x.published>today);
+  const app=buildAppData(require('node:path').join(__dirname,'..','src'));
+  for(const x of later){
+    assert.ok(!PAGES.some(p=>p.path===talkHref(x.id)),x.id+' has no page yet');
+    assert.ok(!renderSitemap().includes(talkHref(x.id)),x.id+' not in sitemap yet');
+    assert.ok(!app.talk.articles.some(y=>y.id===x.id),x.id+' not in app data yet');
+    assert.ok(!activeArticles(data).some(y=>y.id===x.id),x.id+' not listed yet');
+    const day=at(x.published,'08:00:00');
+    assert.ok(activeArticles(data,day).some(y=>y.id===x.id),x.id+' listed on its day');
+    assert.ok(bannerArticles(data,day).some(y=>y.id===x.id),x.id+' in the banner on its day');
+  }
 });

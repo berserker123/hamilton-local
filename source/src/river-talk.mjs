@@ -32,11 +32,14 @@ export function activeAlerts(data, now = Date.now()) {
     .slice(0, ALERT_LIMIT);
 }
 
-/** Drafts (`"draft": true`) are written but not released: no page, no card, no search, no feed. */
-export const liveArticles = data => (data.articles || []).filter(article => !article.draft);
+/** Drafts (`"draft": true`) are written but not released: no page, no card, no search, no feed.
+ *  Scheduled articles (Frank 2026-12-12, for his holiday) carry a future `published` date and stay
+ *  hidden the same way until that day in New Zealand; the daily rebuild then gives them a page. */
+export const isReleased = (article, now = Date.now()) => !article.draft && (!article.published || article.published <= nzDate(now));
+export const liveArticles = (data, now = Date.now()) => (data.articles || []).filter(article => isReleased(article, now));
 
 export function activeArticles(data, now = Date.now()) {
-  return liveArticles(data)
+  return liveArticles(data, now)
     .filter(article => isCurrent(article.validUntil, now))
     .sort((a, b) => b.published.localeCompare(a.published));
 }
@@ -57,8 +60,8 @@ export function featuredArticles(data, now = Date.now()) {
     .slice(0, FEATURED_LIMIT);
 }
 
-/** The homepage banner (Frank 2026-12-09: five articles): featured long reads first, then the other
- *  current articles, newest first (Frank 2026-12-12: new articles go into the banner by default),
+/** The homepage banner (Frank 2026-12-09: five articles): the current articles, newest first,
+ *  with the featured long read second to last (Frank 2026-12-12: new articles go into the banner by default),
  *  hand-picked (`home`) breaking ties, up to BANNER_LIMIT. With nothing
  *  featured it still shows the newest articles, so the homepage always links into Tron Talk. */
 export const BANNER_LIMIT = 5;
@@ -69,7 +72,9 @@ export function bannerArticles(data, now = Date.now()) {
   const rest = activeArticles(data, now)
     .filter(article => !picked.has(article.id))
     .sort((a, b) => b.published.localeCompare(a.published) || rank(a) - rank(b));
-  return [...featured, ...rest].slice(0, BANNER_LIMIT);
+  // Frank 2026-12-12: newest articles lead; the featured long read sits second to last.
+  const before = Math.max(0, BANNER_LIMIT - featured.length - 1);
+  return [...rest.slice(0, before), ...featured, ...rest.slice(before)].slice(0, BANNER_LIMIT);
 }
 
 /** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.

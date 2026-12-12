@@ -30,6 +30,21 @@ const COVERS = [
   { id: 'convert-overseas-driver-licence-nz', bg: '#4a3a1f', lines: ['国外驾照', '换新西兰'], mark: '驾照',
     sub: '能开多久 · 要考什么 · 汉密尔顿在哪办',
     stats: [['国外驾照最多开', '12 个月', '2026.11.1 起入境'], ['中国驾照换照', '157.70', '纽币，两门一次过']] },
+  { id: 'hamilton-swimming-pools', bg: '#1f4a5c', lines: ['汉密尔顿', '夏天去哪'], mark: '游泳',
+    sub: 'Waterworld · Gallagher Aquatic Centre',
+    stats: [['学生、65+、CSC', '5 纽币', '两个泳池都一样'], ['5 岁以下', '免费', '要有付费成人陪同']] },
+  { id: 'hamilton-second-hand-shops', bg: '#4a2f2a', lines: ['留学生搬家', '先逛'], mark: '二手店',
+    sub: '慈善二手店 · 网上买二手注意事项',
+    stats: [['慈善二手店', '5 家', 'Hospice 和 St John'], ['私人卖家', '不受', '消费者保障法保护']] },
+  { id: 'hamilton-student-discounts-2027', bg: '#2a3f5c', lines: ['汉密尔顿', '留学生'], mark: '省钱清单',
+    sub: '公交 · 花园 · 电影 · 手机 · 软件',
+    stats: [['怀卡托大学学生公交', '半价', 'Bee Card 登记后'], ['汉密尔顿花园', '25', '纽币，外地学生单次']] },
+  { id: 'hamilton-student-transport', bg: '#2f4a2a', lines: ['没车', '怎么去'], mark: '上学',
+    sub: '怀卡托大学 · Wintec · Bee Card',
+    stats: [['市中心区每周封顶', '13.50', '纽币，注册 Bee Card'], ['免费换乘', '2 小时', '最多 5 次']] },
+  { id: 'hamilton-libraries-free', bg: '#3f2f4a', lines: ['汉密尔顿', '图书馆'], mark: '免费用',
+    sub: '借书卡 · 电子书 · 打印 · 太平绅士',
+    stats: [['市立图书馆', '7 家', '住汉密尔顿办卡免费'], ['黑白打印', '0.20', '纽币，A4 每面']] },
 ];
 // Optional: COVER_IDS=a,b renders only those covers; FONT_CSS_DIR=<@fontsource dir> uses @fontsource
 // Noto fonts instead of the Windows font files (for machines without them).
