@@ -10,6 +10,14 @@ test('key pages carry readable text and structured data in their static HTML',()
   assert.match(guide,/"@type":"BreadcrumbList"/);
   assert.match(guide,/<table>/);
   for(const p of ['living/dining','living/places','tools/checklist','talk'])assert.match(read(p),/<div class="hl-static">/,p);
+  // SEO round 1 (2026-12-13): home, grocers, what's on and the lookup intro carry text and one h1 each
+  const home=fs.readFileSync(path.join(root,'dist','index.html'),'utf8');
+  for(const [name,html] of [['home',home],['grocers',read('living/grocers')],['whatson',read('whatson')],['lookup',read('tools/lookup')]]){
+    assert.match(html,/<div id="root"><div class="hl-static">/,name);
+    assert.equal((html.match(/<h1>/g)||[]).length,1,name+' has one h1');
+  }
+  assert.match(read('living/grocers'),/新宜超市/);
+  assert.match(read('tools/lookup'),/<link rel="canonical" href="https:\/\/hamiltonlocal\.nz\/tools\/lookup\/">/);
   // noindex pages and the 404 page stay empty
   assert.match(read('search'),/<div id="root"><\/div>/);
   assert.match(fs.readFileSync(path.join(root,'dist','404.html'),'utf8'),/<div id="root"><\/div>/);

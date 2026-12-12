@@ -42,7 +42,11 @@ fs.cpSync('public/licenses',path.join(dist,'licenses'),{recursive:true});
 fs.copyFileSync('node_modules/leaflet/LICENSE',path.join(dist,'licenses/Leaflet.txt'));
 const template=fs.readFileSync('index.html','utf8');
 // Page text and structured data written into the static HTML for search engines (src/seo-static.mjs).
-const seoStatic=createSeoStatic(path.join(root,'src'));
+// The grocer list lives in a TS module: bundle it in memory so the static HTML uses the same records as the app.
+const localData=await build({entryPoints:['src/local-data.ts'],bundle:true,format:'esm',platform:'node',write:false});
+const {SUPERMARKETS}=await import('data:text/javascript;base64,'+Buffer.from(localData.outputFiles[0].text).toString('base64'));
+const lookupVersion=lookupFiles.length?JSON.parse(fs.readFileSync(path.join('public',lookupFiles[lookupFiles.length-1]),'utf8')).version:'';
+const seoStatic=createSeoStatic(path.join(root,'src'),{supermarkets:SUPERMARKETS,lookupVersion});
 const repoRoot=path.resolve(root,'..');
 const generated=['app.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...Object.values(GOSPLIT_EXTRA).map(e=>e.path.slice(1)+'index.html'),...lookupFiles,...coverFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
 for(const page of PAGES){

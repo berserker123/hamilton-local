@@ -111,6 +111,48 @@ function staysBody(stays) {
     + stays.map(s => `<li><strong>${esc(s.zh || s.name)}</strong>（${esc(s.type || '')}，${esc(s.area || '')}）：${esc(s.introZh || '')}</li>`).join('') + '</ul>';
 }
 
+// Frank 2026-12-13 (SEO round 1): home, grocers, what's on and the lookup intro also get static text.
+const dateRange = dates => { const d = [...(dates || [])].sort(); return !d.length ? '' : d.length === 1 ? d[0] : d[0] + ' 至 ' + d[d.length - 1]; };
+const firstDay = e => [...(e.dates || [])].sort()[0] || '9999';
+const eventsSorted = data => [...data.events_this_week].sort((a, b) => (firstDay(a) + a.id).localeCompare(firstDay(b) + b.id));
+const allMarkets = data => [...(data.markets.already_on_site || []), ...(data.markets.hamilton_new || []), ...(data.markets.waikato_other || [])];
+const eventLine = e => '<li><strong>' + esc(e.title_zh) + '</strong>：' + esc(dateRange(e.dates)) + (e.time ? ' ' + esc(e.time) : '') + '，' + esc([e.venue, e.town].filter(Boolean).join('，')) + (e.price_zh ? '，' + esc(e.price_zh) : '') + '</li>';
+
+function homeBody(events, articles) {
+  const links = [['/whatson/', '本周活动和周末集市'], ['/living/grocers/', '亚超与杂货店'], ['/living/dining/', '屯里食堂：餐厅推荐'], ['/living/upick/', '季节采摘：蓝莓、草莓'], ['/tools/lookup/', '地址一键查：学区、急诊、家庭医生'], ['/kids/', '亲子遛娃'], ['/tools/', '实用工具'], ['/talk/', '屯里二三事：学校、市政和生活攻略']];
+  return '<h1>汉密尔顿（新西兰）华人本地生活指南</h1>'
+    + '<p>Hamilton Local 是新西兰怀卡托地区汉密尔顿（Hamilton, Waikato, NZ）的中文本地生活指南：本周活动、吃饭买菜、学区和学校、遛娃去处和实用工具，独立整理并附官方来源。</p>'
+    + '<h2>常用板块</h2><ul>' + links.map(([h, l]) => '<li><a href="' + h + '">' + esc(l) + '</a></li>').join('') + '</ul>'
+    + '<h2>本周活动（' + esc(events.week_label_zh) + '）</h2><ul>' + eventsSorted(events).slice(0, 10).map(eventLine).join('') + '</ul><p><a href="/whatson/">查看本周全部活动</a></p>'
+    + '<h2>最新文章</h2><ul>' + [...articles].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 6).map(a => '<li><a href="' + talkHref(a.id) + '">' + esc(a.titleZh) + '</a></li>').join('') + '</ul>';
+}
+
+function whatsonBody(events) {
+  const list = eventsSorted(events), markets = allMarkets(events);
+  return '<h1>汉密尔顿本周活动（' + esc(events.week_label_zh) + '）</h1>'
+    + '<p>新西兰汉密尔顿（怀卡托）本周和周末的活动，附时间、地点和价格；时间和票价以主办方为准。</p>'
+    + '<h2>活动（' + list.length + ' 项）</h2><ul>' + list.map(eventLine).join('') + '</ul>'
+    + '<h2>周末集市（' + markets.length + ' 个）</h2><ul>' + markets.map(m => '<li><strong>' + esc(m.title_zh) + '</strong>：' + esc([m.day, m.hours].filter(Boolean).join(' ')) + '，' + esc([m.venue, m.town].filter(Boolean).join('，')) + '</li>').join('') + '</ul>';
+}
+
+function grocersBody(stores) {
+  return '<h1>汉密尔顿亚超和杂货店（' + stores.length + ' 家）</h1>'
+    + '<p>新西兰汉密尔顿（怀卡托）的亚洲超市和中国杂货店；营业时间可能变化，出发前请先确认。</p><ul>'
+    + stores.map(s => '<li><strong>' + esc([s.zhName, s.name].filter(Boolean).join(' ')) + '</strong>（' + esc(s.suburb || '') + '）' + esc(s.address || '') + (s.hours && s.hours.zh ? '；' + esc(s.hours.zh) : '') + (s.phone ? '；电话 ' + esc(s.phone) : '') + (s.verificationStatus === 'verified' ? '' : '（品牌待核实）') + '</li>').join('') + '</ul>';
+}
+
+function lookupBody(lookupVersion) {
+  return '<h1>汉密尔顿地址一键查：学区、急诊、家庭医生、附近活动</h1>'
+    + '<p>输入 Hamilton 的地址（英文，例如 12 Grey Street），一次看到：在哪些学校的学区内、最近的急诊、附近的家庭医生、这周附近的活动和游乐场。</p>'
+    + '<h2>能查到什么</h2><ul>'
+    + '<li>学区：只列出有学区的学校；没有学区的学校，谁都可以报名。教会学校和特殊学校还有别的入学条件。边界数据比较粗，住在边界附近请以学校官方为准。</li>'
+    + '<li>急诊：最近的急症诊所，距离是直线距离；危及生命请拨 111。</li>'
+    + '<li>家庭医生（GP）：打开 Healthpoint，按离这个地址的远近排好；是否收新病人以诊所为准。</li>'
+    + '<li>附近活动和游乐场：来自网站本周活动表和收录的游乐场。</li></ul>'
+    + (lookupVersion ? '<h2>数据来源</h2><p>' + esc(lookupVersion) + '</p>' : '')
+    + '<p>查询需要开启 JavaScript。</p>';
+}
+
 const BREADCRUMB_NAMES = { talk: '屯里二三事', living: '本地生活', whatson: '周末活动', kids: '亲子遛娃', tools: '实用工具', services: '便民黄页', travel: '出行攻略' };
 function breadcrumb(page) {
   const parts = page.path.split('/').filter(Boolean);
@@ -121,7 +163,7 @@ function breadcrumb(page) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, n) => ({ '@type': 'ListItem', position: n + 1, name: it.name, item: it.url })) };
 }
 
-export function createSeoStatic(srcDir) {
+export function createSeoStatic(srcDir, extra = {}) {
   const talk = readJson(path.join(srcDir, 'data', 'river-talk.json'));
   const longReads = readJson(path.join(srcDir, 'data', 'talk-long.json'));
   const articles = liveArticles(talk);
@@ -133,6 +175,10 @@ export function createSeoStatic(srcDir) {
     '/living/upick/': () => upickBody(readJson(path.join(srcDir, 'upick-v25.json'))),
     '/living/stays/': () => staysBody(readJson(path.join(srcDir, 'stays-v25.json'))),
     '/tools/checklist/': () => checklistBody(readJson(path.join(srcDir, 'data', 'student-arrival.json'))),
+    '/': () => homeBody(readJson(path.join(srcDir, 'events-and-markets.json')), articles),
+    '/whatson/': () => whatsonBody(readJson(path.join(srcDir, 'events-and-markets.json'))),
+    ...(extra.supermarkets ? { '/living/grocers/': () => grocersBody(extra.supermarkets) } : {}),
+    '/tools/lookup/': () => lookupBody(extra.lookupVersion),
   };
   return function apply(html, page) {
     if (page.noindex) return html;
