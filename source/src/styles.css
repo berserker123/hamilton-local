@@ -6468,6 +6468,14 @@ html body footer.hl-ft .hl-ft-app-soon { display: inline-flex; align-items: cent
 }
 
 /* Home hero: app download pill beside the weather pill (2026-12-12). */
-.sb-hero-weather { display: flex; flex-wrap: wrap; gap: 8px; }
+.sb-hero-weather { display: flex; flex-wrap: nowrap; gap: 8px; }
+.ia-app-short { display: none; }
+@media (max-width: 600px) {
+  html body .ia-root .sb-hero-weather { gap: 6px; right: 16px; }
+  html body .ia-root .sb-hero-weather .ia-weather { gap: 6px; padding: 0 12px; white-space: nowrap; }
+  html body .ia-root .sb-hero-weather .ia-weather svg:last-child { display: none; }
+  .ia-app-long { display: none; }
+  .ia-app-short { display: inline; }
+}
 html body .sb-hero-weather .ia-app-pill { background: rgba(194, 83, 43, .88); color: #fff; text-decoration: none; }
 html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }

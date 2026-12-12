@@ -26,5 +26,5 @@ export function AppDownload({t}:{t:T}) {
 export function HeroAppLink({t}:{t:T}) {
   const {ios}=LINKS as {ios:string};
   if(!ios)return null;
-  return <a className="sb-pill ia-weather ia-app-pill" href={ios} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{t('下载 Hamilton Local App','Get the Hamilton Local app')}</a>;
+  return <a className="sb-pill ia-weather ia-app-pill" href={ios} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" /><span className="ia-app-long">{t('下载 Hamilton Local App','Get the Hamilton Local app')}</span><span className="ia-app-short">{t('下载 App','Get the app')}</span></a>;
 }
