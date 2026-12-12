@@ -15,6 +15,15 @@ export function isData<K extends keyof DataMap>(key: K, value: unknown): value i
         default: return false;
     }
 }
+// The website's talk.json may not carry the app-only English fields (e.g. markdownEn for long reads).
+// Fill any field an online article lacks from the bundled copy with the same id.
+export function withBundledFields<K extends keyof DataMap>(key: K, remote: DataMap[K], fallback: DataMap[K]): DataMap[K] {
+    if (key !== 'talk')
+        return remote;
+    const own = new Map((fallback as DataMap['talk']).articles.map(item => [item.id, item]));
+    const data = remote as DataMap['talk'];
+    return { ...data, articles: data.articles.map(item => ({ ...own.get(item.id), ...item })) } as DataMap[K];
+}
 export async function readRemote<K extends keyof DataMap>(key: K, fallback: DataMap[K], fetcher: typeof fetch = fetch): Promise<DataMap[K]> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -25,7 +34,7 @@ export async function readRemote<K extends keyof DataMap>(key: K, fallback: Data
         const data: unknown = await response.json();
         if (!isData(key, data))
             throw new Error('Invalid app-data/v1 schema');
-        return data;
+        return withBundledFields(key, data, fallback);
     }
     catch {
         return fallback;

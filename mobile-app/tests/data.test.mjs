@@ -38,3 +38,13 @@ test('expiry uses New Zealand date and includes the final day',() => {
   assert.equal(isCurrent('2026-12-08','2026-12-09'),false);
   assert.equal(isCurrent(undefined,'2026-12-09'),true);
 });
+test('online talk articles keep the app-only English fields from the bundled copy', async () => {
+  const { withBundledFields } = await import('../src/data/core.ts');
+  const bundledTalk = { boards: [], alerts: [], news: [], articles: [{ id: 'a', titleZh: '旧', markdownEn: 'English' }] };
+  const remote = { boards: [], alerts: [], news: [], articles: [{ id: 'a', titleZh: '新' }, { id: 'b', titleZh: '另一篇' }] };
+  const merged = withBundledFields('talk', remote, bundledTalk);
+  assert.equal(merged.articles[0].titleZh, '新');
+  assert.equal(merged.articles[0].markdownEn, 'English');
+  assert.equal(merged.articles[1].markdownEn, undefined);
+  assert.equal(withBundledFields('food', remote, bundledTalk), remote);
+});
