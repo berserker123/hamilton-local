@@ -58,7 +58,8 @@ export function featuredArticles(data, now = Date.now()) {
 }
 
 /** The homepage banner (Frank 2026-12-09: five articles): featured long reads first, then the other
- *  current articles, hand-picked (`home`) first and then newest, up to BANNER_LIMIT. With nothing
+ *  current articles, newest first (Frank 2026-12-12: new articles go into the banner by default),
+ *  hand-picked (`home`) breaking ties, up to BANNER_LIMIT. With nothing
  *  featured it still shows the newest articles, so the homepage always links into Tron Talk. */
 export const BANNER_LIMIT = 5;
 export function bannerArticles(data, now = Date.now()) {
@@ -67,7 +68,7 @@ export function bannerArticles(data, now = Date.now()) {
   const rank = article => article.home ?? Number.MAX_SAFE_INTEGER;
   const rest = activeArticles(data, now)
     .filter(article => !picked.has(article.id))
-    .sort((a, b) => rank(a) - rank(b) || b.published.localeCompare(a.published));
+    .sort((a, b) => b.published.localeCompare(a.published) || rank(a) - rank(b));
   return [...featured, ...rest].slice(0, BANNER_LIMIT);
 }
 

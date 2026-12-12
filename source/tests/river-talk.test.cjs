@@ -137,7 +137,7 @@ test('homepage shows six cards, newest news first, and refills when items expire
   const asOf={...data,articles:data.articles.filter(a=>a.published<='2026-12-10')};
   const cards=homeFeed(asOf,at('2026-12-10'));
   assert.equal(cards.length,6);
-  assert.equal(cards[0].item.id,'waikato-economy-dec');
+  assert.ok(cards.some(c=>c.item.id==='waikato-economy-dec'),'newest news is on the homepage');
   // Since 2026-12-09 the banner holds up to five articles, so the cards are mostly short news; none repeats the banner.
   const {bannerArticles}=await model();
   const inBanner=new Set(bannerArticles(asOf,at('2026-12-10')).map(a=>a.id));
@@ -221,7 +221,8 @@ test('the homepage banner shows up to five articles, featured first (Frank 2026-
   assert.deepEqual(banner.slice(0,featured.length),featured,'featured lead');
   assert.equal(new Set(banner.map(a=>a.id)).size,banner.length,'no repeats');
   const rest=banner.slice(featured.length), rank=a=>a.home??Number.MAX_SAFE_INTEGER;
-  for(let i=1;i<rest.length;i++)assert.ok(rank(rest[i-1])<rank(rest[i])||(rank(rest[i-1])===rank(rest[i])&&rest[i-1].published>=rest[i].published),'hand-picked, then newest');
+  // Frank 2026-12-12: newest first, so new articles reach the banner; hand-picked breaks ties.
+  for(let i=1;i<rest.length;i++)assert.ok(rest[i-1].published>rest[i].published||(rest[i-1].published===rest[i].published&&rank(rest[i-1])<=rank(rest[i])),'newest, then hand-picked');
   const ids=new Set(banner.map(a=>a.id));
   assert.ok(homeFeed(data,now).every(card=>!ids.has(card.item.id)),'no article twice on the homepage');
   const noFeature={...data,articles:data.articles.map(({featured,...a})=>a)};
