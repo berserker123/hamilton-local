@@ -16,7 +16,7 @@ fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive:
     const tick = () => { for (let i = 0; i < 4; i++) { S.turn(YAW, PITCH); S.aim(-1, .04, 0); S.step(.025); } };
     const shot = () => { tick(); S.render(); out.push(c.toDataURL('image/png')); };
     const X0 = 452, X1 = 250, Y = 268, ease = (t) => t * t * (3 - 2 * t);
-    S.turn(YAW, PITCH);
+    S.turn(YAW, PITCH); S.hat(true);
     // 先暗中推一小段，让推子朝左
     for (let i = 0; i <= 20; i++) { ev('pointermove', 560 - i * 5.4, Y); tick(); }
     for (let i = 0; i < 25; i++) tick();
@@ -25,13 +25,14 @@ fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive:
     ev('pointerup', X1, Y); for (let i = 0; i < 10; i++) { ev('pointermove', X1 + (X0 - X1) * ease(i / 9), Y); shot(); }
     document.getElementById('grow').click();
     for (let i = 0; i < 14; i++) { shot(); }
+    for (let i = 0; i < 22; i++) out.push(out[out.length - 1]); // 歇两秒再剪，不一直晃眼
     return out;
   });
   frames.forEach((f, i) => fs.writeFileSync(path.join(tmp, String(i).padStart(3, '0') + '.png'), Buffer.from(f.split(',')[1], 'base64')));
   await b.close();
   const seq = path.join(tmp, '%03d.png'), home = path.join(__dirname, 'home');
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '10', '-i', seq, '-vf', 'crop=1044:800:156:126,scale=440:-2:flags=lanczos', '-c:v', 'libwebp_anim', '-pix_fmt', 'yuva420p', '-q:v', '42', '-compression_level', '6', '-loop', '0', path.join(home, 'sheep.webp')]);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, '014.png'), '-vf', 'crop=1044:800:156:126,scale=500:-2:flags=lanczos', '-c:v', 'libwebp', '-pix_fmt', 'yuva420p', '-q:v', '80', path.join(home, 'sheep-still.webp')]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '10', '-i', seq, '-vf', 'crop=1044:860:156:66,scale=380:-2:flags=lanczos', '-c:v', 'libwebp_anim', '-pix_fmt', 'yuva420p', '-q:v', '38', '-compression_level', '6', '-loop', '0', path.join(home, 'sheep.webp')]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, '014.png'), '-vf', 'crop=1044:860:156:66,scale=420:-2:flags=lanczos', '-c:v', 'libwebp', '-pix_fmt', 'yuva420p', '-q:v', '80', path.join(home, 'sheep-still.webp')]);
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '12.5', '-i', seq, '-vf', "select='not(mod(n,6))',scale=360:-1,tile=5x2", '-frames:v', '1', path.join(home, 'sheet.png')]);
   for (const f of ['sheep.webp', 'sheep-still.webp']) console.log(f, Math.round(fs.statSync(path.join(home, f)).size / 1024) + ' KB', frames.length + ' 帧');
 })().catch((e) => { console.error(e); process.exit(1); });
