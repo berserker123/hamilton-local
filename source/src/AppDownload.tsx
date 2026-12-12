@@ -21,3 +21,10 @@ export function AppDownload({t}:{t:T}) {
     </div>
   </section>;
 }
+
+// Home hero pill (Frank 2026-12-12: "首页要看到下载的地方"), next to the weather pill.
+export function HeroAppLink({t}:{t:T}) {
+  const {ios}=LINKS as {ios:string};
+  if(!ios)return null;
+  return <a className="sb-pill ia-weather ia-app-pill" href={ios} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{t('下载 Hamilton Local App','Get the Hamilton Local app')}</a>;
+}
