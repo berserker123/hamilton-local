@@ -3,13 +3,14 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CalendarDays, House, Newspaper, Trees, UtensilsCrossed, type LucideIcon } from 'lucide-react-native';
 import { shadow, useColors } from '@/constants/theme';
+import { useLang } from '@/lib/i18n';
 
-const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk' | '/places'; label: string; Icon: LucideIcon }[] = [
-  { name: 'index', href: '/', label: '首页', Icon: House },
-  { name: 'talk', href: '/talk', label: '二三事', Icon: Newspaper },
-  { name: 'events', href: '/events', label: '活动', Icon: CalendarDays },
-  { name: 'food', href: '/food', label: '食堂', Icon: UtensilsCrossed },
-  { name: 'places', href: '/places', label: '好去处', Icon: Trees },
+const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk' | '/places'; label: string; en: string; Icon: LucideIcon }[] = [
+  { name: 'index', href: '/', label: '首页', en: 'Home', Icon: House },
+  { name: 'talk', href: '/talk', label: '二三事', en: 'Talk', Icon: Newspaper },
+  { name: 'events', href: '/events', label: '活动', en: 'Events', Icon: CalendarDays },
+  { name: 'food', href: '/food', label: '食堂', en: 'Eats', Icon: UtensilsCrossed },
+  { name: 'places', href: '/places', label: '好去处', en: 'Outings', Icon: Trees },
 ];
 
 /** Floating pill tab bar (same on iOS, Android and web). */
@@ -17,6 +18,7 @@ export default function AppTabs() {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const { t } = useLang();
   // On iPad keep the pill bar phone-sized and centred instead of stretching edge to edge.
   const side = Math.max(16, (width - 600) / 2);
   return (
@@ -24,9 +26,9 @@ export default function AppTabs() {
       <TabSlot style={{ flex: 1 }} />
       <TabList asChild>
         <View style={StyleSheet.flatten([{ position: 'absolute', left: side, right: side, bottom: Math.max(insets.bottom, 12), flexDirection: 'row', backgroundColor: c.tabBar, borderRadius: 30, padding: 6, borderWidth: 1, borderColor: c.border }, shadow(c, 1.4)])}>
-          {TABS.map(t => (
-            <TabTrigger key={t.name} name={t.name} href={t.href} asChild>
-              <TabButton Icon={t.Icon}>{t.label}</TabButton>
+          {TABS.map(tab => (
+            <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
+              <TabButton Icon={tab.Icon}>{t(tab.label, tab.en)}</TabButton>
             </TabTrigger>
           ))}
         </View>

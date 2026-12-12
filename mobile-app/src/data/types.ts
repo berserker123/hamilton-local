@@ -11,7 +11,9 @@ export interface EventItem {
     source_url?: string;
     family_friendly?: boolean;
     notes_zh?: string;
+    notes_en?: string;
     description_zh?: string;
+    description_en?: string;
 }
 export interface EventsData {
     week_label_zh: string;
@@ -80,20 +82,32 @@ export interface Article {
     format?: string;
     cover?: string;
     kickerZh?: string;
+    kickerEn?: string;
     coverAltZh?: string;
+    coverAltEn?: string;
     answerZh: string;
+    answerEn?: string;
     whoZh?: string;
+    whoEn?: string;
     factsZh?: string[];
+    factsEn?: string[];
     actionsZh?: string[];
+    actionsEn?: string[];
     noteZh?: string;
+    noteEn?: string;
     markdown?: string;
+    /** App-only English translation of a long read (mobile-app/content/talk-long-en/). */
+    markdownEn?: string;
     sources: {
         label: string;
         url: string;
     }[];
     statsZh?: string[][];
+    statsEn?: string[][];
     factsTitleZh?: string;
+    factsTitleEn?: string;
     actionsTitleZh?: string;
+    actionsTitleEn?: string;
     cta?: {
         href: string;
         zh: string;
@@ -101,6 +115,7 @@ export interface Article {
     };
     prompts?: {
         titleZh: string;
+        titleEn?: string;
         text: string;
     }[];
 }
@@ -111,7 +126,9 @@ export interface NewsItem {
     titleZh: string;
     titleEn: string;
     bodyZh: string;
+    bodyEn?: string;
     takeZh?: string;
+    takeEn?: string;
     source: string;
     url: string;
 }
@@ -161,6 +178,7 @@ export interface Outing {
     photoCredit?: string;
     photoLicense?: string;
     kinds?: string[];
+    en?: { tag?: string; description?: string; hours?: string; price?: string; photoAlt?: string; area?: string };
 }
 export interface PlacesData {
     places: Outing[];

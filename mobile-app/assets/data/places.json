@@ -17,6 +17,14 @@
       "km": 3,
       "photo": "hamilton-gardens.webp",
       "photoAlt": "汉密尔顿花园意大利文艺复兴园：拱廊、水池与狮子喷泉",
+      "en": {
+        "tag": "World themed gardens",
+        "description": "Wander through themed gardens from different countries; the outer lawns and playground are great for kids to burn off energy.",
+        "hours": "Enclosed themed gardens daily 10:00–18:00 (last entry 17:30, closed Christmas Day); outer gardens, Turtle Lake and playground are free",
+        "price": "Outer gardens free; themed gardens: under 16 free, Hamilton residents free with MyGardens Pass, non-resident/international adults NZ$27.50",
+        "photoAlt": "Italian Renaissance Garden at Hamilton Gardens, with arches, pools and a lion fountain",
+        "area": "Hamilton East"
+      },
       "kinds": [
         "garden",
         "kids"
@@ -39,6 +47,14 @@
       "km": 6,
       "photo": "hamilton-zoo.webp",
       "photoAlt": "汉密尔顿动物园里正在吃干草的两只斑马",
+      "en": {
+        "tag": "See the animals",
+        "description": "Follow bush walkways to see giraffes, tigers and native birds — a good half-day family outing.",
+        "hours": "Daily 9:30–16:30 (last entry 15:30, closed Christmas Day)",
+        "price": "Adult NZ$27.50; child (3–15) NZ$14; under 3 free; family NZ$80 (2 adults + 3–4 children) (from 2026-10-01)",
+        "photoAlt": "Two zebras eating hay at Hamilton Zoo",
+        "area": "Hamilton West"
+      },
       "kinds": [
         "kids"
       ]
@@ -62,6 +78,14 @@
       "photoAlt": "汉密尔顿湖（Rotoroa）湖面与岸边的鸭子",
       "photoCredit": "Emily Walker from Wellington, New Zealand",
       "photoLicense": "CC BY-SA 2.0",
+      "en": {
+        "tag": "Lakeside playground",
+        "description": "Walk or bike around the lake; there's a big colourful playground by the water for an easy family stroll.",
+        "hours": "Public park; opening hours to be confirmed",
+        "price": "Free",
+        "photoAlt": "Lake Rotoroa (Hamilton Lake) with ducks by the shore",
+        "area": "Hamilton Lake"
+      },
       "kinds": [
         "water",
         "kids"
@@ -86,6 +110,14 @@
       "photoAlt": "Waiwhakareke 公园的马蹄湖与芦苇",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Playground for little ones",
+        "description": "An ecological restoration park next to the zoo, with a toddler-friendly playground and lakeside paths; no dogs allowed.",
+        "hours": "Public park; opening hours to be confirmed",
+        "price": "Free",
+        "photoAlt": "Horseshoe lake and reeds at Waiwhakareke park",
+        "area": "Rotokauri"
+      },
       "kinds": [
         "kids"
       ]
@@ -107,6 +139,14 @@
       "km": 7,
       "photo": "taitua.webp",
       "photoAlt": "Taitua 植物园里的竹拱步道，尽头是一座白色雕塑",
+      "en": {
+        "tag": "Woodland picnic",
+        "description": "About 20 hectares of trees and lawns for walks, picnics and duck spotting; dogs on a lead.",
+        "hours": "Opening hours to be confirmed",
+        "price": "Free",
+        "area": "Hamilton West",
+        "photoAlt": "Bamboo arch path at Taitua Arboretum with a white sculpture at the end"
+      },
       "kinds": [
         "garden"
       ]
@@ -130,6 +170,14 @@
       "photoAlt": "Hakarimata 保护区内的大贝壳杉",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Forest walks",
+        "description": "Native forest tracks not far from town with big kauri trees; shorter tracks suit little ones better.",
+        "hours": "DOC reserve; opening hours to be confirmed; check DOC alerts before you go",
+        "price": "Free",
+        "photoAlt": "Large kauri tree in Hakarimata reserve",
+        "area": "Ngāruawāhia"
+      },
       "kinds": [
         "walk"
       ]
@@ -151,6 +199,14 @@
       "km": 20,
       "photo": "te-koo-utu.webp",
       "photoAlt": "剑桥 Te Koo Utu 湖（Te Koutu）湖面",
+      "en": {
+        "tag": "Lakeside playground",
+        "photoAlt": "Lake Te Koo Utu (Te Koutu) in Cambridge",
+        "description": "A lakeside park in Cambridge with age-zoned playgrounds and a loop path of about 1 km.",
+        "hours": "Public park; opening hours to be confirmed",
+        "price": "Free",
+        "area": "Cambridge"
+      },
       "kinds": [
         "water",
         "kids"
@@ -175,6 +231,14 @@
       "photoAlt": "Karāpiro 湖上的赛艇",
       "photoCredit": "Logan Clarke",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Lakeside lawns",
+        "description": "The famous rowing lake, with open lawns by the water — good for a picnic and watching the boats.",
+        "hours": "Opening hours to be confirmed; large events such as rowing are often held here",
+        "price": "Entry fee to be confirmed",
+        "photoAlt": "Rowing boats on Lake Karāpiro",
+        "area": "Karāpiro"
+      },
       "kinds": [
         "water",
         "garden"
@@ -197,6 +261,14 @@
       "km": 25,
       "photo": "ta-museum.webp",
       "photoAlt": "Te Awamutu 博物馆的大门和两面旗帜",
+      "en": {
+        "tag": "Open Saturdays",
+        "description": "A small-town museum telling the history of the Waipā area — good for a short stop.",
+        "hours": "Mon–Fri 10:00–16:00; Sat and public holidays 10:00–14:00; closed Sundays",
+        "price": "Free (donations welcome)",
+        "area": "Te Awamutu",
+        "photoAlt": "Front door and two flags at Te Awamutu Museum"
+      },
       "kinds": []
     },
     {
@@ -218,6 +290,14 @@
       "photoAlt": "Maungatautari 生态保护区里的卡卡鹦鹉",
       "photoCredit": "Jeanaux",
       "photoLicense": "CC BY-SA 3.0",
+      "en": {
+        "tag": "Predator-fenced forest",
+        "description": "A forest sanctuary in Pukeatua, with walking tracks for listening to birds and spotting native wildlife.",
+        "hours": "Visitor centre daily 9:00–16:00 (last entry 16:00, closed Christmas Day)",
+        "price": "Tickets required: see the official site for Explorer Day Pass and guided tour prices (to be confirmed)",
+        "photoAlt": "A kākā at Maungatautari Ecological Island",
+        "area": "Pukeatua"
+      },
       "kinds": [
         "walk"
       ]
@@ -241,6 +321,14 @@
       "photoAlt": "Raglan 附近的 Bridal Veil 瀑布",
       "photoCredit": "Charlie Mitchell",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "10 minutes to the falls",
+        "description": "A 10-minute walk to the viewing platform at the top of the falls, then another 10 minutes down to the base.",
+        "hours": "DOC track; opening hours to be confirmed",
+        "price": "Free",
+        "photoAlt": "Bridal Veil Falls near Raglan",
+        "area": "Near Raglan"
+      },
       "kinds": [
         "water"
       ]
@@ -264,6 +352,14 @@
       "photoAlt": "夕阳下的 Ngarunui 海滩",
       "photoCredit": "Misaochan",
       "photoLicense": "CC BY-SA 3.0",
+      "en": {
+        "tag": "Lifeguarded beach",
+        "description": "Raglan's surf beach, patrolled by lifeguards in summer; only swim between the flags.",
+        "hours": "Open all day (to be confirmed); lifeguards on duty in summer — check Safeswim for times",
+        "price": "Free",
+        "photoAlt": "Ngarunui Beach at sunset",
+        "area": "Raglan"
+      },
       "kinds": [
         "water"
       ]
@@ -287,6 +383,14 @@
       "photoAlt": "Ōtorohanga 奇异鸟馆入口",
       "photoCredit": "Symac",
       "photoLicense": "CC BY-SA 3.0",
+      "en": {
+        "tag": "See kiwi",
+        "description": "See kiwi up close in the nocturnal house, plus a native bird park; tickets include one revisit within a year.",
+        "hours": "Daily 9:00–17:00 (last entry 16:15, closed Christmas Day)",
+        "price": "Adult NZ$29.50; child (5–15) NZ$13.50; under 5 free; family NZ$75 (2 adults + 3 children)",
+        "photoAlt": "Entrance of the Ōtorohanga Kiwi House",
+        "area": "Ōtorohanga"
+      },
       "kinds": [
         "kids"
       ]
@@ -310,6 +414,14 @@
       "photoAlt": "Waitomo 萤火虫洞内的石灰岩洞穴",
       "photoCredit": "Николай Максимович",
       "photoLicense": "CC BY 3.0",
+      "en": {
+        "tag": "Good in the rain too",
+        "description": "Glide by boat through a cave full of glowworms on a guided tour of about 45 minutes — fine on rainy days.",
+        "hours": "Several guided tours daily (see the official site for times)",
+        "price": "Adult about NZ$85; child about NZ$39; family about NZ$217 (2 adults + 2 children) (to be confirmed on the official site)",
+        "photoAlt": "Limestone cave at Waitomo Caves",
+        "area": "Waitomo"
+      },
       "kinds": []
     },
     {
@@ -329,6 +441,14 @@
       "km": 37,
       "photo": "hobbiton.webp",
       "photoAlt": "霍比屯电影片场的霍比特人小屋",
+      "en": {
+        "tag": "Movie set",
+        "description": "Step into the hobbit village from the films — the little houses and gardens are great for photos.",
+        "hours": "Several guided tours daily (see the official site for times)",
+        "price": "Adult (18+) NZ$130; 10 and under free (must be accompanied by a paying adult with a ticket assigned); other age prices on the official site",
+        "photoAlt": "A hobbit hole at the Hobbiton Movie Set",
+        "area": "Matamata"
+      },
       "kinds": [
         "town"
       ]
@@ -352,6 +472,14 @@
       "photoAlt": "Kaimai 山林中的 Wairere 瀑布",
       "photoCredit": "russellstreet",
       "photoLicense": "CC BY-SA 2.0",
+      "en": {
+        "tag": "Waterfall track",
+        "description": "A waterfall walk in the Kaimai Range near Okauia. Follow the bush track to the lookout, or climb further for views across the Waikato plains.",
+        "hours": "DOC track; opening hours to be confirmed",
+        "price": "Free",
+        "photoAlt": "Wairere Falls in the Kaimai bush",
+        "area": "Kaimai Range"
+      },
       "kinds": [
         "walk",
         "water"
@@ -374,6 +502,14 @@
       "km": 15,
       "photo": "woodlands.webp",
       "photoAlt": "Woodlands 庄园的白色维多利亚式老宅",
+      "en": {
+        "tag": "Heritage homestead & gardens",
+        "area": "Gordonton",
+        "description": "An 1872 homestead and award-winning garden with wisteria-covered bridges and century-old camellias; dogs welcome on a lead. Close to Zealong, so easy to pair the two.",
+        "hours": "Gardens daily 10am–4pm (closed Christmas Day); homestead Mon–Fri 9am–3pm, closed public holidays; café Mon–Fri 9am–3pm, weekends 9am–4pm",
+        "price": "Gardens by donation; homestead entry $3",
+        "photoAlt": "The white Victorian homestead at Woodlands Estate"
+      },
       "kinds": [
         "garden",
         "town"
@@ -396,6 +532,14 @@
       "km": 18,
       "photo": "rotopiko.webp",
       "photoAlt": "Rotopiko 湿地的木栈道与湖面",
+      "en": {
+        "tag": "Wetland walks",
+        "area": "Ōhaupō",
+        "description": "Peat lakes and wetland inside a pest-proof fence, with two easy 15-minute loops and a 1.5 km family discovery trail. No dogs.",
+        "hours": "Open to the public; times not listed on the website",
+        "price": "No charge listed on the website",
+        "photoAlt": "Boardwalk and lake at Rotopiko wetland"
+      },
       "kinds": [
         "walk",
         "kids"
@@ -420,6 +564,14 @@
       "photoAlt": "Te Awamutu 玫瑰园的喷泉与玫瑰花坛",
       "photoCredit": "itravelNZ",
       "photoLicense": "CC BY 2.0",
+      "en": {
+        "tag": "Rose garden",
+        "area": "Te Awamutu",
+        "description": "A town-centre rose garden opened in 1969, with over 50 varieties and 2,500 plants flowering from November to May.",
+        "hours": "Public garden; opening hours to be confirmed. Flowering roughly November to May",
+        "price": "Public garden; no charge listed",
+        "photoAlt": "Fountain and rose beds at Te Awamutu Rose Garden"
+      },
       "kinds": [
         "garden"
       ]
@@ -441,6 +593,14 @@
       "km": 42,
       "photo": "rangiriri.webp",
       "photoAlt": "Rangiriri 古战场遗址上长满青草的战壕",
+      "en": {
+        "tag": "Historic site",
+        "area": "Rangiriri",
+        "description": "Site of the 1863 Battle of Rangiriri in the Waikato War. In 2022 Ngāti Naho and Waikato-Tainui rebuilt a 120-metre section of the trenches to tell its story.",
+        "hours": "Opening hours to be confirmed",
+        "price": "To be confirmed",
+        "photoAlt": "Grass-covered trench at the Rangiriri pā site"
+      },
       "kinds": [
         "town"
       ]
@@ -462,6 +622,14 @@
       "km": 24,
       "photo": "cambridge-museum.webp",
       "photoAlt": "Cambridge 博物馆的白色旧法院建筑和花园",
+      "en": {
+        "tag": "Town museum",
+        "area": "Cambridge",
+        "description": "A two-room former courthouse in central Cambridge telling the area's story from Māori communities to military and European settlement and the dairy industry, with free kids' scavenger hunts.",
+        "hours": "Mon–Fri 10am–4pm; Sat, Sun and public holidays 10am–2pm; closed Good Friday and Christmas Day",
+        "price": "Free",
+        "photoAlt": "The Cambridge Museum building and garden"
+      },
       "kinds": [
         "kids",
         "town"
@@ -484,6 +652,14 @@
       "km": 27,
       "photo": "yarndleys-bush.webp",
       "photoAlt": "Yarndley's Bush 林中的树蕨和盘根",
+      "en": {
+        "tag": "Swamp forest",
+        "area": "Te Awamutu",
+        "description": "A 14 ha kahikatea-dominant swamp forest. The trail includes a steep hill needing moderate fitness; dogs on a leash; no toilets.",
+        "hours": "Opening hours to be confirmed",
+        "price": "To be confirmed",
+        "photoAlt": "Tree ferns and buttress roots in Yarndley's Bush"
+      },
       "kinds": [
         "walk"
       ]
@@ -505,6 +681,14 @@
       "km": 30,
       "photo": "pukemako.webp",
       "photoAlt": "Pukemako 保护区（Maungakawa 山上）的疗养院遗址",
+      "en": {
+        "tag": "Hilltop views",
+        "area": "Cambridge",
+        "description": "A hill reserve east of Cambridge with sanatorium ruins and a community conservation area, and wide views from the top. Watch for cyclists on the hill road; dogs on a lead.",
+        "hours": "Opening hours to be confirmed",
+        "price": "To be confirmed",
+        "photoAlt": "Sanatorium ruins at Pukemako reserve on Maungakawa hill"
+      },
       "kinds": [
         "walk"
       ]
@@ -526,6 +710,14 @@
       "km": 30,
       "photo": "pukemokemoke.webp",
       "photoAlt": "Pukemokemoke 观景台的解说牌和远处的怀卡托田野",
+      "en": {
+        "tag": "Native bush walk",
+        "area": "Tauhei",
+        "description": "A 40 ha forest reserve at Tauhei with a kauri grove. The summit loop leads to a viewing platform; the old log-hauler site at the base is good for a picnic. No dogs.",
+        "hours": "Opening hours to be confirmed",
+        "price": "To be confirmed",
+        "photoAlt": "Interpretation panel at the Pukemokemoke lookout, with Waikato farmland beyond"
+      },
       "kinds": [
         "walk"
       ]
@@ -547,6 +739,14 @@
       "km": 31,
       "photo": "mangakara.webp",
       "photoAlt": "Mangakara 自然步道入口的指示牌",
+      "en": {
+        "tag": "Family forest walk",
+        "area": "Pirongia Forest Park",
+        "description": "DOC alert: two bridges are unavailable and the loop cannot be completed. A 1.5 km nature walk through ancient forest to Mangakara Stream, with numbered interpretation posts; good for children.",
+        "hours": "DOC alert: two bridges on this track are unavailable; it is now a there-and-back walk and the loop cannot be completed. Inexperienced visitors should not cross streams while the bridges are unavailable (published 23 Mar 2026, last reviewed 6 Oct 2026). Opening hours to be confirmed; no dogs",
+        "price": "To be confirmed",
+        "photoAlt": "Signpost at the start of the Mangakara Nature Walk"
+      },
       "kinds": [
         "walk",
         "kids"
@@ -569,6 +769,14 @@
       "km": 32,
       "photo": "nga-roto.webp",
       "photoAlt": "Ngā Roto 湖边的步道和小码头",
+      "en": {
+        "tag": "Lakeside boardwalk",
+        "area": "Te Awamutu",
+        "description": "A wetland lake north of Te Awamutu with a 5.9 km boardwalk loop (about 60 min on foot) for walking, running and cycling. Toilets available; dogs on a lead.",
+        "hours": "Opening hours to be confirmed. A cyanobacteria public health warning was lifted on 26 Feb 2026 per the council page; check LAWA before swimming",
+        "price": "To be confirmed; electric BBQ free",
+        "photoAlt": "The lakeside path and jetty at Lake Ngā Roto"
+      },
       "kinds": [
         "walk",
         "water"
@@ -591,6 +799,14 @@
       "km": 32,
       "photo": "nikau-kaniwhaniwha.webp",
       "photoAlt": "Nikau 步道起点的 DOC 指示牌和溪流",
+      "en": {
+        "tag": "Stream walk & caves",
+        "area": "Pirongia Forest Park",
+        "description": "From the Kaniwhaniwha car park, follow the stream through nikau palms and tree ferns, with swimming and picnic spots. Add the Kaniwhaniwha Caves (about 30 min more); bring a torch.",
+        "hours": "DOC warning: the track runs along a stream and floods during orange and red heavy-rain warnings; avoid it in heavy rain. Tracks are muddy and slippery after rain. Opening hours to be confirmed; no dogs",
+        "price": "To be confirmed",
+        "photoAlt": "DOC sign at the start of the Nikau Walk, beside the stream"
+      },
       "kinds": [
         "water"
       ]
@@ -614,6 +830,14 @@
       "photoAlt": "Lake Hakanoa 湖边的两根雕刻柱和湖面",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Lakeside walkway",
+        "area": "Huntly",
+        "description": "Huntly's most popular lakeside walk. The loop is pram and wheelchair friendly and passes spots like the Green Cathedral. Dogs on a lead.",
+        "hours": "Opening hours to be confirmed",
+        "price": "To be confirmed",
+        "photoAlt": "Two carved pou by Lake Hakanoa"
+      },
       "kinds": [
         "walk",
         "water"
@@ -638,6 +862,14 @@
       "photoAlt": "Lake Puketirini 湖面与远处的 Hakarimata 山脉",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Lakeside walkway",
+        "area": "Huntly",
+        "description": "A lake formed from a disused coal-mine pit; the council says it has very good water quality. A 3.5 km loop around the lake is for walking and cycling. Dogs on a lead.",
+        "hours": "Opening hours to be confirmed",
+        "price": "Walking path free and open to the public; boat ramp access pass $79 per season from 19 Oct 2026, valid until 5 Apr 2027",
+        "photoAlt": "Lake Puketirini with the Hakarimata Range beyond"
+      },
       "kinds": [
         "walk",
         "water"
@@ -662,6 +894,14 @@
       "photoAlt": "Kakepuku 山顶的木制观景塔",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 3.0",
+      "en": {
+        "tag": "Volcanic summit track",
+        "area": "South-west of Te Awamutu",
+        "description": "Climb an old farm road up the ancient volcano Kakepuku (449 m) to a summit lookout tower with views over the Waipā area, passing historic pā sites. 7.2 km, 2–3 hr return.",
+        "hours": "DOC note: the track can get very muddy and slippery in winter and after prolonged rain. Opening hours to be confirmed; no dogs",
+        "price": "To be confirmed",
+        "photoAlt": "The wooden lookout tower at the summit of Kakepuku"
+      },
       "kinds": [
         "walk"
       ]
@@ -683,6 +923,14 @@
       "km": 47,
       "photo": "raglan.webp",
       "photoAlt": "从东面看 Raglan 码头和浮桥",
+      "en": {
+        "tag": "Coastal town",
+        "area": "Raglan",
+        "description": "A west-coast surf town. Eat fish and chips by the wharf and browse pottery studios and galleries. WaikatoNZ lists it as 45 km, 41 min from Hamilton.",
+        "hours": "Public town area; opening hours to be confirmed",
+        "price": "Free to stroll; food, cruises etc. cost extra",
+        "photoAlt": "Raglan wharf and pontoon seen from the east"
+      },
       "kinds": [
         "water",
         "town"
@@ -705,6 +953,14 @@
       "km": 50,
       "photo": "wainui-reserve.webp",
       "photoAlt": "Wainui Reserve 的海滩木栈道和海浪",
+      "en": {
+        "tag": "Bush loop",
+        "area": "Raglan",
+        "description": "An easy 2.9 km loop near Raglan, good for birding and walking, about 51 min. Dogs on a leash.",
+        "hours": "Opening hours to be confirmed",
+        "price": "To be confirmed",
+        "photoAlt": "Beach boardwalk and waves at Wainui Reserve"
+      },
       "kinds": [
         "walk"
       ]
@@ -728,6 +984,14 @@
       "photoAlt": "Tīrau 街头的铁皮狗和铁皮羊建筑",
       "photoCredit": "Phillip Capper",
       "photoLicense": "CC BY 2.0",
+      "en": {
+        "tag": "Corrugated-iron town",
+        "area": "Tīrau",
+        "description": "A small town on SH1 whose visitor centre is a giant corrugated-iron dog, next to corrugated-iron sheep and ram buildings — a quirky photo stop.",
+        "hours": "Tīrau Visitor Centre (the Dog) 9am–4pm daily; 9:30am–4pm on every third Thursday of the month",
+        "price": "To be confirmed",
+        "photoAlt": "The corrugated-iron dog and sheep buildings in Tīrau"
+      },
       "kinds": [
         "town"
       ]
@@ -751,6 +1015,14 @@
       "photoAlt": "Te Aroha Domain 的草坪与爱德华时代建筑",
       "photoCredit": "Ulrich Lange, Bochum, Germany",
       "photoLicense": "CC BY-SA 3.0",
+      "en": {
+        "tag": "Edwardian spa park",
+        "area": "Te Aroha",
+        "description": "About 1 hour's drive. New Zealand's most intact Edwardian spa park, with Mokena Geyser, private-tub Mineral Spas, a band rotunda and a playground. Dogs on a lead.",
+        "hours": "Park opening hours to be confirmed. Mineral Spas (private tubs): Sun–Thu 10am–9pm, Fri–Sat 10am–9:30pm; bookings essential",
+        "price": "Park: to be confirmed. Mineral Spas per adult, off-peak (Mon–Thu): 30 min $24, 45 min $30, 60 min $34; peak (Fri–Sun): $30/$35/$43; per child $11/$15/$20; minimum two adults",
+        "photoAlt": "Lawns and Edwardian buildings at Te Aroha Domain"
+      },
       "kinds": [
         "spa"
       ]
@@ -774,6 +1046,14 @@
       "photoAlt": "从步道看向 Arapuni 悬索桥",
       "photoCredit": "possumgirl2",
       "photoLicense": "CC BY-SA 2.0",
+      "en": {
+        "tag": "Gorge suspension bridge",
+        "area": "Arapuni",
+        "description": "A 1920s suspension bridge built for power-station workers, 152 m long and over 50 m high, a Category II historic place. Walk across for gorge views.",
+        "hours": "Opening hours to be confirmed. NZ Cycle Trail alert: Arapuni Road across Arapuni Dam is closed from 1 Sep 2026 for 24–36 months (Mercury works); cyclists and pedestrians cannot use the Powerhouse Road vehicle detour",
+        "price": "To be confirmed",
+        "photoAlt": "Arapuni Suspension Bridge seen from the walkway"
+      },
       "kinds": [
         "walk"
       ]
@@ -795,6 +1075,14 @@
       "km": 63,
       "photo": "te-waihou.webp",
       "photoAlt": "Te Waihou 步道旁清澈碧蓝的溪水与木栈道",
+      "en": {
+        "tag": "Spring walkway",
+        "area": "Putāruru",
+        "description": "About 1 hour's drive. A 4.7 km walkway along the crystal-clear Waihou River to the Blue Spring, about 1.5 hr one way. It crosses private farmland, so stay on the marked track.",
+        "hours": "Opening hours to be confirmed. No dogs; no camping; swimming discouraged at the Blue Spring",
+        "price": "To be confirmed",
+        "photoAlt": "Clear blue-green water and a boardwalk on the Te Waihou Walkway"
+      },
       "kinds": [
         "walk",
         "water"
@@ -819,6 +1107,14 @@
       "photoAlt": "Matamata Firth Tower 博物馆的石砌塔楼与红顶建筑",
       "photoCredit": "Natalia Volna itravelNZ@ travel app",
       "photoLicense": "CC BY 2.0",
+      "en": {
+        "tag": "Farming museum",
+        "area": "Matamata",
+        "description": "About 1 hour's drive. A farming museum in Matamata with the 1882 Firth Tower and displays in 13 buildings, and lawns and oaks for picnics. The tower itself is closed due to earthquake damage.",
+        "hours": "Historic buildings and museum: Thu–Mon 10am–4pm; closed Tue–Wed and public holidays. Note: the tower itself is closed due to earthquake damage, but the museum is still open",
+        "price": "Museum admission: adult $10, child $5, senior $5",
+        "photoAlt": "The stone tower and red-roofed buildings at Firth Tower Museum, Matamata"
+      },
       "kinds": [
         "town"
       ]
@@ -840,6 +1136,14 @@
       "km": 60,
       "photo": "okoroire-hot-springs.webp",
       "photoAlt": "蕨类环绕、冒着热气的 Okoroire 石砌温泉池",
+      "en": {
+        "tag": "Natural hot springs",
+        "area": "Okoroire, near Tīrau",
+        "description": "About 1 hour's drive. Three natural thermal pools with a sand bottom, surrounded by forest, at the Okoroire hotel. Free for hotel guests; walk-ins pay at reception.",
+        "hours": "Daily 9am–9pm; closed Mondays and Thursdays for cleaning. The website asks you to ring ahead if driving a long way",
+        "price": "Adults $20; children 10–15 $10; under 10 $5; complimentary for hotel guests",
+        "photoAlt": "Steaming stone-walled hot pool surrounded by ferns at Okoroire Hot Springs"
+      },
       "kinds": [
         "spa"
       ]
@@ -863,6 +1167,14 @@
       "photoAlt": "Okauia 的 Opal 温泉户外蓝色泳池",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Hot pools",
+        "area": "Okauia, near Matamata",
+        "description": "A bit over 1 hour's drive. A hot springs resort near Matamata with a 25 m heated lane pool and mineral relaxation pools; pools free for accommodation guests.",
+        "hours": "Open 7 days, 9am–9pm (closed Christmas Day)",
+        "price": "Adults (14+) $15; seniors/students $12; children (1–13) $7; under 1 free; family pass $40",
+        "photoAlt": "The outdoor blue pool at Opal Hot Springs, Okauia"
+      },
       "kinds": [
         "spa"
       ]
@@ -880,6 +1192,12 @@
       "km": null,
       "photo": "zealong.webp",
       "photoAlt": "Zealong 茶园的白色主楼和花瓣造型喷泉雕塑",
+      "en": {
+        "tag": "Tea estate",
+        "description": "A tea estate in Gordonton, north of Hamilton. Join a guided tour or sit down for tea in the Tea Room.",
+        "area": "Gordonton",
+        "photoAlt": "The white main building and petal-shaped fountain sculpture at Zealong Tea Estate"
+      },
       "kinds": [
         "town"
       ]
@@ -899,6 +1217,12 @@
       "photoAlt": "Te Awa 骑行道近 Velodrome 的河滨栈道",
       "photoCredit": "Johnragla",
       "photoLicense": "CC BY-SA 4.0",
+      "en": {
+        "tag": "Riverside walking and cycling",
+        "photoAlt": "Boardwalk on the Te Awa cycleway near the Velodrome",
+        "description": "A walking and cycling trail along the Waikato River, from Ngāruawāhia through Hamilton to Lake Karāpiro. Choose a section for a riverside walk or bike ride.",
+        "area": "Ngāruawāhia · Hamilton · Lake Karāpiro"
+      },
       "kinds": [
         "walk"
       ]

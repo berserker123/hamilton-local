@@ -5,10 +5,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Sparkles } from 'lucide-react-native';
 import { Serif, shadow, useColors } from '@/constants/theme';
 import { creditLine, SCENES } from '@/lib/scenes';
+import { useLang } from '@/lib/i18n';
 
 /** Website hero: "pull the cord" to change the view out of the window. */
 export function WindowHero() {
   const c = useColors();
+  const { t } = useLang();
   const [index, setIndex] = useState(0);
   const [pull] = useState(() => new Animated.Value(0));
   const [blinds] = useState(() => new Animated.Value(0));
@@ -28,7 +30,7 @@ export function WindowHero() {
   const credit = creditLine(scene);
   return (
     <View style={[styles.hero, shadow(c, 1.6)]}>
-      <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} accessibilityLabel={scene.zh} />
+      <Image source={scene.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} accessibilityLabel={t(scene.zh, scene.en)} />
       <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(10,25,18,0.15)', 'rgba(10,25,18,0.78)']} style={StyleSheet.absoluteFill} />
       <View pointerEvents="none" style={styles.blinds}>
         {Array.from({ length: 9 }).map((_, i) => (
@@ -38,20 +40,20 @@ export function WindowHero() {
 
       <Animated.View style={[styles.cordWrap, { transform: [{ translateY: pull }] }]}>
         <View style={styles.cord} />
-        <Pressable onPress={change} accessibilityRole="button" accessibilityLabel="拉一下，换个窗外风景" hitSlop={18} style={{ alignItems: 'center' }}>
+        <Pressable onPress={change} accessibilityRole="button" accessibilityLabel={t('拉一下，换个窗外风景', 'Pull the cord for a new view')} hitSlop={18} style={{ alignItems: 'center' }}>
           <View style={[styles.knob, { backgroundColor: c.kowhai }]}><View style={styles.knobDot} /></View>
-          <Text style={styles.cordHint}>拉一下窗外</Text>
+          <Text style={styles.cordHint}>{t('拉一下窗外', 'Pull me')}</Text>
         </Pressable>
       </Animated.View>
 
       <View style={styles.content}>
         <View style={styles.sticker}>
           <Sparkles size={12} color="#F6D28B" />
-          <Text style={styles.stickerText}>窗外：{scene.zh}</Text>
+          <Text style={styles.stickerText}>{t('窗外：', 'View: ')}{t(scene.zh, scene.en)}</Text>
         </View>
-        <Text style={styles.h1}>在汉密尔顿，把日子过得更顺手</Text>
-        <Text style={styles.lead}>从一日三餐到周末时光，找到离生活近一点的信息。</Text>
-        {!!credit && <Text style={styles.credit}>照片：{credit}</Text>}
+        <Text style={styles.h1}>{t('在汉密尔顿，把日子过得更顺手', 'Life in Hamilton, made a little easier')}</Text>
+        <Text style={styles.lead}>{t('从一日三餐到周末时光，找到离生活近一点的信息。', 'From the weekly shop to a weekend outside. Find the local information that makes everyday life a little easier.')}</Text>
+        {!!credit && <Text style={styles.credit}>{t('照片：', 'Photo: ')}{credit}</Text>}
       </View>
     </View>
   );

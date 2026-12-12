@@ -2,30 +2,34 @@ import type { FoodPlace } from '@/data/types';
 
 // Same list and order as the website: source/src/food-guide.mjs
 export const FOOD_OCCASIONS = [
-  { id: 'parents', zh: '带爸妈吃饭' },
-  { id: 'birthday', zh: '过生日' },
-  { id: 'kids', zh: '带娃吃饭' },
-  { id: 'date', zh: '约会和纪念日' },
-  { id: 'group', zh: '十人以上聚餐' },
-  { id: 'client', zh: '请客户吃饭' },
-  { id: 'solo', zh: '一个人吃' },
-  { id: 'vegetarian', zh: '素食' },
-  { id: 'everyday', zh: '日常好吃' },
-  { id: 'trending', zh: '网红打卡' },
+  { id: 'parents', zh: '带爸妈吃饭', en: 'With parents' },
+  { id: 'birthday', zh: '过生日', en: 'Birthdays' },
+  { id: 'kids', zh: '带娃吃饭', en: 'With kids' },
+  { id: 'date', zh: '约会和纪念日', en: 'Date night' },
+  { id: 'group', zh: '十人以上聚餐', en: 'Groups of 10+' },
+  { id: 'client', zh: '请客户吃饭', en: 'Client meals' },
+  { id: 'solo', zh: '一个人吃', en: 'Eating solo' },
+  { id: 'vegetarian', zh: '素食', en: 'Vegetarian' },
+  { id: 'everyday', zh: '日常好吃', en: 'Everyday eats' },
+  { id: 'trending', zh: '网红打卡', en: 'Trending' },
 ] as const;
 export const PERKS_ID = 'perks';
 /** 「全部餐厅」sits first in the occasion row; the default stays 带爸妈吃饭 (same as the website). */
 export const ALL_RESTAURANTS_ID = 'all';
-export const occasionLabel = (id: string) => (id === ALL_RESTAURANTS_ID ? '全部餐厅' : FOOD_OCCASIONS.find(o => o.id === id)?.zh ?? id);
+export const occasionLabel = (id: string, en = false) => {
+  if (id === ALL_RESTAURANTS_ID) return en ? 'All places' : '全部餐厅';
+  const o = FOOD_OCCASIONS.find(x => x.id === id);
+  return o ? (en ? o.en : o.zh) : id;
+};
 
 // Cuisine row under the occasion row, same list and order as the website.
 export const FOOD_CUISINES = [
-  { id: 'chinese', zh: '中餐' },
-  { id: 'southeast-asian', zh: '东南亚' },
-  { id: 'japanese-korean', zh: '日料和韩餐' },
-  { id: 'cafe-dessert', zh: '咖啡馆、早午餐和甜品' },
-  { id: 'burgers-pizza-pub', zh: '汉堡、披萨和酒馆' },
-  { id: 'western-steak', zh: '西餐和牛排' },
+  { id: 'chinese', zh: '中餐', en: 'Chinese' },
+  { id: 'southeast-asian', zh: '东南亚', en: 'Southeast Asian' },
+  { id: 'japanese-korean', zh: '日料和韩餐', en: 'Japanese & Korean' },
+  { id: 'cafe-dessert', zh: '咖啡馆、早午餐和甜品', en: 'Cafes, brunch & dessert' },
+  { id: 'burgers-pizza-pub', zh: '汉堡、披萨和酒馆', en: 'Burgers, pizza & pubs' },
+  { id: 'western-steak', zh: '西餐和牛排', en: 'Western & steak' },
 ] as const;
 export const ALL_CUISINES_ID = 'all';
 export const inCuisine = (places: FoodPlace[], cuisine: string) =>

@@ -6,19 +6,41 @@ import { Link, type Href } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { Serif, shadow, useColors, type Palette } from '@/constants/theme';
 import { openExternal, SITE } from '@/lib/links';
+import { useLang } from '@/lib/i18n';
 
 export { openExternal } from '@/lib/links';
 export const TAB_BAR_SPACE = 112;
 
 export function AppBar() {
   const c = useColors();
+  const { t } = useLang();
   return (
     <View style={styles.appBar}>
       <RNImage source={require('../../assets/logo.png')} style={{ width: 38, height: 38, borderRadius: 19 }} accessibilityIgnoresInvertColors />
-      <View>
+      <View style={{ flex: 1 }}>
         <Text style={{ color: c.text, fontSize: 16, fontWeight: '700' }}>Hamilton Local</Text>
-        <Text style={{ color: c.secondary, fontSize: 12 }}><Text style={{ color: c.kowhai }}>● </Text>汉密尔顿生活指南</Text>
+        <Text style={{ color: c.secondary, fontSize: 12 }}><Text style={{ color: c.kowhai }}>● </Text>{t('汉密尔顿生活指南', 'Your guide to life in Hamilton')}</Text>
       </View>
+      <LangToggle />
+    </View>
+  );
+}
+
+/** 中 / EN switch in the app bar on every tab. */
+export function LangToggle() {
+  const c = useColors();
+  const { lang, setLang } = useLang();
+  return (
+    <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', backgroundColor: c.card, borderColor: c.border, borderWidth: 1, borderRadius: 999, padding: 3 }}>
+      {([['zh', '中'], ['en', 'EN']] as const).map(([id, label]) => {
+        const on = lang === id;
+        return (
+          <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={id === 'zh' ? '中文' : 'English'} hitSlop={6} onPress={() => setLang(id)}
+            style={{ paddingHorizontal: 11, paddingVertical: 5, borderRadius: 999, backgroundColor: on ? c.tint : 'transparent' }}>
+            <Text style={{ color: on ? c.onTint : c.secondary, fontSize: 13, fontWeight: '800' }}>{label}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
@@ -26,13 +48,14 @@ export function AppBar() {
 /** Top-level tab screen: app bar + editorial title. */
 export function TabScreen({ title, en, subtitle, children, hideTitle }: PropsWithChildren<{ title?: string; en?: string; subtitle?: string; hideTitle?: boolean }>) {
   const c = useColors();
+  const { en: isEn } = useLang();
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: c.background }}>
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: TAB_BAR_SPACE }]} showsVerticalScrollIndicator={false}>
         <AppBar />
         {!hideTitle && !!title && (
           <View style={{ gap: 4 }}>
-            <Text accessibilityRole="header" style={[styles.pageTitle, { color: c.text }]}>{title}{!!en && <Text style={{ color: c.secondary, fontSize: 20 }}> · {en}</Text>}</Text>
+            <Text accessibilityRole="header" style={[styles.pageTitle, { color: c.text }]}>{isEn && en ? en : title}{!isEn && !!en && <Text style={{ color: c.secondary, fontSize: 20 }}> · {en}</Text>}</Text>
             {!!subtitle && <Text style={{ color: c.secondary, fontSize: 14, lineHeight: 20 }}>{subtitle}</Text>}
           </View>
         )}
@@ -173,8 +196,10 @@ export function Buttons({ children }: PropsWithChildren) {
   return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{children}</View>;
 }
 
-export function SourceLink({ href, label = '来源' }: { href?: string; label?: string }) {
+export function SourceLink({ href, label }: { href?: string; label?: string }) {
   const c = useColors();
+  const { t } = useLang();
+  label ??= t('来源', 'Source');
   if (!href) return null;
   return <Text accessibilityRole="link" onPress={() => void openExternal(href)} style={{ color: c.tint, fontSize: 13, fontWeight: '600' }}>{label} ↗</Text>;
 }

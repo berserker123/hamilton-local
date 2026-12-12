@@ -3,37 +3,40 @@ import { CalendarDays, Clock, MapPin, Ticket } from 'lucide-react-native';
 import { useColors } from '@/constants/theme';
 import { Button, Buttons, Callout, Card, Copy, DetailScreen, InfoRow, Tag, Tags, Title } from '@/components/content';
 import { useData } from '@/data';
-import { describeDates } from '@/lib/dates';
+import { describeDates, weekLabel } from '@/lib/dates';
+import { useLang } from '@/lib/i18n';
 import { openExternal, openMap } from '@/lib/links';
 
 export default function EventDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const data = useData('events');
   const c = useColors();
+  const { t, lang, en } = useLang();
   const item = [...data.picks, ...data.markets].find(e => e.id === id);
-  if (!item) return <DetailScreen><Title>没找到这个活动</Title><Copy muted>可能已经下架了，请返回列表。</Copy></DetailScreen>;
+  if (!item) return <DetailScreen><Title>{t('没找到这个活动', 'Event not found')}</Title><Copy muted>{t('可能已经下架了，请返回列表。', 'It may have been removed. Please go back to the list.')}</Copy></DetailScreen>;
 
-  const title = item.title_zh || item.title_en || '';
+  const title = (en ? item.title_en || item.title_zh : item.title_zh || item.title_en) || '';
   const isMarket = data.markets.some(m => m.id === item.id);
   const where = [item.venue, item.town].filter(Boolean).join(', ');
-  const note = item.notes_zh || item.description_zh;
+  const note = en ? item.notes_en || item.description_en : item.notes_zh || item.description_zh;
+  const price = en ? item.price_en || item.price_zh : item.price_zh || item.price_en;
   return (
     <DetailScreen>
-      <Stack.Screen options={{ title: isMarket ? '市集' : '活动' }} />
-      <Title kicker={isMarket ? '市集' : data.week_label_zh}>{title}</Title>
-      {item.family_friendly && <Tags><Tag tone="kowhai">适合带娃</Tag></Tags>}
+      <Stack.Screen options={{ title: isMarket ? t('市集', 'Market') : t('活动', 'Event') }} />
+      <Title kicker={isMarket ? t('市集', 'Market') : weekLabel(data.window, data.week_label_zh, lang)}>{title}</Title>
+      {item.family_friendly && <Tags><Tag tone="kowhai">{t('适合带娃', 'Kid-friendly')}</Tag></Tags>}
       <Card>
-        {!!item.dates?.length && <InfoRow icon={<CalendarDays size={18} color={c.tint} />} label="日期">{describeDates(item.dates, data.window)}</InfoRow>}
-        {!!item.time && <InfoRow icon={<Clock size={18} color={c.tint} />} label="时间">{item.time}</InfoRow>}
-        {!!where && <InfoRow icon={<MapPin size={18} color={c.tint} />} label="地点 · 点开地图" onPress={() => openMap(where)}>{where}</InfoRow>}
-        {!!(item.price_zh || item.price_en) && <InfoRow icon={<Ticket size={18} color={c.tint} />} label="价格">{item.price_zh || item.price_en}</InfoRow>}
+        {!!item.dates?.length && <InfoRow icon={<CalendarDays size={18} color={c.tint} />} label={t('日期', 'Date')}>{describeDates(item.dates, data.window, lang)}</InfoRow>}
+        {!!item.time && <InfoRow icon={<Clock size={18} color={c.tint} />} label={t('时间', 'Time')}>{item.time}</InfoRow>}
+        {!!where && <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地点 · 点开地图', 'Where · open map')} onPress={() => openMap(where)}>{where}</InfoRow>}
+        {!!price && <InfoRow icon={<Ticket size={18} color={c.tint} />} label={t('价格', 'Price')}>{price}</InfoRow>}
       </Card>
-      {!!note && <Callout title="要知道的"><Copy>{note}</Copy></Callout>}
+      {!!note && <Callout title={t('要知道的', 'Good to know')}><Copy>{note}</Copy></Callout>}
       <Buttons>
-        {!!item.source_url && <Button label="查看官方信息" onPress={() => void openExternal(item.source_url!)} />}
-        {!!where && <Button kind="secondary" label="导航过去" onPress={() => openMap(where)} />}
+        {!!item.source_url && <Button label={t('查看官方信息', 'Official details')} onPress={() => void openExternal(item.source_url!)} />}
+        {!!where && <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(where)} />}
       </Buttons>
-      <Copy muted style={{ fontSize: 13 }}>时间和价格以主办方官网为准。</Copy>
+      <Copy muted style={{ fontSize: 13 }}>{t('时间和价格以主办方官网为准。', 'Check times and prices on the organiser’s website.')}</Copy>
     </DetailScreen>
   );
 }
