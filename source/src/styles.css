@@ -6498,3 +6498,23 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 @media (min-width: 640px) {
   html body .ia-root[data-route="home"] .v22-scene-label { text-align: center; }
 }
+
+/* Homepage sheep (2026-12-12): stands on the window sill at the left on wide screens, inside the hero panel on phones. */
+.ia-root .hl-sheep { position: absolute; z-index: 11; left: 0; bottom: calc(var(--hl-sill) - 12px); width: 286px; text-decoration: none; }
+.ia-root .hl-sheep img { display: block; width: 100%; height: auto; transform: scaleX(-1); }
+.ia-root .hl-sheep-go { position: absolute; left: 97%; bottom: 27%; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 20px 20px 20px 4px; background: #fff8e6; color: #2f4519; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ia-root .hl-sheep-go svg { width: 16px; height: 16px; transition: transform .2s; }
+.ia-root .hl-sheep:hover .hl-sheep-go svg { transform: translateX(3px); }
+.ia-root .hl-sheep:focus-visible { outline: 3px solid #fff8e6; outline-offset: 3px; border-radius: 16px; }
+@media (max-width: 1199px) { .ia-root .hl-sheep { width: 200px; } }
+@media (max-width: 639px) {
+  .ia-root .hl-sheep { left: auto; right: 0; bottom: 134px; width: 174px; }
+  .ia-root .hl-sheep img { transform: none; }
+  .ia-root .hl-sheep-go { left: auto; right: 93%; bottom: 55%; min-height: 36px; padding: 0 12px; border-radius: 18px 18px 4px 18px; font-size: 14px; }
+  html body .ia-root[data-route="home"] .ia-explore { align-self: flex-start; }
+  /* Room for the sheep under the last row of shortcuts. */
+  html body .ia-root[data-route="home"] .ia-quick-links { margin-bottom: 66px; }
+  /* Chinese shortcuts end in a short row, so the sheep can stand beside it and stay on the first screen. */
+  html[lang^="zh"] body .ia-root[data-route="home"] .ia-quick-links { margin-bottom: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .ia-root .hl-sheep-go svg { transition: none; } }
