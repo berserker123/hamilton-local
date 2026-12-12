@@ -72,7 +72,7 @@ test('subscribe sits once in the shared footer, as the card next to contact (Fra
   const start=app.indexOf('<footer className="sb-footer ia-footer hl-ft">');
   assert.ok(start>0);
   const footer=app.slice(start,app.indexOf('</footer>',start));
-  assert.ok(footer.includes('<div className="hl-ft-grid"><ContactCard t={t} /><div className="hl-ft-card hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div></div>'));
+  assert.ok(footer.includes('<div className="hl-ft-grid"><ContactCard t={t} /><div className="hl-ft-card hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div><AppDownload t={t} /></div>'),'contact + subscribe side by side, app download card below (2026-12-12)');
   assert.ok(footer.indexOf('hl-footer-subscribe')<footer.indexOf('ia-footer-bottom'),'subscribe stays above the copyright line');
   assert.equal(app.split('<Subscribe ').length-1,1,'one subscribe form for all routes');
   assert.equal(app.split('<footer ').length-1,1,'one shared footer for all routes');
