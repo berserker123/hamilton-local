@@ -9,6 +9,7 @@ import {renderGoPage,GOSPLIT_GO_PATH,GOSPLIT_EXTRA} from './src/gosplit-config.m
 import {writeLongReads} from './src/talk-long.mjs';
 import {APP_DATA_FILES,writeAppData} from './src/app-data.mjs';
 import {createSeoStatic} from './src/seo-static.mjs';
+import {computeLastmods} from './src/sitemap-lastmod.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
 // Pack long-form Tron Talk Markdown into src/data/talk-long.json before bundling.
@@ -66,7 +67,7 @@ fs.cpSync('public/play',path.join(dist,'play'),{recursive:true});
 const counter=template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<\/script>/)[0],sheepPage=path.join(dist,playFiles[0]),sheepHtml=fs.readFileSync(sheepPage,'utf8'),sheepEnd=sheepHtml.lastIndexOf('</body>');
 fs.writeFileSync(sheepPage,sheepHtml.slice(0,sheepEnd)+counter+'\n'+sheepHtml.slice(sheepEnd));
 generated.push(...playFiles);
-const sitemap=renderSitemap();
+const sitemap=renderSitemap(computeLastmods(root));
 fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(root,'public','sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(dist,'feed.xml'),renderFeed(root));

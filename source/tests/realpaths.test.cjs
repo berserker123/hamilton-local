@@ -107,5 +107,8 @@ test('each static document has distinct title, description, canonical and matchi
     assert.doesNotMatch(renderDocument(template,page),/<meta name="robots" content="noindex">/,page.path+' should be indexable');
   }
   for(const [,url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g))assert.doesNotMatch(url,/#|\?/);
+  const dated=renderSitemap({'/living/upick/':'2026-12-13'});
+  assert.ok(dated.includes('<loc>https://hamiltonlocal.nz/living/upick/</loc><lastmod>2026-12-13</lastmod>'));
+  assert.ok(!sitemap.includes('<lastmod>'),'no lastmod unless the build passes dates');
   assert.match(renderNotFound(template),/<meta name="robots" content="noindex">/);
 });
