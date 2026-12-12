@@ -55,6 +55,13 @@ fs.writeFileSync(path.join(dist,'404.html'),renderNotFound(template));
 fs.mkdirSync(path.join(dist,GOSPLIT_GO_PATH.slice(1)),{recursive:true});
 fs.writeFileSync(path.join(dist,GOSPLIT_GO_PATH.slice(1),'index.html'),renderGoPage(template));
 for(const [key,extra] of Object.entries(GOSPLIT_EXTRA)){fs.mkdirSync(path.join(dist,extra.path.slice(1)),{recursive:true});fs.writeFileSync(path.join(dist,extra.path.slice(1),'index.html'),renderGoPage(template,key));}
+// 剪羊毛: a prebuilt standalone page outside the SPA routes (source in play-src/sheep).
+const playFiles=['play/sheep/index.html','play/sheep/og.jpg'];
+fs.cpSync('public/play',path.join(dist,'play'),{recursive:true});
+// Same visit counter as every other page; the snippet stays in index.html.
+const counter=template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<\/script>/)[0],sheepPage=path.join(dist,playFiles[0]),sheepHtml=fs.readFileSync(sheepPage,'utf8'),sheepEnd=sheepHtml.lastIndexOf('</body>');
+fs.writeFileSync(sheepPage,sheepHtml.slice(0,sheepEnd)+counter+'\n'+sheepHtml.slice(sheepEnd));
+generated.push(...playFiles);
 const sitemap=renderSitemap();
 fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(root,'public','sitemap.xml'),sitemap);
