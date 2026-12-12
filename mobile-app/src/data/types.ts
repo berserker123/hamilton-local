@@ -139,9 +139,36 @@ export interface MetaData {
     week_label_zh: string;
     window: EventsData['window'];
 }
+/** 日常好去处 (Everyday outings), from source/src/places.json. */
+export interface Outing {
+    id: string;
+    name: string;
+    zh: string;
+    area: string;
+    address: string;
+    indoor: boolean;
+    free?: boolean | null;
+    hours?: string;
+    price?: string;
+    tag: string;
+    description: string;
+    url: string;
+    source?: string;
+    km?: number | null;
+    photo?: string;
+    photoAlt?: string;
+    photoPosition?: string;
+    photoCredit?: string;
+    photoLicense?: string;
+    kinds?: string[];
+}
+export interface PlacesData {
+    places: Outing[];
+}
 export interface DataMap {
     events: EventsData;
     food: FoodData;
     talk: TalkData;
+    places: PlacesData;
     meta: MetaData;
 }

@@ -10,6 +10,7 @@ export function isData<K extends keyof DataMap>(key: K, value: unknown): value i
         case 'events': return list('picks', 'title_zh') && list('markets', 'title_zh') && list('festivals', 'title_zh') && typeof value.week_label_zh === 'string' && object(value.window) && typeof value.window.start === 'string' && typeof value.window.end === 'string';
         case 'food': return list('places', 'name') && Array.isArray(value.perks) && typeof value.checked === 'string';
         case 'talk': return list('articles', 'titleZh') && list('news', 'titleZh') && list('boards', 'zh') && list('alerts', 'zh');
+        case 'places': return list('places', 'zh');
         case 'meta': return value.schema_version === 1 && typeof value.exported_at === 'string' && object(value.window);
         default: return false;
     }

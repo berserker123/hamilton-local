@@ -141,3 +141,9 @@ alerts/news 允许导出历史条目；列表按 **Pacific/Auckland** 的日历�
 - ������վ main��8aae8bd�������µ������ݣ�77 ���10 �м���58 �Ҳ�����8 ƪ���¡�
 - ������� photo��photoPosition��cuisines �����ֶΣ�1.0 ����ʶ����ԣ�����Ƭ�� https://hamiltonlocal.nz/photos/<photo> ���أ�����ʱ����ʾ��
 - ʳ�ã���������ǰ��ӡ�ȫ����������Ĭ�����Ǵ�����Է���������Ӳ�ϵһ����ȫ�� + 6 ��������վ food-guide.mjs һ�£�����Ƭ������ʾ��Ƭ������ҳ������ʾ��Ƭ��������û�в�ϵʱ��ϵ������ʾ��
+
+## 2026-12-12 日常好去处（第五栏，1.0.1）
+- Frank 定：底栏加第五栏「好去处」（首页/二三事/活动/食堂/好去处）。
+- 数据：`scripts/export-data.mjs` 导出 `assets/data/places.json`，和网站「日常好去处」同一筛选（41 处），类型分组 `kinds` 按网站规则预先算好。照片从 hamiltonlocal.nz/photos/ 读取。
+- 页面：`src/app/(tabs)/places.tsx`（类型 + 距离筛选），`src/app/places/[id].tsx`（CC BY/BY-SA 照片在详情页图下一行署名）。
+- 网站 /app-data/v1/ 还没有 places.json，app 读不到就用打包数据；要在线更新需在网站 src/app-data.mjs 加 places（推 main 要 Frank 说「上线」）。

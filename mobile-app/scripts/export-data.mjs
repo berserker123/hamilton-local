@@ -26,8 +26,15 @@ export async function exportData() {
   const articleKeys = ['id','board','topics','format','cover','coverAltZh','published','checked','validUntil','titleZh','titleEn','answerZh','answerEn','whoZh','factsZh','actionsZh','noteZh','sources','statsZh','cta','prompts','factsTitleZh','actionsTitleZh','kickerZh'];
   const articles = published.articles.filter(item => !item.draft).map(item => ({ ...pick(item,articleKeys), ...(item.format === 'long' ? { markdown: bodies[item.id] || '' } : {}) }));
   const talk = { boards: published.boards, alerts: published.alerts, news: published.news, articles };
+  // 日常好去处: same list as the website's Everyday outings page (source/src/App.tsx DAILY_PLACES).
+  const placeKeys = ['id','name','zh','area','address','indoor','free','hours','price','tag','description','url','source','km','photo','photoAlt','photoPosition','photoCredit','photoLicense'];
+  const placesSource = await read('places.json');
+  // Kind groups use the website's own rule (tag + English tag + English description), so counts match the site.
+  const PLACE_KINDS = { walk: /步道|环线|步行|栈道|山顶|观景|悬索桥|森林|丛林/, water: /湖|海滩|瀑布|海边|溪|清泉/, garden: /花园|草地|野餐|庄园/, kids: /游乐场|动物|奇异鸟|亲子|小小孩|kids|children|family|toddler/i, spa: /温泉/, town: /博物馆|历史|小镇|电影|茶园|遗址/ };
+  const kinds = p => Object.entries(PLACE_KINDS).filter(([, re]) => re.test(`${p.tag} ${p.en?.tag ?? ''} ${p.en?.description ?? ''}`)).map(([id]) => id);
+  const places = { places: placesSource.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10))).map(p => ({ ...pick(p, placeKeys), kinds: kinds(p) })) };
   await mkdir(output, { recursive:true });
-  for (const [name,data] of Object.entries({ events,food,talk,meta:{ schema_version:1, exported_at:new Date().toISOString(), week_label_zh:agenda.week_label_zh, window:agenda.window } })) await writeFile(new URL(name+'.json',output),JSON.stringify(data,null,2)+'\n');
-  console.log(`Exported ${events.picks.length} events, ${events.markets.length} markets, ${food.places.length} places, ${articles.length} articles to ${fileURLToPath(output)}`);
+  for (const [name,data] of Object.entries({ events,food,talk,places,meta:{ schema_version:1, exported_at:new Date().toISOString(), week_label_zh:agenda.week_label_zh, window:agenda.window } })) await writeFile(new URL(name+'.json',output),JSON.stringify(data,null,2)+'\n');
+  console.log(`Exported ${events.picks.length} events, ${events.markets.length} markets, ${food.places.length} places, ${articles.length} articles, ${places.places.length} outings to ${fileURLToPath(output)}`);
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await exportData();

@@ -1,14 +1,15 @@
 import { Tabs, TabList, TabTrigger, TabSlot, type TabTriggerSlotProps } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CalendarDays, House, Newspaper, UtensilsCrossed, type LucideIcon } from 'lucide-react-native';
+import { CalendarDays, House, Newspaper, Trees, UtensilsCrossed, type LucideIcon } from 'lucide-react-native';
 import { shadow, useColors } from '@/constants/theme';
 
-const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk'; label: string; Icon: LucideIcon }[] = [
+const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk' | '/places'; label: string; Icon: LucideIcon }[] = [
   { name: 'index', href: '/', label: '首页', Icon: House },
   { name: 'talk', href: '/talk', label: '二三事', Icon: Newspaper },
   { name: 'events', href: '/events', label: '活动', Icon: CalendarDays },
   { name: 'food', href: '/food', label: '食堂', Icon: UtensilsCrossed },
+  { name: 'places', href: '/places', label: '好去处', Icon: Trees },
 ];
 
 /** Floating pill tab bar (same on iOS, Android and web). */
