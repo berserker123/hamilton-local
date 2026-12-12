@@ -3,6 +3,7 @@ import riverTalkData from './data/river-talk.json' with { type: 'json' };
 import { liveArticles, talkHref, talkIdFromPath } from './river-talk.mjs';
 import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
+import { SEO_META } from './seo-meta.mjs';
 // Frank 2026-12-10: 实用工具 after 亲子遛娃, before 便民黄页.
 export const SECTION_ORDER = ['home','living','weekend','kids','tools','services'];
 export const TOOL_TABS = [
@@ -76,8 +77,8 @@ function clipChars(text, max) {
   if (chars.length <= max) return chars.join('');
   return chars.slice(0, max).join('') + '…';
 }
+// 屯里食堂 was noindex while it had few places (2026-11-19); opened to search on 2026-12-12.
 export const NOINDEX_PATHS = new Set([
-  '/living/dining/',
   '/services/home/',
   '/services/trades/',
   '/services/daily/',
@@ -166,12 +167,15 @@ export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
   en: { title: SECTIONS.talk[1] + ' · Hamilton Local', description: SECTIONS.talk[3] },
 }, ...liveArticles(riverTalkData).map(article => ({
   path: talkHref(article.id), route: 'talk', tab: '', noindex: false, ...(article.cover ? { ogImage: article.cover } : {}),
-  zh: { title: article.titleZh + ' · ' + SECTIONS.talk[0] + ' · Hamilton Local', description: clipChars(article.answerZh, 120) },
+  zh: { title: article.titleZh + ' · Hamilton Local', description: clipChars(article.answerZh, 120) },
   en: { title: article.titleEn + ' · ' + SECTIONS.talk[1] + ' · Hamilton Local', description: clipChars(article.answerEn, 160) },
 })), {
   path: TRAVEL_PATH, route: 'travel', tab: '', noindex: false, ogImage: TRAVEL_OG_IMAGE,
   zh: TRAVEL_META.zh, en: TRAVEL_META.en,
 }];
+
+// Search-friendly titles and descriptions (src/seo-meta.mjs).
+for (const page of PAGES) if (Object.hasOwn(SEO_META, page.path)) Object.assign(page, SEO_META[page.path]);
 
 function parse(pathname, search = '') {
   const parts = pathname.split('/').filter(Boolean);

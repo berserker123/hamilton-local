@@ -8,6 +8,7 @@ import {PAGES,renderDocument,renderNotFound,renderSitemap} from './src/site-rout
 import {renderGoPage,GOSPLIT_GO_PATH,GOSPLIT_EXTRA} from './src/gosplit-config.mjs';
 import {writeLongReads} from './src/talk-long.mjs';
 import {APP_DATA_FILES,writeAppData} from './src/app-data.mjs';
+import {createSeoStatic} from './src/seo-static.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
 // Pack long-form Tron Talk Markdown into src/data/talk-long.json before bundling.
@@ -40,12 +41,14 @@ fs.mkdirSync(path.join(dist,'licenses'),{recursive:true});
 fs.cpSync('public/licenses',path.join(dist,'licenses'),{recursive:true});
 fs.copyFileSync('node_modules/leaflet/LICENSE',path.join(dist,'licenses/Leaflet.txt'));
 const template=fs.readFileSync('index.html','utf8');
+// Page text and structured data written into the static HTML for search engines (src/seo-static.mjs).
+const seoStatic=createSeoStatic(path.join(root,'src'));
 const repoRoot=path.resolve(root,'..');
 const generated=['app.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...Object.values(GOSPLIT_EXTRA).map(e=>e.path.slice(1)+'index.html'),...lookupFiles,...coverFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
 for(const page of PAGES){
   const file=path.join(dist,page.path.slice(1),'index.html');
   fs.mkdirSync(path.dirname(file),{recursive:true});
-  fs.writeFileSync(file,renderDocument(template,page));
+  fs.writeFileSync(file,seoStatic(renderDocument(template,page),page));
 }
 fs.writeFileSync(path.join(dist,'404.html'),renderNotFound(template));
 // GoSplit click counter: a static page outside the SPA routes (see src/gosplit-config.mjs).
