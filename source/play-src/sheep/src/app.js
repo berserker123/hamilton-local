@@ -349,4 +349,5 @@ requestAnimationFrame((t) => { last = t; requestAnimationFrame(loop); });
 window.__shear = {
   info: () => ({ left, fps, dpr, layers, level, yaw, pitch, mode, rolls: rolls.filter((r) => r.live).length, tris: renderer.info.render.triangles }),
   step, render: () => renderer.render(scene, cam), turn: (y, p) => { yaw = y; pitch = p; vy = vp = 0; },
+  aim: (x, y, z) => tool.d.set(x, y, z).applyQuaternion(_q.copy(sheep.quaternion).invert()), // 录动图时锁住推子朝向
 };

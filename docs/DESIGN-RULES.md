@@ -18,6 +18,8 @@ Phone and tablet header (below 1200px), option A, Frank 2026-11-30: the header u
 
 ## Homepage order
 
+Frank, 2026-12-12: the 剪羊毛 sheep banner (HomeSheep) is the first block below the hero. The rest keeps its order.
+
 Frank, 2026-11-30: six blocks below the hero, nothing repeated. Deals banner (Black Friday, then Festive deals 2–26 Dec); 常用工具 with the 一键查 address bar inside it, above the tool tiles (the address data loads only when someone clicks the box); 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar); 屯里食堂 (dice and occasion links); 屯里二三事; subscribe form. The stats block and the scrolling shortcuts were removed as duplicates.
 
 ## Titles

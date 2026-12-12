@@ -5,7 +5,7 @@ function load(){const result=esbuild.buildSync({entryPoints:['src/HomeSections.t
 
 test('homepage blocks without repeats (便民黄页 band added 2026-12-08): lookup inside everyday tools, no stats or scrolling shortcuts (Frank 2026-11-30); Tron Talk shows only as the feature banner (Frank 2026-12-01)',()=>{
   const app=require('fs').readFileSync('src/App.tsx','utf8');
-  assert.match(app,/<div id="overview"><TalkFeatureBanner t=\{t\} \/><\/div><HomeWeek t=\{t\} \/><HomeDirectory t=\{t\} cats=\{SERVICE_CATS\} \/><HomeFood t=\{t\} \/><\/>;/);
+  assert.match(app,/<div id="overview"><HomeSheep t=\{t\} \/><TalkFeatureBanner t=\{t\} \/><\/div><HomeWeek t=\{t\} \/><HomeDirectory t=\{t\} cats=\{SERVICE_CATS\} \/><HomeFood t=\{t\} \/><\/>;/);
   assert.doesNotMatch(app,/BlackFridayBanner/);
   assert.doesNotMatch(app,/RiverTalkHome/);
   assert.doesNotMatch(app,/<GuideStats|<GuideMarquee/);
