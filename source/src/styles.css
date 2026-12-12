@@ -6490,3 +6490,11 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
   html body .ia-root .v22-scene-label :is(.v22-scene-zh, .v22-scene-en) { display: block; white-space: nowrap; }
   html body .ia-root[data-route="home"] .v22-scene-label { max-width: none; width: max-content; padding: 6px 10px; right: calc(var(--window-side) + var(--window-border) + var(--window-inner-ring) + 12px); }
 }
+/* Home hero on laptops/desktops (Frank 2026-12-12): keep the dark panel inside the window's
+   bottom frame, with a clear gap, instead of overhanging it. Caption text centred. */
+@media (min-width: 701px) {
+  html body .ia-root[data-route="home"] .sb-hero { padding-bottom: calc(var(--window-bottom) + var(--window-border) + var(--window-inner-ring) + 24px); }
+}
+@media (min-width: 640px) {
+  html body .ia-root[data-route="home"] .v22-scene-label { text-align: center; }
+}
