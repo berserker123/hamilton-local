@@ -6479,3 +6479,5 @@ html body footer.hl-ft .hl-ft-app-soon { display: inline-flex; align-items: cent
 }
 html body .sb-hero-weather .ia-app-pill { background: rgba(194, 83, 43, .88); color: #fff; text-decoration: none; }
 html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
+/* Scene caption (Frank 2026-12-12): one language, one line. */
+html body .ia-root .v22-scene-label { white-space: nowrap; width: auto; max-width: none; }
