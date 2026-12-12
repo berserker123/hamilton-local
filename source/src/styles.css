@@ -6484,3 +6484,9 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 @media (max-width: 639px) {
   html body .ia-root[data-route="home"] .v22-scene-label { white-space: nowrap; right: auto; left: 50%; transform: translateX(-50%); max-width: none; line-height: 18px; bottom: calc((134px + var(--window-bottom) + var(--window-border) + var(--window-inner-ring) - 32px) / 2); }
 }
+/* Scene caption on wider screens (Frank 2026-12-12): Chinese and English on two tidy lines, not a ragged wrap. */
+@media (min-width: 640px) {
+  html body .ia-root .v22-scene-label .v22-scene-dot { display: none; }
+  html body .ia-root .v22-scene-label :is(.v22-scene-zh, .v22-scene-en) { display: block; white-space: nowrap; }
+  html body .ia-root[data-route="home"] .v22-scene-label { max-width: none; width: max-content; padding: 6px 10px; right: calc(var(--window-side) + var(--window-border) + var(--window-inner-ring) + 12px); }
+}
