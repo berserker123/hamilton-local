@@ -46,7 +46,7 @@ test('nearby events: upcoming only, grouped by venue, nearest first',()=>{
   assert.ok(near[0].km<near[1].km);
 });
 
-test('every Hamilton venue in this week’s list is either placed or knowingly multi-site',()=>{
+test('every Hamilton venue in this week’s list is either placed or knowingly multi-site',t=>{
   const week=JSON.parse(fs.readFileSync('src/events-and-markets.json','utf8')).events_this_week.filter(e=>e.town==='Hamilton');
   const missing=[...new Set(week.filter(e=>!nearby.venuePoint(index,e.venue)).map(e=>e.venue))];
   const real=missing.filter(v=>!/see times/i.test(v));

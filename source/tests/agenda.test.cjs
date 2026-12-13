@@ -11,8 +11,8 @@ test('festival wording in titles and descriptions has one exclusive category',()
  assert.deepEqual(result.picks.map(x=>x.id),['f','e']);assert.deepEqual(result.markets.map(x=>x.id),['m']);assert.deepEqual(result.festivals.map(x=>x.id),['f']);
 });
 test('actual data merges festivals into weekly picks by date',()=>{
- const {AGENDA}=moduleUnderTest();assert.equal(AGENDA.picks.length,77);assert.equal(AGENDA.markets.length,10);
- for (const id of ['trees-at-the-meteor-2026']) assert.ok(AGENDA.picks.some(item=>item.id===id), id);
+ const {AGENDA}=moduleUnderTest();assert.equal(AGENDA.picks.length,51);assert.equal(AGENDA.markets.length,10);
+ for (const id of ['festive-fun-garden-place-2026-12-19']) assert.ok(AGENDA.picks.some(item=>item.id===id), id);
  const dates=AGENDA.picks.map(item=>Array.isArray(item.dates)&&item.dates.length?[...item.dates].sort()[0]:'9999-99-99');
  assert.deepEqual(dates, [...dates].sort());
 });
