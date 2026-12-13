@@ -4,7 +4,7 @@ import { Card, CardTitle, Chips, Empty, Meta, Section, Tag, Tags, TabScreen } fr
 import { useColors } from '@/constants/theme';
 import { todayNZ, useData } from '@/data';
 import type { EventItem } from '@/data/types';
-import { daysBetween, describeDates, monthShort, shortDay, weekday, weekLabel } from '@/lib/dates';
+import { daysBetween, describeDates, monthShort, ongoingLast, shortDay, weekday, weekLabel } from '@/lib/dates';
 import { useLang } from '@/lib/i18n';
 
 type Filter = 'all' | 'kids' | string;
@@ -23,7 +23,7 @@ export default function Events() {
   ];
   const picks = data.picks
     .filter(e => filter === 'all' || (filter === 'kids' ? e.family_friendly : e.dates?.includes(filter)))
-    .sort((a, b) => (a.dates?.[0] ?? '').localeCompare(b.dates?.[0] ?? ''));
+    .sort((a, b) => ongoingLast(a, b) || (a.dates?.[0] ?? '').localeCompare(b.dates?.[0] ?? ''));
   const n = picks.length;
   const heading = filter === 'all' ? t(`整周 ${n} 个活动`, `${n} events this week`) : filter === 'kids' ? t(`适合带娃 ${n} 个`, `${n} kid-friendly`) : t(`${filter === today ? '今天' : weekday(filter)} ${n} 个活动`, `${n} events ${filter === today ? 'today' : `on ${weekday(filter, 'en')}`}`);
 

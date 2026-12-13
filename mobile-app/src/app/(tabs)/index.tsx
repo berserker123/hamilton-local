@@ -6,7 +6,7 @@ import { Card, CardTitle, Meta, Section, Tag, Tags, TabScreen } from '@/componen
 import { WindowHero } from '@/components/window-hero';
 import { Serif, shadow, useColors } from '@/constants/theme';
 import { isCurrent, todayNZ, useData } from '@/data';
-import { describeDates, monthDay, weekday, weekLabel } from '@/lib/dates';
+import { describeDates, monthDay, ongoingLast, weekday, weekLabel } from '@/lib/dates';
 import { useLang } from '@/lib/i18n';
 import { BOARD_TONE, readingMinutes } from '@/lib/talk';
 
@@ -22,7 +22,7 @@ export default function Home() {
   const latestNews = talk.news.filter(n => isCurrent(n.until)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
   const inWeek = today >= events.window.start && today <= events.window.end;
   const todays = inWeek ? events.picks.filter(e => e.dates?.includes(today)) : events.picks;
-  const featured = [...todays].sort((a, b) => Number(!!b.family_friendly) - Number(!!a.family_friendly)).slice(0, 8);
+  const featured = [...todays].sort((a, b) => ongoingLast(a, b) || Number(!!b.family_friendly) - Number(!!a.family_friendly)).slice(0, 8);
   const articles = talk.articles.filter(a => isCurrent(a.validUntil)).sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const boardName = (id: string) => { const b = talk.boards.find(x => x.id === id); return b ? t(b.zh, b.en) : ''; };
 

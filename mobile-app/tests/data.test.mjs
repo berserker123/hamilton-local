@@ -48,3 +48,8 @@ test('online talk articles keep the app-only English fields from the bundled cop
   assert.equal(merged.articles[1].markdownEn, undefined);
   assert.equal(withBundledFields('food', remote, bundledTalk), remote);
 });
+test('events running 3+ days sort after one-off events', async () => {
+  const { ongoingLast } = await import('../src/lib/dates.ts');
+  const items=[{id:'daily',dates:['2026-12-14','2026-12-15','2026-12-16']},{id:'once',dates:['2026-12-18']},{id:'two',dates:['2026-12-19','2026-12-20']}];
+  assert.deepEqual([...items].sort(ongoingLast).map(x=>x.id),['once','two','daily']);
+});

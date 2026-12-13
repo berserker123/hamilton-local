@@ -37,3 +37,7 @@ export function weekLabel(window: { start: string; end: string }, zhLabel: strin
   const s = parse(window.start), e = parse(window.end);
   return s.getUTCMonth() === e.getUTCMonth() ? `${s.getUTCDate()}–${e.getUTCDate()} ${MONTHS[e.getUTCMonth()]}` : `${monthDay(window.start, 'en')} – ${monthDay(window.end, 'en')}`;
 }
+
+/** Frank 2026-12-13: events running 3+ days (exhibitions, Christmas trees, ice rink) go after one-off events. Same rule as the website homepage. */
+export const isOngoing = (e: { dates?: string[] }) => (e.dates?.length ?? 0) >= 3;
+export const ongoingLast = (a: { dates?: string[] }, b: { dates?: string[] }) => Number(isOngoing(a)) - Number(isOngoing(b));
