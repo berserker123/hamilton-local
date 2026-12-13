@@ -28,6 +28,9 @@ export function buildAppData(srcDir, now = new Date()) {
   const eventKeys = ['id', 'title_zh', 'title_en', 'dates', 'time', 'venue', 'town', 'price_zh', 'price_en', 'source_url', 'family_friendly', 'notes_zh', 'notes_en', 'description_zh', 'description_en'];
   // Classify before trimming: classification uses all website-facing descriptions.
   const groups = splitAgenda(agenda.events_this_week, ['already_on_site', 'hamilton_new', 'waikato_other'].flatMap(key => agenda.markets[key] || []));
+  // Frank 2026-12-13: events running 3+ days go last. The app's own sort is stable, so this order
+  // reaches installed apps wherever their sort keys tie (the home screen, and the first day of the week).
+  groups.picks = [...groups.picks].sort((a, b) => Number((a.dates || []).length >= 3) - Number((b.dates || []).length >= 3));
   const events = { week_label_zh: agenda.week_label_zh, window: agenda.window, ...Object.fromEntries(Object.entries(groups).map(([key, items]) => [key, items.map(item => pick(item, eventKeys))])) };
 
   const foodSource = read('data/food-guide.json');
