@@ -20,7 +20,12 @@ test('homepage week block shows at most six upcoming picks, preferring the ones 
   const marked=data.events_this_week.filter(e=>e.home===true);
   if(marked.length) assert.ok(picks.every(e=>e.home===true));
   for(const e of picks) assert.ok(e.dates.some(d=>d>=start));
-  const sorted=[...picks].map(e=>e.dates.find(d=>d>=start));
-  assert.deepEqual(sorted,[...sorted].sort());
+  const ongoing=e=>e.dates.length>=3;
+  const firstOngoing=picks.findIndex(ongoing);
+  if(firstOngoing>=0) assert.ok(picks.slice(firstOngoing).every(ongoing),'events running 3+ days come last');
+  for(const group of [picks.filter(e=>!ongoing(e)),picks.filter(ongoing)]){
+    const sorted=group.map(e=>e.dates.find(d=>d>=start));
+    assert.deepEqual(sorted,[...sorted].sort());
+  }
   assert.equal(homeEvents('2099-01-01').length,0);
 });

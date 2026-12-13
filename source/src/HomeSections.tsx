@@ -24,7 +24,10 @@ export function homeEvents(today = nzToday(), limit = 6): Event[] {
   const marked = upcoming.filter(isHome);
   const pool = marked.length ? marked : upcoming.filter(e => e.family_friendly && e.dates.length <= 2);
   const next = (e: Event) => e.dates.find(d => d >= today)!;
-  return [...pool].sort((a, b) => next(a).localeCompare(next(b)) || a.id.localeCompare(b.id)).slice(0, limit);
+  // Frank 2026-12-13: events running 3+ days this week (exhibitions, Christmas trees, ice rink) go last,
+  // so one-off events show first.
+  const ongoing = (e: Event) => Number(e.dates.length >= 3);
+  return [...pool].sort((a, b) => ongoing(a) - ongoing(b) || next(a).localeCompare(next(b)) || a.id.localeCompare(b.id)).slice(0, limit);
 }
 
 export function HomeWeek({ t }: { t: T }) {
