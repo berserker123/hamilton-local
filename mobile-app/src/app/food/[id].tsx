@@ -19,7 +19,10 @@ export default function FoodDetail() {
 
   return (
     <DetailScreen>
-      {!!photoUrl(p) && <Image source={{ uri: photoUrl(p) }} accessibilityLabel={p.name} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 20, backgroundColor: c.soft }} contentFit="cover" contentPosition={photoPosition(p)} transition={150} />}
+      {!!photoUrl(p) && <View style={{ gap: 6 }}>
+        <Image source={{ uri: photoUrl(p) }} accessibilityLabel={p.name} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 20, backgroundColor: c.soft }} contentFit="cover" contentPosition={photoPosition(p)} transition={150} />
+        <Meta>{t('照片：Hamilton Local 拍摄', 'Photo: Hamilton Local')}</Meta>
+      </View>}
       <View style={{ gap: 4 }}>
         <Title kicker={(en ? p.cuisineEn || p.cuisineZh : p.cuisineZh) ?? undefined}>{p.name}</Title>
         {!en && !!p.nameZh && <Meta>{p.nameZh}</Meta>}
