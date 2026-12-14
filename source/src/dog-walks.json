@@ -1,0 +1,561 @@
+{
+  "checkedAt": "2026-12-14",
+  "policyUrl": "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf",
+  "councilUrl": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
+  "districtUrl": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+  "picks": [
+    {
+      "id": "dogs-minogue",
+      "name": "Minogue Park",
+      "zh": "Minogue 公园",
+      "area": "Forest Lake",
+      "address": "Moore Street, Forest Lake, Hamilton",
+      "groups": [
+        "fenced",
+        "all"
+      ],
+      "labelZh": "全围栏可松绳",
+      "labelEn": "Fenced, off lead",
+      "introZh": "市内有一块全围栏的狗狗活动区，叫不太回来的狗可以先来这里练。",
+      "introEn": "Has a fully fenced dog exercise area. A good first stop for dogs still learning to come back.",
+      "noteZh": "公园南侧另有一块临时松绳区，开始种树后取消。",
+      "noteEn": "A second, temporary off-lead area in the south of the park ends once tree planting begins.",
+      "url": "https://hamilton.govt.nz/community-spaces/parks/detail/minogue-park",
+      "sources": [
+        "https://hamilton.govt.nz/community-spaces/parks/detail/minogue-park",
+        "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
+        "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
+      ]
+    },
+    {
+      "id": "dogs-days",
+      "name": "Days Park",
+      "zh": "Days 公园",
+      "area": "Chartwell",
+      "address": "788 River Road, Chartwell, Hamilton",
+      "groups": [
+        "all"
+      ],
+      "labelZh": "全天可松绳",
+      "labelEn": "Off lead any time",
+      "introZh": "紧挨 Waikato River 的大草坪，树多，走走跑跑都合适。",
+      "introEn": "A large riverside green with plenty of trees, good for both a walk and a run.",
+      "noteZh": "离开公园走上河边步道就要牵绳。",
+      "noteEn": "Put the lead back on when you leave the park for the river path.",
+      "url": "https://hamilton.govt.nz/community-spaces/parks/detail/days-park",
+      "sources": [
+        "https://hamilton.govt.nz/community-spaces/parks/detail/days-park",
+        "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
+      ]
+    },
+    {
+      "id": "dogs-claudelands",
+      "name": "Claudelands Park",
+      "zh": "Claudelands 公园",
+      "area": "Claudelands",
+      "address": "Corner of Brooklyn Road and Heaphy Terrace, Claudelands, Hamilton",
+      "groups": [
+        "all"
+      ],
+      "labelZh": "全天可松绳",
+      "labelEn": "Off lead any time",
+      "introZh": "草地平坦开阔，松绳区在 Claudelands Events Centre 旁边。",
+      "introEn": "Flat, open grass. The off-lead area is beside Claudelands Events Centre.",
+      "noteZh": "公园里有游乐场，周围 10 米内不能带狗。",
+      "noteEn": "There is a playground here. Dogs must stay 10 metres away from it.",
+      "url": "https://hamilton.govt.nz/community-spaces/parks/detail/claudelands-park",
+      "sources": [
+        "https://hamilton.govt.nz/community-spaces/parks/detail/claudelands-park",
+        "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
+        "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
+      ]
+    },
+    {
+      "id": "dogs-pukete",
+      "name": "Pukete Farm Park",
+      "zh": "Pukete 农场公园",
+      "area": "Pukete",
+      "address": "66 Maui Street, Pukete, Hamilton",
+      "groups": [
+        "all"
+      ],
+      "labelZh": "全天可松绳",
+      "labelEn": "Off lead any time",
+      "introZh": "由老农场改成的公园，园内划有松绳区。",
+      "introEn": "A former working farm with a marked off-lead area.",
+      "noteZh": "园里有山地车道，留意骑车的人。",
+      "noteEn": "Mountain bike trails run through the park, so watch for riders.",
+      "url": "https://hamilton.govt.nz/community-spaces/parks/detail/pukete-farm-park",
+      "sources": [
+        "https://hamilton.govt.nz/community-spaces/parks/detail/pukete-farm-park",
+        "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
+      ]
+    },
+    {
+      "id": "dogs-lake",
+      "name": "Hamilton Lake Domain",
+      "zh": "汉密尔顿湖公园",
+      "area": "Hamilton Lake",
+      "address": "Hamilton Lake Domain, Hamilton",
+      "groups": [
+        "all",
+        "lead"
+      ],
+      "labelZh": "部分区域可松绳",
+      "labelEn": "Off lead in part",
+      "introZh": "牵绳绕湖走一圈；想松绳，去水库（reservoir）旁的绿地。",
+      "introEn": "Walk the lake loop on a lead. For off-lead time, use the greenspace at the reservoir.",
+      "noteZh": "游乐场、野餐区和 Verandah Café 周围草坪禁止带狗。",
+      "noteEn": "No dogs in the playground and picnic area or on the lawn around The Verandah Café.",
+      "url": "https://hamilton.govt.nz/community-spaces/parks/detail/hamilton-lake-domain",
+      "sources": [
+        "https://hamilton.govt.nz/community-spaces/parks/detail/hamilton-lake-domain",
+        "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
+        "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
+      ],
+      "photoFrom": "hamilton-lake"
+    },
+    {
+      "id": "dogs-gardens",
+      "name": "Hamilton Gardens",
+      "zh": "汉密尔顿花园外围",
+      "area": "Hamilton East",
+      "address": "Hungerford Crescent, Hamilton East, Hamilton 3216",
+      "groups": [
+        "all",
+        "timed"
+      ],
+      "labelZh": "部分区域可松绳",
+      "labelEn": "Off lead in part",
+      "introZh": "Hungerford Crescent 以北和河边的 Coxhead Flat 全天可松绳。",
+      "introEn": "Off lead any time north of Hungerford Crescent and on Coxhead Flat by the river.",
+      "noteZh": "Hillside Lawn 每天 10:00–18:00 须牵绳，其余时间可松绳。围合花园禁止带狗。",
+      "noteEn": "Hillside Lawn is on lead 10am–6pm and off lead at other times. No dogs in the Enclosed Gardens.",
+      "url": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
+      "sources": [
+        "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
+        "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
+      ],
+      "photoFrom": "hamilton-gardens"
+    },
+    {
+      "id": "dogs-taitua",
+      "name": "Taitua Arboretum",
+      "zh": "Taitua 植物园",
+      "area": "Temple View",
+      "address": "Taitua Road, Temple View, Hamilton",
+      "groups": [
+        "lead"
+      ],
+      "labelZh": "全程牵绳",
+      "labelEn": "On lead",
+      "introZh": "树林和草地之间的步道，适合带狗慢慢走。",
+      "introEn": "Paths through trees and lawns for an unhurried walk.",
+      "noteZh": "园内任何时候都要牵绳。",
+      "noteEn": "Dogs must stay on a lead at all times.",
+      "url": "https://hamilton.govt.nz/community-spaces/parks/detail/taitua-arboretum",
+      "sources": [
+        "https://hamilton.govt.nz/community-spaces/parks/detail/taitua-arboretum"
+      ],
+      "photoFrom": "taitua"
+    },
+    {
+      "id": "dogs-tamahere",
+      "name": "Tamahere Park",
+      "zh": "Tamahere 公园",
+      "area": "Tamahere",
+      "address": "Tamahere Park, Devine Road, Tamahere",
+      "groups": [
+        "all",
+        "trip"
+      ],
+      "labelZh": "全天可松绳",
+      "labelEn": "Off lead any time",
+      "introZh": "在 Devine Road 尽头，出城往南不远。",
+      "introEn": "At the end of Devine Road, a short drive south of the city.",
+      "noteZh": "运动场草坪和游乐场不能带狗，按现场标识走。",
+      "noteEn": "Dogs are not allowed on sports fields or playgrounds. Follow the signs.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ]
+    },
+    {
+      "id": "dogs-horotiu",
+      "name": "Riverside Reserve, Horotiu",
+      "zh": "Horotiu 河畔绿地",
+      "area": "Horotiu",
+      "address": "Riverside Reserve, Horotiu Bridge Road, Horotiu",
+      "groups": [
+        "all",
+        "trip"
+      ],
+      "labelZh": "全天可松绳",
+      "labelEn": "Off lead any time",
+      "introZh": "Waikato River 边的松绳区，就在 Horotiu Bridge Road 上。",
+      "introEn": "An off-lead area beside the Waikato River on Horotiu Bridge Road.",
+      "noteZh": "紧挨着河，看紧爱下水的狗。",
+      "noteEn": "The river is right there, so keep your dog in sight.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ]
+    },
+    {
+      "id": "dogs-ngaruawahia",
+      "name": "Great South Road dog area, Ngāruawāhia",
+      "zh": "Ngāruawāhia 围栏狗区",
+      "area": "Ngāruawāhia",
+      "address": "Corner of Great South Road and Ellery Street, Ngāruawāhia",
+      "groups": [
+        "fenced",
+        "all",
+        "trip"
+      ],
+      "labelZh": "全围栏可松绳",
+      "labelEn": "Fenced, off lead",
+      "introZh": "在 Great South Road 与 Ellery Street 路口，有围栏。",
+      "introEn": "A fenced area on the corner of Great South Road and Ellery Street.",
+      "noteZh": "附近的 Hakarimata 步道有禁狗路段，别顺路带去。",
+      "noteEn": "Part of the nearby Hakarimata walkway is closed to dogs.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ]
+    },
+    {
+      "id": "dogs-huntly",
+      "name": "Huntly Domain",
+      "zh": "Huntly Domain 湖边狗区",
+      "area": "Huntly",
+      "address": "Huntly Domain, Onslow Street, Huntly",
+      "groups": [
+        "fenced",
+        "all",
+        "trip"
+      ],
+      "labelZh": "全围栏可松绳",
+      "labelEn": "Fenced, off lead",
+      "introZh": "Lake Hakanoa 湖边的围栏区，在 Onslow Street 尽头。",
+      "introEn": "A fenced area on the shore of Lake Hakanoa, at the end of Onslow Street.",
+      "noteZh": "Huntly 镇中心商业区禁止带狗。",
+      "noteEn": "Dogs are not allowed in Huntly's central business area.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ]
+    },
+    {
+      "id": "dogs-aroaro",
+      "name": "Aro Aro Reserve",
+      "zh": "Raglan 围栏狗区",
+      "area": "Raglan",
+      "address": "Corner of Wallis Street and John Street, Raglan",
+      "groups": [
+        "fenced",
+        "all",
+        "trip"
+      ],
+      "labelZh": "全围栏可松绳",
+      "labelEn": "Fenced, off lead",
+      "introZh": "去 Raglan 玩，想让狗先安心跑一会儿，就来这里。",
+      "introEn": "A fenced stop in Raglan to let your dog run before the rest of the day.",
+      "noteZh": "离开围栏区，镇上街道都要牵绳。",
+      "noteEn": "Use a lead on the streets once you leave the fenced area.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ]
+    },
+    {
+      "id": "dogs-ngarunui",
+      "name": "Wainui Reserve to Ngarunui Beach",
+      "zh": "Ngarunui 海滩",
+      "area": "Raglan",
+      "address": "Wainui Reserve carpark, Raglan",
+      "groups": [
+        "all",
+        "trip"
+      ],
+      "labelZh": "全天可松绳",
+      "labelEn": "Off lead any time",
+      "introZh": "从 Wainui Reserve 停车场走到海滩，狗可以踩沙踏浪。",
+      "introEn": "Walk from the Wainui Reserve carpark down to the sand and surf.",
+      "noteZh": "松绳范围从停车场到北侧步道以北 300 米，超出要牵绳。",
+      "noteEn": "The off-lead area runs from the carpark to 300 metres north of the northern walkway. Use a lead beyond that.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ],
+      "photoFrom": "ngarunui"
+    },
+    {
+      "id": "dogs-sunset",
+      "name": "Sunset Beach",
+      "zh": "Port Waikato 日落海滩",
+      "area": "Port Waikato",
+      "address": "Sunset Beach, Port Waikato",
+      "groups": [
+        "timed",
+        "trip"
+      ],
+      "labelZh": "限时松绳",
+      "labelEn": "Off lead, set times",
+      "introZh": "西海岸的海滩，避开限制时段就能松绳跑。",
+      "introEn": "A west coast beach, off lead outside the restricted times.",
+      "noteZh": "劳动节长周末到次年 3 月底，周末、公众假日和学校假期 10:00–18:00 禁止带狗。",
+      "noteEn": "From Labour Weekend to the end of March, no dogs 10am–6pm on weekends, public holidays and school holidays.",
+      "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
+      "sources": [
+        "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+      ]
+    }
+  ],
+  "parks": [
+    {
+      "name": "Aberfoyle Park",
+      "area": "Nawton",
+      "rule": "all"
+    },
+    {
+      "name": "Beetham Park",
+      "area": "Whitiora",
+      "rule": "all"
+    },
+    {
+      "name": "Braithwaite Park",
+      "area": "Pukete",
+      "rule": "all"
+    },
+    {
+      "name": "Bristol Park",
+      "area": "Te Rapa",
+      "rule": "all"
+    },
+    {
+      "name": "Chelmsford Park",
+      "area": "Silverdale",
+      "rule": "all"
+    },
+    {
+      "name": "Claudelands Park",
+      "area": "Claudelands",
+      "rule": "all"
+    },
+    {
+      "name": "Crawshaw Park",
+      "area": "Nawton",
+      "rule": "all"
+    },
+    {
+      "name": "Days Park",
+      "area": "Chartwell",
+      "rule": "all"
+    },
+    {
+      "name": "Derby Park",
+      "area": "Nawton",
+      "rule": "all"
+    },
+    {
+      "name": "Derek Heather Park",
+      "area": "Western Heights",
+      "rule": "timed"
+    },
+    {
+      "name": "Eden Park Reserve",
+      "area": "Rototuna North",
+      "rule": "all"
+    },
+    {
+      "name": "Greensboro Park",
+      "area": "Hamilton East",
+      "rule": "all"
+    },
+    {
+      "name": "Hamilton Gardens",
+      "area": "Hamilton East",
+      "rule": "mixed",
+      "noteZh": "Hungerford Crescent 以北、Coxhead Flat 全天；Hillside Lawn 每天 10:00–18:00 须牵绳；围合花园禁狗",
+      "noteEn": "North of Hungerford Crescent and Coxhead Flat any time; Hillside Lawn on lead 10am–6pm; no dogs in the Enclosed Gardens"
+    },
+    {
+      "name": "Hamilton Lake Domain",
+      "area": "Hamilton Lake",
+      "rule": "all",
+      "noteZh": "仅水库旁绿地",
+      "noteEn": "Greenspace at the reservoir only"
+    },
+    {
+      "name": "Hare Puke Park",
+      "area": "Flagstaff",
+      "rule": "timed"
+    },
+    {
+      "name": "Hillcrest Park",
+      "area": "Hillcrest",
+      "rule": "timed"
+    },
+    {
+      "name": "Innes Common",
+      "area": "Hamilton Lake",
+      "rule": "mixed",
+      "noteZh": "Lake Domain Drive 以东全天；以西限时",
+      "noteEn": "Any time east of Lake Domain Drive; set times to the west"
+    },
+    {
+      "name": "Mangaiti Park",
+      "area": "Huntington",
+      "rule": "all",
+      "noteZh": "三块临时区域，建运动场后取消",
+      "noteEn": "Three temporary areas, until sports fields are built"
+    },
+    {
+      "name": "Melville Park",
+      "area": "Melville",
+      "rule": "all"
+    },
+    {
+      "name": "Minogue Park",
+      "area": "Forest Lake",
+      "rule": "all",
+      "noteZh": "有全围栏区；南侧临时区域开始种树后取消",
+      "noteEn": "Has a fully fenced area; the temporary southern area ends once planting begins"
+    },
+    {
+      "name": "Moonlight Drive Reserve",
+      "area": "Rototuna North",
+      "rule": "all"
+    },
+    {
+      "name": "Porritt Stadium",
+      "area": "Chedworth",
+      "rule": "all",
+      "noteZh": "体育场外围绿地；场内禁狗",
+      "noteEn": "Park around the stadium; no dogs in the stadium"
+    },
+    {
+      "name": "Pukete Farm Park",
+      "area": "Pukete",
+      "rule": "all"
+    },
+    {
+      "name": "Rakautahi Park",
+      "area": "Grandview Heights",
+      "rule": "all"
+    },
+    {
+      "name": "Raymond Park",
+      "area": "Fairview Downs",
+      "rule": "timed"
+    },
+    {
+      "name": "Resthills Park",
+      "area": "Glenview",
+      "rule": "mixed",
+      "noteZh": "北侧全天；东侧限时",
+      "noteEn": "Northern area any time; eastern area at set times"
+    },
+    {
+      "name": "Tauhara Park",
+      "area": "Queenwood",
+      "rule": "all"
+    },
+    {
+      "name": "Te Kootii Park",
+      "area": "Grandview Heights",
+      "rule": "timed"
+    },
+    {
+      "name": "Te Manatu Park",
+      "area": "Rototuna",
+      "rule": "all",
+      "noteZh": "中间为临时区域，建运动场后取消",
+      "noteEn": "The centre is temporary, until sports fields are built"
+    },
+    {
+      "name": "Temple View Reserve",
+      "area": "Temple View",
+      "rule": "all"
+    },
+    {
+      "name": "Till's Lookout",
+      "area": "Hamilton West",
+      "rule": "all"
+    },
+    {
+      "name": "Waiwherowhero Park",
+      "area": "St Andrews",
+      "rule": "all"
+    }
+  ],
+  "noGo": [
+    {
+      "zh": "所有游乐场周围 10 米内，以及滑板场",
+      "en": "Within 10 metres of any playground, and all skateparks",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "Hamilton Gardens 的围合花园",
+      "en": "The Enclosed Gardens at Hamilton Gardens",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "Hamilton Lake 的游乐场、野餐区和 Verandah Café 周围草坪",
+      "en": "The playground, picnic area and lawn around The Verandah Café at Hamilton Lake",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "Waiwhakareke Natural Heritage Park（动物园旁的自然遗产公园）",
+      "en": "Waiwhakareke Natural Heritage Park, next to the zoo",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "Miropiko Reserve",
+      "en": "Miropiko Reserve",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "Porritt Stadium 体育场内",
+      "en": "Inside Porritt Stadium",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "所有市政墓园，包括 Newstead 的 Hamilton Park Cemetery",
+      "en": "All council cemeteries, including Hamilton Park Cemetery at Newstead",
+      "source": "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas"
+    },
+    {
+      "zh": "Hakarimata 步道：Brownlee Avenue 到水坝一段",
+      "en": "Hakarimata walkway, from Brownlee Avenue to the dam",
+      "source": "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+    },
+    {
+      "zh": "Huntly 镇中心商业区",
+      "en": "Huntly's central business area",
+      "source": "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
+    }
+  ],
+  "tips": [
+    {
+      "zh": "随身带牵引绳和拾便袋。这是市政规定，松绳区里也一样。",
+      "en": "Carry a lead and bags for droppings. It is a council rule, off-lead areas included."
+    },
+    {
+      "zh": "街道、人行道和河边步道都要牵绳，标明的松绳区除外。",
+      "en": "Use a lead on streets, footpaths and river paths, unless you are in a marked off-lead area."
+    },
+    {
+      "zh": "发情期的母狗不能松绳，在松绳区里也不行。",
+      "en": "Female dogs in season must stay on a lead, even in off-lead areas."
+    },
+    {
+      "zh": "松绳不等于不管，狗要随时叫得回来。",
+      "en": "Off lead still means under control: your dog must come when called."
+    },
+    {
+      "zh": "夏天出门先用手背试一下路面，烫手就换早晚再走。",
+      "en": "In summer, test the pavement with the back of your hand. If it is too hot for you, go early or late."
+    }
+  ]
+}

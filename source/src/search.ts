@@ -207,6 +207,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
   if (!q) return href('search');
 
   if (TALK_COLUMN.test(q)) return talkHref();
+  if (/遛狗|狗狗?公园|松绳|牵引绳|dog\s*(parks?|walks?|exercise)|off[\s-]?(leash|lead)/i.test(q)) return href('living', 'dogs');
   if (/床垫|床单|床笠|床尺寸|bed\s*sizes?|mattress\s*sizes?/i.test(q)) return href('tools', 'units', undefined, 'tool-beds');
   if (GP_PATTERN.test(q)) return href('tools', 'urgent');
   if (PLAYGROUND_PATTERN.test(q)) return href('kids', 'map');
@@ -228,7 +229,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
   if (/遛娃|亲子|family\s*outings?/i.test(q)) return href('kids', 'places');
   if (/采摘|u-?pick|草莓|蓝莓/i.test(q)) return href('living', 'upick');
   if (/住宿|stays?|hotel|motel/i.test(q)) return href('living', 'stays');
-  if (/pet|宠物|兽医|vet|狗公园/i.test(q)) return href('services', 'pets', q);
+  if (/pet|宠物|兽医|vet/i.test(q)) return href('services', 'pets', q);
   if (/pay|tax|salary|kiwi|税后|工资|时薪|最低工资/i.test(q)) return href('tools', 'pay');
   if (/gst|消费税/i.test(q)) return href('tools', 'gst');
   if (/unit|convert|换算|温度|公斤|市斤|面积/i.test(q)) return href('tools', 'units');

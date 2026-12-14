@@ -6520,3 +6520,26 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 }
 @media (max-width: 380px) { .ia-root .hl-sheep img { width: 64%; } }
 @media (prefers-reduced-motion: reduce) { .ia-root .hl-sheep-go svg { transition: none; } }
+
+/* 遛狗好去处 (Frank 2026-12-14): blocks under the cards. */
+/* The compact cards clip text; here the rules are the point, so cards grow to show them in full. */
+html body .ia-root #dogs .hl-spot-grid .hl-spot { height: auto; min-height: 124px; }
+html body .ia-root #dogs .hl-spot-grid .hl-spot-copy { display: block; overflow: visible; white-space: normal; -webkit-line-clamp: none; margin-bottom: 4px; }
+html body .ia-root #dogs .hl-spot-grid .hl-spot-pill { white-space: normal; border-radius: 12px; }
+html body .ia-root #dogs .hl-spot-grid .hl-dogs-rule { margin: 0 0 8px; color: var(--hl-clay); font-size: 13px; line-height: 1.55; }
+.hl-dogs-block { margin-top: 36px; color: var(--hl-ink); }
+.hl-dogs-block h2 { margin: 0 0 8px; font-size: 22px; font-weight: 700; line-height: 1.4; }
+.hl-dogs-block h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.hl-dogs-block > p { margin: 0 0 8px; max-width: 68ch; color: var(--hl-muted); font-size: 14px; line-height: 1.7; }
+.hl-dogs-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; margin: 0; padding: 0; list-style: none; }
+.hl-dogs-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--hl-line); }
+.ia-root .hl-dogs-list a { color: var(--hl-ink); font-size: 15px; font-weight: 600; line-height: 1.5; text-decoration: underline; text-decoration-color: var(--hl-line); text-underline-offset: 4px; }
+.ia-root .hl-dogs-list a:hover { text-decoration-color: currentColor; }
+.hl-dogs-area { color: var(--hl-muted); font-size: 13px; line-height: 1.75; }
+.hl-dogs-note { grid-column: 1 / -1; color: var(--hl-muted); font-size: 13px; line-height: 1.6; }
+.hl-dogs-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin: 12px 0 0; padding: 0; list-style: none; }
+.hl-dogs-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.65; }
+.hl-dogs-points svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--hl-accent); }
+.hl-dogs-points.is-ban svg { color: var(--hl-clay); }
+@media (max-width: 1023px) { .hl-dogs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .hl-dogs-list, .hl-dogs-points { grid-template-columns: minmax(0, 1fr); } }

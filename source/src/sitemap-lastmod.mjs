@@ -12,6 +12,7 @@ export const PAGE_SOURCES = {
   '/living/grocers/': ['src/local-data.ts'],
   '/living/dining/': ['src/data/food-guide.json'],
   '/living/places/': ['src/places.json'],
+  '/living/dogs/': ['src/dog-walks.json'],
   '/living/upick/': ['src/upick-v25.json'],
   '/living/stays/': ['src/stays-v25.json'],
   '/whatson/': ['src/events-and-markets.json'],
