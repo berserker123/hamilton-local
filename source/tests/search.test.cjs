@@ -33,7 +33,8 @@ test('Dyson / 戴森 and other deal products/brands route to the active deals pa
     const target = search.resolveSearch(q, before);
     assert.equal(target, '/living/blackfriday/?q=' + encodeURIComponent(q), `${q} -> ${target}`);
     // AirPods 5 left the festive list on 2026-12-11 (back at its typical price).
-    if (q === 'AirPods') continue;
+    // MacBook Pro 14 M5 left on 2026-12-14 (JB Hi-Fi no longer at the deal price).
+    if (q === 'AirPods' || q === 'MacBook') continue;
     const festive = search.resolveSearch(q, during);
     assert.equal(festive, '/living/festive/?q=' + encodeURIComponent(q), `${q} festive -> ${festive}`);
   }
