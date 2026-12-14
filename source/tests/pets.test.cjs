@@ -20,11 +20,12 @@ test('pet guide lists pet services only (no shops, Frank 2026-12-08): vets and o
   for (const title of ['寄养与猫舍', '洗护美容', '兽医与夜间急诊', '免牵引绳区域', '狗狗日托']) assert.ok(html.includes(title), title);
   const order = ['vets', 'dog-parks', 'boarding', 'grooming', 'daycare'].map(id => html.indexOf('data-pet-category="' + id + '"'));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  for (const name of ['Waikato After Hours Veterinary Hospital', 'Minogue Park dog exercise area', '围栏免牵引绳区域']) assert.ok(html.includes(name), name);
+  for (const name of ['Waikato After Hours Veterinary Hospital']) assert.ok(html.includes(name), name);
   for (const id of ['newstead-boarding', 'metro-boarding', 'hounds-grooming', 'metro-te-rapa-grooming', 'paws-daycare', 'newstead-daycare']) assert.ok(html.includes('data-directory-id="' + id + '"'), id);
   assert.doesNotMatch(html, /放绳区/);
   for (const id of ['league-boarding', 'league-daycare']) assert.ok(html.includes('data-directory-id="' + id + '"'), id);
-  assert.ok(html.includes('hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas'));
+  // Frank 2026-12-14: off-leash areas moved to 遛狗好去处; the old anchor stays and links there.
+  assert.ok(html.includes('id="pet-dog-parks"')); assert.ok(html.includes('href="/living/dogs/"')); assert.ok(!html.includes('data-directory-id="minogue-dogs"'));
   assert.doesNotMatch(html, /招商中|商家入驻/);
   const pets = require('../src/pets-v25.json');
   for (const id of ['boarding', 'grooming', 'daycare']) for (const item of pets.find(g => g.id === id).items) { assert.ok(item.phone, item.id); assert.match(item.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, item.id); assert.ok(html.includes(item.phone), item.phone); }

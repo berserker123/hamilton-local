@@ -106,6 +106,15 @@ function upickBody(farms) {
     + farms.map(f => `<li><strong>${esc(f.zh || f.name)}</strong>（${esc(f.fruitZh)}，${esc(f.area)}）${esc(f.seasonZh || '')}。${esc(f.introZh || '')}</li>`).join('') + '</ul>';
 }
 
+function dogsBody(d) {
+  const times = { all: '全天可松绳', timed: '平日 16:00–22:00、周末 8:00–17:00 须牵绳，其余时间可松绳', mixed: '部分区域限时' };
+  return '<h1>汉密尔顿遛狗好去处</h1><p>市政规定核对日期：' + esc(d.checkedAt) + '</p><ul>'
+    + d.picks.map(p => `<li><strong>${esc(p.zh)}（${esc(p.name)}）</strong>，${esc(p.area)}，${esc(p.labelZh)}：${esc(p.introZh)}${esc(p.noteZh)}</li>`).join('')
+    + `</ul><h2>市内免牵引绳区域（${d.parks.length} 处）</h2><ul>`
+    + d.parks.map(p => `<li>${esc(p.name)}（${esc(p.area)}）：${esc(times[p.rule])}${p.noteZh ? '。' + esc(p.noteZh) : ''}</li>`).join('')
+    + '</ul><h2>这些地方别带狗</h2><ul>' + d.noGo.map(n => `<li>${esc(n.zh)}</li>`).join('') + '</ul>';
+}
+
 function staysBody(stays) {
   return '<h1>汉密尔顿亲友住宿</h1><ul>'
     + stays.map(s => `<li><strong>${esc(s.zh || s.name)}</strong>（${esc(s.type || '')}，${esc(s.area || '')}）：${esc(s.introZh || '')}</li>`).join('') + '</ul>';
@@ -172,6 +181,7 @@ export function createSeoStatic(srcDir, extra = {}) {
     '/talk/': () => talkIndex([...articles].sort((a, b) => b.published.localeCompare(a.published))),
     '/living/dining/': () => diningBody(readJson(path.join(srcDir, 'data', 'food-guide.json'))),
     '/living/places/': () => placesBody(readJson(path.join(srcDir, 'places.json'))),
+    '/living/dogs/': () => dogsBody(readJson(path.join(srcDir, 'dog-walks.json'))),
     '/living/upick/': () => upickBody(readJson(path.join(srcDir, 'upick-v25.json'))),
     '/living/stays/': () => staysBody(readJson(path.join(srcDir, 'stays-v25.json'))),
     '/tools/checklist/': () => checklistBody(readJson(path.join(srcDir, 'data', 'student-arrival.json'))),

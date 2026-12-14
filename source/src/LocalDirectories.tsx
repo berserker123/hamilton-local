@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BedDouble, Cherry, Info, MapPin, PawPrint, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BedDouble, Cherry, Info, MapPin, PawPrint, X } from 'lucide-react';
 import { FeedbackLink } from './Feedback';
 import STAYS from './stays-v25.json';
 import { CopyAddress, openCardOnClick, stayScenes } from './CardBits';
@@ -10,6 +10,7 @@ import { PhotoFlip } from './PhotoFlip';
 import { PhotoPlaceholderCaption } from './PhotoPlaceholderCaption';
 
 import { BilingualTitle, DirectoryHeading } from './BilingualTitle';
+import { href } from './site-routes.mjs';
 
 type T = (zh: string, en: string) => string;
 // Rename this one constant to update both navigation and page headings.
@@ -34,10 +35,10 @@ function StayDetail({ item, t, close }: { item: Item; t: T; close: () => void })
   }, []);
   return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-stay-detail" aria-labelledby="stay-detail-title" onCancel={e => { e.preventDefault(); close(); }}><div className="sb-modal-heading"><h2 id="stay-detail-title">{t(item.zh, item.name)}</h2><button autoFocus className="sb-action" aria-label={t('关闭', 'Close')} onClick={close}><X /></button></div><p className="ia-secondary-name">{item.name}</p>{item.photo && <figure className="ia-detail-photo"><img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /></figure>}<p>{t(item.introZh, item.introEn)}</p>{item.phone && <p><a href={"tel:" + item.phone.replace(/\s/g, "")}>{item.phone}</a>{item.mobile && <> · <a href={"tel:" + item.mobile.replace(/\s/g, "")}>{item.mobile}</a></>}</p>}<p className="sb-icon-line"><MapPin aria-hidden="true" />{item.address}</p><a className="sb-action" href={item.url} target="_blank" rel="noopener noreferrer">{t('住宿详情与预订', 'Property details & booking')}<ArrowUpRight aria-hidden="true" /></a><FeedbackLink section={item.name} /></dialog>;
 }
-function DirectoryCard({ item, t, label, kind, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; official?: boolean; kind: CardKind; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
+export function DirectoryCard({ item, t, label, labelOnly, kind, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; labelOnly?: boolean; official?: boolean; kind: CardKind; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
   const chinese = t('中', 'en') !== 'en';
   const Icon = kind === 'stay' ? BedDouble : kind === 'pet' ? PawPrint : Cherry;
-  const pill = label ? `${label} · ${item.area}` : item.area;
+  const pill = label ? (labelOnly ? label : `${label} · ${item.area}`) : item.area;
   const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name + ' ' + item.address);
   const scenes = kind === 'stay' ? stayScenes(item.introZh, t) : [];
   const open = () => { if (onDetails) onDetails(); else if (item.url) window.open(item.url, '_blank', 'noopener'); };
@@ -84,8 +85,9 @@ export function Pets({ t }: { t: T }) {
     <nav className="v25-subnav" aria-label={t('宠物类别', 'Pet categories')}>{groups.map(group => <a key={group.id} href={'/services/pets/?at=pet-' + group.id}>{t(group.zh, group.en)}</a>)}</nav>
     {groups.map((group, groupIndex) => <section key={group.id} id={'pet-' + group.id} className="v25-directory-group" data-pet-category={group.id}>
       <BilingualTitle as="h2" zh={group.zh} en={group.en} t={t} />
-      <div className="hl-spot-grid" data-accent="services">{group.items.map((item, index) => <DirectoryCard key={item.id} item={item} kind="pet" t={t} placeholderIndex={offsets[groupIndex] + index} />)}</div>
-      {group.id === 'dog-parks' && <p className="ia-section-note">{t('市政免牵引绳区域名录', 'Council off-leash directory')} · <a href="https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas" target="_blank" rel="noopener noreferrer">Hamilton City Council · Dog exercise areas</a></p>}
+      {group.id === 'dog-parks'
+        ? <a className="hl-hub-card hl-hub-link" href={href('living', 'dogs')}><span className="hl-hub-row"><span className="hl-hub-copy"><span className="hl-hub-title">{t('遛狗好去处', 'Dog walks')}</span><span className="hl-hub-sub">{t('市内免牵引绳区域和可松绳时段、周边围栏狗区和海滩，以及哪些地方别带狗。', 'Off-leash areas in the city and their set times, fenced dog parks and beaches nearby, and where dogs cannot go.')}</span></span><ArrowRight className="hl-hub-arrow" aria-hidden="true" /></span></a>
+        : <div className="hl-spot-grid" data-accent="services">{group.items.map((item, index) => <DirectoryCard key={item.id} item={item} kind="pet" t={t} placeholderIndex={offsets[groupIndex] + index} />)}</div>}
     </section>)}
   </section>;
 }
