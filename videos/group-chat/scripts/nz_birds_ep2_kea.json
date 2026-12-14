@@ -1,0 +1,39 @@
+{
+  "title": ["如果新西兰的鸟", "有个群聊"],
+  "strip": "第二集 · Kea 进群",
+  "watermark": "Hamilton Local",
+  "group": "🏆 年度鸟冠军群",
+  "group_initials": "Pūteketeke",
+  "members": "Pūteketeke, Tūī, Kākāpō",
+  "input_hint": "输入消息",
+  "avatar_size": 96,
+  "timing": {"cps": 7, "zh_cps": 16},
+  "cast": {
+    "Pūteketeke": {"avatar": [170, 70, 50], "name": "#C0392B", "photo": "../avatars/puteketeke.jpg", "crop": [0.55, 0.5, 0.7]},
+    "Tūī": {"avatar": [40, 60, 90], "name": "#3A6FB0", "photo": "../avatars/tui.jpg", "crop": [0.5, 0.4, 0.7]},
+    "Kākāpō": {"avatar": [90, 130, 50], "name": "#2E8B57", "photo": "../avatars/kakapo.jpg", "crop": [0.6, 0.55, 0.85]},
+    "Kea": {"avatar": [90, 120, 50], "name": "#B8860B", "photo": "../avatars/kea.jpg", "crop": [0.55, 0.38, 0.7]}
+  },
+  "script": [
+    ["Pūteketeke", "作为年度鸟，我宣布群规第一条：禁止偷东西。", "As Bird of the Year, rule #1: no stealing."],
+    ["Tūī", "收到 👍"],
+    {"who": "sys", "text": "Tūī 邀请 Kea 加入群聊", "members": "Pūteketeke, Tūī, Kākāpō, Kea"},
+    ["Pūteketeke", "？？谁让你拉它的", "Who invited THAT?"],
+    ["Tūī", "评论区好多人投它 😅", "The comments voted for it."],
+    ["Kea", "大家好 👋 我战斗力超强", "Hi, I'm very strong."],
+    {"who": "sys", "text": "Kea 修改群名为「Kea 的群」", "group": "Kea 的群"},
+    ["Kākāpō", "……它刚进来十秒", "It's been 10 seconds."],
+    ["sys", "Kea 撤下了群公告"],
+    ["Kea", "群公告我拆了，挺好拆的", "Took the rules down. Easy."],
+    ["Pūteketeke", "发起投票：踢出 Kea ✅", "Vote: kick Kea out."],
+    ["Kākāpō", "投了！"],
+    ["Tūī", "投了！"],
+    ["Kea", "投票链接呢？", "Where's the vote link?"],
+    ["Pūteketeke", "……链接呢？？", "...where IS the link??"],
+    ["Kea", "叼走了 🔗😏", "I took it."],
+    {"who": "sys", "text": "Kea 已成为群主", "group_initials": "Kea"},
+    ["Kea", "群规第一条：东西都归我。", "New rule #1: everything is mine."],
+    ["sys", "Pūteketeke 的年度鸟奖杯已被移除"]
+  ],
+  "outro": {"lines": ["下一集谁进群？", "评论区告诉我 👇"], "hold": 3.0}
+}

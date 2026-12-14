@@ -35,10 +35,24 @@ def is_cjk(ch):
     o = ord(ch)
     return 0x2E80 <= o <= 0x9FFF or 0x3000 <= o <= 0x303F or 0xFF00 <= o <= 0xFFEF or 0xF900 <= o <= 0xFAFF
 
+def is_emoji(ch):
+    o = ord(ch)
+    return o >= 0x1F000 or 0x2600 <= o <= 0x27BF or 0x2B00 <= o <= 0x2BFF or o in (0xFE0F, 0x200D)
+
+# Colour emoji: Segoe UI Emoji on Windows, Noto Color Emoji elsewhere (if installed).
+EMOJI_FONT = os.path.join(WIN_FONTS, "seguiemj.ttf") if WIN else "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+_ecache = {}
+def EF(size):
+    if size not in _ecache:
+        try: _ecache[size] = ImageFont.truetype(EMOJI_FONT, size)
+        except OSError: _ecache[size] = None
+    return _ecache[size]
+
 class Text:
-    """A font pair: Inter for Latin (keeps macrons like ū), WenQuanYi for Chinese."""
+    """A font pair: Inter for Latin (keeps macrons like ū), WenQuanYi for Chinese, plus colour emoji."""
     def __init__(self, weight, size):
         self.lat, self.cjk = F(weight, size), F(weight, size, cjk=True)
+        self.emo = EF(size) or self.lat
         self.size = size
         # WenQuanYi has one weight: fake bold with a thin stroke.
         # YaHei on Windows has a real bold, so no stroke there.
@@ -46,12 +60,14 @@ class Text:
     def runs(self, s):
         out = []
         for ch in s:
-            c = is_cjk(ch)
+            c = "e" if is_emoji(ch) else is_cjk(ch)
             if out and out[-1][0] == c: out[-1][1] += ch
             else: out.append([c, ch])
         return out
+    def font(self, c):
+        return self.emo if c == "e" else self.cjk if c else self.lat
     def length(self, s):
-        return sum((self.cjk if c else self.lat).getlength(r) for c, r in self.runs(s))
+        return sum(self.font(c).getlength(r) for c, r in self.runs(s))
     def draw(self, d, xy, s, fill, anchor="la"):
         x, y = xy
         w = self.length(s)
@@ -59,9 +75,14 @@ class Text:
         elif anchor[0] == "r": x -= w
         va = anchor[1]
         for c, r in self.runs(s):
-            f = self.cjk if c else self.lat
-            sw = self.stroke if c else 0
-            d.text((x, y), r, font=f, fill=fill, anchor="l" + va, stroke_width=sw, stroke_fill=fill if sw else None)
+            f = self.font(c)
+            if c == "e":
+                # emoji font metrics differ: centre it on where a Chinese character would sit
+                bb = self.cjk.getbbox("中", anchor="l" + va)
+                d.text((x, y + (bb[1] + bb[3]) / 2), r, font=f, fill=fill, anchor="lm", embedded_color=True)
+            else:
+                sw = self.stroke if c else 0
+                d.text((x, y), r, font=f, fill=fill, anchor="l" + va, stroke_width=sw, stroke_fill=fill if sw else None)
             x += f.getlength(r)
 
 def tokens(text):
@@ -104,8 +125,12 @@ CFG = json.load(open(sys.argv[1], encoding="utf-8"))
 CAST = {k: (rgb(v["avatar"]), rgb(v["name"])) for k, v in CFG["cast"].items()}
 ME = CFG.get("me")
 LINES = []
+HEADER_CHANGES = []  # (line index, {"group"/"group_initials"/"members": new value}) from dict rows
 for row in CFG["script"]:
-    if isinstance(row, dict): LINES.append((row["who"], row["text"], row.get("zh")))
+    if isinstance(row, dict):
+        ch = {k: row[k] for k in ("group", "group_initials", "members") if k in row}
+        if ch: HEADER_CHANGES.append((len(LINES), ch))
+        LINES.append((row["who"], row["text"], row.get("zh")))
     else: LINES.append((row[0], row[1], row[2] if len(row) > 2 else None))
 for who, _, _ in LINES:
     if who != "sys" and who not in CAST: sys.exit(f"Unknown character in script: {who}")
@@ -117,11 +142,39 @@ name_f = Text("SemiBold", 30); msg_f = Text("Regular", 40); zh_f = Text("Regular
 hdr_f = Text("SemiBold", 40); sub_f = Text("Regular", 28); av_f = Text("Bold", 40); wm_f = Text("SemiBold", 30)
 out_f = Text("Bold", 54); out2_f = Text("SemiBold", 40)
 
-def avatar(name, size=84):
+AV = CFG.get("avatar_size", 84)
+
+def photo_square(path, crop):
+    """Square crop of a photo. crop = [cx, cy, side] as fractions: centre of the
+    square and its side relative to the photo's shorter edge. Default: centred, full."""
+    src = Image.open(path if os.path.isabs(path) else os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), path)).convert("RGB")
+    cx, cy, side = crop or [0.5, 0.5, 1.0]
+    s = side * min(src.size)
+    x0 = min(max(0, cx * src.width - s / 2), src.width - s)
+    y0 = min(max(0, cy * src.height - s / 2), src.height - s)
+    return src.crop((int(x0), int(y0), int(x0 + s), int(y0 + s)))
+
+_av = {}
+def avatar(name, size=None):
+    """Round avatar: the character's photo if the cast gives one, else a coloured circle with the initial."""
+    size = size or AV
+    if (name, size) in _av: return _av[(name, size)]
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.ellipse((0, 0, size - 1, size - 1), fill=CAST[name][0] + (255,))
-    av_f.draw(d, (size / 2, size / 2), name[0], "white", "mm")
+    spec = CFG["cast"][name]
+    if spec.get("photo"):
+        big = size * 4  # draw large, then shrink, for a smooth circle edge
+        ph = photo_square(spec["photo"], spec.get("crop")).resize((big, big), Image.LANCZOS).convert("RGBA")
+        mask = Image.new("L", (big, big), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, big - 1, big - 1), fill=255)
+        ring = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+        ring.paste(ph, (0, 0), mask)
+        ImageDraw.Draw(ring).ellipse((0, 0, big - 1, big - 1), outline=(255, 255, 255, 255), width=big // 28)
+        im = ring.resize((size, size), Image.LANCZOS)
+    else:
+        d.ellipse((0, 0, size - 1, size - 1), fill=CAST[name][0] + (255,))
+        av_f.draw(d, (size / 2, size / 2), name[0], "white", "mm")
+    _av[(name, size)] = im
     return im
 
 # chat panel geometry
@@ -129,6 +182,7 @@ PX, PY, PW, PH = 40, 560, 1000, 1240
 HEAD_H = 120; INPUT_H = 110
 AREA_TOP = PY + HEAD_H; AREA_BOT = PY + PH - INPUT_H
 MAXB = 640; PAD = 26; GAP = 22
+BX = 30 + AV + 16  # left edge of other people's bubbles (130 with the default 84px avatar)
 GREEN = (217, 253, 211, 255); WHITE = (255, 255, 255, 255)
 
 def bubble(kind, text, zh):
@@ -151,12 +205,12 @@ def bubble(kind, text, zh):
     tw = max([msg_f.length(l) for l in lines] + [zh_f.length(l) for l in zlines] + [name_f.length(kind)])
     bw = int(tw) + 2 * PAD
     bh = nameh + len(lines) * lh + (10 + len(zlines) * zlh if zlines else 0) + 2 * PAD - 8
-    im = Image.new("RGBA", (PW, bh + 4), (0, 0, 0, 0))
+    im = Image.new("RGBA", (PW, max(bh, AV) + 4), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if mine:
         x0 = PW - 30 - bw; fill = GREEN
     else:
-        x0 = 130; fill = WHITE
+        x0 = BX; fill = WHITE
         im.alpha_composite(avatar(kind), (30, 0))
     d.rounded_rectangle((x0, 0, x0 + bw, bh), 28, fill=fill)
     y = PAD - 6
@@ -169,13 +223,14 @@ def bubble(kind, text, zh):
             zh_f.draw(d, (x0 + PAD, y), l, (80, 80, 80)); y += zlh
     return im
 
+TYP_H = max(90, AV + 6)
 def typing_img(kind, phase):
-    im = Image.new("RGBA", (PW, 90), (0, 0, 0, 0))
+    im = Image.new("RGBA", (PW, TYP_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if kind == ME:
         x0 = PW - 30 - 150; fill = GREEN
     else:
-        x0 = 130; fill = WHITE
+        x0 = BX; fill = WHITE
         im.alpha_composite(avatar(kind), (30, 0))
     d.rounded_rectangle((x0, 0, x0 + 150, 84), 28, fill=fill)
     for i in range(3):
@@ -218,13 +273,31 @@ d.rounded_rectangle((PX, PY, PX + PW, PY + PH), 40, fill=(236, 229, 221))
 d.rounded_rectangle((PX, PY, PX + PW, PY + HEAD_H + 40), 40, fill=(7, 94, 84))
 d.rectangle((PX, PY + HEAD_H - 2, PX + PW, PY + HEAD_H + 40), fill=(236, 229, 221))
 d.rectangle((PX, PY + 40, PX + PW, PY + HEAD_H), fill=(7, 94, 84))
-d.ellipse((PX + 30, PY + 20, PX + 110, PY + 100), fill=(255, 200, 60))
-Text("Bold", 32).draw(d, (PX + 70, PY + 60), CFG.get("group_initials", "".join(w[0] for w in CFG["group"].split()[:2])), (7, 94, 84), "mm")
-hdr_f.draw(d, (PX + 135, PY + 22), CFG["group"], "white")
-members = CFG.get("members", ", ".join(CAST))
-while sub_f.length(members) > PW - 170 and len(members) > 4:
-    members = members[:-4].rstrip(", ") + "…"
-sub_f.draw(d, (PX + 135, PY + 72), members, (200, 230, 225))
+gi_f = Text("Bold", 32)
+def header_img(st):
+    """Group header (icon, name, members). A script row can change these mid-video."""
+    im = Image.new("RGBA", (PW, HEAD_H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle((25, 15, PW - 25, HEAD_H - 4), fill=(7, 94, 84))
+    gi = st["group_initials"]
+    if gi in CFG["cast"]:  # a character's name: use their avatar as the group icon
+        im.alpha_composite(avatar(gi, 80), (30, 20))
+    else:
+        d.ellipse((30, 20, 110, 100), fill=(255, 200, 60))
+        gi_f.draw(d, (70, 60), gi, (7, 94, 84), "mm")
+    hdr_f.draw(d, (135, 22), st["group"], "white")
+    members = st["members"]
+    while sub_f.length(members) > PW - 170 and len(members) > 4:
+        members = members[:-4].rstrip(", ") + "…"
+    sub_f.draw(d, (135, 72), members, (200, 230, 225))
+    return im
+
+HEADERS = []  # (from line index, header image)
+_st = {"group": CFG["group"], "members": CFG.get("members", ", ".join(CAST)),
+       "group_initials": CFG.get("group_initials", "".join(w[0] for w in CFG["group"].split()[:2]))}
+HEADERS.append((-1, header_img(_st)))
+for idx, ch in HEADER_CHANGES:
+    _st = {**_st, **ch}; HEADERS.append((idx, header_img(_st)))
 iy = PY + PH - INPUT_H + 18
 d.rounded_rectangle((PX + 24, iy, PX + PW - 120, iy + 76), 38, fill="white")
 sub_f.draw(d, (PX + 60, iy + 38), CFG.get("input_hint", "Type a message"), (150, 150, 150), "lm")
@@ -244,6 +317,8 @@ OUTRO_IMG = outro_card() if OUTRO else None
 
 def frame(tt):
     im = bg.copy()
+    hdr = [h for idx, h in HEADERS if idx < 0 or tt >= events[idx][2]][-1]
+    im.alpha_composite(hdr, (PX, PY))
     layer = Image.new("RGBA", (PW, 8000), (0, 0, 0, 0))
     y = 20; items = []; typing = None
     for i, (k, ts, tshow) in enumerate(events):
@@ -253,7 +328,7 @@ def frame(tt):
             items.append((bubbles[i], int(y), p))
             y += (bubbles[i].height + GAP) * (1 if nxt_started else p)
         elif ts is not None and tt >= ts:
-            typing = (k, y); y += (90 + GAP) * ease((tt - ts) / 0.25)
+            typing = (k, y); y += (TYP_H + GAP) * ease((tt - ts) / 0.25)
             break
         else:
             break
