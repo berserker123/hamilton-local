@@ -14,8 +14,9 @@ python3 make.py scripts/nz_birds.json out/nz_birds.mp4  # 完整渲染
 | `title` | 是 | 紫色标题条，数组里每项是一行，建议 2 行 |
 | `strip` | 是 | 白色副标题条，一行 |
 | `group` | 是 | 群名 |
-| `cast` | 是 | 角色表：`"名字": {"avatar": [R,G,B], "name": "#颜色"}`。`avatar` 是头像底色，`name` 是气泡里名字的颜色 |
-| `script` | 是 | 对话。每项为 `["角色", "英文"]` 或 `["角色", "英文", "中文字幕"]`；系统消息写成 `["sys", "文字"]` |
+| `cast` | 是 | 角色表：`"名字": {"avatar": [R,G,B], "name": "#颜色"}`。`avatar` 是头像底色，`name` 是气泡里名字的颜色。可加 `"photo": "../avatars/kea.jpg"`（相对剧本文件的路径）用真照片做圆形头像，`"crop": [cx, cy, 边长]` 是裁剪中心和正方形边长（都是比例，边长相对照片短边）。照片来源写在 `avatars/CREDITS.md` |
+| `avatar_size` | 否 | 头像直径，默认 84；用照片时建议 96 |
+| `script` | 是 | 对话。每项为 `["角色", "英文"]` 或 `["角色", "英文", "中文字幕"]`；系统消息写成 `["sys", "文字"]`。第二项是大字主行，第三项是灰色小字；中文为主时把中文放第二项，并把 `timing` 的 `cps`/`zh_cps` 对调（见 `nz_birds_ep2_kea.json`）。写成对象 `{"who": "sys", "text": "…", "group": "新群名"}` 可在这条消息出现时改顶部的 `group`、`group_initials`（填角色名就用其头像）或 `members`。文字里可以直接写 emoji |
 | `me` | 否 | 哪个角色显示在右侧绿色气泡，相当于“我的手机” |
 | `watermark` | 否 | 副标题条下方的小字水印，在各平台的安全区内 |
 | `group_initials` | 否 | 群头像里的字母，默认取群名前两个单词的首字母 |
