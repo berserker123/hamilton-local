@@ -25,7 +25,14 @@
         "https://hamilton.govt.nz/community-spaces/parks/detail/minogue-park",
         "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
         "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
-      ]
+      ],
+      "photo": "minogue-park.webp",
+      "photoAlt": "从 Lake Rotokaeo 望向 Minogue 公园的游乐场",
+      "photoAltEn": "Minogue Park playground seen across Lake Rotokaeo",
+      "photoCredit": "Johnragla",
+      "photoLicense": "CC BY-SA 4.0",
+      "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Lake_Rotokaeo_and_Minogue_Park_playground.jpg"
     },
     {
       "id": "dogs-days",
@@ -46,7 +53,14 @@
       "sources": [
         "https://hamilton.govt.nz/community-spaces/parks/detail/days-park",
         "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
-      ]
+      ],
+      "photo": "days-park.webp",
+      "photoAlt": "Days 公园的河滩，岸边有人散步",
+      "photoAltEn": "The river beach at Days Park, with people by the water",
+      "photoCredit": "Nzwj",
+      "photoLicense": "CC BY-SA 3.0",
+      "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:DaysParkChartwell.jpg"
     },
     {
       "id": "dogs-claudelands",
@@ -89,7 +103,16 @@
       "sources": [
         "https://hamilton.govt.nz/community-spaces/parks/detail/pukete-farm-park",
         "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
-      ]
+      ],
+      "photo": "pukete-river.webp",
+      "photoAlt": "Pukete 的 Waikato River 河边和管道桥",
+      "photoAltEn": "The Waikato River and pipe bridge at Pukete",
+      "photoCredit": "Johnragla",
+      "photoLicense": "CC BY-SA 4.0",
+      "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Sewer_bridge_at_Pukete,_Hamilton.jpg",
+      "photoNoteZh": "照片是 Pukete 河边，不是松绳区本身。",
+      "photoNoteEn": "The photo shows the riverbank at Pukete, not the off-lead area itself."
     },
     {
       "id": "dogs-lake",
@@ -199,7 +222,16 @@
       "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
       "sources": [
         "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
-      ]
+      ],
+      "photo": "horotiu-perry-bridge.webp",
+      "photoAlt": "Horotiu 的 Perry 桥，桥下是 Waikato River",
+      "photoAltEn": "Perry Bridge over the Waikato River at Horotiu",
+      "photoCredit": "Johnragla",
+      "photoLicense": "CC BY-SA 4.0",
+      "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Perry_Bridge,_Horotiu.jpg",
+      "photoNoteZh": "照片是 Horotiu 的 Perry 桥，不是松绳区本身。",
+      "photoNoteEn": "The photo shows Perry Bridge in Horotiu, not the off-lead area itself."
     },
     {
       "id": "dogs-ngaruawahia",
@@ -221,7 +253,16 @@
       "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
       "sources": [
         "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
-      ]
+      ],
+      "photo": "ngaruawahia-bridges.webp",
+      "photoAlt": "Ngāruawāhia 的铁路桥和公路桥",
+      "photoAltEn": "The rail and road bridges at Ngāruawāhia",
+      "photoCredit": "Johnragla",
+      "photoLicense": "CC BY-SA 4.0",
+      "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Ng%C4%81ruaw%C4%81hia_rail_and_road_bridges.jpg",
+      "photoNoteZh": "照片是 Ngāruawāhia 镇上的桥，不是狗区本身。",
+      "photoNoteEn": "The photo shows the bridges in Ngāruawāhia, not the dog area itself."
     },
     {
       "id": "dogs-huntly",
@@ -243,7 +284,8 @@
       "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
       "sources": [
         "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
-      ]
+      ],
+      "photoFrom": "lake-hakanoa"
     },
     {
       "id": "dogs-aroaro",
@@ -265,7 +307,10 @@
       "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
       "sources": [
         "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
-      ]
+      ],
+      "photoFrom": "raglan",
+      "photoNoteZh": "照片是 Raglan 码头一带，不是狗区本身。",
+      "photoNoteEn": "The photo shows the Raglan wharf area, not the dog area itself."
     },
     {
       "id": "dogs-ngarunui",
@@ -308,7 +353,14 @@
       "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
       "sources": [
         "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
-      ]
+      ],
+      "photo": "sunset-beach-port-waikato.webp",
+      "photoAlt": "Port Waikato 的 Sunset Beach，沙丘和长滩",
+      "photoAltEn": "Dunes and the long beach at Sunset Beach, Port Waikato",
+      "photoCredit": "russellstreet",
+      "photoLicense": "CC BY-SA 2.0",
+      "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Sunset_Beach,_Port_Waikato.jpg"
     }
   ],
   "parks": [
