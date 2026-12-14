@@ -1170,6 +1170,104 @@
   ],
   "news": [
     {
+      "id": "personal-cyber-scam-precautions",
+      "date": "2026-12-12",
+      "until": "2027-03-12",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "网络攻击之后，留心拿你个人资料编的骗局",
+      "titleEn": "Stolen personal details could fuel more convincing scams",
+      "bodyZh": "怀卡托大学（University of Waikato）网络安全专家 Vimal Kumar 向 1News 提醒，机构被盗的资料可能被用来针对个人诈骗，AI 还能模仿熟人的声音和影像。他建议不同账户使用不同密码、开启多重验证，并用密码管理器保存密码。",
+      "bodyEn": "University of Waikato cyber security expert Vimal Kumar warns that stolen organisational data could be used to target individuals, with AI making fake voices and video calls more convincing. He recommends unique passwords, multi-factor authentication and a password manager.",
+      "takeZh": "和家人约定一个不写下来的通话暗号，接到熟人求助电话或视频时用它核实身份。",
+      "takeEn": "Agree a private family phrase, kept off paper, to help verify unexpected calls asking for help.",
+      "source": "1News",
+      "url": "https://www.1news.co.nz/2026/12/12/nzs-smash-and-grab-cyber-attacks-are-about-to-get-personal-expert/"
+    },
+    {
+      "id": "backup-bank-account",
+      "date": "2026-12-11",
+      "until": "2027-03-11",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "银行服务中断怎么办？先检查备用账户能不能用",
+      "titleEn": "Check your backup bank account before an outage",
+      "bodyZh": "BNZ 支持央行建议，考虑在不止一家银行服务机构保留账户，以便主要账户服务中断时有备用付款方式。BNZ 提醒，已有第二家银行账户的人，要检查手机银行还能否登录、银行卡是否过期，并在备用账户留一点钱。",
+      "bodyEn": "BNZ has backed Reserve Bank advice to consider accounts with more than one banking provider as a backup during service disruptions. It says existing backup accounts should have a working app login, an unexpired card and some money available for everyday purchases.",
+      "takeZh": "有备用账户的，今天就试一次登录，再看一眼银行卡有效期。",
+      "takeEn": "Try signing in to your backup account today and check the expiry date on its card.",
+      "source": "BNZ",
+      "url": "https://www.bnz.co.nz/about-us/news/bnz-supports-reserve-bank-advice-to-have-a-second-account"
+    },
+    {
+      "id": "matamata-domain-playground",
+      "date": "2026-12-10",
+      "until": "2027-03-10",
+      "topics": [
+        "kids",
+        "travel"
+      ],
+      "titleZh": "Matamata Domain 新游乐场开放，推车和轮椅也能通行",
+      "titleEn": "New Matamata Domain playground welcomes strollers and wheelchairs",
+      "bodyZh": "马塔马塔（Matamata）的 Matamata Domain 新游乐场已经开放。1News 报道，区议会投入 150 万纽币，Matamata Futures Trust 另筹超过 130 万纽币；场地选择了可供轮椅和婴儿推车通行的铺面，而不是树皮地面。",
+      "bodyEn": "The new playground at Matamata Domain is open. According to 1News, the district council invested NZ$1.5 million and Matamata Futures Trust raised more than NZ$1.3 million. Its surfacing was chosen to accommodate wheelchairs and strollers rather than using bark.",
+      "takeZh": "带娃去 Matamata 玩，可以把 Domain 新游乐场列进路线，推婴儿车的家庭也多一个选择。",
+      "takeEn": "Add Matamata Domain to a family outing, especially if you need stroller-friendly surfacing.",
+      "source": "1News（Local Democracy Reporting）",
+      "url": "https://www.1news.co.nz/2026/12/10/whole-lot-more-to-28m-matamata-playground-than-meets-the-eye/"
+    },
+    {
+      "id": "learner-licence-january-2027",
+      "date": "2026-12-09",
+      "until": "2027-03-09",
+      "topics": [
+        "travel",
+        "kids"
+      ],
+      "titleZh": "明年 1 月 25 日起，学车等待期和路考内容有变化",
+      "titleEn": "Learner licence changes begin on 25 January",
+      "bodyZh": "NZTA 表示，从 2027 年 1 月 25 日起，25 岁以下驾驶者通常须持 learner licence 满 12 个月才能考 restricted；通过获批课程，或使用 RealMe 验证登录的 NZTA App 记录 60 小时有人监督的驾驶，可把等待期缩至 6 个月。危险识别也将从 full 路考移到 restricted 路考。",
+      "bodyEn": "From 25 January 2027, drivers under 25 will generally need to hold a learner licence for 12 months before taking the restricted test. An approved course or 60 supervised driving hours logged in the NZTA App with a RealMe-verified login can reduce this to six months. Hazard perception testing also moves to the restricted test.",
+      "takeZh": "准备约明年路考的，先核对持照时间，并到 NZTA 的 Drive 网站看危险识别示范视频。",
+      "takeEn": "Before booking a test for next year, check your licence holding period and watch the hazard perception videos on NZTA's Drive website.",
+      "source": "1News",
+      "url": "https://www.1news.co.nz/2026/12/09/important-update-for-learner-drivers-ahead-of-major-overhaul/"
+    },
+    {
+      "id": "ocr-december-2026",
+      "date": "2026-12-09",
+      "until": "2027-01-31",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "央行把 OCR 升到 3%，房贷到期前留意还款变化",
+      "titleEn": "OCR rises to 3%: review repayments before your mortgage refix",
+      "bodyZh": "新西兰央行 12 月 9 日把官方现金利率（OCR）上调 25 个基点至 3%。央行说，之前的加息正逐步传导到家庭和企业借款成本，存款利率的上升幅度则没有那么大；后续是否及何时再加息，取决于中期通胀前景。",
+      "bodyEn": "The Reserve Bank raised the OCR by 25 basis points to 3% on 9 December. It says earlier increases are gradually feeding into household and business borrowing costs, while deposit rates have risen less. The timing and extent of further increases depend on the medium-term inflation outlook.",
+      "takeZh": "房贷快到期的，先向银行确认续约利率和对应还款额，再安排家庭预算。",
+      "takeEn": "If your mortgage is due to refix, ask your bank for the offered rate and repayment amount before updating your household budget.",
+      "source": "Reserve Bank of New Zealand",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+    },
+    {
+      "id": "hamilton-development-contributions-review",
+      "date": "2026-12-09",
+      "until": "2027-03-09",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "准备在汉密尔顿建房？开发分摊费拟调整，明年 3 月咨询",
+      "titleEn": "Hamilton development charges review heads towards March consultation",
+      "bodyZh": "汉密尔顿（Hamilton）市议会拟向占用本市基建的合资格城外快审开发项目追收费用，并调整开发优惠：保留 Peacocke 第一期和第二期住宅分摊费上限、取消 Lake Rotokauri 上限。2027/28 政策草案预计 2027 年 3 月公开咨询；现行收费暂未改变，新政策预计 7 月 1 日生效，仍须咨询和最终批准。",
+      "bodyEn": "Hamilton City Council plans to recover eligible infrastructure costs from qualifying fast-track developments outside the city and revise development incentives. Proposals include retaining residential caps in Peacocke stages 1 and 2 and removing the Lake Rotokauri cap. Consultation is expected in March 2027. Current charges are unchanged; a new policy is expected from 1 July, subject to consultation and final approval.",
+      "takeZh": "准备开发或建房的，把明年 3 月咨询记下来，预算先按现行收费核算，别把拟议优惠当成已批准。",
+      "takeEn": "If you are planning a development, watch for March consultation and use current charges in your budget until changes are approved.",
+      "source": "Hamilton City Council",
+      "url": "https://hamilton.govt.nz/your-council/news/hamilton-looks-to-change-how-growth-is-funded"
+    },
+    {
       "id": "waikato-economy-dec",
       "date": "2026-12-08",
       "until": "2027-02-28",

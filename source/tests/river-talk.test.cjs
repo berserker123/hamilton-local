@@ -134,7 +134,7 @@ test('homepage shows six cards, newest news first, and refills when items expire
   const {homeFeed,HOME_CARD_LIMIT}=await model();
   assert.equal(HOME_CARD_LIMIT,6);
   // Content as it stood on 2026-12-10 (later articles would otherwise lead as the newest).
-  const asOf={...data,articles:data.articles.filter(a=>a.published<='2026-12-10')};
+  const asOf={...data,articles:data.articles.filter(a=>a.published<='2026-12-10'),news:data.news.filter(n=>n.date<='2026-12-08')};
   const cards=homeFeed(asOf,at('2026-12-10'));
   assert.equal(cards.length,6);
   assert.ok(cards.some(c=>c.item.id==='waikato-economy-dec'),'newest news is on the homepage');
