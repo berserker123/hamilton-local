@@ -5048,5 +5048,554 @@
     "gift": true,
     "offerNote": "新西兰本土香氛礼盒，含 100ml 无火藤条香薰与 100ml 滋润护手霜。",
     "offerNoteEn": "NZ home & body gift set containing 100ml reed fragrance diffuser and 100ml nourishing hand cream."
+  },
+  {
+    "id": "shark-turboblade-ultra-tower-fan-hc",
+    "name": "Shark TurboBlade Ultra Bladeless Tower Fan (Charcoal)",
+    "nameZh": "Shark TurboBlade 无叶塔扇（炭灰）",
+    "nameEn": "Shark TurboBlade Ultra Bladeless Tower Fan (Charcoal)",
+    "category": "家居",
+    "store": "Heathcotes",
+    "salePrice": 298,
+    "productUrl": "https://www.heathcotes.co.nz/shark-turboblade-ultra-powerful-bladeless-tower-fan-charcoal-tf202sanz",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16054365",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 375.0,
+    "lowestPrice90d": 298.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.heathcotes.co.nz/shark-turboblade-ultra-powerful-bladeless-tower-fan-charcoal-tf202sanz",
+      "https://pricespy.co.nz/product.php?p=16054365"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.heathcotes.co.nz/shark-turboblade-ultra-powerful-bladeless-tower-fan-charcoal-tf202sanz",
+      "https://pricespy.co.nz/product.php?p=16054365"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$375.00，同范围最低 NZ$298.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 16054365,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "shark-turboblade-ultra-tower-fan-hc-spy"
+    },
+    "discountPercent": 20.5,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$375.00，同范围最低 NZ$298.00。"
+  },
+  {
+    "id": "marshall-kilburn-iii-cream-pb",
+    "name": "Marshall Kilburn III Portable Bluetooth Speaker (Cream)",
+    "nameZh": "Marshall Kilburn III 便携蓝牙音箱（奶油色）",
+    "nameEn": "Marshall Kilburn III Portable Bluetooth Speaker (Cream)",
+    "category": "数码",
+    "store": "PB Tech",
+    "salePrice": 497.98,
+    "productUrl": "https://www.pbtech.co.nz/product/SPKMAR255282",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14811065",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 635.0,
+    "lowestPrice90d": 497.98,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.pbtech.co.nz/product/SPKMAR255282",
+      "https://pricespy.co.nz/product.php?p=14811065"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.pbtech.co.nz/product/SPKMAR255282",
+      "https://pricespy.co.nz/product.php?p=14811065"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$635.00，同范围最低 NZ$497.98。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": false,
+      "productId": 14811065,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "marshall-kilburn-iii-cream-pb-spy"
+    },
+    "discountPercent": 21.6,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$635.00，同范围最低 NZ$497.98。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "gift": true
+  },
+  {
+    "id": "garmin-venu-x1-moss-hc",
+    "name": "Garmin Venu X1 (Moss, titanium caseback)",
+    "nameZh": "佳明 Venu X1 智能手表（苔绿，钛合金后盖）",
+    "nameEn": "Garmin Venu X1 (Moss, titanium caseback)",
+    "category": "数码",
+    "store": "Heathcotes",
+    "salePrice": 998,
+    "productUrl": "https://www.heathcotes.co.nz/garmin-venu-x1-moss-with-titanium-caseback-and-moss-comfortfit-nylon-band-010-02980-05",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14886013",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 1399.0,
+    "lowestPrice90d": 998.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.heathcotes.co.nz/garmin-venu-x1-moss-with-titanium-caseback-and-moss-comfortfit-nylon-band-010-02980-05",
+      "https://pricespy.co.nz/product.php?p=14886013"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.heathcotes.co.nz/garmin-venu-x1-moss-with-titanium-caseback-and-moss-comfortfit-nylon-band-010-02980-05",
+      "https://pricespy.co.nz/product.php?p=14886013"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1399.00，同范围最低 NZ$998.00。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": false,
+      "productId": 14886013,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "garmin-venu-x1-moss-hc-spy"
+    },
+    "discountPercent": 28.7,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1399.00，同范围最低 NZ$998.00。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "gift": true
+  },
+  {
+    "id": "sandisk-extreme-portable-ssd-2tb-pb",
+    "name": "SanDisk Extreme Portable SSD 2TB",
+    "nameZh": "闪迪 Extreme 移动固态硬盘 2TB",
+    "nameEn": "SanDisk Extreme Portable SSD 2TB",
+    "category": "数码",
+    "store": "PB Tech",
+    "salePrice": 608.99,
+    "productUrl": "https://www.pbtech.co.nz/product/HDDSDK32200",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5643467",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 840.0,
+    "lowestPrice90d": 608.99,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.pbtech.co.nz/product/HDDSDK32200",
+      "https://pricespy.co.nz/product.php?p=5643467"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.pbtech.co.nz/product/HDDSDK32200",
+      "https://pricespy.co.nz/product.php?p=5643467"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$840.00，同范围最低 NZ$608.99。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 5643467,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "sandisk-extreme-portable-ssd-2tb-pb-spy"
+    },
+    "discountPercent": 27.5,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$840.00，同范围最低 NZ$608.99。",
+    "offerNote": "结账时输入优惠码 XMAS 才是这个价；不用码是 $799。PB Tech 圣诞 Gift Grab，售完即止。",
+    "offerNoteEn": "Price needs promo code XMAS at checkout; $799 without the code. PB Tech Christmas Gift Grab, while stocks last."
+  },
+  {
+    "id": "garmin-dash-cam-mini-3-hc",
+    "name": "Garmin Dash Cam Mini 3",
+    "nameZh": "佳明 Dash Cam Mini 3 行车记录仪",
+    "nameEn": "Garmin Dash Cam Mini 3",
+    "category": "数码",
+    "store": "Heathcotes",
+    "salePrice": 198,
+    "productUrl": "https://www.heathcotes.co.nz/garmin-dash-cam-mini-3-010-02899-10",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13853437",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 285.0,
+    "lowestPrice90d": 198.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.heathcotes.co.nz/garmin-dash-cam-mini-3-010-02899-10",
+      "https://pricespy.co.nz/product.php?p=13853437"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.heathcotes.co.nz/garmin-dash-cam-mini-3-010-02899-10",
+      "https://pricespy.co.nz/product.php?p=13853437"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$285.00，同范围最低 NZ$198.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 13853437,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "garmin-dash-cam-mini-3-hc-spy"
+    },
+    "discountPercent": 30.5,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$285.00，同范围最低 NZ$198.00。",
+    "gift": true
+  },
+  {
+    "id": "polaroid-now-plus-gen3-white-pb",
+    "name": "Polaroid Now+ Gen 3 Instant Camera (White)",
+    "nameZh": "宝丽来 Now+ 第三代拍立得（白）",
+    "nameEn": "Polaroid Now+ Gen 3 Instant Camera (White)",
+    "category": "数码",
+    "store": "PB Tech",
+    "salePrice": 239,
+    "productUrl": "https://www.pbtech.co.nz/product/CAMPLD009161",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14498703",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 309.01,
+    "lowestPrice90d": 239.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.pbtech.co.nz/product/CAMPLD009161",
+      "https://pricespy.co.nz/product.php?p=14498703"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.pbtech.co.nz/product/CAMPLD009161",
+      "https://pricespy.co.nz/product.php?p=14498703"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$309.01，同范围最低 NZ$239.00。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": false,
+      "productId": 14498703,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "polaroid-now-plus-gen3-white-pb-spy"
+    },
+    "discountPercent": 22.7,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$309.01，同范围最低 NZ$239.00。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "gift": true
+  },
+  {
+    "id": "mova-e40-ultra-jb",
+    "name": "Mova E40 Ultra Robot Vacuum",
+    "nameZh": "Mova E40 Ultra 扫拖机器人",
+    "nameEn": "Mova E40 Ultra Robot Vacuum",
+    "category": "家居",
+    "store": "JB Hi-Fi",
+    "salePrice": 698,
+    "productUrl": "https://www.jbhifi.co.nz/products/mova-e40-ultra-robotic-vacuum",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15371066",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 897.0,
+    "lowestPrice90d": 698.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/mova-e40-ultra-robotic-vacuum",
+      "https://pricespy.co.nz/product.php?p=15371066"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.jbhifi.co.nz/products/mova-e40-ultra-robotic-vacuum",
+      "https://pricespy.co.nz/product.php?p=15371066"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$897.00，同范围最低 NZ$698.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 15371066,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "mova-e40-ultra-jb-spy"
+    },
+    "discountPercent": 22.2,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$897.00，同范围最低 NZ$698.00。"
+  },
+  {
+    "id": "tp-link-deco-m4-3pack-pb",
+    "name": "TP-Link Deco M4 Whole-Home Mesh Wi-Fi (3-pack)",
+    "nameZh": "TP-Link Deco M4 全屋 Mesh 路由（三只装）",
+    "nameEn": "TP-Link Deco M4 Whole-Home Mesh Wi-Fi (3-pack)",
+    "category": "数码",
+    "store": "PB Tech",
+    "salePrice": 229,
+    "productUrl": "https://www.pbtech.co.nz/product/NETTPL9403",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5101705",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 299.0,
+    "lowestPrice90d": 229.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.pbtech.co.nz/product/NETTPL9403",
+      "https://pricespy.co.nz/product.php?p=5101705"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.pbtech.co.nz/product/NETTPL9403",
+      "https://pricespy.co.nz/product.php?p=5101705"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$299.00，同范围最低 NZ$229.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 5101705,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "tp-link-deco-m4-3pack-pb-spy"
+    },
+    "discountPercent": 23.4,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$299.00，同范围最低 NZ$229.00。",
+    "offerNote": "结账时输入优惠码 XMAS 才是这个价；不用码是 $299。PB Tech 圣诞 Gift Grab，售完即止。",
+    "offerNoteEn": "Price needs promo code XMAS at checkout; $299 without the code. PB Tech Christmas Gift Grab, while stocks last."
+  },
+  {
+    "id": "lg-65-nu85-2026-jb",
+    "name": "LG 65\" NU85 4K Smart TV (2026)",
+    "nameZh": "LG 65 英寸 NU85 4K 智能电视（2026）",
+    "nameEn": "LG 65\" NU85 4K Smart TV (2026)",
+    "category": "数码",
+    "store": "JB Hi-Fi",
+    "salePrice": 1196,
+    "productUrl": "https://www.jbhifi.co.nz/products/lg-65-nu85-nano-ai-uhd-4k-smart-tv-2026",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16700100",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 1394.0,
+    "lowestPrice90d": 1196.0,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/lg-65-nu85-nano-ai-uhd-4k-smart-tv-2026",
+      "https://pricespy.co.nz/product.php?p=16700100"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.jbhifi.co.nz/products/lg-65-nu85-nano-ai-uhd-4k-smart-tv-2026",
+      "https://pricespy.co.nz/product.php?p=16700100"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1394.00，同范围最低 NZ$1196.00。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 16700100,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "lg-65-nu85-2026-jb-spy"
+    },
+    "discountPercent": 14.2,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1394.00，同范围最低 NZ$1196.00。"
+  },
+  {
+    "id": "sandisk-nintendo-pokemon-512gb-pb",
+    "name": "SanDisk Nintendo Switch Pokémon 512GB microSDXC",
+    "nameZh": "闪迪 任天堂 Switch 宝可梦联名 512GB 存储卡",
+    "nameEn": "SanDisk Nintendo Switch Pokémon 512GB microSDXC",
+    "category": "数码",
+    "store": "PB Tech",
+    "salePrice": 205.85,
+    "productUrl": "https://www.pbtech.co.nz/product/MEMSDK33243",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13825880",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 419.0,
+    "lowestPrice90d": 205.85,
+    "historyVerified": true,
+    "verdict": "真优惠",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.pbtech.co.nz/product/MEMSDK33243",
+      "https://pricespy.co.nz/product.php?p=13825880"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.pbtech.co.nz/product/MEMSDK33243",
+      "https://pricespy.co.nz/product.php?p=13825880"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$419.00，同范围最低 NZ$205.85。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": true,
+      "productId": 13825880,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "sandisk-nintendo-pokemon-512gb-pb-spy"
+    },
+    "discountPercent": 50.9,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$419.00，同范围最低 NZ$205.85。",
+    "gift": true
+  },
+  {
+    "id": "sonos-ace-black-jb",
+    "name": "Sonos Ace Noise Cancelling Headphones (Black)",
+    "nameZh": "Sonos Ace 头戴式降噪耳机（黑）",
+    "nameEn": "Sonos Ace Noise Cancelling Headphones (Black)",
+    "category": "数码",
+    "store": "JB Hi-Fi",
+    "salePrice": 348,
+    "productUrl": "https://www.jbhifi.co.nz/products/sonos-ace-active-noise-cancelling-over-ear-headphones-black",
+    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13584258",
+    "currency": "NZD",
+    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "typicalPrice": 448.0,
+    "lowestPrice90d": 335.0,
+    "historyVerified": true,
+    "verdict": "一般",
+    "blackFridayConfirmed": false,
+    "saleEnds": null,
+    "sourceUrls": [
+      "https://www.jbhifi.co.nz/products/sonos-ace-active-noise-cancelling-over-ear-headphones-black",
+      "https://pricespy.co.nz/product.php?p=13584258"
+    ],
+    "addedAt": "2026-12-14",
+    "sources": [
+      "https://www.jbhifi.co.nz/products/sonos-ace-active-noise-cancelling-over-ear-headphones-black",
+      "https://pricespy.co.nz/product.php?p=13584258"
+    ],
+    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$448.00，同范围最低 NZ$335.00。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "currentPriceRecheck": {
+      "status": "verified",
+      "at": "2026-12-14T04:30:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
+    },
+    "historyScope": "market",
+    "historyEvidence": {
+      "exactVariant": false,
+      "productId": 13584258,
+      "variantIds": [],
+      "windowStart": "2026-09-14",
+      "windowEnd": "2026-12-14",
+      "dayCount": 91,
+      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
+      "selectedShop": null,
+      "evidence": "sonos-ace-black-jb-spy"
+    },
+    "discountPercent": 22.3,
+    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$448.00，同范围最低 NZ$335.00。PriceSpy 把相关颜色或版本合并在同一条目。",
+    "gift": true
   }
 ]
