@@ -1,13 +1,13 @@
-# Í·ÏñÕÕÆ¬À´Ô´£¨È«²¿À´×Ô Wikimedia Commons£©
+# å¤´åƒç…§ç‰‡æ¥æºï¼ˆå…¨éƒ¨æ¥è‡ª Wikimedia Commonsï¼‰
 
-| ÎÄ¼ş | Äñ | ×÷Õß | ÊÚÈ¨ | Ô­Í¼Ò³Ãæ |
+| æ–‡ä»¶ | é¸Ÿ | ä½œè€… | æˆæƒ | åŸå›¾é¡µé¢ |
 |---|---|---|---|---|
 | kea.jpg | Kea | Peter | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Kea_(Nestor_notabilis)_-NZ-4b_(cropped).jpg |
-| tui.jpg | T¨±¨© | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tui_(Prosthemadera_novaeseelandiae)_Tiritiri_Matangi.jpg |
-| kakapo.jpg | K¨¡k¨¡p¨­ | Kimberley Collins | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:K%C4%81k%C4%81p%C5%8D_at_Dunedin_Wildlife_Hospital.jpg |
-| puteketeke.jpg | P¨±teketeke | Bernard Spragg | CC0£¨²»ÓÃÊğÃû£© | https://commons.wikimedia.org/wiki/File:Australasian_crested_grebe._FZ200_(14576339572).jpg |
+| tui.jpg | TÅ«Ä« | Moriori | å…¬æœ‰é¢†åŸŸï¼ˆä½œè€…æ”¾å¼ƒç‰ˆæƒï¼Œä¸ç”¨ç½²åï¼‰ | https://commons.wikimedia.org/wiki/File:Prosthemadera_novaeseelandiae1.jpg |
+| kakapo.jpg | KÄkÄpÅ | Kimberley Collins | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:K%C4%81k%C4%81p%C5%8D_at_Dunedin_Wildlife_Hospital.jpg |
+| puteketeke.jpg | PÅ«teketeke | Bernard Spragg | CC0ï¼ˆä¸ç”¨ç½²åï¼‰ | https://commons.wikimedia.org/wiki/File:Australasian_crested_grebe._FZ200_(14576339572).jpg |
 
-ÊÓÆµÃèÊöÀïµÄÊğÃû£¨²»º¬ÍøÖ·£¬Ğ¡ºìÊé¿ÉÓÃ£©£º
-Í·ÏñÕÕÆ¬£ºKea Â© Peter (CC BY 2.0)£»T¨±¨© Â© Charles J. Sharp (CC BY-SA 4.0)£»K¨¡k¨¡p¨­ Â© Kimberley Collins (CC BY 2.0)£¬¾ùÀ´×Ô Wikimedia Commons£¬ÒÑ²Ã¼ô¡£
+è§†é¢‘æè¿°é‡Œçš„ç½²åï¼ˆä¸å«ç½‘å€ï¼Œå°çº¢ä¹¦å¯ç”¨ï¼‰ï¼š
+å¤´åƒç…§ç‰‡ï¼šKea Â© Peter (CC BY 2.0)ï¼›KÄkÄpÅ Â© Kimberley Collins (CC BY 2.0)ï¼Œå‡æ¥è‡ª Wikimedia Commonsï¼Œå·²è£å‰ª
 
-ÎÄ¼şÊÇ Commons Ìá¹©µÄ 960px ËõÂÔÍ¼£¬ÊÓÆµÀï²Ã³ÉÔ²ĞÎÍ·Ïñ¡£
+æ–‡ä»¶æ˜¯ Commons æä¾›çš„ç¼©ç•¥å›¾ï¼ˆTÅ«Ä« æ˜¯åŸå›¾ï¼‰ï¼Œè§†é¢‘é‡Œè£æˆåœ†å½¢å¤´åƒã€‚

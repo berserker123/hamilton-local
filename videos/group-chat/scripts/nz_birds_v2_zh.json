@@ -1,0 +1,167 @@
+{
+  "title": [
+    "如果新西兰的鸟",
+    "有个群聊"
+  ],
+  "strip": "转给在新西兰的朋友看看",
+  "watermark": "Hamilton Local",
+  "group": "Aotearoa Birds",
+  "group_initials": "AB",
+  "input_hint": "输入消息",
+  "me": "Kiwi",
+  "timing": {
+    "zh_cps": 7
+  },
+  "cast": {
+    "Kiwi": {
+      "avatar": [
+        120,
+        85,
+        50
+      ],
+      "name": "#B0703A"
+    },
+    "Tūī": {
+      "avatar": [
+        40,
+        60,
+        90
+      ],
+      "name": "#3A6FB0"
+    },
+    "Seagull": {
+      "avatar": [
+        150,
+        150,
+        160
+      ],
+      "name": "#D2691E"
+    },
+    "Pūkeko": {
+      "avatar": [
+        40,
+        70,
+        150
+      ],
+      "name": "#2E55C8"
+    },
+    "Kererū": {
+      "avatar": [
+        60,
+        130,
+        90
+      ],
+      "name": "#2E8B57"
+    },
+    "Kea": {
+      "avatar": [
+        90,
+        120,
+        50
+      ],
+      "name": "#6B8E23"
+    },
+    "Ruru": {
+      "avatar": [
+        110,
+        80,
+        60
+      ],
+      "name": "#8B5A2B"
+    },
+    "Pūteketeke": {
+      "avatar": [
+        170,
+        70,
+        50
+      ],
+      "name": "#C0392B"
+    }
+  },
+  "script": [
+    [
+      "sys",
+      "Kiwi 创建了群聊 “Aotearoa Birds”"
+    ],
+    [
+      "Kiwi",
+      "Bird of the Year voting is open. Vote for me pls",
+      "年度鸟投票开始了，都投我一票"
+    ],
+    [
+      "Tūī",
+      "Bird of the Year voting is open. Vote for me pls",
+      "年度鸟投票开始了，都投我一票"
+    ],
+    [
+      "Kiwi",
+      "Tūī stop",
+      "Tūī 别学我"
+    ],
+    [
+      "Tūī",
+      "Tūī stop",
+      "Tūī 别学我"
+    ],
+    [
+      "Kea",
+      "I'll vote for you. for a windscreen wiper",
+      "投你可以，拿个雨刮器来换"
+    ],
+    [
+      "Seagull",
+      "does the winner get chips",
+      "赢了有薯条吗"
+    ],
+    [
+      "Kererū",
+      "voted 3 times. maybe 4. the berries were strong",
+      "投了 3 次，也可能 4 次，浆果劲有点大"
+    ],
+    [
+      "Pūkeko",
+      "heading to vote. crossing SH1. cars can wait",
+      "去投票了，正在横穿一号国道，车等着吧"
+    ],
+    [
+      "Kiwi",
+      "Can ONE of you just say I'm the best bird",
+      "就不能有一个人说我是最棒的鸟吗"
+    ],
+    [
+      "Ruru",
+      "more pork",
+      "more pork（猫头鹰的叫声）"
+    ],
+    [
+      "sys",
+      "Pūteketeke 加入了群聊"
+    ],
+    [
+      "Pūteketeke",
+      "hi I won. an American TV guy campaigned for me",
+      "嗨，我赢了，有个美国主持人帮我拉的票"
+    ],
+    [
+      "Kiwi",
+      "Who even ARE you",
+      "你谁啊？？"
+    ],
+    [
+      "Seagull",
+      "does he have chips",
+      "他有薯条吗"
+    ],
+    [
+      "sys",
+      "Kiwi 退出了群聊"
+    ]
+  ],
+  "outro": {
+    "lines": [
+      "你会投给谁？",
+      "更多新西兰生活 · 搜 Hamilton Local"
+    ],
+    "hold": 3.0
+  }
+}

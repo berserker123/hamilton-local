@@ -10,7 +10,7 @@
   "timing": {"cps": 7, "zh_cps": 16},
   "cast": {
     "Pūteketeke": {"avatar": [170, 70, 50], "name": "#C0392B", "photo": "../avatars/puteketeke.jpg", "crop": [0.55, 0.5, 0.7]},
-    "Tūī": {"avatar": [40, 60, 90], "name": "#3A6FB0", "photo": "../avatars/tui.jpg", "crop": [0.5, 0.4, 0.7]},
+    "Tūī": {"avatar": [40, 60, 90], "name": "#3A6FB0", "photo": "../avatars/tui.jpg", "crop": [0.55, 0.24, 0.62]},
     "Kākāpō": {"avatar": [90, 130, 50], "name": "#2E8B57", "photo": "../avatars/kakapo.jpg", "crop": [0.6, 0.55, 0.85]},
     "Kea": {"avatar": [90, 120, 50], "name": "#B8860B", "photo": "../avatars/kea.jpg", "crop": [0.55, 0.38, 0.7]}
   },
