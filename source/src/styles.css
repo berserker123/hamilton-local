@@ -6568,8 +6568,6 @@ html body .ia-root #dogs .hl-spot-grid .hl-dogs-rule { margin: 0 0 8px; color: v
 .hl-sa-artist { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 6px; color: var(--hl-ink); font-size: 13px; font-weight: 600; line-height: 1.5; }
 .hl-sa-pending { display: inline-block; padding: 1px 8px; border: 1px solid #B8860B; border-radius: 999px; color: #8a6408; font-size: 12px; font-weight: 600; line-height: 1.6; }
 html[data-theme="night"] .hl-sa-pending { color: #E2B95F; border-color: #E2B95F; }
-html body .ia-root #street-art .hl-spot-grid .hl-spot { height: auto; min-height: 124px; }
-html body .ia-root #street-art .hl-spot-grid .hl-spot-copy { -webkit-line-clamp: 3; }
 .hl-sa-empty { padding: 24px; border: 1px dashed var(--hl-line); border-radius: 14px; color: var(--hl-muted); font-size: 14px; }
 .hl-sa-block { margin-top: 36px; color: var(--hl-ink); }
 .hl-sa-block h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 22px; font-weight: 700; line-height: 1.4; }
@@ -6586,3 +6584,4 @@ html body .ia-root #street-art .hl-spot-grid .hl-spot-copy { -webkit-line-clamp:
 .hl-sa-facts dd { margin: 0; }
 @media (max-width: 639px) { .hl-sa-map { height: 300px; } .hl-sa-route { grid-template-columns: minmax(0, 1fr); } .hl-sa-hero { height: 110px; } }
 html[data-theme="night"] .hl-sa-popup span { color: #555; }
+#street-art .hl-spot-grid[data-classic] .hl-spot-foot > .hl-spot-icon { display: none; }

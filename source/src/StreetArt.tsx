@@ -20,6 +20,7 @@ export const SHOWN_MURALS: Mural[] = DATA.murals.some(m => m.verified) ? DATA.mu
 const enTitle = (m: Mural) => m.title_en === 'Untitled' ? `Mural by ${m.artist}` : m.title_en;
 const credit = (m: Mural, t: T) => [m.artist, m.year, m.festival ? m.festival.replace('Boon Street Art Festival', 'Boon') : ''].filter(Boolean).join(' · ') || t('作者待核', 'Artist to confirm');
 
+// Cards use data-classic: Frank 2026-12-15, same big cards as 日常好去处.
 // CBD walk, north to south, using murals that have a location. Frank fills in the café later.
 const ROUTE_IDS = ['pauly-b-liverpool-st-2021', 'craig-mcclure-barton-st', 'enox-ward-st-2019', 'ahsin-ward-st', 'ormsby-shirley-garden-place-2019', 'cinzah-caro-st-2023', 'craig-mcclure-collingwood-st-2021', 'flox-collingwood-lane', 'techs-x-alexandra-st', 'pauly-b-the-lighthouse', 'williams-a-love-story-2018'];
 const ROUTE = ROUTE_IDS.map(id => SHOWN_MURALS.find(m => m.id === id)).filter((m): m is Mural => !!m && hasPin(m));
@@ -120,7 +121,7 @@ export function StreetArt({ t }: { t: T }) {
     </div>
     {shown.length === 0
       ? <p className="hl-sa-empty">{t('这一区的壁画还在按 Boon 官方地图整理，核对好再放上来。', 'Murals in this area are still being checked against the Boon map.')}</p>
-      : <div className="hl-spot-grid" data-accent="living">{shown.map((m, i) => <DirectoryCard key={m.id} kind="place" icon={Palette} t={t} placeholderIndex={i} label={areaLabel(m.area, t)} labelOnly onDetails={() => setOpen(m)}
+      : <div className="hl-spot-grid" data-accent="living" data-classic="">{shown.map((m, i) => <DirectoryCard key={m.id} kind="place" icon={Palette} t={t} placeholderIndex={i} label={areaLabel(m.area, t)} labelOnly onDetails={() => setOpen(m)}
           item={{ id: m.id, name: enTitle(m), zh: m.title_zh, area: areaLabel(m.area, t), address: m.address, introZh: m.description_zh, introEn: m.description_en, url: muralNav(m) }}>
           <p className="hl-sa-artist"><span>{t('作者', 'Artist')} · {credit(m, t)}</span>{!m.verified && <span className="hl-sa-pending">{t('待核实', 'To be verified')}</span>}</p>
         </DirectoryCard>)}</div>}
