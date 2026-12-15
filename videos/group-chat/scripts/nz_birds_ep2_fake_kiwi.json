@@ -1,0 +1,42 @@
+{
+  "title": ["如果新西兰的鸟", "有个群聊"],
+  "strip": "第二集 · 假 Kiwi",
+  "watermark": "Hamilton Local",
+  "group": "Aotearoa Birds",
+  "group_initials": "AB",
+  "members": "Tūī, Seagull, Kererū, Ruru, Pūteketeke",
+  "input_hint": "输入消息",
+  "avatar_size": 96,
+  "timing": {"cps": 8, "zh_cps": 18, "min_hold": 1.6},
+  "cast": {
+    "FakeKiwi": {"label": "Kiwi", "avatar": [120, 85, 50], "name": "#B0703A", "photo": "../avatars/possum.jpg", "crop": [0.45, 0.22, 0.75]},
+    "Kiwi": {"avatar": [120, 85, 50], "name": "#B0703A", "photo": "../avatars/kiwi.jpg", "crop": [0.6, 0.45, 0.9]},
+    "Tūī": {"avatar": [40, 60, 90], "name": "#3A6FB0", "photo": "../avatars/tui.jpg", "crop": [0.55, 0.24, 0.62]},
+    "Kererū": {"avatar": [60, 130, 90], "name": "#2E8B57", "photo": "../avatars/kereru.jpg", "crop": [0.4, 0.45, 0.9]},
+    "Ruru": {"avatar": [110, 80, 60], "name": "#8B5A2B", "photo": "../avatars/ruru.jpg", "crop": [0.52, 0.42, 0.4]},
+    "Seagull": {"avatar": [150, 150, 160], "name": "#D2691E", "photo": "../avatars/seagull.jpg", "crop": [0.6, 0.3, 0.6]},
+    "Pūteketeke": {"avatar": [170, 70, 50], "name": "#C0392B", "photo": "../avatars/puteketeke.jpg", "crop": [0.55, 0.5, 0.7]}
+  },
+  "script": [
+    {"who": "sys", "text": "Tūī 添加了 Kiwi", "members": "Tūī, Seagull, Kererū, Ruru, Pūteketeke, Kiwi"},
+    ["FakeKiwi", "我回来了 👋", "I'm back."],
+    ["Tūī", "我回来了 👋", "I'm back."],
+    ["Kererū", "欢迎回来！你是不是胖了", "Welcome back! Did you get fatter?"],
+    ["FakeKiwi", "冬天吃多了", "Winter weight."],
+    ["Pūteketeke", "你头像怎么有条尾巴", "Why does your photo have a tail?"],
+    ["FakeKiwi", "美颜开多了", "Too much filter."],
+    ["FakeKiwi", "对了，大家的蛋都放哪？我……帮忙看着", "So where do you all keep your eggs? I'll... watch them."],
+    ["Kererū", "我的在树上第三根树枝 🥚", "Mine's on the third branch up."],
+    ["Ruru", "more pork 👀"],
+    ["FakeKiwi", "今晚有谁要去偷……去散步吗", "Anyone want to go stea... for a walk tonight?"],
+    {"who": "sys", "text": "Kiwi 通过邀请链接加入了群聊", "members": "Tūī, Seagull, Kererū, Ruru, Pūteketeke, Kiwi, Kiwi"},
+    ["Kiwi", "？？？群里怎么有两个 Kiwi", "??? Why are there TWO Kiwis?"],
+    ["FakeKiwi", "它是假的，别信它", "That one's fake. Don't trust it."],
+    ["Pūteketeke", "发起投票：谁是真 Kiwi 📊", "Poll: which one is the real Kiwi?"],
+    ["sys", "📊 投票结果：有尾巴的 Kiwi 4 票", "没尾巴的 Kiwi 1 票"],
+    ["Seagull", "有尾巴的那个答应请我吃薯条 🍟", "The one with the tail promised me chips."],
+    {"who": "sys", "text": "Pūteketeke 移除了 Kiwi", "members": "Tūī, Seagull, Kererū, Ruru, Pūteketeke, Kiwi"},
+    ["FakeKiwi", "谢谢大家 😊 今晚我来帮大家看蛋 🥚", "Thanks all. I'll watch your eggs tonight."]
+  ],
+  "outro": {"lines": ["群里混进了 Possum", "你一开始就发现了吗？👇"], "hold": 3.0}
+}

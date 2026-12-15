@@ -123,6 +123,8 @@ if len(sys.argv) < 3:
     print(__doc__); sys.exit(1)
 CFG = json.load(open(sys.argv[1], encoding="utf-8"))
 CAST = {k: (rgb(v["avatar"]), rgb(v["name"])) for k, v in CFG["cast"].items()}
+# "label" shows a different name in the bubble, so two characters can share one (e.g. a fake Kiwi)
+LABEL = {k: v.get("label", k) for k, v in CFG["cast"].items()}
 ME = CFG.get("me")
 LINES = []
 HEADER_CHANGES = []  # (line index, {"group"/"group_initials"/"members": new value}) from dict rows
@@ -202,7 +204,7 @@ def bubble(kind, text, zh):
     lines = wrap(text, msg_f, inner)
     zlines = wrap(zh, zh_f, inner) if zh else []
     lh, zlh, nameh = 52, 46, 42
-    tw = max([msg_f.length(l) for l in lines] + [zh_f.length(l) for l in zlines] + [name_f.length(kind)])
+    tw = max([msg_f.length(l) for l in lines] + [zh_f.length(l) for l in zlines] + [name_f.length(LABEL[kind])])
     bw = int(tw) + 2 * PAD
     bh = nameh + len(lines) * lh + (10 + len(zlines) * zlh if zlines else 0) + 2 * PAD - 8
     im = Image.new("RGBA", (PW, max(bh, AV) + 4), (0, 0, 0, 0))
@@ -214,7 +216,7 @@ def bubble(kind, text, zh):
         im.alpha_composite(avatar(kind), (30, 0))
     d.rounded_rectangle((x0, 0, x0 + bw, bh), 28, fill=fill)
     y = PAD - 6
-    name_f.draw(d, (x0 + PAD, y), kind, CAST[kind][1]); y += nameh
+    name_f.draw(d, (x0 + PAD, y), LABEL[kind], CAST[kind][1]); y += nameh
     for l in lines:
         msg_f.draw(d, (x0 + PAD, y), l, (20, 20, 20)); y += lh
     if zlines:
