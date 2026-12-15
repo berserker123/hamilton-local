@@ -8,6 +8,7 @@ import {PAGES,renderDocument,renderNotFound,renderSitemap} from './src/site-rout
 import {renderGoPage,GOSPLIT_GO_PATH,GOSPLIT_EXTRA} from './src/gosplit-config.mjs';
 import {writeLongReads} from './src/talk-long.mjs';
 import {APP_DATA_FILES,writeAppData} from './src/app-data.mjs';
+import {APP_LANDING_FILES,renderAppLanding} from './src/app-landing.mjs';
 import {createSeoStatic} from './src/seo-static.mjs';
 import {computeLastmods} from './src/sitemap-lastmod.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -67,6 +68,11 @@ fs.cpSync('public/play',path.join(dist,'play'),{recursive:true});
 const counter=template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<\/script>/)[0],sheepPage=path.join(dist,playFiles[0]),sheepHtml=fs.readFileSync(sheepPage,'utf8'),sheepEnd=sheepHtml.lastIndexOf('</body>');
 fs.writeFileSync(sheepPage,sheepHtml.slice(0,sheepEnd)+counter+'\n'+sheepHtml.slice(sheepEnd));
 generated.push(...playFiles);
+// /app/: where the footer QR code points; sends phones on to the right store.
+fs.mkdirSync(path.join(dist,'app'),{recursive:true});
+fs.writeFileSync(path.join(dist,APP_LANDING_FILES[0]),renderAppLanding(counter));
+fs.copyFileSync('public/app-qr.svg',path.join(dist,'app-qr.svg'));
+generated.push(...APP_LANDING_FILES,'app-qr.svg');
 const sitemap=renderSitemap(computeLastmods(root));
 fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(root,'public','sitemap.xml'),sitemap);
