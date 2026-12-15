@@ -40,6 +40,7 @@ import { HomeSheep } from './HomeSheep';
 import { FoodGuide } from './FoodGuide';
 import { LivingMeta } from './LivingHub';
 import { DogWalks, DOG_PICKS } from './DogWalks';
+import { StreetArt, SHOWN_MURALS } from './StreetArt';
 import { CopyAddress, openCardOnClick } from './CardBits';
 import FOOD_DATA from './data/food-guide.json';
 import STAYS_DATA from './stays-v25.json';
@@ -88,7 +89,7 @@ function Empty({ t, title, detail }: { t: T; title?: string; detail?: string }) 
   return <div className="ia-empty sb-card" data-testid="empty-state"><span className="sb-icon-disc"><BookOpen /></span><p className="ia-kicker">{t('慢慢整理，认真收录', 'A guide worth taking time over')}</p><h2>{title || t('内容整理中', 'Coming soon')}</h2><p>{detail || t('确认好实用的信息，再和你分享。', 'We’re gathering useful local information to share here.')}</p></div>;
 }
 // Counts on the 本地生活 tabs (Frank 2026-12-09 mockup), straight from the lists.
-const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, dogs: DOG_PICKS.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
+const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, dogs: DOG_PICKS.length, 'street-art': SHOWN_MURALS.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
 function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 'search'>; tab: string; t: T }) {
   const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
   const tabs = navTabs(route, opts);
@@ -184,6 +185,7 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'dogs') return <DogWalks t={t} />;
+  if (tab === 'street-art') return <StreetArt t={t} />;
   if (tab === 'stays') return <Stays t={t} />;
   if (tab === 'travel') return <TravelHub t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;

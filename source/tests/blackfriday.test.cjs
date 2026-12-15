@@ -178,7 +178,7 @@ test('Local Living deals tab uses a single label matching the other tabs without
   // Frank 2026-12-10: 屯里二三事 + four lists, with festive deals added only inside the festive window.
   for (const when of ['2026-11-29T12:00:00+13:00', '2026-12-02T12:00:00+13:00', '2026-12-27T12:00:00+13:00']) {
     const ids = livingNavTabs({ now: Date.parse(when) }).map(([id]) => id);
-    assert.deepEqual(ids.slice(0, 6), ['talk', 'dining', 'places', 'dogs', 'grocers', 'stays'], when);
+    assert.deepEqual(ids.slice(0, 7), ['talk', 'dining', 'places', 'dogs', 'street-art', 'grocers', 'stays'], when);
     assert.ok(!ids.includes('blackfriday'), when);
   }
   assert.ok(livingNavTabs({ now: Date.parse('2026-12-02T12:00:00+13:00') }).some(([id]) => id === 'festive'));

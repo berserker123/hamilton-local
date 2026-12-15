@@ -35,9 +35,9 @@ function StayDetail({ item, t, close }: { item: Item; t: T; close: () => void })
   }, []);
   return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-stay-detail" aria-labelledby="stay-detail-title" onCancel={e => { e.preventDefault(); close(); }}><div className="sb-modal-heading"><h2 id="stay-detail-title">{t(item.zh, item.name)}</h2><button autoFocus className="sb-action" aria-label={t('关闭', 'Close')} onClick={close}><X /></button></div><p className="ia-secondary-name">{item.name}</p>{item.photo && <figure className="ia-detail-photo"><img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /></figure>}<p>{t(item.introZh, item.introEn)}</p>{item.phone && <p><a href={"tel:" + item.phone.replace(/\s/g, "")}>{item.phone}</a>{item.mobile && <> · <a href={"tel:" + item.mobile.replace(/\s/g, "")}>{item.mobile}</a></>}</p>}<p className="sb-icon-line"><MapPin aria-hidden="true" />{item.address}</p><a className="sb-action" href={item.url} target="_blank" rel="noopener noreferrer">{t('住宿详情与预订', 'Property details & booking')}<ArrowUpRight aria-hidden="true" /></a><FeedbackLink section={item.name} /></dialog>;
 }
-export function DirectoryCard({ item, t, label, labelOnly, kind, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; labelOnly?: boolean; official?: boolean; kind: CardKind; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
+export function DirectoryCard({ item, t, label, labelOnly, kind, icon, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; labelOnly?: boolean; official?: boolean; kind: CardKind; icon?: typeof Cherry; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
   const chinese = t('中', 'en') !== 'en';
-  const Icon = kind === 'stay' ? BedDouble : kind === 'pet' ? PawPrint : Cherry;
+  const Icon = icon || (kind === 'stay' ? BedDouble : kind === 'pet' ? PawPrint : Cherry);
   const pill = label ? (labelOnly ? label : `${label} · ${item.area}`) : item.area;
   const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name + ' ' + item.address);
   const scenes = kind === 'stay' ? stayScenes(item.introZh, t) : [];
@@ -46,7 +46,7 @@ export function DirectoryCard({ item, t, label, labelOnly, kind, placeholderInde
     <div className="hl-spot-media">
       {item.photo ? <img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /> : <div className="hl-spot-fallback" aria-hidden="true"><Icon /><PhotoPlaceholderCaption id={item.id} index={placeholderIndex} t={t} /></div>}
       <span className="hl-spot-pill">{pill}</span>
-      {onDetails ? <button type="button" className="hl-spot-info" aria-label={t('查看住宿详情', 'View stay details')} onClick={() => onDetails()}><Info aria-hidden="true" /></button> : <a className="hl-spot-info" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={t('查看来源', 'View source')}><Info aria-hidden="true" /></a>}
+      {onDetails ? <button type="button" className="hl-spot-info" aria-label={kind === 'stay' ? t('查看住宿详情', 'View stay details') : t('查看详情', 'View details')} onClick={() => onDetails()}><Info aria-hidden="true" /></button> : <a className="hl-spot-info" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={t('查看来源', 'View source')}><Info aria-hidden="true" /></a>}
     </div>
     <div className="hl-spot-body">
       <h3 lang={chinese ? 'zh-CN' : 'en-NZ'}>{chinese ? item.zh : item.name}</h3>

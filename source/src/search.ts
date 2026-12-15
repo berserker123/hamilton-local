@@ -207,6 +207,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
   if (!q) return href('search');
 
   if (TALK_COLUMN.test(q)) return talkHref();
+  if (/壁画|涂鸦|街头艺术|打卡墙|murals?|street\s*art|boon/i.test(q)) return href('living', 'street-art');
   if (/遛狗|狗狗?公园|松绳|牵引绳|dog\s*(parks?|walks?|exercise)|off[\s-]?(leash|lead)/i.test(q)) return href('living', 'dogs');
   if (/床垫|床单|床笠|床尺寸|bed\s*sizes?|mattress\s*sizes?/i.test(q)) return href('tools', 'units', undefined, 'tool-beds');
   if (GP_PATTERN.test(q)) return href('tools', 'urgent');
