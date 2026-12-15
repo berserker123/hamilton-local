@@ -3,6 +3,17 @@
 > 最后更新：2026-11-26。第一版来自 2026-11-25 的网页对话，之后在 Claude Code 会话“搞笑视频引流”里继续做。
 > 代码在仓库 `berserker123/hamilton-local` 的 `videos/group-chat/`，当前分支 `claude/dazzling-ritchie-5bds7m`，**还没合并到 `main`**。
 
+## 0. 最新进度（2026-12-15，新对话从这里接）
+- **鸟群聊第二集《假 Kiwi》已出片**：剧本 `scripts/nz_birds_ep2_fake_kiwi.json`，50.5 秒，成片、头像原图、截图、小红书文案都在 `D:\Desktop\新西兰鸟群聊-第二集-假Kiwi\`。Frank 已看过，按他的意见把「尾巴」改成了「大耳朵」，因为 Possum 头像上看得到的是大耳朵。**还没发布。**
+- 剧情：接第一集的 Kiwi 退群。Possum 用 Possum 头像冒充 Kiwi 进群，没有一只鸟发现。真 Kiwi 回来后大家投票，「大耳朵的 Kiwi」4 比 1 胜出，真 Kiwi 被踢。连载设想是每集 Possum 换头像，冒充一只不同的鸟。
+- Frank 否掉的第二集方案（别再提）：Kea 进群、鸟类合租屋、Kiwi 另建群、抢红包（WhatsApp 没有红包）、海鸥当管理员。
+- **写新剧本的方法**：先给 2 到 3 个一句话的梗让 Frank 挑，再写整集。只用 WhatsApp 真有的功能。
+- **头像一律用真鸟照片**（评论区的要求），只用 Wikimedia Commons 上的 CC0、公有领域或 CC BY 图，来源写在 `avatars/CREDITS.md`。CC BY 的照片要在文案末尾署名，不能放网址。Commons 抓图太快会返回 429，要间隔几秒。
+- `make.py` 新功能：`photo`/`crop` 照片头像、`avatar_size`、`label`（两个角色可以显示同一个名字）、彩色 emoji，以及剧本对象行里的 `group`、`members`、`group_initials`（可在视频中途修改）。中文为主时把 `cps`/`zh_cps` 对调。
+- 配乐：`out/make_bgm.py out/bgm.wav <秒数>`，再用 ffmpeg 合成，具体命令见提交记录。F 盘 venv 已经装好 numpy。
+- 冷知识：Pūteketeke 是 2023 年「世纪之鸟」冠军。2024 年冠军是 Hoiho，2025 年是 Kārearea，2026 年是 Black robin。
+- 之前做的 Kea 版第二集（`nz_birds_ep2_kea.json`）没被采用，留着备用。
+
 ## 1. 项目目标
 - 给 **Hamilton Local** 账号做“模拟手机群聊”类搞笑短视频，用来涨粉，并引流到 hamiltonlocal.nz（中文 Hamilton 生活指南网站）。
 - 视频定位是**获客工具**，不指望平台分成赚钱。
