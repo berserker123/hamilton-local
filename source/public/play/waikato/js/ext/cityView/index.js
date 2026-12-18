@@ -1,4 +1,4 @@
-// Town View: a Civ-style city screen as an app mode ("city").
+// Town View: a city screen as an app mode ("city").
 //
 //   * Clicking a city on the map opens it directly; the quick city panel (search, reports, state lists) gets an
 //     "Open Town View" button. Esc or the ✕ leaves it and flies back to the camera from before.

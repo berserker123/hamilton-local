@@ -22,4 +22,6 @@ export const licencesHtml = () => `
   <p>Elevation and sea depth come from NOAA's ETOPO1 model, which is in the public domain.</p>
   <h4>Code and artwork</h4>
   <p>Adapted from ${link("https://karpathy.ai/usaciv/", "usaciv")}, © 2026 Andrej Karpathy, under the
-  ${link("LICENSE.txt", "MIT licence")}. Andrej Karpathy is not involved in this version.</p>`;
+  ${link("LICENSE.txt", "MIT licence")}. Andrej Karpathy is not involved in this version.</p>
+  <p>The look is inspired by strategy games, but the icons and map art are drawn in code. This map is not affiliated with or
+  endorsed by any game publisher.</p>`;
