@@ -4,6 +4,7 @@ import {APP_CAMPAIGNS,APP_PATH,androidLink,iosLink} from './app-links.mjs';
 // - iPhone/iPad in a normal browser: goes straight to the App Store (campaign web-qr).
 // - Inside WeChat: the App Store link is blocked there, so it says to open the page in the browser first.
 // - Android and computers: shows the buttons (Android says "coming soon" until there is a link).
+// The green theme-color stays first: browsers use the first match, so the site-wide pair after it does not change the toolbar.
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 export const APP_LANDING_FILES=['app/index.html'];
@@ -19,6 +20,12 @@ export function renderAppLanding(counter){
 ${ios?`<meta name="apple-itunes-app" content="app-id=6844825787">`:''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1F3A2E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#E6DFD5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1d1a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hamilton Local">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#1F3A2E;color:#F5F1E8;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 main{width:100%;max-width:380px;text-align:center}
