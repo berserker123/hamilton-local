@@ -6505,6 +6505,38 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
   html body .ia-root[data-route="home"] .v22-scene-label { text-align: center; }
 }
 
+/* Homepage strip for the Waikato Hex Map (2026-12-19): twice the height of the sheep strip below it. */
+.ia-root .hl-map { position: relative; display: flex; align-items: center; gap: 28px; height: 128px; margin: 48px 0 0; padding: 0 24px; overflow: hidden; border-radius: 16px; background: #16293b; color: #fff8e6; text-decoration: none; }
+.ia-root .hl-map-text { display: grid; gap: 6px; }
+.ia-root .hl-map strong { display: inline-flex; align-items: center; gap: 6px; font: 500 30px/1.25 var(--serif); color: #f3d999; }
+.ia-root .hl-map-arrow { display: none; width: 20px; height: 20px; flex: none; }
+.ia-root .hl-map-sub { font-size: 15px; line-height: 1.5; color: #fff8e6; }
+.ia-root .hl-map-go { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px; border-radius: 20px; background: #f3d999; color: #16293b; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ia-root .hl-map-go svg { width: 16px; height: 16px; transition: transform .2s; }
+.ia-root .hl-map:hover .hl-map-go svg { transform: translateX(4px); }
+.ia-root .hl-map img { position: absolute; top: 0; right: 0; width: 46%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+.ia-root .hl-map:focus-visible { outline: 3px solid var(--hl-accent); outline-offset: 3px; }
+.ia-root .hl-map:has(img) { padding-right: calc(46% + 20px); justify-content: space-between; }
+.ia-root .sb-container:has(> .hl-map) + .sb-container > .hl-sheep { margin-top: 32px; }
+@media (max-width: 1023px) { .ia-root .hl-map-go { display: none; } .ia-root .hl-map-arrow { display: block; } }
+@media (max-width: 640px) {
+  .ia-root .hl-map { height: 112px; margin-top: 44px; padding-left: 18px; border-radius: 14px; }
+  .ia-root .hl-map:has(img) { padding-right: calc(38% + 12px); }
+  .ia-root .hl-map img { width: 38%; }
+  .ia-root .hl-map strong { font-size: 22px; }
+  .ia-root .hl-map-sub { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .ia-root .hl-map-go svg { transition: none; } }
+
+/* Offer 中文 under the language pill when English was only guessed from the browser (2026-12-19). */
+.ia-root .sb-header-actions { position: relative; }
+.ia-root .hl-lang-offer { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; display: flex; align-items: center; border-radius: 12px; background: #a8452a; color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+@media (max-width: 1199px) { .ia-root .hl-lang-offer { right: 32px; } }
+@media (max-width: 374px) { .ia-root .hl-lang-offer { position: fixed; top: 62px; right: 12px; } .ia-root .hl-map strong { font-size: 19px; } .ia-root .hl-map-arrow { display: none; } .ia-root .hl-map-sub { font-size: 12px; line-height: 1.35; } }
+.ia-root .hl-lang-offer button { min-height: 44px; border: 0; background: none; color: #fff; cursor: pointer; }
+.ia-root .hl-lang-offer-go { padding: 0 4px 0 18px; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.ia-root .hl-lang-offer-x { width: 44px; font-size: 20px; }
+
 /* Homepage sheep-shearing strip (2026-12-16): one slim line on every screen; the sheep peeks out above its right end. */
 .ia-root .hl-sheep { position: relative; display: flex; align-items: center; min-height: 64px; margin: 48px 0 4px; padding: 12px 24px; border-radius: 16px; background: #47692f; color: #fffdf3; text-decoration: none; }
 .ia-root .hl-sheep-text { position: relative; display: flex; align-items: center; gap: 18px; padding-right: 150px; }

@@ -62,11 +62,12 @@ fs.mkdirSync(path.join(dist,GOSPLIT_GO_PATH.slice(1)),{recursive:true});
 fs.writeFileSync(path.join(dist,GOSPLIT_GO_PATH.slice(1),'index.html'),renderGoPage(template));
 for(const [key,extra] of Object.entries(GOSPLIT_EXTRA)){fs.mkdirSync(path.join(dist,extra.path.slice(1)),{recursive:true});fs.writeFileSync(path.join(dist,extra.path.slice(1),'index.html'),renderGoPage(template,key));}
 // 剪羊毛: a prebuilt standalone page outside the SPA routes (source in play-src/sheep).
-const playFiles=['play/sheep/index.html','play/sheep/og.jpg','play/sheep/still.webp','play/sheep/loop.webp'];
+// Waikato Hex Map: copied in by play-src/waikato/sync.mjs from its own project.
+const playFiles=fs.readdirSync('public/play',{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>path.relative('public',path.join(f.parentPath,f.name)).split(path.sep).join('/')).sort();
 fs.cpSync('public/play',path.join(dist,'play'),{recursive:true});
 // Same visit counter as every other page; the snippet stays in index.html.
-const counter=template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<\/script>/)[0],sheepPage=path.join(dist,playFiles[0]),sheepHtml=fs.readFileSync(sheepPage,'utf8'),sheepEnd=sheepHtml.lastIndexOf('</body>');
-fs.writeFileSync(sheepPage,sheepHtml.slice(0,sheepEnd)+counter+'\n'+sheepHtml.slice(sheepEnd));
+const counter=template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<\/script>/)[0];
+for(const name of playFiles.filter(name=>name.endsWith('/index.html'))){const file=path.join(dist,name),html=fs.readFileSync(file,'utf8'),end=html.lastIndexOf('</body>');fs.writeFileSync(file,html.slice(0,end)+counter+'\n'+html.slice(end));}
 generated.push(...playFiles);
 // /app/: where the footer QR code points; sends phones on to the right store.
 fs.mkdirSync(path.join(dist,'app'),{recursive:true});
