@@ -82,7 +82,10 @@
         "https://hamilton.govt.nz/community-spaces/parks/detail/claudelands-park",
         "https://hamilton.govt.nz/dogs-and-other-animals/dogs/dog-exercise-areas",
         "https://hamilton.govt.nz/assets/Uploads/Documents/Policies/Dog-Control-Council-Policy-July-2025-FINAL-Approved-Operative-from-1-July-2025.pdf"
-      ]
+      ],
+      "photo": "claudelands-park.webp",
+      "photoAlt": "秋天的 Claudelands 公园，落叶小路和草坪",
+      "photoAltEn": "Claudelands Park in autumn, with a leafy path beside the lawn"
     },
     {
       "id": "dogs-pukete",
@@ -201,7 +204,10 @@
       "url": "https://www.waikatodistrict.govt.nz/recreation/dog-parks",
       "sources": [
         "https://www.waikatodistrict.govt.nz/recreation/dog-parks"
-      ]
+      ],
+      "photo": "tamahere-park.webp",
+      "photoAlt": "Tamahere 公园的滑板场和大草坪",
+      "photoAltEn": "The skate park and wide lawn at Tamahere Park"
     },
     {
       "id": "dogs-horotiu",

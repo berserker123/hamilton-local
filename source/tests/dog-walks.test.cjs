@@ -66,10 +66,12 @@ test('photos exist, carry author and licence, and say so when they show somewher
   const fs = require('node:fs');
   const { DOG_PICKS } = load(`export { DOG_PICKS } from './src/DogWalks';`);
   const shown = DOG_PICKS.filter(p => p.photo);
-  assert.equal(shown.length, 12);
+  assert.equal(shown.length, 14);
   // The live site serves the repository root, and the build does not copy photos there.
   for (const p of shown) { assert.ok(fs.existsSync('public/photos/' + p.photo), p.photo); assert.ok(fs.existsSync('../photos/' + p.photo), 'root ' + p.photo); assert.ok(p.photoAlt && p.photoAltEn, p.id); }
-  for (const p of data.picks.filter(p => p.photo)) for (const key of ['photoCredit', 'photoLicense', 'photoLicenseUrl', 'photoSource']) assert.ok(p[key], p.id + ' ' + key);
+  // Frank's own photos need no credit line.
+  const own = ['dogs-claudelands', 'dogs-tamahere'];
+  for (const p of data.picks.filter(p => p.photo && !own.includes(p.id))) for (const key of ['photoCredit', 'photoLicense', 'photoLicenseUrl', 'photoSource']) assert.ok(p[key], p.id + ' ' + key);
   for (const id of ['dogs-pukete', 'dogs-horotiu', 'dogs-ngaruawahia', 'dogs-aroaro']) { const p = data.picks.find(x => x.id === id); assert.ok(p.photoNoteZh && p.photoNoteEn, id); }
 });
 
