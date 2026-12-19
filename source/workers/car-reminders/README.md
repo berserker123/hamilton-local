@@ -1,4 +1,6 @@
-# 中文 WOF / Rego 到期提醒 · 后端
+# WOF / Rego 到期提醒 · 后端（中文 / English）
+
+邮件语言跟着用户登记时的网页语言（subscribers.lang：zh / en）。
 
 Cloudflare Worker + D1 数据库 + Resend 发信。网页在 `/tools/car/`（`source/src/CarReminders.tsx`）。
 
@@ -13,6 +15,7 @@ Cloudflare Worker + D1 数据库 + Resend 发信。网页在 `/tools/car/`（`so
 2. 本机装 Node 后：`npx wrangler login`
 3. `npx wrangler d1 create hl-car-reminders`，把输出的 database_id 填进 `wrangler.toml`
 4. `npx wrangler d1 execute hl-car-reminders --remote --file=schema.sql`
+   （如果数据库是用 12-20 之前的旧 schema.sql 建的，再跑一次 `--file=migrations/0002_lang.sql` 加语言栏）
 5. `npx wrangler secret put RESEND_API_KEY`（粘贴第 1 步的 key）
 6. `npx wrangler deploy`，记下给出的网址，填进 `wrangler.toml` 的 `API_URL` 再 deploy 一次
 7. 把同一个网址填进 `source/src/data/car-reminders.json` 的 `apiBase`，build 后网页才会真正提交

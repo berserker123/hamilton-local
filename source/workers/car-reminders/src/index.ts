@@ -1,7 +1,7 @@
 // Cloudflare Worker：中文 WOF / Rego 到期提醒的后端。
 // 网页（GitHub Pages）调用这里的接口；每天定时任务发提醒邮件（Resend）。
 import { cleanVehicles, dueReminders, nzDate, parseLeadMonths, randomToken, sentKey, validEmail, validToken, ym, type DueItem, type Vehicle } from './logic';
-import { confirmMail, reminderMail, type Mail } from './email';
+import { confirmMail, manageLinkMail, normLang, reminderMail, type Lang, type Mail } from './email';
 
 export interface Env {
   DB: D1Database;
@@ -20,7 +20,7 @@ const MAX_EMAILS_PER_RUN = 90; // Resend 免费版每天 100 封，留余量；�
 const UNCONFIRMED_TTL_DAYS = 7;
 
 const nowIso = () => new Date().toISOString();
-const manageUrl = (env: Env, token: string) => `${env.SITE_URL}${PAGE_PATH}?m=${token}`;
+const manageUrl = (env: Env, token: string, lang: Lang = 'zh') => `${env.SITE_URL}${PAGE_PATH}?m=${token}${lang === 'en' ? '&lang=en' : ''}`;
 
 function cors(env: Env, req: Request): Record<string, string> {
   const origin = req.headers.get('Origin') || '';
@@ -54,7 +54,7 @@ async function readJson(req: Request): Promise<Record<string, unknown> | null> {
   try { const b = await req.json(); return b && typeof b === 'object' ? b as Record<string, unknown> : null; } catch { return null; }
 }
 
-type Sub = { id: number; email: string; token: string; confirmed_at: string | null; confirm_sent_at: string | null };
+type Sub = { id: number; email: string; token: string; lang: string; confirmed_at: string | null; confirm_sent_at: string | null };
 
 async function replaceVehicles(env: Env, subscriberId: number, vehicles: ReturnType<typeof cleanVehicles> & { ok: true }) {
   const stmts = [
@@ -79,6 +79,7 @@ async function handleSubscribe(env: Env, req: Request): Promise<Response> {
   if (!body) return json(env, req, { ok: false, error: 'bad_request' }, 400);
   if (body.website) return json(env, req, { ok: true }); // 机器人填了隐藏栏，假装成功
   const email = String(body.email || '').trim().toLowerCase();
+  const lang = normLang(body.lang);
   if (!validEmail(email)) return json(env, req, { ok: false, error: 'invalid_email' }, 400);
   const today = nzDate(new Date());
   const cleaned = cleanVehicles(body.vehicles, today);
@@ -90,7 +91,8 @@ async function handleSubscribe(env: Env, req: Request): Promise<Response> {
   if (existing?.confirmed_at) {
     // 已开通的不直接覆盖（防止别人改你的月份），发一封带修改链接的邮件。
     if (!recentlySent) {
-      await sendMail(env, email, reminderLinkMail(manageUrl(env, existing.token)), existing.token);
+      const l = normLang(existing.lang);
+      await sendMail(env, email, manageLinkMail(manageUrl(env, existing.token, l), l), existing.token);
       await env.DB.prepare('UPDATE subscribers SET confirm_sent_at = ? WHERE id = ?').bind(nowIso(), existing.id).run();
     }
     return json(env, req, { ok: true });
@@ -98,22 +100,17 @@ async function handleSubscribe(env: Env, req: Request): Promise<Response> {
   let sub = existing;
   if (!sub) {
     const token = randomToken();
-    await env.DB.prepare('INSERT INTO subscribers (email, token, created_at) VALUES (?, ?, ?)').bind(email, token, nowIso()).run();
+    await env.DB.prepare('INSERT INTO subscribers (email, token, lang, created_at) VALUES (?, ?, ?, ?)').bind(email, token, lang, nowIso()).run();
     sub = (await env.DB.prepare('SELECT * FROM subscribers WHERE email = ?').bind(email).first<Sub>())!;
+  } else if (sub.lang !== lang) {
+    await env.DB.prepare('UPDATE subscribers SET lang = ? WHERE id = ?').bind(lang, sub.id).run();
   }
   await replaceVehicles(env, sub.id, cleaned);
   if (!recentlySent) {
-    await sendMail(env, email, confirmMail(`${env.API_URL}/confirm?t=${sub.token}`));
+    await sendMail(env, email, confirmMail(`${env.API_URL}/confirm?t=${sub.token}`, lang));
     await env.DB.prepare('UPDATE subscribers SET confirm_sent_at = ? WHERE id = ?').bind(nowIso(), sub.id).run();
   }
   return json(env, req, { ok: true });
-}
-
-function reminderLinkMail(url: string): Mail {
-  const subject = '你的 WOF / Rego 提醒已经开通';
-  const text = `你好！\n\n这个邮箱已经开通了 Hamilton Local 的 WOF / Rego 到期提醒。要修改到期月份、增减车辆或退订，请用这个链接：\n\n${url}\n\n如果不是你本人操作，不用理会这封邮件。\n\nHamilton Local`;
-  const html = `<p>你好！</p><p>这个邮箱已经开通了 Hamilton Local 的 WOF / Rego 到期提醒。要修改到期月份、增减车辆或退订，请用这个链接：</p><p><a href="${url}">修改我的提醒</a></p><p>如果不是你本人操作，不用理会这封邮件。</p>`;
-  return { subject, text, html };
 }
 
 async function bySubToken(env: Env, t: unknown): Promise<Sub | null> {
@@ -136,7 +133,7 @@ async function handle(env: Env, req: Request): Promise<Response> {
     const sub = await bySubToken(env, url.searchParams.get('t'));
     if (!sub) return Response.redirect(`${env.SITE_URL}${PAGE_PATH}?car=expired`, 302);
     if (!sub.confirmed_at) await env.DB.prepare('UPDATE subscribers SET confirmed_at = ? WHERE id = ?').bind(nowIso(), sub.id).run();
-    return Response.redirect(`${manageUrl(env, sub.token)}&car=confirmed`, 302);
+    return Response.redirect(`${manageUrl(env, sub.token, normLang(sub.lang))}&car=confirmed`, 302);
   }
 
   if (url.pathname === '/manage' && req.method === 'GET') {
@@ -178,14 +175,14 @@ export async function runReminders(env: Env, now = new Date()): Promise<{ emails
   const d = nzDate(now);
   const today = { year: d.year, month: d.month };
   const leads = parseLeadMonths(env.LEAD_MONTHS);
-  const rows = (await env.DB.prepare(`SELECT v.id, v.label, v.wof_month, v.wof_year, v.rego_month, v.rego_year, s.id AS sid, s.email, s.token
-    FROM vehicles v JOIN subscribers s ON s.id = v.subscriber_id WHERE s.confirmed_at IS NOT NULL ORDER BY s.id, v.id`).all<Vehicle & { sid: number; email: string; token: string }>()).results;
+  const rows = (await env.DB.prepare(`SELECT v.id, v.label, v.wof_month, v.wof_year, v.rego_month, v.rego_year, s.id AS sid, s.email, s.token, s.lang
+    FROM vehicles v JOIN subscribers s ON s.id = v.subscriber_id WHERE s.confirmed_at IS NOT NULL ORDER BY s.id, v.id`).all<Vehicle & { sid: number; email: string; token: string; lang: string }>()).results;
   const sentRows = (await env.DB.prepare('SELECT vehicle_id, kind, due, stage FROM sent WHERE due >= ?').bind(ym(today)).all<{ vehicle_id: number; kind: string; due: string; stage: number }>()).results;
   const sentKeys = new Set(sentRows.map(r => sentKey(r.vehicle_id, r.kind, r.due, r.stage)));
 
-  const bySub = new Map<number, { email: string; token: string; vehicles: Vehicle[] }>();
+  const bySub = new Map<number, { email: string; token: string; lang: Lang; vehicles: Vehicle[] }>();
   for (const r of rows) {
-    if (!bySub.has(r.sid)) bySub.set(r.sid, { email: r.email, token: r.token, vehicles: [] });
+    if (!bySub.has(r.sid)) bySub.set(r.sid, { email: r.email, token: r.token, lang: normLang(r.lang), vehicles: [] });
     bySub.get(r.sid)!.vehicles.push(r);
   }
   let emails = 0, items = 0;
@@ -193,7 +190,7 @@ export async function runReminders(env: Env, now = new Date()): Promise<{ emails
     if (emails >= MAX_EMAILS_PER_RUN) break;
     const due: DueItem[] = dueReminders(sub.vehicles, today, leads, sentKeys);
     if (!due.length) continue;
-    const ok = await sendMail(env, sub.email, reminderMail(due, manageUrl(env, sub.token)), sub.token);
+    const ok = await sendMail(env, sub.email, reminderMail(due, manageUrl(env, sub.token, sub.lang), sub.lang), sub.token);
     if (!ok) continue; // 发失败不记，第二天再试
     emails++; items += due.length;
     const at = now.toISOString();

@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS subscribers (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL UNIQUE,
   token TEXT NOT NULL UNIQUE,          -- 管理/退订链接里的随机码
+  lang TEXT NOT NULL DEFAULT 'zh',     -- 邮件语言：zh / en，跟登记时的网页语言
   confirmed_at TEXT,                   -- 点了确认邮件才发提醒
   confirm_sent_at TEXT,                -- 防止反复发确认邮件
   created_at TEXT NOT NULL

@@ -56,7 +56,7 @@ export function CarReminders({ t, config = CAR_CONFIG, initialToken }: { t: T; c
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setState('sending');
-    const r = manage ? await saveManage(config, token, rows) : await subscribeCars(config, email, rows, honeypot);
+    const r = manage ? await saveManage(config, token, rows) : await subscribeCars(config, email, rows, honeypot, undefined, t('zh', 'en') === 'en' ? 'en' : 'zh');
     setState(manage && r === 'ok' ? 'saved' : r);
   }
   async function onRemove() {
@@ -82,7 +82,7 @@ export function CarReminders({ t, config = CAR_CONFIG, initialToken }: { t: T; c
 
   return <section id="tool-car" className="v25g-tools hl-car">
     <div className="v25-directory-heading v25g-heading">
-      <BilingualTitle as="h2" zh="WOF / Rego 中文到期提醒" en="WOF & rego reminders in Chinese" t={t} />
+      <BilingualTitle as="h2" zh="WOF / Rego 中文到期提醒" en="WOF & rego reminders" t={t} />
       <p className="v25g-intro">{t(`填好到期月份，${lead[0]}提醒你。不要车牌，不要姓名。`, `Enter the months they are due and we send ${lead[1]}. No plate number or name needed.`)}</p>
     </div>
 

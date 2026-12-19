@@ -173,7 +173,7 @@ const {CarReminders}=loadUi('src/CarReminders.tsx');
 test('page renders the form with privacy promise and lead time from config',()=>{
   const html=renderToStaticMarkup(React.createElement(CarReminders,{t:zh=>zh}));
   assert.ok(html.includes('WOF / Rego 中文到期提醒'));
-  assert.ok(html.includes('到期前一个月和到期当月的 1 号各发一封中文邮件'));
+  assert.ok(html.includes('到期前一个月和到期当月的 1 号各发一封邮件'));
   assert.ok(html.includes('不收车牌、姓名、地址'));
   assert.match(html,/<input[^>]*id="car-email"[^>]*type="email"/);
   assert.match(html,/href="\/privacy\/"/);
@@ -197,6 +197,7 @@ test('payload drops a year when its month is cleared and round-trips server rows
   assert.equal(await model.subscribeCars({apiBase:'https://x',leadMonths:[1,0]},'a@b.co',rows,'',f),'ok');
   assert.equal(body.url,'https://x/subscribe');
   assert.deepEqual(body.vehicles,[{label:'小白',wofMonth:3,wofYear:2027,regoMonth:null,regoYear:null}]);
+  assert.equal(body.lang,'zh');
   assert.deepEqual(model.fromServer([{label:null,wof_month:3,wof_year:null,rego_month:7,rego_year:2027}]),[{label:'',wofMonth:'3',wofYear:'',regoMonth:'7',regoYear:'2027'}]);
 });
 
@@ -205,4 +206,27 @@ test('/tools/car/ is a tool tab with its own Chinese title',async()=>{
   const page=PAGES.find(p=>p.path==='/tools/car/');
   assert.ok(page);
   assert.match(page.zh.title,/WOF 和 Rego 到期中文邮件提醒/);
+});
+
+test('English sign-ups get English emails and English manage links',async()=>{
+  const {DB,env,sent,call}=setup();
+  await call('/subscribe',{method:'POST',body:JSON.stringify({email:'kiwi@example.com',lang:'en',vehicles:[{label:'Ute',regoMonth:1}]})});
+  assert.equal(sent[0].body.subject,'Please confirm your WOF & rego reminders');
+  const sub=DB.db.prepare('SELECT * FROM subscribers').get();
+  assert.equal(sub.lang,'en');
+  const conf=await call('/confirm?t='+sub.token);
+  assert.equal(conf.headers.get('Location'),`https://hamiltonlocal.nz/tools/car/?m=${sub.token}&lang=en&car=confirmed`);
+  await worker.runReminders(env,nz(2026,12,20));
+  const mail=sent.at(-1).body;
+  assert.equal(mail.subject,'Reminder: Rego due next month');
+  assert.ok(mail.text.includes('“Ute”: Rego is due next month (January)'));
+  assert.ok(mail.text.includes('&lang=en'));
+  assert.ok(!/[\u4e00-\u9fff]/.test(mail.text));
+});
+
+test('migration adds the language column to a database made with the first schema',()=>{
+  const db=new DatabaseSync(':memory:');
+  db.exec(fs.readFileSync(dir+'/schema.sql','utf8').replace("  lang TEXT NOT NULL DEFAULT 'zh',     -- 邮件语言：zh / en，跟登记时的网页语言\n",''));
+  db.exec(fs.readFileSync(dir+'/migrations/0002_lang.sql','utf8'));
+  assert.ok(db.prepare('PRAGMA table_info(subscribers)').all().some(c=>c.name==='lang'));
 });

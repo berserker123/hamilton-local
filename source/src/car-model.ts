@@ -36,19 +36,19 @@ export function fromServer(list: Array<Record<string, number | string | null>>):
 export function leadText(leads: number[]): [string, string] {
   const zh = leads.map(n => (n === 0 ? '到期当月' : n === 1 ? '到期前一个月' : `到期前 ${n} 个月`)).join('和');
   const en = leads.map(n => (n === 0 ? 'in the month it is due' : n === 1 ? 'a month before' : `${n} months before`)).join(' and ');
-  return [`${zh}的 1 号各发一封中文邮件`, `one Chinese-language email ${en}, on the 1st`];
+  return [`${zh}的 1 号各发一封邮件`, `an email ${en}, on the 1st`];
 }
 
 async function post(config: CarConfig, path: string, body: unknown, fetchImpl: FetchLike) {
   return fetchImpl(config.apiBase + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 }
 
-export async function subscribeCars(config: CarConfig, email: string, rows: CarRow[], honeypot = '', fetchImpl: FetchLike = fetch as unknown as FetchLike): Promise<CarResult> {
+export async function subscribeCars(config: CarConfig, email: string, rows: CarRow[], honeypot = '', fetchImpl: FetchLike = fetch as unknown as FetchLike, lang: 'zh' | 'en' = 'zh'): Promise<CarResult> {
   if (!validEmail(email)) return 'invalid';
   if (!rowsReady(rows)) return 'no_month';
   if (!config.apiBase) return 'soon';
   try {
-    const res = await post(config, '/subscribe', { email: email.trim(), vehicles: toPayload(rows), website: honeypot }, fetchImpl);
+    const res = await post(config, '/subscribe', { email: email.trim(), vehicles: toPayload(rows), website: honeypot, lang }, fetchImpl);
     return res.ok ? 'ok' : 'error';
   } catch { return 'error'; }
 }
