@@ -1,4 +1,4 @@
 {
-  "apiBase": "",
+  "apiBase": "https://hl-car-reminders.car-reminders.workers.dev",
   "leadMonths": [1, 0]
 }
