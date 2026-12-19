@@ -156,6 +156,15 @@ a.brand { text-decoration: none; }
 .intro ul { margin: 0 0 10px; padding-left: 20px; }
 .intro .muted { font-size: 13px; }
 .intro .btn { width: 100%; justify-content: center; padding: 9px; font-size: 16px; }
+.intro-site a { color: var(--gold-bright); font-weight: bold; text-underline-offset: 3px; }
+/* The way to the site that stays on the map, above the overlay buttons. It gives way to the overlay picker and docked dashboards. */
+.site-cta {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 36px; padding: 0 14px; border-radius: 18px;
+  background: var(--gold-bright); color: #131e2a; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+.site-cta:hover { background: #fff; }
+#lens-area:has(#lens-picker:not([hidden])) .site-cta, body.dock-open .site-cta, body.cv-on .site-cta { display: none; }
+@media (max-width: 700px) { .site-cta { align-self: flex-end; min-height: 44px; margin: 0 8px; border-radius: 22px; order: -2; } #lens-area:has(#legend:not([hidden])) .site-cta { display: none; } }
 /* The newest regional figures, under the top bar. Docks and panels (z-index 11+) cover it. */
 .latest {
   position: fixed; z-index: 9; top: calc(var(--topbar-h) + 8px); left: calc(12px + var(--dock-left, 0px)); max-width: calc(100vw - 24px - var(--dock-left, 0px) - var(--dock-right, 0px));

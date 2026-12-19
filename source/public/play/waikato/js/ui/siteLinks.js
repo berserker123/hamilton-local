@@ -12,8 +12,8 @@ export function initSiteLinks() {
   let stored = null, seen = false;
   try { stored = localStorage.getItem("hl-lang"); seen = !!localStorage.getItem(SEEN); } catch { /* storage blocked */ }
   const zh = readsChinese({ stored, languages: navigator.languages || [navigator.language] });
-  const link = document.getElementById("site-link");
-  if (link) link.href = `/?lang=${zh ? "zh" : "en"}`;
+  const home = `/?lang=${zh ? "zh" : "en"}`;
+  for (const link of document.querySelectorAll("#site-link, [data-site-link]")) link.href = home;
 
   const el = document.getElementById("intro");
   if (!el || seen) return;
@@ -25,6 +25,7 @@ export function initSiteLinks() {
       <li><b>Use the buttons at the bottom right</b> to colour the map by forest, farmland and more</li>
     </ul>
     <p class="muted">Town figures are from the 2023 Census. GDP for towns and districts is our own estimate.</p>
+    <p class="intro-site">Made by <a href="${home}">Hamilton Local</a>, a free local guide to Hamilton.</p>
     <button type="button" class="btn">Explore the map</button>`;
   el.hidden = false;
   const close = () => {

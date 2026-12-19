@@ -6,6 +6,7 @@ test('Waikato Hex Map is a standalone page with its credits, counter and a way b
   assert.ok(!/example\.com|waikatociv/.test(html));
   assert.equal(html.split('Cloudflare Web Analytics').length-1,1);
   assert.match(html,/id="site-link"[^>]*href="\/\?lang=en"/);
+  assert.match(html,/class="site-cta" data-site-link href="\/\?lang=en"/);
   assert.ok(html.includes('OpenStreetMap')&&html.includes('Stats NZ')&&fs.existsSync(path.join(root,'dist/play/waikato/LICENSE.txt')));
   assert.equal(html,fs.readFileSync(path.resolve(root,'../play/waikato/index.html'),'utf8'),'deployed copy matches the build');
   for(const f of ['data/world.json','js/main.js','css/style.css','home.webp','og-image.jpg','hamilton-local.png'])assert.ok(fs.existsSync(path.resolve(root,'../play/waikato',f)),f);
