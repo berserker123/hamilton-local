@@ -6597,3 +6597,33 @@ html body .ia-root[data-route="living"] .ia-tabs.hl-tabs-slide .sb-tab { transit
 .hl-tabs-slide[data-more-left] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
 .hl-tabs-slide[data-more-left][data-more-right] { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 @media (prefers-reduced-motion: reduce) { .hl-tabs-slide .hl-tab-pill { transition: none; } }
+
+/* WOF / Rego reminders (/tools/car/, 2026-12-20) */
+.hl-car { display:flex; flex-direction:column; gap:22px; }
+.hl-car-form { padding:24px; display:flex; flex-direction:column; gap:18px; }
+.hl-car-who { margin:0; font-size:15px; color:var(--hl-ink); }
+.hl-car-row { padding:18px 0 4px; border-top:1px solid var(--hl-line); }
+.hl-car-row:first-of-type { border-top:0; padding-top:0; }
+.hl-car-row-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:12px; }
+.hl-car-row-head label { font:500 17px/1.6 var(--serif); color:var(--hl-ink); }
+.hl-car-row-head input, .hl-car-due select { min-height:44px; padding:8px 12px; border:1px solid var(--hl-control); border-radius:10px; background:var(--hl-surface); color:var(--hl-ink); font-size:15px; }
+.hl-car-row-head input { flex:1 1 0; width:auto; min-width:0; max-width:320px; }
+.hl-car-row-head { flex-wrap:nowrap; }
+.hl-car-dues { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.hl-car-due { border:0; margin:0; padding:0; min-width:0; display:flex; flex-wrap:wrap; gap:8px; }
+.hl-car-due legend { width:100%; margin-bottom:6px; font-size:14px; color:var(--hl-muted); }
+.hl-car-due select { flex:1 1 120px; }
+.hl-car-due select:disabled { opacity:.55; }
+.hl-car-remove, .hl-car-add, .hl-car-unsub { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:6px 14px; border:1px solid var(--hl-control); border-radius:999px; background:transparent; color:var(--hl-ink); font-size:14px; cursor:pointer; }
+.hl-car-remove { margin-left:auto; padding:6px 10px; }
+.hl-car-remove svg, .hl-car-add svg { width:16px; height:16px; }
+.hl-car-add { align-self:flex-start; }
+.hl-car-unsub { color:var(--hl-muted); }
+.hl-car-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.hl-car-email { margin:0; }
+.hl-car-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.hl-car-help { padding:24px; }
+.hl-car-help ul { list-style:disc; padding-left:20px; margin:12px 0; }
+.hl-car-help li { margin:0 0 8px; font-size:14px; line-height:1.85; color:var(--hl-ink); }
+.hl-car-help a { color:var(--hl-accent); text-decoration:underline; text-underline-offset:3px; }
+.hl-car :is(button, input, select):focus-visible { outline:2px solid var(--hl-accent); outline-offset:3px; }

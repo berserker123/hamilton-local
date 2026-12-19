@@ -8,12 +8,12 @@ import { SEO_META } from './seo-meta.mjs';
 export const SECTION_ORDER = ['home','living','weekend','kids','tools','services'];
 export const TOOL_TABS = [
   ['lookup','一键查','Address lookup'], ['bins','垃圾分类与收运','Rubbish & recycling'], ['urgent','急诊信息','Urgent care'], ['bus','市区公交','City buses'],
-  ['pay','税后收入','Pay calculator'], ['checklist','留学生清单','Student checklist'], ['benefits','家庭补贴','Family benefits'],
+  ['pay','税后收入','Pay calculator'], ['checklist','留学生清单','Student checklist'], ['benefits','家庭补贴','Family benefits'], ['car','车务提醒','WOF & rego'],
   ['gst','GST计算','GST calculator'], ['units','单位换算','Unit converter'],
   ['seasonal','季节提醒','Seasonal'], ['other','其他工具','Other tools'],
 ];
 const toolAnchors = {
-  'tool-bins':'bins', 'tool-lookup':'lookup', 'urgent-clinics':'urgent', 'tool-transport':'bus', 'tool-pay':'pay', 'tool-checklist':'checklist', 'tool-beds':'units',
+  'tool-bins':'bins', 'tool-lookup':'lookup', 'urgent-clinics':'urgent', 'tool-transport':'bus', 'tool-pay':'pay', 'tool-checklist':'checklist', 'tool-car':'car', 'tool-beds':'units',
   'tool-gst':'gst', 'tool-units':'units', 'tool-fishing':'seasonal', 'tool-pollen-flu':'seasonal',
   'tool-school-terms':'other', 'tool-find-school':'other',
   'tool-weather':'other', 'tool-outages':'other', 'tool-government':'other', 'tool-fuel':'other',

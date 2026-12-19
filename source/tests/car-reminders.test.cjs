@@ -162,3 +162,47 @@ test('other origins get no CORS header',async()=>{
   const res=await call('/manage?t=x',{headers:{Origin:'https://evil.example'}});
   assert.equal(res.headers.get('Access-Control-Allow-Origin'),null);
 });
+
+// 页面部分
+const React=require('react');
+const {renderToStaticMarkup}=require('react-dom/server');
+function loadUi(entry){const r=esbuild.buildSync({entryPoints:[entry],bundle:true,platform:'node',format:'cjs',write:false,external:['react','react-dom','lucide-react'],loader:{'.json':'json'}});const m={exports:{}};new Function('module','exports','require',r.outputFiles[0].text)(m,m.exports,require);return m.exports;}
+const model=loadUi('src/car-model.ts');
+const {CarReminders}=loadUi('src/CarReminders.tsx');
+
+test('page renders the form with privacy promise and lead time from config',()=>{
+  const html=renderToStaticMarkup(React.createElement(CarReminders,{t:zh=>zh}));
+  assert.ok(html.includes('WOF / Rego 中文到期提醒'));
+  assert.ok(html.includes('到期前一个月和到期当月的 1 号各发一封中文邮件'));
+  assert.ok(html.includes('不收车牌、姓名、地址'));
+  assert.match(html,/<input[^>]*id="car-email"[^>]*type="email"/);
+  assert.match(html,/href="\/privacy\/"/);
+  assert.ok(!/Frank/i.test(html));
+});
+
+test('no API yet: nothing is sent and the form says it is coming soon',async()=>{
+  let called=false;
+  const f=async()=>{called=true;return {ok:true,status:200,json:async()=>({})};};
+  const rows=[{...model.emptyRow(),wofMonth:'3'}];
+  assert.equal(await model.subscribeCars({apiBase:'',leadMonths:[1,0]},'a@b.co',rows,'',f),'soon');
+  assert.equal(called,false);
+  assert.equal(await model.subscribeCars({apiBase:'https://x',leadMonths:[1,0]},'bad',rows,'',f),'invalid');
+  assert.equal(await model.subscribeCars({apiBase:'https://x',leadMonths:[1,0]},'a@b.co',[model.emptyRow()],'',f),'no_month');
+});
+
+test('payload drops a year when its month is cleared and round-trips server rows',async()=>{
+  let body;
+  const f=async(url,init)=>{body={url,...JSON.parse(init.body)};return {ok:true,status:200,json:async()=>({})};};
+  const rows=[{label:' 小白 ',wofMonth:'3',wofYear:'2027',regoMonth:'',regoYear:'2028'}];
+  assert.equal(await model.subscribeCars({apiBase:'https://x',leadMonths:[1,0]},'a@b.co',rows,'',f),'ok');
+  assert.equal(body.url,'https://x/subscribe');
+  assert.deepEqual(body.vehicles,[{label:'小白',wofMonth:3,wofYear:2027,regoMonth:null,regoYear:null}]);
+  assert.deepEqual(model.fromServer([{label:null,wof_month:3,wof_year:null,rego_month:7,rego_year:2027}]),[{label:'',wofMonth:'3',wofYear:'',regoMonth:'7',regoYear:'2027'}]);
+});
+
+test('/tools/car/ is a tool tab with its own Chinese title',async()=>{
+  const {PAGES}=await import(path.resolve('src/site-routes.mjs'));
+  const page=PAGES.find(p=>p.path==='/tools/car/');
+  assert.ok(page);
+  assert.match(page.zh.title,/WOF 和 Rego 到期中文邮件提醒/);
+});
