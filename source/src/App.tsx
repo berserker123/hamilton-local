@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSlidingTabs } from './useSlidingTabs';
 import { BilingualTitle, DirectoryHeading } from './BilingualTitle';
 import { placeNames } from './place-names';
 import { Search, Trash2, Bus, Stethoscope, MapPin, Clock, Calendar, ArrowUpRight, ArrowDown, ArrowRight, X, Globe, Sparkles, Sun, Moon, Store, Trees, Wrench, BookOpen, ShieldCheck, Info, Scissors } from 'lucide-react';
@@ -95,13 +96,14 @@ function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 's
   const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
   const tabs = navTabs(route, opts);
   const selected = selectedNavTab(route, tab, tabs);
-  return <div role="tablist" aria-label={t(SECTIONS.find(s => s.id === route)!.zh, SECTIONS.find(s => s.id === route)!.en)} className="sb-tabs ia-tabs ia-tabs-compact" onKeyDown={e => {
+  const slide = useSlidingTabs(route === 'living', selected, tabs.map(([, zh, en]) => t(zh, en)).join('|'));
+  return <div ref={slide.row} role="tablist" aria-label={t(SECTIONS.find(s => s.id === route)!.zh, SECTIONS.find(s => s.id === route)!.en)} className="sb-tabs ia-tabs ia-tabs-compact" onKeyDown={e => {
     const current = tabs.findIndex(item => item[0] === selected);
     const next = e.key === 'ArrowRight' ? (current + 1) % tabs.length : e.key === 'ArrowLeft' ? (current + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
     if (next < 0) return;
     e.preventDefault(); navigate(href(route, tabs[next][0]));
     requestAnimationFrame(() => document.getElementById('tab-' + tabs[next][0])?.focus());
-  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}{route === 'living' && livingCount(id) != null && <span className="hl-tab-count">{livingCount(id)}</span>}</a>)}</div>;
+  }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}{route === 'living' && livingCount(id) != null && <span className="hl-tab-count">{livingCount(id)}</span>}</a>)}{route === 'living' && <span ref={slide.pill} className="hl-tab-pill" data-for={selected} aria-hidden="true" />}</div>;
 }
 type Place = typeof PLACES[number];
 function placeHref(p: Place) {

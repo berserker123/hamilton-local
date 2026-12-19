@@ -79,4 +79,21 @@ export function defaultMetric(head, rows) {
   return find(/三级\s*2025|2025.*三级/) ?? find(/UE/) ?? find(/ERO|阅读/) ?? cols[0] ?? 0;
 }
 
+/** The name column leads (search, phones and the sticky column rely on it), so a leading 排名 column moves to second. */
+export function nameFirst(head, rows) {
+  if (!/^排名$/.test(String(head[0]).replace(/\*\*/g, '').trim()) || head.length < 2) return { head, rows };
+  const swap = ([rank, name, ...rest]) => [name, rank, ...rest];
+  return { head: swap(head), rows: rows.map(swap) };
+}
+
+/**
+ * "ERO 读/写/数" + "大多数/略过半/大多数" -> [["读","大多数"],["写","略过半"],["数","大多数"]], so a phone can
+ * show one short line each. Null when the cell does not match its heading (e.g. "—"). "1/3" stays whole.
+ */
+export function ratingParts(headCell, cell) {
+  const labels = String(headCell).replace(/\*\*/g, '').trim().split(/\s+/).pop().split('/');
+  const parts = String(cell).split(/\/(?!\d)/).map(part => part.trim());
+  return labels.length > 1 && parts.length === labels.length && parts.every(Boolean) ? labels.map((label, i) => [label, parts[i]]) : null;
+}
+
 export const eqiColumn = head => head.findIndex(cell => /^EQI$/.test(String(cell).trim()));

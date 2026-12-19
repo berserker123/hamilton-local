@@ -44,3 +44,17 @@ test('long-read school tables have no rank-number column',()=>{
       assert.doesNotMatch(line,/排名|名次|Rank/i,id);
   }
 });
+
+test('joined ERO ratings split into one labelled line each, and only when they match the heading', async () => {
+  const { ratingParts } = await import('../src/table-model.mjs');
+  assert.deepEqual(ratingParts('ERO 读/写/数', '大多数/略过半/大多数'), [['读', '大多数'], ['写', '略过半'], ['数', '大多数']]);
+  assert.deepEqual(ratingParts('ERO 读/写/数', '不到1/3/不到一半/不到1/3'), [['读', '不到1/3'], ['写', '不到一半'], ['数', '不到1/3']]);
+  assert.equal(ratingParts('ERO 读/写/数', '—'), null);
+  assert.equal(ratingParts('阅读', '不到1/3'), null);
+});
+
+test('a leading rank column moves behind the school name, other tables stay as written', async () => {
+  const { nameFirst } = await import('../src/table-model.mjs');
+  assert.deepEqual(nameFirst(['排名', '学校', 'EQI'], [['1', 'Hukanui School', '395']]), { head: ['学校', '排名', 'EQI'], rows: [['Hukanui School', '1', '395']] });
+  assert.deepEqual(nameFirst(['学校', 'EQI'], [['A', '1']]), { head: ['学校', 'EQI'], rows: [['A', '1']] });
+});
