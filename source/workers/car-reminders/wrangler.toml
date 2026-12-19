@@ -10,11 +10,11 @@ crons = ["0 19 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "hl-car-reminders"
-database_id = "填入 wrangler d1 create 给出的 id"
+database_id = "4bf8fe80-98b6-4730-b3ca-b72645764c71"
 
 [vars]
 SITE_URL = "https://hamiltonlocal.nz"
-API_URL = "https://hl-car-reminders.YOUR-SUBDOMAIN.workers.dev"
+API_URL = "https://hl-car-reminders.car-reminders.workers.dev"
 FROM_EMAIL = "Hamilton Local <reminders@hamiltonlocal.nz>"
 REPLY_TO = "adminhamiltonlocal@gmail.com"
 # 提前几个月发：1,0 = 到期前一个月的 1 号一封、到期当月 1 号一封
