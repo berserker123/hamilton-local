@@ -25,9 +25,20 @@ import { T } from "./terms.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
+// A dropped connection or a busy server (5xx, 429) gets three more tries; a missing file (404) does not.
+async function fetchRetry(url, tries = 4) {
+  for (let k = 1; ; k++) {
+    let r = null, error = null;
+    try { r = await fetch(url); } catch (err) { error = err; }
+    if (r && r.status < 500 && r.status !== 429) return r;
+    if (k >= tries) { if (r) return r; throw error; }
+    await new Promise((done) => setTimeout(done, 300 * 2 ** (k - 1)));
+  }
+}
+
 async function loadJSON(name, optional = false) {
   try {
-    const r = await fetch(`data/${name}.json`);
+    const r = await fetchRetry(`data/${name}.json`);
     if (!r.ok) throw new Error(`data/${name}.json: HTTP ${r.status}`);
     return await r.json();
   } catch (err) {
@@ -1268,6 +1279,7 @@ async function main() {
   dock.render(null, null);
   url.applyCurrent(true); // after the home fit, so "at" zoom is relative to it
   document.getElementById("loading").remove();
+  window.mapBoot?.ready();
   // Small optional map-layer files load once the first frame is on screen (extensions can await app.loadData).
   // (A timer backs up the frame callback, which never fires while the page is in a background tab.)
   let eagerKicked = false;
@@ -1280,8 +1292,5 @@ async function main() {
 
 main().catch((err) => {
   console.error(err);
-  const el = document.getElementById("loading");
-  if (!el) return;
-  el.classList.add("error");
-  el.textContent = `Could not load the map data (${err.message}). Run "uv run python -m pipeline all" and serve web/ over HTTP.`;
+  window.mapBoot?.failed(); // index.html: reload, then a "Try again" button. No data built yet? Run "uv run python -m pipeline all".
 });

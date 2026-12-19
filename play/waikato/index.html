@@ -29,7 +29,35 @@
   <meta name="twitter:description" content="The real Waikato drawn like a 4X strategy map, from public data.">
   <meta name="twitter:image" content="https://hamiltonlocal.nz/play/waikato/og-image.jpg">
   <meta name="twitter:image:alt" content="Hex map of the Waikato region with town banners, in the style of a strategy game">
-  <link rel="stylesheet" href="css/style.css">
+  <script>
+  // The map is many small files; if the server drops one, the page would stay on the loading screen for good. Inline, so
+  // it cannot be lost itself. failed(): reload, up to 3 times, then offer "Try again". ready(): the map is up (main.js).
+  window.mapBoot = (function () {
+    var KEY = "hl-waikato-reloads", MAX = 3, reloading = false, up = false;
+    function count() { try { return Number(sessionStorage.getItem(KEY)) || 0; } catch (e) { return MAX; } }
+    function keep(n) { try { if (n) sessionStorage.setItem(KEY, n); else sessionStorage.removeItem(KEY); return true; } catch (e) { return false; } }
+    function offer(text) {
+      var el = document.getElementById("loading");
+      if (up || !el) return;
+      el.className = "error";
+      el.innerHTML = '<div role="alert"><p>' + text + '</p><button type="button" class="btn">Try again</button> <a class="btn" href="/?lang=en">Go to Hamilton Local</a></div>';
+      el.querySelector("button").onclick = function () { keep(0); location.reload(); };
+    }
+    function giveUp() { offer("The map could not load. Check your connection, then try again."); }
+    var slow = setTimeout(function () { if (!reloading) offer("The map is taking longer than usual. You can keep waiting or try again."); }, 25000);
+    return {
+      failed: function () {
+        if (reloading || up) return;
+        var n = count();
+        if (n < MAX && keep(n + 1)) { reloading = true; setTimeout(function () { location.reload(); }, 500 * Math.pow(2, n)); return; }
+        clearTimeout(slow);
+        if (document.getElementById("loading")) giveUp(); else document.addEventListener("DOMContentLoaded", giveUp);
+      },
+      ready: function () { if (reloading) return; up = true; clearTimeout(slow); keep(0); },
+    };
+  })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" onerror="mapBoot.failed()">
 </head>
 <body>
   <header id="topbar">
@@ -94,7 +122,7 @@
   </div>
 
   <div id="loading">Surveying the land…</div>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" onerror="mapBoot.failed()"></script>
 <!-- Cloudflare Web Analytics: production host only --><script>if(/^(www\.)?hamiltonlocal\.nz$/.test(location.hostname)){var cfb=document.createElement('script');cfb.defer=true;cfb.src='https://static.cloudflareinsights.com/beacon.min.js';cfb.setAttribute('data-cf-beacon','{"token": "e8e882dfcf6f42079e172d0a54d8579f"}');document.head.appendChild(cfb);}</script>
 </body>
 </html>
