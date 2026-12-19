@@ -1,0 +1,22 @@
+name = "hl-car-reminders"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# 每天 UTC 19:00 跑一次（新西兰夏令时早上 8 点，冬令时 7 点）。
+# 漏跑的会在下一次补发，同一封不会发两次。
+[triggers]
+crons = ["0 19 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hl-car-reminders"
+database_id = "填入 wrangler d1 create 给出的 id"
+
+[vars]
+SITE_URL = "https://hamiltonlocal.nz"
+API_URL = "https://hl-car-reminders.YOUR-SUBDOMAIN.workers.dev"
+FROM_EMAIL = "Hamilton Local <reminders@hamiltonlocal.nz>"
+REPLY_TO = "adminhamiltonlocal@gmail.com"
+# 提前几个月发：1,0 = 到期前一个月的 1 号一封、到期当月 1 号一封
+LEAD_MONTHS = "1,0"
+# RESEND_API_KEY 用 `wrangler secret put RESEND_API_KEY` 设置，不写在这里
