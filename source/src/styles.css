@@ -956,12 +956,6 @@ body, .ia-root { background: var(--charcoal); color: #eeede6; font-family: var(-
   min-width: calc(100vw - var(--window-side) - var(--window-side));
   object-fit: cover;
 }
-.sb-window-ground {
-  position: absolute; inset: auto 0 0; height: 23%; overflow: hidden;
-  mask-image: linear-gradient(transparent, #000 54%);
-  -webkit-mask-image: linear-gradient(transparent, #000 54%);
-}
-.sb-window-near { animation-duration: 14s; filter: blur(1.4px); }
 .sb-window-rim {
   border: var(--window-border) solid #30362e;
   box-shadow: 0 0 0 2px #b1a68a88, 0 0 0 7px #181e1a,
