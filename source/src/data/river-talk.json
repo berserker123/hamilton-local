@@ -1170,6 +1170,39 @@
   ],
   "news": [
     {
+      "id": "rego-label-ends-march-2027",
+      "date": "2026-12-15",
+      "until": "2027-03-31",
+      "topics": [
+        "travel",
+        "money"
+      ],
+      "titleZh": "明年 3 月 1 日起，车窗不用再贴 rego 标签",
+      "titleEn": "No more windscreen rego labels from 1 March 2027",
+      "bodyZh": "NZTA 宣布，从 2027 年 3 月 1 日起，续了 rego 就算有效，不再需要在挡风玻璃上贴标签。rego 本身照样要按时续，过期照样会被罚款，只是不会再因为没贴标签被罚。警察和停车管理员会直接查车牌。想要实体标签的，续 rego 时可以免费申请。NZTA 还说，WOF 和 COF 标签也会有类似变化，细节之后公布。",
+      "bodyEn": "NZTA says that from 1 March 2027, once you've renewed your rego it will be current without a windscreen label. You still need a current licence and can still be fined if it lapses, just not for a missing label. Police and parking wardens check the plate number. A physical label is free if requested at renewal. NZTA says WoF and CoF labels will see similar changes, with details to come.",
+      "takeZh": "没了标签就看不到到期日，在 NZTA 网站或 NZTA app 查一下自己的 rego 哪天到期，记到日历里。",
+      "takeEn": "Without a label you won't see the expiry date, so check it on the NZTA website or app and put it in your calendar.",
+      "source": "1News",
+      "url": "https://www.1news.co.nz/2026/12/15/drivers-can-soon-ditch-the-rego-label-from-their-windscreens/"
+    },
+    {
+      "id": "holiday-kerbside-collections-2026",
+      "date": "2026-12-14",
+      "until": "2027-01-04",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "圣诞和元旦两个周五，收垃圾改到周六",
+      "titleEn": "Friday bin collections move to Saturday over Christmas and New Year",
+      "bodyZh": "汉密尔顿市议会提醒：平时周五收垃圾的，12 月 25 日那周改到 12 月 26 日（周六）早上 7 点前放桶；1 月 1 日那周改到 1 月 2 日（周六）早上 7 点前放桶。其他收运日不变，2027 年 1 月 4 日（周一）起恢复正常。",
+      "bodyEn": "Hamilton City Council says if your usual collection day is Friday 25 December, put your bins out by 7am on Saturday 26 December; if it's Friday 1 January, put them out by 7am on Saturday 2 January. All other days stay the same, and regular collections resume from Monday 4 January 2027.",
+      "takeZh": "周五收垃圾的人家，这两个周六早上 7 点前记得把桶推出去。",
+      "takeEn": "If your bins go out on Fridays, put them out by 7am on those two Saturdays instead.",
+      "source": "Hamilton City Council",
+      "url": "https://hamilton.govt.nz/your-council/news/holiday-reminder-changes-to-hamiltons-kerbside-collections"
+    },
+    {
       "id": "personal-cyber-scam-precautions",
       "date": "2026-12-12",
       "until": "2027-03-12",
