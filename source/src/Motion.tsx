@@ -44,9 +44,6 @@ function TrainWindow({ reduced = false, scene = 0 }: { reduced?: boolean; scene?
           <div className="sb-window-track sb-window-distant">
             {[0, 1].map(i => <img key={i} src={item.src} alt="" fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />)}
           </div>
-          {index === 0 && <div className="sb-window-ground"><div className="sb-window-track sb-window-near">
-            {[0, 1].map(i => <img key={i} src="./photos/hero-window-ground.webp" alt="" decoding="async" />)}
-          </div></div>}
         </>}
       </div>)}
     </div>
