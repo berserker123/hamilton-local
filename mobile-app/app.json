@@ -3,7 +3,7 @@
     "name": "Hamilton Local",
     "slug": "hamilton-local",
     "scheme": "hamiltonlocal",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon-512.png",
     "userInterfaceStyle": "automatic",
@@ -37,6 +37,13 @@
           "dark": {
             "backgroundColor": "#13271f"
           }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1A3C2E"
         }
       ],
       [

@@ -3,13 +3,15 @@ import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 import { useColors } from '@/constants/theme';
 import { LangProvider, useLang } from '@/lib/i18n';
+import { useWeeklyEventsReminder } from '@/lib/weekly-reminder';
 
 export default function RootLayout() {
   return <LangProvider><RootStack /></LangProvider>;
 }
 
 function RootStack() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  useWeeklyEventsReminder(lang);
   const dark = useColorScheme() === 'dark';
   const c = useColors();
   const base = dark ? DarkTheme : DefaultTheme;
