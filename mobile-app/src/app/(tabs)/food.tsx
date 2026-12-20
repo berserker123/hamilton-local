@@ -15,7 +15,7 @@ export default function Food() {
   const c = useColors();
   const data = useData('food');
   const { t, en } = useLang();
-  const [occasion, setOccasion] = useState<string>(FOOD_OCCASIONS[0].id);
+  const [occasion, setOccasion] = useState<string>(ALL_RESTAURANTS_ID);
   const [cuisine, setCuisine] = useState<string>(ALL_CUISINES_ID);
   const options = [
     { id: ALL_RESTAURANTS_ID, label: t('全部餐厅', 'All places'), sub: String(data.places.length) },

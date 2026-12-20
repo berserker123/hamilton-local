@@ -17,11 +17,12 @@ export default function Events() {
   const today = todayNZ();
   const { t, lang } = useLang();
   const c = useColors();
-  const [filter, setFilter] = useState<Filter>(days.includes(today) ? today : 'all');
+  const [filter, setFilter] = useState<Filter>(days.includes(today) ? today : days[0] ?? 'all');
 
+  // Frank 2026-12-21: open on today (or the first day of the week), 整周 last, every day visible without sideways scrolling.
   const dayOptions = [
-    { id: 'all', label: t('整周', 'All week') },
     ...days.map(d => ({ id: d, label: d === today ? t('今天', 'Today') : weekday(d, lang), sub: shortDay(d, lang) })),
+    { id: 'all', label: t('整周', 'All week') },
   ];
   const ongoing = data.picks.filter(isOngoing);
   const groupOptions = [
@@ -34,7 +35,13 @@ export default function Events() {
   const list = filter === 'markets' ? data.markets
     : filter === 'ongoing' ? [...ongoing].sort(byDate)
     : filter === 'kids' ? data.picks.filter(e => e.family_friendly).sort((a, b) => ongoingLast(a, b) || byDate(a, b))
-    : data.picks.filter(e => !isOngoing(e) && (filter === 'all' || e.dates?.includes(filter))).sort(byDate);
+    : dayList();
+  // A day with no one-off events shows that day's all-week events instead of an empty list.
+  function dayList() {
+    const onDay = (e: EventItem) => filter === 'all' || !!e.dates?.includes(filter);
+    const oneOff = data.picks.filter(e => !isOngoing(e) && onDay(e)).sort(byDate);
+    return oneOff.length ? oneOff : ongoing.filter(onDay).sort(byDate);
+  }
   const n = list.length;
   const dayName = filter === today ? t('今天', 'today') : weekday(filter, lang);
   const heading = filter === 'all' ? t(`整周 ${n} 个活动`, `${n} events this week`)
@@ -42,11 +49,11 @@ export default function Events() {
     : filter === 'ongoing' ? t(`天天都有 ${n} 个`, `${n} running all week`)
     : filter === 'markets' ? t(`市集 ${n} 个`, `${n} markets`)
     : t(`${dayName} ${n} 个活动`, `${n} events ${filter === today ? 'today' : `on ${weekday(filter, 'en')}`}`);
-  const ongoingThatDay = isDay ? ongoing.filter(e => filter === 'all' || e.dates?.includes(filter)).length : 0;
+  const ongoingThatDay = isDay && list.some(e => !isOngoing(e)) ? ongoing.filter(e => filter === 'all' || e.dates?.includes(filter)).length : 0;
 
   return (
     <TabScreen title="本周活动" en="What's On" subtitle={`${weekLabel(data.window, data.week_label_zh, lang)} · ${t('汉密尔顿和周边，时间价格以主办方为准', 'Hamilton and around. Check times and prices with the organiser.')}`}>
-      <Chips options={dayOptions} value={filter} onChange={setFilter} />
+      <Chips options={dayOptions} value={filter} onChange={setFilter} wrap />
       <Chips options={groupOptions} value={filter} onChange={setFilter} wrap />
       <Section title={heading} note={filter === 'markets' ? t('开市日期和时间以官网为准', 'Check market days and times on their website') : undefined}>
         {n ? list.map(e => <EventCard key={e.id} item={e} window={data.window} day={filter.length === 10 ? filter : undefined} />) : <Empty>{t('这天没有收录的活动，看看别的日子吧。', 'Nothing listed for this day. Try another day.')}</Empty>}
