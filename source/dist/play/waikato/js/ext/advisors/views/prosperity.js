@@ -1,5 +1,5 @@
-// Prosperity advisor: personal incomes and unemployment. Home values, rents and poverty have their own sections when the
-// data model has them (the Waikato map has none yet: they need the census household tables).
+// Prosperity advisor: personal incomes, weekly rents and unemployment. Home values, rent burden and poverty have their own sections when the
+// data model has them (the Waikato map has none yet).
 import { esc, fin, colorScale, RAMPS } from "../core/util.js";
 import { money, dollars, pct, int, count3, fmtShort } from "../core/fmt.js";
 import { barList, histogram, rampLegend } from "../core/charts.js";
@@ -18,6 +18,7 @@ export function mount(ctx) {
   el.insertAdjacentHTML("beforeend", tiles([
     { label: "Median income", value: dollars(n.median_income), sub: "per person, 15 and over" },
     ...(fin(n.home_value) ? [{ label: "Median home", value: money(n.home_value), sub: `${(n.home_value / n.median_income).toFixed(1)}× income` }] : []),
+    ...(fin(n.median_rent) ? [{ label: "Median rent", value: dollars(n.median_rent), sub: "a week, March 2023" }] : []),
     { label: "Unemployment", value: pct(n.unemployment), sub: data.vintage },
   ]));
 
@@ -44,6 +45,10 @@ export function mount(ctx) {
   ranking({
     title: "Personal income", key: "median_income", fmt: dollars, ends: ["Highest", "Lowest"],
     note: `Median personal income of people 15 and over (${esc(data.vintage)}): half earn more, half less. It counts everyone, including students and retired people, so it is not a wage, nor what a household earns.`,
+  });
+  if (metros.field("median_rent")) ranking({
+    title: "Weekly rent", key: "median_rent", fmt: dollars, ends: ["Highest", "Lowest"],
+    note: `Median weekly rent that renting households were paying in March 2023 (${esc(data.vintage)}). It includes long-standing and social-housing tenancies, so a new tenancy today usually costs more.`,
   });
   ranking({
     title: "Unemployment", key: "unemployment", fmt: pct, ends: ["Highest", "Lowest"],
@@ -169,11 +174,12 @@ export function mount(ctx) {
     barList(rBody, { ...rOpts, rows: rentRows(lo), max: rmax, ariaLabel: "Lightest rent burden" });
   }
 
-  el.insertAdjacentHTML("beforeend", sourcesHtml(data, ["statsnz_census"], [
+  el.insertAdjacentHTML("beforeend", sourcesHtml(data, ["statsnz_census", "statsnz_households"], [
     "Rotorua, Taupō, Waitomo and Ōtorohanga districts reach into neighbouring regions: only their Waikato part is counted, so their figures differ from those of the whole district.",
     "Median incomes are estimated inside the census income bands, so treat small gaps between places as ties.",
     "Unemployment is the census figure for March 2023, counted where people live. It differs from Stats NZ's quarterly labour force survey.",
-    "Home prices, rents and what households earn are not on this map yet.",
+    "Median rents are estimated inside the census rent bands and rounded to $10, except in towns that are a single census area, where Stats NZ publishes the figure.",
+    "Home prices and what households earn are not on this map yet.",
   ]));
 
   return {

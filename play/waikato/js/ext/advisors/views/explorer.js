@@ -21,7 +21,7 @@ const DEFAULT_XY = {
 };
 // Table headers: short enough for a ~60 px column (they wrap to two lines; &shy; marks where a long word may break).
 const SHORT = {
-  population: "People", gdp_pc: "GDP per person ≈", median_income: "Income", median_rent: "Rent", unemployment: "Unemploy&shy;ment",
+  population: "People", gdp_pc: "GDP per person ≈", median_income: "Income", median_rent: "Weekly rent", unemployment: "Unemploy&shy;ment",
   affordability: "Home ÷ income", rent_burden: "Rent ÷ income", homeownership: "Home&shy;owners", land_km2: "Land area",
   energy_mw: "Mapped power", foreign_born: "Born abroad", median_age: "Median age", uninsured: "Unin&shy;sured", broadband: "Broad&shy;band",
   // county lenses, military, industry districts, citizens

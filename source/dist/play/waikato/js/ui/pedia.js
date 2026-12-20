@@ -52,8 +52,9 @@ export function initPedia(data) {
       <p>Unemployment = unemployed ÷ labour force (employed full-time, employed part-time and unemployed), from the
       ${esc(data.nation.vintage || "census")}, counted where people live. Median income = the median personal income of
       people 15 and over, estimated inside the census income bands (no figure when the middle falls in the top band,
-      "$100,001 or more"). Rent, home value and rent ÷ income need the census household tables and come in a later
-      stage, so they show –.</p>`,
+      "$100,001 or more"). Median weekly rent = what renting households were paying in March 2023, not
+      today's asking rents; where a place covers several census areas it is estimated inside the census rent bands and
+      rounded to ${esc(T.currency)}10.</p>`,
     Districts: () => `
       ${h2("terrain", "🗺️", "Districts")}
       <p>Click any land hex without a town to open its district (territorial authority). A district's numbers add up its

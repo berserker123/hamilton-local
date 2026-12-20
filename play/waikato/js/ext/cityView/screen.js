@@ -139,9 +139,9 @@ function citizens(m) {
       ${row("pop", "👥", "Employed residents", c.employed, null, int, null, c.population, empSub, usEmpShare != null ? usEmpShare * c.population : null)}
       ${row("unemployment", "😐", "Unemployment", c.unemployment, n.unemployment, (x) => pct(x), "low")}
       ${row("l-income", "💵", "Median personal income (15+)", c.median_income, n.median_income, dollars, "high")}
-      ${row("l-homeownership", "🔑", "Median rent / month", c.median_rent, n.median_rent, dollars, null)}
-      ${row("l-home", "🏠", "Median home value", c.home_value, n.home_value, dollars, null)}
-      ${row(null, "⚖️", "Rent burden (rent ÷ income)", c.rent_burden, n.rent_burden, (x) => pct(x), "low")}
+      ${row("l-homeownership", "🔑", "Median weekly rent (2023)", c.median_rent, n.median_rent, dollars, null)}
+      ${n.home_value == null ? "" : row("l-home", "🏠", "Median home value", c.home_value, n.home_value, dollars, null)}
+      ${n.rent_burden == null ? "" : row(null, "⚖️", "Rent burden (rent ÷ income)", c.rent_burden, n.rent_burden, (x) => pct(x), "low")}
     </div>
     <div class="cv-legend-tiles">${tileLegend(m)}<p>${tilesNote}</p></div>
     <h4 class="cv-h4">Member ${esc(T.counties.toLowerCase())} <span class="muted">(${(c.counties || []).length})</span></h4>
@@ -294,9 +294,8 @@ const COMPARE = {
     ["Growth", (c) => (Number.isFinite(c.growth) ? c.growth : null), (v) => signed(v)],
   ],
   housing: [
-    ["Home value", (c) => c.home_value, money],
-    ["Rent / mo", (c) => c.median_rent, (v) => (v == null ? "–" : T.currency + int(v))],
-    ["Rent burden", (c) => c.rent_burden, (v) => pct(v, 0)],
+    ["Rent / week", (c) => c.median_rent, (v) => (v == null ? "–" : T.currency + int(v))],
+    ["Income", (c) => c.median_income, money],
     ["Jobless", (c) => c.unemployment, (v) => pct(v)],
   ],
 };

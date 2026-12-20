@@ -46,9 +46,9 @@ export function amenities(o, n) {
   return `
     ${statRow("unemployment", "😐", "Unemployment", o.unemployment, n.unemployment, (x) => pct(x), false)}
     ${statRow("l-income", "💵", "Median personal income (15+)", o.median_income, n.median_income, dollars, true)}
-    ${statRow("l-home", "🏠", "Median home value", o.home_value, n.home_value, dollars, null)}
-    ${statRow("l-homeownership", "🔑", "Median gross rent / mo", o.median_rent, n.median_rent, dollars, false)}
-    ${statRow(null, "⚖️", "Rent ÷ income", o.rent_burden, n.rent_burden, (x) => pct(x), false)}`;
+    ${statRow("l-homeownership", "🔑", "Median weekly rent (2023)", o.median_rent, n.median_rent, dollars, null)}
+    ${n.home_value == null ? "" : statRow("l-home", "🏠", "Median home value", o.home_value, n.home_value, dollars, null)}
+    ${n.rent_burden == null ? "" : statRow(null, "⚖️", "Rent ÷ income", o.rent_burden, n.rent_burden, (x) => pct(x), false)}`;
 }
 
 // Workforce by industry with location quotients vs. the region ("specialisation"). limit = max rows (0 = all).
