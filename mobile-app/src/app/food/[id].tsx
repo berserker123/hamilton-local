@@ -29,13 +29,13 @@ export default function FoodDetail() {
       </View>
       {!!p.occasions.length && <Tags>{p.occasions.map(o => <Tag key={o.id} tone="green">{occasionLabel(o.id, en)}</Tag>)}</Tags>}
       <Card>
-        <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地址 · 点开地图', 'Address · open map')} onPress={() => openMap(`${p.name}, ${p.address}`)}>{p.address}</InfoRow>
+        <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地址 · 点开地图', 'Address · open map')} onPress={() => openMap(`${p.name}, ${p.address}`, en)}>{p.address}</InfoRow>
         {p.hours.map((h, i) => <InfoRow key={i} icon={i === 0 ? <Clock size={18} color={c.tint} /> : null} label={i === 0 ? t('营业时间', 'Hours') : ''} onPress={() => void openExternal(h.url)}>{h.text}</InfoRow>)}
         {!!p.price && <InfoRow icon={<DollarSign size={18} color={c.tint} />} label={t('价格', 'Price')} onPress={() => void openExternal(p.price!.url)}>{p.price.text}</InfoRow>}
       </Card>
       <Buttons>
         <Button label={t('餐厅官网', 'Website')} onPress={() => void openExternal(p.website)} />
-        <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(`${p.name}, ${p.address}`)} />
+        <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(`${p.name}, ${p.address}`, en)} />
       </Buttons>
       {!!p.occasions.length && (
         <Section title={t('适合什么场合', 'Good for')}>

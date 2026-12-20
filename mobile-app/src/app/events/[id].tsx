@@ -28,13 +28,13 @@ export default function EventDetail() {
       <Card>
         {!!item.dates?.length && <InfoRow icon={<CalendarDays size={18} color={c.tint} />} label={t('日期', 'Date')}>{describeDates(item.dates, data.window, lang)}</InfoRow>}
         {!!item.time && <InfoRow icon={<Clock size={18} color={c.tint} />} label={t('时间', 'Time')}>{item.time}</InfoRow>}
-        {!!where && <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地点 · 点开地图', 'Where · open map')} onPress={() => openMap(where)}>{where}</InfoRow>}
+        {!!where && <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地点 · 点开地图', 'Where · open map')} onPress={() => openMap(where, en)}>{where}</InfoRow>}
         {!!price && <InfoRow icon={<Ticket size={18} color={c.tint} />} label={t('价格', 'Price')}>{price}</InfoRow>}
       </Card>
       {!!note && <Callout title={t('要知道的', 'Good to know')}><Copy>{note}</Copy></Callout>}
       <Buttons>
         {!!item.source_url && <Button label={t('查看官方信息', 'Official details')} onPress={() => void openExternal(item.source_url!)} />}
-        {!!where && <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(where)} />}
+        {!!where && <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(where, en)} />}
       </Buttons>
       <Copy muted style={{ fontSize: 13 }}>{t('时间和价格以主办方官网为准。', 'Check times and prices on the organiser’s website.')}</Copy>
     </DetailScreen>

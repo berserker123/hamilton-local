@@ -1,43 +1,61 @@
 import { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Card, CardTitle, Chips, Empty, Meta, Section, Tag, Tags, TabScreen } from '@/components/content';
 import { useColors } from '@/constants/theme';
 import { todayNZ, useData } from '@/data';
 import type { EventItem } from '@/data/types';
-import { daysBetween, describeDates, monthShort, ongoingLast, shortDay, weekday, weekLabel } from '@/lib/dates';
+import { daysBetween, describeDates, isOngoing, monthShort, ongoingLast, shortDay, weekday, weekLabel } from '@/lib/dates';
 import { useLang } from '@/lib/i18n';
 
-type Filter = 'all' | 'kids' | string;
+type Filter = 'all' | 'kids' | 'ongoing' | 'markets' | string;
 
+// Frank 2026-12-21: events on 3+ days get their own chip (天天都有) instead of sitting at the bottom of every day,
+// and markets get their own chip instead of a section under the list.
 export default function Events() {
   const data = useData('events');
   const days = useMemo(() => daysBetween(data.window.start, data.window.end), [data.window.start, data.window.end]);
   const today = todayNZ();
   const { t, lang } = useLang();
+  const c = useColors();
   const [filter, setFilter] = useState<Filter>(days.includes(today) ? today : 'all');
 
-  const options = [
+  const dayOptions = [
     { id: 'all', label: t('整周', 'All week') },
     ...days.map(d => ({ id: d, label: d === today ? t('今天', 'Today') : weekday(d, lang), sub: shortDay(d, lang) })),
+  ];
+  const ongoing = data.picks.filter(isOngoing);
+  const groupOptions = [
+    ...(ongoing.length ? [{ id: 'ongoing', label: t('天天都有', 'All week long'), sub: String(ongoing.length) }] : []),
+    ...(data.markets.length ? [{ id: 'markets', label: t('市集', 'Markets'), sub: String(data.markets.length) }] : []),
     { id: 'kids', label: t('适合带娃', 'Kid-friendly') },
   ];
-  const picks = data.picks
-    .filter(e => filter === 'all' || (filter === 'kids' ? e.family_friendly : e.dates?.includes(filter)))
-    .sort((a, b) => ongoingLast(a, b) || (a.dates?.[0] ?? '').localeCompare(b.dates?.[0] ?? ''));
-  const n = picks.length;
-  const heading = filter === 'all' ? t(`整周 ${n} 个活动`, `${n} events this week`) : filter === 'kids' ? t(`适合带娃 ${n} 个`, `${n} kid-friendly`) : t(`${filter === today ? '今天' : weekday(filter)} ${n} 个活动`, `${n} events ${filter === today ? 'today' : `on ${weekday(filter, 'en')}`}`);
+  const byDate = (a: EventItem, b: EventItem) => (a.dates?.[0] ?? '').localeCompare(b.dates?.[0] ?? '');
+  const isDay = filter !== 'kids' && filter !== 'ongoing' && filter !== 'markets';
+  const list = filter === 'markets' ? data.markets
+    : filter === 'ongoing' ? [...ongoing].sort(byDate)
+    : filter === 'kids' ? data.picks.filter(e => e.family_friendly).sort((a, b) => ongoingLast(a, b) || byDate(a, b))
+    : data.picks.filter(e => !isOngoing(e) && (filter === 'all' || e.dates?.includes(filter))).sort(byDate);
+  const n = list.length;
+  const dayName = filter === today ? t('今天', 'today') : weekday(filter, lang);
+  const heading = filter === 'all' ? t(`整周 ${n} 个活动`, `${n} events this week`)
+    : filter === 'kids' ? t(`适合带娃 ${n} 个`, `${n} kid-friendly`)
+    : filter === 'ongoing' ? t(`天天都有 ${n} 个`, `${n} running all week`)
+    : filter === 'markets' ? t(`市集 ${n} 个`, `${n} markets`)
+    : t(`${dayName} ${n} 个活动`, `${n} events ${filter === today ? 'today' : `on ${weekday(filter, 'en')}`}`);
+  const ongoingThatDay = isDay ? ongoing.filter(e => filter === 'all' || e.dates?.includes(filter)).length : 0;
 
   return (
     <TabScreen title="本周活动" en="What's On" subtitle={`${weekLabel(data.window, data.week_label_zh, lang)} · ${t('汉密尔顿和周边，时间价格以主办方为准', 'Hamilton and around. Check times and prices with the organiser.')}`}>
-      <Chips options={options} value={filter} onChange={setFilter} />
-      <Section title={heading}>
-        {picks.length ? picks.map(e => <EventCard key={e.id} item={e} window={data.window} day={filter.length === 10 ? filter : undefined} />) : <Empty>{t('这天没有收录的活动，看看别的日子吧。', 'Nothing listed for this day. Try another day.')}</Empty>}
+      <Chips options={dayOptions} value={filter} onChange={setFilter} />
+      <Chips options={groupOptions} value={filter} onChange={setFilter} wrap />
+      <Section title={heading} note={filter === 'markets' ? t('开市日期和时间以官网为准', 'Check market days and times on their website') : undefined}>
+        {n ? list.map(e => <EventCard key={e.id} item={e} window={data.window} day={filter.length === 10 ? filter : undefined} />) : <Empty>{t('这天没有收录的活动，看看别的日子吧。', 'Nothing listed for this day. Try another day.')}</Empty>}
+        {ongoingThatDay > 0 && (
+          <Pressable accessibilityRole="button" onPress={() => setFilter('ongoing')} style={{ paddingVertical: 12, alignItems: 'center' }}>
+            <Text style={{ color: c.tint, fontSize: 14, fontWeight: '700' }}>{t(`另有 ${ongoingThatDay} 个天天都有的活动 →`, `${ongoingThatDay} more running all week →`)}</Text>
+          </Pressable>
+        )}
       </Section>
-      {!!data.markets.length && (
-        <Section title={t('市集', 'Markets')} note={t('开市日期和时间以官网为准', 'Check market days and times on their website')}>
-          {data.markets.map(e => <EventCard key={e.id} item={e} window={data.window} />)}
-        </Section>
-      )}
     </TabScreen>
   );
 }

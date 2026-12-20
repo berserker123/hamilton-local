@@ -7,10 +7,10 @@ import { useLang } from '@/lib/i18n';
 
 const TABS: { name: string; href: '/' | '/events' | '/food' | '/talk' | '/places'; label: string; en: string; Icon: LucideIcon }[] = [
   { name: 'index', href: '/', label: '首页', en: 'Home', Icon: House },
-  { name: 'talk', href: '/talk', label: '二三事', en: 'Talk', Icon: Newspaper },
   { name: 'events', href: '/events', label: '活动', en: 'Events', Icon: CalendarDays },
   { name: 'food', href: '/food', label: '食堂', en: 'Eats', Icon: UtensilsCrossed },
   { name: 'places', href: '/places', label: '好去处', en: 'Outings', Icon: Trees },
+  { name: 'talk', href: '/talk', label: '二三事', en: 'Talk', Icon: Newspaper },
 ];
 
 /** Floating pill tab bar (same on iOS, Android and web). */

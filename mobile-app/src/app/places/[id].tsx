@@ -37,13 +37,13 @@ export default function OutingDetail() {
       </Tags>
       {!!p.description && <Copy>{t(p.description, p.en?.description)}</Copy>}
       <Card>
-        <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地址 · 点开地图', 'Address · open map')} onPress={() => openMap(where)}>{p.address}</InfoRow>
+        <InfoRow icon={<MapPin size={18} color={c.tint} />} label={t('地址 · 点开地图', 'Address · open map')} onPress={() => openMap(where, en)}>{p.address}</InfoRow>
         {!!p.hours && <InfoRow icon={<Clock size={18} color={c.tint} />} label={t('开放时间', 'Hours')}>{t(p.hours, p.en?.hours)}</InfoRow>}
         {!!p.price && <InfoRow icon={<DollarSign size={18} color={c.tint} />} label={t('费用', 'Cost')}>{t(p.price, p.en?.price)}</InfoRow>}
       </Card>
       <Buttons>
         <Button label={t('官方页面', 'Official page')} onPress={() => void openExternal(p.url)} />
-        <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(where)} />
+        <Button kind="secondary" label={t('导航过去', 'Directions')} onPress={() => openMap(where, en)} />
       </Buttons>
       {!!p.source && p.source !== p.url && <SourceLink href={p.source} label={t('资料来源', 'Source')} />}
       <Meta>{t('开放时间和费用以官方页面为准。', 'Check hours and costs on the official page.')}</Meta>
