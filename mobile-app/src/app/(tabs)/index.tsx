@@ -1,13 +1,14 @@
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ChevronRight, Dices, Megaphone } from 'lucide-react-native';
+import { ChevronRight, Dices, Map as MapIcon, Megaphone } from 'lucide-react-native';
 import { Card, CardTitle, Meta, Section, Tag, Tags, TabScreen } from '@/components/content';
 import { WindowHero } from '@/components/window-hero';
 import { Serif, shadow, useColors } from '@/constants/theme';
 import { isCurrent, todayNZ, useData } from '@/data';
 import { describeDates, monthDay, ongoingLast, weekday, weekLabel } from '@/lib/dates';
 import { useLang } from '@/lib/i18n';
+import { openExternal } from '@/lib/links';
 import { BOARD_TONE, readingMinutes } from '@/lib/talk';
 
 export default function Home() {
@@ -79,6 +80,22 @@ export default function Home() {
           <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12 }}>{t('按场合找地方吃饭，不打分，每条都附来源。', 'Find a place by occasion. No ratings, every fact sourced.')}</Text>
         </LinearGradient>
       </View>
+
+      {/* Frank 2026-12-21: Waikato Hex Map from the website, opened in the in-app browser. */}
+      <Pressable accessibilityRole="button" onPress={() => void openExternal(`/play/waikato/?lang=${lang}`)} style={[{ borderRadius: 26, overflow: 'hidden' }, shadow(c, 1.4)]}>
+        <LinearGradient colors={['#1F3A5F', '#14263F']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 20, gap: 8 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+            <View style={{ gap: 4, flex: 1 }}>
+              <Text style={{ color: '#E9C46A', fontSize: 12, fontWeight: '700' }}>{t('Waikato 地图', 'Waikato Hex Map')}</Text>
+              <Text style={{ color: '#fff', fontFamily: Serif, fontSize: 22, fontWeight: '700' }}>{t('像玩游戏一样看怀卡托', 'Waikato, drawn like a strategy game')}</Text>
+            </View>
+            <View style={{ width: 52, height: 52, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center' }}>
+              <MapIcon size={26} color="#fff" />
+            </View>
+          </View>
+          <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12 }}>{t('点各个城镇看人口、收入和工作，还能按森林、农田给地图上色。', 'Tap a town for its people, incomes and jobs, or colour the map by forest and farmland.')}</Text>
+        </LinearGradient>
+      </Pressable>
 
       <Section title={t('屯里二三事', 'Tron Talk')} action={t('全部文章', 'All articles')} href="/talk">
         {articles.map(a => (
