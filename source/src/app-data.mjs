@@ -4,7 +4,7 @@
 // Adding fields is fine: older app versions ignore them. Never export river-talk-drafts.json.
 import fs from 'node:fs';
 import path from 'node:path';
-import { isReleased } from './river-talk.mjs';
+import { isReleased, releasedLinks } from './river-talk.mjs';
 
 export const APP_DATA_DIR = 'app-data/v1';
 export const APP_DATA_FILES = ['events', 'food', 'talk', 'meta'].map(name => `${APP_DATA_DIR}/${name}.json`);
@@ -39,7 +39,7 @@ export function buildAppData(srcDir, now = new Date()) {
   const published = read('data/river-talk.json');
   const bodies = read('data/talk-long.json');
   const articleKeys = ['id', 'board', 'topics', 'format', 'cover', 'coverAltZh', 'published', 'checked', 'validUntil', 'titleZh', 'titleEn', 'answerZh', 'answerEn', 'whoZh', 'factsZh', 'actionsZh', 'noteZh', 'sources', 'statsZh', 'cta', 'prompts', 'factsTitleZh', 'actionsTitleZh', 'kickerZh'];
-  const articles = published.articles.filter(item => isReleased(item, now.getTime())).map(item => ({ ...pick(item, articleKeys), ...(item.format === 'long' ? { markdown: bodies[item.id] || '' } : {}) }));
+  const articles = published.articles.filter(item => isReleased(item, now.getTime())).map(item => ({ ...pick(item, articleKeys), ...(item.format === 'long' ? { markdown: releasedLinks(bodies[item.id], published, now.getTime()) } : {}) }));
   const talk = { boards: published.boards, alerts: published.alerts, news: published.news, articles };
 
   const meta = { schema_version: 1, exported_at: now.toISOString(), week_label_zh: agenda.week_label_zh, window: agenda.window };

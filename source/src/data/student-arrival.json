@@ -81,7 +81,7 @@
     "noteEn": "Confirm accommodation and airport pickup with your school.",
     "stepsZh": [
       "向学校确认住宿和接机安排；Wintec 国际中心可以安排住宿和接机。",
-      "怀卡托大学安排接机时，司机在到达大厅举名牌等候，送到到达表所填住处。",
+      "怀卡托大学免费接机要在到新西兰之前至少 7 天交到达表；司机在到达大厅举名牌等候，送到到达表所填住处。2026 年 12 月 18 日到 2027 年 1 月 18 日停接，要自己安排。",
       "自己从机场到汉密尔顿怎么走，见本站出行攻略。"
     ],
     "bringZh": "到达表上的住处及行程信息。",
@@ -93,6 +93,10 @@
         "url": "https://www.waikato.ac.nz/study/international/preparing-to-come-to-new-zealand/arriving-in-new-zealand/"
       },
       {
+        "label": "怀卡托大学 · 行前清单",
+        "url": "https://www.waikato.ac.nz/study/apply/pre-arrival-checklist-for-international-students/"
+      },
+      {
         "label": "Wintec",
         "url": "https://www.wintec.ac.nz/international"
       }
@@ -102,7 +106,8 @@
       "tab": "auckland",
       "zh": "机场到汉密尔顿出行攻略",
       "en": "Airport transport guide"
-    }
+    },
+    "talk": "hamilton-student-start-2027"
   },
   {
     "id": "phone",
@@ -136,7 +141,8 @@
         "label": "One NZ · 3G 关网",
         "url": "https://one.nz/3g-shutdown/"
       }
-    ]
+    ],
+    "talk": "hamilton-student-discounts-2027"
   },
   {
     "id": "bank",
@@ -190,8 +196,8 @@
     "noteZh": "到达后先按自己学校的安排报到注册。",
     "noteEn": "Follow your school’s arrival registration and student ID instructions.",
     "stepsZh": [
-      "怀卡托大学学生到达后先报到注册。",
-      "Wintec 学生带护照和签证，本人到 City Campus A 座或 Rotokauri Hub 注册中心注册，并参加迎新。",
+      "怀卡托大学学生到达后先报到注册。2027 年迎新周是 2 月 22–26 日，国际学生迎新必须参加；3 月 1 日开课。",
+      "Wintec 学生带护照和签证，本人到 City Campus A 座或 Rotokauri Hub 注册中心注册，并参加迎新。国际学生迎新必须参加：2027 年 1 月 29 日、2 月 5 日或 2 月 19 日，以学校邀请为准。",
       "Wintec 注册后三个工作日内会收到欢迎邮件，之后去注册中心领学生证。"
     ],
     "bringZh": "护照和签证。",
@@ -205,6 +211,10 @@
       {
         "label": "Wintec",
         "url": "https://www.wintec.ac.nz/international"
+      },
+      {
+        "label": "Wintec · 国际学生迎新",
+        "url": "https://www.wintec.ac.nz/international/studentsupport/on-your-first-day"
       }
     ]
   },
@@ -243,7 +253,8 @@
       "tab": "bus",
       "zh": "市区公交",
       "en": "City buses"
-    }
+    },
+    "talk": "hamilton-student-transport"
   },
   {
     "id": "tenancy",
@@ -274,7 +285,8 @@
         "label": "Tenancy Services · 适用范围",
         "url": "https://www.tenancy.govt.nz/starting-a-tenancy/who-is-protected/who-tenancy-law-does-not-protect/"
       }
-    ]
+    ],
+    "talk": "hamilton-rent-by-suburb"
   },
   {
     "id": "ird",
@@ -297,7 +309,8 @@
         "label": "IRD",
         "url": "https://www.ird.govt.nz/managing-my-tax/ird-numbers/ird-numbers-for-individuals/new-arrival-to-new-zealand---ird-number-application"
       }
-    ]
+    ],
+    "talk": "nz-student-part-time-work"
   },
   {
     "id": "health",
@@ -369,7 +382,8 @@
         "label": "NZTA · 驾照转换",
         "url": "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/converting-to-nz-driver-licence/converting-a-car-licence"
       }
-    ]
+    ],
+    "talk": "convert-overseas-driver-licence-nz"
   },
   {
     "id": "emergency",

@@ -6,6 +6,8 @@ import { BedSizeGuide } from './BedSizes';
 import SOURCES from './tool-sources.json';
 import { SHELLFISH } from './tool-content';
 import STUDENT_ARRIVAL from './data/student-arrival.json';
+import RIVER_TALK from './data/river-talk.json';
+import { activeArticles, talkHref } from './river-talk.mjs';
 import { Subscribe } from './Subscribe';
 import { ABSOLUTE_ZERO, MAX_WEEKLY_HOURS, PAY_RULES, KIWISAVER_RATES, calculatePay, calculateGST, convertUnits, formatUnitResult, parseNumber, Unit, UnitKind } from './tool-calculators';
 import { MERAS_NOTE, SCALE_DISCLAIMERS, conversionLabel, formatScaleDate, hourlyInput, offeredOccupations, pendingLine, quoteScale, scaleTitle, stepTitle, todayISO } from './pay-scales';
@@ -54,6 +56,7 @@ export function ToolSources({ ids, t, checked, links }: { ids: readonly string[]
 function ToolHeading({ zh, en, introZh, introEn, t }: { eyebrow?:string; zh:string; en:string; introZh:string; introEn:string; t:T }) {
   return <div className="v25-directory-heading v25g-heading"><BilingualTitle as="h2" zh={zh} en={en} t={t} /><p className="v25g-intro">{t(introZh,introEn)}</p></div>;
 }
+const talkById = (id: string) => activeArticles(RIVER_TALK).find(article => article.id === id);
 export function ArrivalChecklist({ t }: { t:T }) {
   const english = t('中','en') === 'en';
   const [done, setDone] = useState<string[]>([]);
@@ -85,6 +88,7 @@ export function ArrivalChecklist({ t }: { t:T }) {
           <summary><input type="checkbox" aria-label={t('标记完成：','Mark complete: ') + item.number + ' ' + t(item.zh,item.en)} checked={done.includes(item.id)} onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()} onChange={() => toggle(item.id)} /><span className="v25g-step-index">{item.number}</span><div><h3>{t(item.zh,item.en)}</h3><p>{t(item.noteZh,item.noteEn)}</p></div><ChevronDown aria-hidden="true" /></summary>
           <div className="v25g-check-body">
             {!english && <><h4>怎么办</h4><ol>{item.stepsZh.map(step => <li key={step}>{step}</li>)}</ol><dl className="v25g-facts" style={{gridTemplateColumns: '1fr'}}><div><dt>准备什么</dt><dd>{item.bringZh}</dd></div></dl><p className="v25g-warning"><strong>常见坑：</strong>{item.pitfallZh}</p></>}
+            {!english && item.talk && talkById(item.talk) && <p><a href={talkHref(item.talk)}>{talkById(item.talk)!.titleZh}</a></p>}
             {!english && item.internal && <p><a href={href(item.internal.route, item.internal.tab)}>{item.internal.zh}</a></p>}
             <h4>{t('官方入口','Official links')}</h4><ToolSources ids={[]} links={item.sources} checked={item.checked} t={t} />
           </div>

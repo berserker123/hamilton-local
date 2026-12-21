@@ -47,13 +47,92 @@
   ],
   "articles": [
     {
+      "id": "hamilton-student-start-2027",
+      "board": "levels",
+      "topics": [
+        "travel"
+      ],
+      "format": "long",
+      "layout": "hub",
+      "featured": 1,
+      "pinUntil": "2027-03-07",
+      "cover": "/covers/hamilton-student-start-2027.png",
+      "coverAltZh": "2 月来汉密尔顿读书封面：怀卡托大学 3 月 1 日开课，Wintec 迎新 1 月 29 日起",
+      "coverAltEn": "Cover: starting study in Hamilton, Waikato classes begin 1 March, Wintec orientation from 29 January",
+      "published": "2027-01-18",
+      "checked": "2026-12-21",
+      "validUntil": "2027-03-31",
+      "kickerZh": "留学生开学季",
+      "kickerEn": "New student guide",
+      "titleZh": "2027 年 2 月来汉密尔顿读书：从订机票到安顿下来，按顺序看这一页",
+      "titleEn": "Starting study in Hamilton in 2027: what to do, in order",
+      "answerZh": "怀卡托大学 2 月 22–26 日迎新，3 月 1 日开课；Wintec 国际学生迎新在 1 月 29 日、2 月 5 日和 2 月 19 日。出发前先办签证、保险和接机，核实不了的房东不要转押金；到了再按顺序办公交卡、买菜、打工和驾照。",
+      "answerEn": "Waikato orientation runs 22–26 February with classes from 1 March; Wintec holds international orientation on 29 January, 5 February and 19 February. Sort your visa, insurance and airport pickup before you fly, never pay a bond to someone you cannot verify, then work through buses, groceries, jobs and your licence once you arrive.",
+      "whoZh": "2027 年 2 月前后来汉密尔顿读书的留学生和他们的家人。",
+      "whoEn": "International students starting in Hamilton around February 2027, and their families.",
+      "statsZh": [
+        [
+          "怀大开课",
+          "3 月 1 日",
+          "迎新周 2 月 22–26 日"
+        ],
+        [
+          "Wintec 国际生迎新",
+          "1 月 29 日起",
+          "另有 2 月 5 日、19 日"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Waikato classes start",
+          "1 March",
+          "Orientation 22–26 Feb"
+        ],
+        [
+          "Wintec orientation",
+          "From 29 Jan",
+          "Also 5 and 19 Feb"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "University of Waikato · Key dates",
+          "url": "https://www.waikato.ac.nz/study/key-university-dates/"
+        },
+        {
+          "label": "University of Waikato · Pre-arrival checklist",
+          "url": "https://www.waikato.ac.nz/study/apply/pre-arrival-checklist-for-international-students/"
+        },
+        {
+          "label": "Wintec · International orientation",
+          "url": "https://www.wintec.ac.nz/international/studentsupport/on-your-first-day"
+        },
+        {
+          "label": "NZ Police · Rental scams",
+          "url": "https://www.police.govt.nz/node/76203"
+        },
+        {
+          "label": "Consumer Protection · Preparing to rent",
+          "url": "https://consumerprotection.govt.nz/help-product-service/buying-or-renting-a-house/preparing-to-rent"
+        }
+      ],
+      "followUp": {
+        "titleZh": "在汉密尔顿读书，或者马上要来？",
+        "titleEn": "Studying in Hamilton, or about to?",
+        "textZh": "扫码加我微信好友，备注「留学生」，我拉你进汉密尔顿留学生群。到了有不清楚的，也可以在群里问。",
+        "textEn": "Add us on WeChat with the note \"student\" and we will invite you to the Hamilton Chinese student group.",
+        "hintZh": "在微信里打开本页，可长按二维码识别；在电脑上看，用手机微信「扫一扫」即可。",
+        "hintEn": "Inside WeChat, long press the code. On a computer, scan it with WeChat on your phone."
+      }
+    },
+    {
       "id": "hamilton-early-learning-guide",
       "board": "levels",
       "topics": [
         "kids"
       ],
       "format": "long",
-      "featured": 1,
+      "featured": 2,
       "cover": "/covers/hamilton-early-learning-guide.png",
       "coverAltZh": "汉密尔顿幼儿园怎么选封面：167 家早教中心，126 家收两岁以下",
       "coverAltEn": "Cover: choosing early learning in Hamilton, 167 centres, 126 take under-2s",
@@ -147,7 +226,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 2,
+      "featured": 3,
       "cover": "/covers/hamilton-primary-intermediate-2026.png",
       "coverAltZh": "汉密尔顿小学与初中选校指南封面：43 所学校，ERO 评估、EQI、学区",
       "coverAltEn": "Cover: Hamilton primary and intermediate school guide, 43 schools, ERO reviews, Equity Index and zones",
@@ -213,7 +292,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 3,
+      "featured": 4,
       "cover": "/covers/hamilton-high-schools-2025.png",
       "coverAltZh": "汉密尔顿 15 所高中 2025 NCEA 数据一览封面：汉密尔顿市离校生 NCEA 三级达标率 55.3%，全国 59.0%",
       "coverAltEn": "Cover: Hamilton's 15 high schools, 2025 NCEA data. Hamilton City 55.3%, national average 59.0%",

@@ -6630,3 +6630,12 @@ html body .ia-root .ia-quick-row--main a.ia-quick-lookup { flex: 1 1 auto; min-w
 html body .ia-root .ia-quick-row--main a.ia-quick-lookup { flex-wrap: wrap; align-content: center; column-gap: 0; }
 html body .ia-root .ia-quick-row--main a.ia-quick-car { column-gap: .3em; }
 .ia-quick-row--main a.ia-quick-lookup > span { white-space: nowrap; }
+
+/* Season guide cards (layout: 'hub' long reads): same size as the 日常好去处 cards. */
+.hl-longread a.hl-guide-card { color: var(--hl-ink); text-decoration: none; }
+.hl-longread a.hl-guide-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.hl-longread .hl-guide-card h3 { margin: 0 0 6px; }
+.hl-longread .hl-guide-card .hl-spot-copy { margin: 0; font-size: 14px; line-height: 1.6; }
+.hl-longread-guide td:last-child { white-space: normal; min-width: 9em; }
+@media (max-width: 600px) { .hl-longread-guide th, .hl-longread-guide td { padding: 9px 8px; white-space: normal; } }
+.hl-guide-card .hl-spot-media { aspect-ratio: 1200 / 630; }

@@ -164,13 +164,27 @@ function DataTable({ head: rawHead, rows: rawRows, labels }: { head: string[]; r
   </div>;
 }
 
-export function LongRead({ source, labels }: { source: string; labels: TableLabels }) {
+// Season guides: a list where every item is "[title](/path/)：what it covers" becomes a row of cards.
+// The app and the static page show the same list as plain links.
+const CARD_ITEM = /^\[([^\]]+)\]\((\/[^)\s]+)\)：(.+)$/;
+export type CardMedia = (href: string) => React.ReactNode;
+function LinkCards({ items, media }: { items: string[]; media: CardMedia }) {
+  return <div className="hl-spot-grid hl-guide-grid" data-accent="living" data-classic="">{items.map(item => {
+    const [, title, href, text] = CARD_ITEM.exec(item)!;
+    return <a key={href} className="hl-spot hl-guide-card" href={href}>
+      <div className="hl-spot-media">{media(href)}</div>
+      <div className="hl-spot-body"><h3>{title}</h3><p className="hl-spot-copy">{text}</p></div>
+    </a>;
+  })}</div>;
+}
+
+export function LongRead({ source, labels, cardMedia }: { source: string; labels: TableLabels; cardMedia?: CardMedia }) {
   const blocks = parseLongRead(source);
-  return <div className="hl-longread">{blocks.map((block, index) => {
+  return <div className={'hl-longread' + (cardMedia ? ' hl-longread-guide' : '')}>{blocks.map((block, index) => {
     switch (block.kind) {
       case 'h': return block.level === 2 ? <h2 key={index}><Inline text={block.text} /></h2> : <h3 key={index}><Inline text={block.text} /></h3>;
       case 'p': return <p key={index}><Inline text={block.text} /></p>;
-      case 'ul': return <ul key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>;
+      case 'ul': return cardMedia && block.items.every(item => CARD_ITEM.test(item)) ? <LinkCards key={index} items={block.items} media={cardMedia} /> : <ul key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>;
       case 'ol': return <ol key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ol>;
       case 'hr': return <hr key={index} />;
       case 'table': return block.head.some(h => h.replace(/\*\*/g, '') === '地址') && block.rows.length >= INTERACTIVE_MIN_ROWS

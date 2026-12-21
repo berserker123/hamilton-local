@@ -45,6 +45,9 @@ const COVERS = [
   { id: 'hamilton-libraries-free', bg: '#3f2f4a', lines: ['汉密尔顿', '图书馆'], mark: '免费用',
     sub: '借书卡 · 电子书 · 打印 · 太平绅士',
     stats: [['市立图书馆', '7 家', '住汉密尔顿办卡免费'], ['黑白打印', '0.20', '纽币，A4 每面']] },
+  { id: 'hamilton-student-start-2027', bg: '#1f4d3a', lines: ['2 月来', '汉密尔顿'], mark: '读书',
+    sub: '日期 · 住处 · 公交 · 打工 · 驾照 · 吃饭',
+    stats: [['怀卡托大学开课', '3 月 1 日', '迎新周 2 月 22–26 日'], ['Wintec 国际生迎新', '1 月 29 日', '另有 2 月 5 日、19 日']] },
 ];
 // Optional: COVER_IDS=a,b renders only those covers; FONT_CSS_DIR=<@fontsource dir> uses @fontsource
 // Noto fonts instead of the Windows font files (for machines without them).

@@ -168,10 +168,11 @@ test('long reads have a body, a cover on disk and sources, and the packed JSON i
 });
 
 test('internal links inside long reads point at real pages',async()=>{
+  const {releasedLinks}=await model();
   const {PAGES}=await import('../src/site-routes.mjs');
   const bodies=require('../src/data/talk-long.json');
   for(const [id,body] of Object.entries(bodies)){
-    for(const m of body.matchAll(/\]\((\/[^)\s]*)\)/g))assert.ok(PAGES.some(p=>p.path===m[1]),id+' -> '+m[1]);
+    for(const m of releasedLinks(body,data).matchAll(/\]\((\/[^)\s]*)\)/g))assert.ok(PAGES.some(p=>p.path===m[1]),id+' -> '+m[1]);
   }
 });
 
@@ -272,4 +273,24 @@ test('scheduled articles (future published date) stay hidden until their day in 
     assert.ok(activeArticles(data,day).some(y=>y.id===x.id),x.id+' listed on its day');
     assert.ok(bannerArticles(data,day).some(y=>y.id===x.id),x.id+' in the banner on its day');
   }
+});
+
+test('the student season guide leads the banner, links only to released articles and steps back after its pin',async()=>{
+  const {bannerArticles,featuredArticles,guideFor,releasedLinks,talkIdFromPath}=await model();
+  const {PAGES}=await import('../src/site-routes.mjs');
+  const bodies=JSON.parse(fs.readFileSync('src/data/talk-long.json','utf8'));
+  const id='hamilton-student-start-2027', guide=data.articles.find(a=>a.id===id);
+  const links=now=>[...releasedLinks(bodies[id],data,at(now)).matchAll(/\]\((\/[^)]+)\)/g)].map(m=>m[1]);
+  const late=['/talk/hamilton-student-discounts-2027/','/talk/hamilton-student-transport/'];
+  assert.ok(late.every(l=>!links('2027-01-18').includes(l)),'scheduled articles are not linked early');
+  assert.ok(late.every(l=>links('2027-01-30').includes(l)),'and appear on their day');
+  for(const l of links('2027-01-30')){
+    const talk=talkIdFromPath(l);
+    assert.ok(talk?data.articles.some(a=>a.id===talk):PAGES.some(p=>p.path===l),l+' exists');
+  }
+  assert.equal(bannerArticles(data,at('2027-02-01'))[0].id,id);
+  assert.equal(featuredArticles(data,at('2027-02-01'))[0].id,id);
+  assert.equal(guideFor(data.articles.find(a=>a.id==='hamilton-rent-by-suburb'),data,bodies,at('2027-02-01')).id,id);
+  assert.equal(guideFor(guide,data,bodies,at('2027-02-01')),undefined);
+  assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
 });

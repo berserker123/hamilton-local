@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { Bed, Bus, Calculator, CheckSquare, ChevronLeft, ChevronRight, HeartPulse, MapPin, Pause, Plane, Play, ShoppingBasket } from 'lucide-react';
 import DATA from './data/river-talk.json';
 import LONG from './data/talk-long.json';
 import { LongRead } from './LongRead';
 import { BilingualTitle } from './BilingualTitle';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, featuredArticles, formatTalkDate, hasTopic, isCurrent, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -23,6 +23,7 @@ type Article = (typeof DATA.articles)[number] & {
   prompts?: PromptBlock[];
   format?: 'long';
   featured?: number;
+  layout?: 'hub'; pinUntil?: string;
   cover?: string; coverAltZh?: string; coverAltEn?: string;
   kickerZh?: string; kickerEn?: string;
   statsZh?: string[][]; statsEn?: string[][];
@@ -263,10 +264,22 @@ function PromptCard({ prompt, t }: { prompt: PromptBlock; t: T }) {
   </div>;
 }
 
+// Pictures for season-guide cards: an article's own cover, a site photo, or an icon for the tools.
+const GUIDE_PHOTOS: Record<string, string> = { '/living/dining/': 'food-dumpling-house-grey-street.webp', '/living/places/': 'hamilton-gardens.webp', '/whatson/picks/': 'band-market.webp' };
+const GUIDE_ICONS: Record<string, typeof Bus> = { '/tools/checklist/': CheckSquare, '/travel/auckland/': Plane, '/tools/lookup/': MapPin, '/tools/bus/': Bus, '/living/grocers/': ShoppingBasket, '/tools/units/': Bed, '/tools/pay/': Calculator, '/tools/urgent/': HeartPulse };
+function guideMedia(href: string) {
+  const cover = (DATA.articles as Article[]).find(item => talkHref(item.id) === href)?.cover;
+  const src = cover || (GUIDE_PHOTOS[href] && './photos/' + GUIDE_PHOTOS[href]);
+  if (src) return <img src={src} alt="" loading="lazy" />;
+  const Icon = GUIDE_ICONS[href] || MapPin;
+  return <div className="hl-spot-fallback"><Icon aria-hidden="true" /></div>;
+}
+
 function LongArticle({ article, t, now }: { article: Article; t: T; now: number }) {
   const lang = uiLang(t);
   const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
-  const body = LONG_BODIES[article.id] || '';
+  const body = releasedLinks(LONG_BODIES[article.id], DATA, now);
+  const guide = guideFor(article, DATA, LONG_BODIES, now) as Article | undefined;
   const tl = (article as Article & { tableLabels?: { searchZh: string; searchEn: string; noteZh: string; noteEn: string; unitZh: string; emptyZh: string; emptyEn: string; quick?: { zh: string; en: string; col: string; is?: string; not?: string; has?: boolean }[] } }).tableLabels;
   return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-article">
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-talk-article hl-talk-long">
@@ -278,7 +291,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
       {!isCurrent(article.validUntil, now) && <p className="hl-talk-expired" role="status">{t('这篇已过有效期，数据可能更新了，请以官方信息为准。', 'This article has passed its review date. Check official sources.')}</p>}
       {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English{article.topics.includes('kids') ? '; the tables use school names as they appear in official records' : ''}.</p>}
       <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
-      <div lang="zh-CN"><LongRead source={body} labels={{
+      <div lang="zh-CN"><LongRead source={body} cardMedia={article.layout === 'hub' ? guideMedia : undefined} labels={{
         table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),
         search: tl ? t(tl.searchZh, tl.searchEn) : t('搜学校名', 'Search schools'),
         all: t('全部', 'All'),
@@ -291,6 +304,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         quickLabel: t('快捷筛选', 'Quick filters'), reset: t('重置', 'Reset'),
         viewLabel: t('显示方式', 'View'), viewTable: t('表格', 'Table'), viewCards: t('卡片', 'Cards'),
       }} /></div>
+      {guide && <a className="hl-talk-cta" href={talkHref(guide.id)}>{text('留学生开学季：吃住行、打工、驾照，按顺序看', 'New student guide: everything in order')}</a>}
       {article.followUp && (() => {
         const follow = article.followUp;
         const group = !!follow.groupQr && isCurrent(follow.groupQrUntil, now);

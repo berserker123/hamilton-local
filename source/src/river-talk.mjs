@@ -38,6 +38,21 @@ export function activeAlerts(data, now = Date.now()) {
 export const isReleased = (article, now = Date.now()) => !article.draft && (!article.published || article.published <= nzDate(now));
 export const liveArticles = (data, now = Date.now()) => (data.articles || []).filter(article => isReleased(article, now));
 
+/** A season guide (`layout: 'hub'`) links to articles that may still be scheduled. List items pointing at
+ *  an article that is not out yet are left out, and appear by themselves on that article's day. */
+export function releasedLinks(markdown, data, now = Date.now()) {
+  const live = new Set(liveArticles(data, now).map(article => article.id));
+  return String(markdown || '').split('\n').filter(line => {
+    const link = /^- \[[^\]]+\]\((\/talk\/[^)]+)\)/.exec(line);
+    return !link || live.has(talkIdFromPath(link[1]));
+  }).join('\n');
+}
+
+/** The season guide an article belongs to, if one is running and links to it. */
+export function guideFor(article, data, bodies, now = Date.now()) {
+  return activeArticles(data, now).find(item => item.layout === 'hub' && item.id !== article.id && (bodies[item.id] || '').includes('](' + talkHref(article.id) + ')'));
+}
+
 export function activeArticles(data, now = Date.now()) {
   return liveArticles(data, now)
     .filter(article => isCurrent(article.validUntil, now))
@@ -63,18 +78,20 @@ export function featuredArticles(data, now = Date.now()) {
 /** The homepage banner (Frank 2026-12-09: five articles): the current articles, newest first,
  *  with the featured long read second to last (Frank 2026-12-12: new articles go into the banner by default),
  *  hand-picked (`home`) breaking ties, up to BANNER_LIMIT. With nothing
- *  featured it still shows the newest articles, so the homepage always links into Tron Talk. */
+ *  featured it still shows the newest articles, so the homepage always links into Tron Talk.
+ *  An article with `pinUntil` (a season guide) leads the banner until that date. */
 export const BANNER_LIMIT = 5;
 export function bannerArticles(data, now = Date.now()) {
-  const featured = featuredArticles(data, now);
-  const picked = new Set(featured.map(article => article.id));
+  const pinned = activeArticles(data, now).filter(article => article.pinUntil && isCurrent(article.pinUntil, now)).slice(0, 1);
+  const featured = featuredArticles(data, now).filter(article => !pinned.includes(article));
+  const picked = new Set([...pinned, ...featured].map(article => article.id));
   const rank = article => article.home ?? Number.MAX_SAFE_INTEGER;
   const rest = activeArticles(data, now)
     .filter(article => !picked.has(article.id))
     .sort((a, b) => b.published.localeCompare(a.published) || rank(a) - rank(b));
   // Frank 2026-12-12: newest articles lead; the featured long read sits second to last.
-  const before = Math.max(0, BANNER_LIMIT - featured.length - 1);
-  return [...rest.slice(0, before), ...featured, ...rest.slice(before)].slice(0, BANNER_LIMIT);
+  const before = Math.max(0, BANNER_LIMIT - pinned.length - featured.length - 1);
+  return [...pinned, ...rest.slice(0, before), ...featured, ...rest.slice(before)].slice(0, BANNER_LIMIT);
 }
 
 /** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.
