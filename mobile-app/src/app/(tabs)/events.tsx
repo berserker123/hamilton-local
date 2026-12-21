@@ -17,7 +17,13 @@ export default function Events() {
   const today = todayNZ();
   const { t, lang } = useLang();
   const c = useColors();
-  const [filter, setFilter] = useState<Filter>(days.includes(today) ? today : days[0] ?? 'all');
+  // Open on the day the app is opened. If the online week hasn't caught up yet, pick the same weekday in that week.
+  // The app starts with bundled data and then swaps in the online week, so a picked day that isn't in the
+  // current week falls back to the default again (that was the "周一 0 个活动" bug).
+  const sameWeekday = days.find(d => new Date(`${d}T12:00:00Z`).getUTCDay() === new Date(`${today}T12:00:00Z`).getUTCDay());
+  const defaultDay: Filter = days.includes(today) ? today : sameWeekday ?? days[0] ?? 'all';
+  const [picked, setFilter] = useState<Filter | null>(null);
+  const filter: Filter = picked && (picked.length !== 10 || days.includes(picked)) ? picked : defaultDay;
 
   // Frank 2026-12-21: open on today (or the first day of the week), 整周 last, every day visible without sideways scrolling.
   const dayOptions = [
