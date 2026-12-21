@@ -9,7 +9,9 @@ function load() {
 }
 const item = { id: 'test', salePrice: 80, typicalPrice: 100, lowestPrice90d: 80, historyVerified: true, category: '数码', store: 'Store A', addedAt: '2026-11-15', raisedBeforeSale: false };
 
-test('price check exposes an isolated new-tab GET search between the intro and filters', () => {
+test('price check exposes an isolated new-tab GET search between the intro and filters', ctx => {
+  // The deals page closes after 26 Dec; pin the date so the scheduled-articles workflow still passes in January.
+  ctx.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-10T10:00:00+13:00') });
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
   const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
@@ -107,7 +109,9 @@ test('round three retains eight updated categories and records reproducible exac
     assert.match(d.historyEvidence.method, /Median of 90/, d.id);
   }
 });
-test('unverified items render alternating bilingual humorous labels without exposing 待核实 in UI', () => {
+test('unverified items render alternating bilingual humorous labels without exposing 待核实 in UI', ctx => {
+  // The deals page closes after 26 Dec; pin the date so the scheduled-articles workflow still passes in January.
+  ctx.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-10T10:00:00+13:00') });
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
   const result = esbuild.buildSync({ entryPoints: ['src/BlackFriday.tsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false });
