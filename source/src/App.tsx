@@ -56,6 +56,7 @@ import { TravelAuckland, TravelLink, TravelHub, GoSplitCard } from './TravelAuck
 import { Subscribe } from './Subscribe';
 import { AppDownload, HeroAppLink } from './AppDownload';
 import { SearchResults } from './SearchResults';
+import { RentGuide } from './RentGuide';
 import { dealsSearchPlaceholder, resolveSearch } from './search';
 installCardStyle();
 
@@ -190,6 +191,7 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'dogs') return <DogWalks t={t} />;
   if (tab === 'stays') return <Stays t={t} />;
+  if (tab === 'rent') return <RentGuide t={t} />;
   if (tab === 'travel') return <TravelHub t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;
   if (tab === 'places') {

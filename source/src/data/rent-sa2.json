@@ -1,0 +1,409 @@
+{
+ "source": "MBIE Tenancy Services rental bond data, detailed quarterly report (Q1 2020 to Q3 2026)",
+ "sourceUrl": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+ "licence": "CC BY 3.0 NZ",
+ "quarter": "2026-07",
+ "minBonds": 15,
+ "areas": [
+  {
+   "name": "Rototuna Central",
+   "code": "175900",
+   "median": 760,
+   "lq": 640,
+   "uq": 790,
+   "bonds": 18
+  },
+  {
+   "name": "Te Manatu",
+   "code": "176100",
+   "median": 720,
+   "lq": 608,
+   "uq": 780,
+   "bonds": 45
+  },
+  {
+   "name": "Flagstaff North",
+   "code": "175300",
+   "median": 720,
+   "lq": 473,
+   "uq": 820,
+   "bonds": 48
+  },
+  {
+   "name": "Flagstaff East",
+   "code": "175800",
+   "median": 720,
+   "lq": 665,
+   "uq": 770,
+   "bonds": 18
+  },
+  {
+   "name": "Rototuna South",
+   "code": "176200",
+   "median": 705,
+   "lq": 655,
+   "uq": 750,
+   "bonds": 21
+  },
+  {
+   "name": "Ruakura",
+   "code": "179200",
+   "median": 700,
+   "lq": 660,
+   "uq": 750,
+   "bonds": 21
+  },
+  {
+   "name": "Queenwood",
+   "code": "176600",
+   "median": 700,
+   "lq": 620,
+   "uq": 795,
+   "bonds": 30
+  },
+  {
+   "name": "Peacockes",
+   "code": "181300",
+   "median": 690,
+   "lq": 675,
+   "uq": 695,
+   "bonds": 18
+  },
+  {
+   "name": "Rototuna North",
+   "code": "175600",
+   "median": 690,
+   "lq": 660,
+   "uq": 730,
+   "bonds": 42
+  },
+  {
+   "name": "Fitzroy",
+   "code": "181100",
+   "median": 625,
+   "lq": 590,
+   "uq": 678,
+   "bonds": 27
+  },
+  {
+   "name": "Chedworth",
+   "code": "177500",
+   "median": 620,
+   "lq": 565,
+   "uq": 711,
+   "bonds": 18
+  },
+  {
+   "name": "Pukete East",
+   "code": "176000",
+   "median": 620,
+   "lq": 575,
+   "uq": 680,
+   "bonds": 21
+  },
+  {
+   "name": "Beerescourt",
+   "code": "177600",
+   "median": 603,
+   "lq": 570,
+   "uq": 658,
+   "bonds": 27
+  },
+  {
+   "name": "Hamilton East",
+   "code": "180200",
+   "median": 600,
+   "lq": 550,
+   "uq": 653,
+   "bonds": 33
+  },
+  {
+   "name": "Fairview Downs",
+   "code": "178500",
+   "median": 600,
+   "lq": 550,
+   "uq": 670,
+   "bonds": 21
+  },
+  {
+   "name": "Fairfield",
+   "code": "178200",
+   "median": 600,
+   "lq": 530,
+   "uq": 640,
+   "bonds": 39
+  },
+  {
+   "name": "Dinsdale South",
+   "code": "178100",
+   "median": 595,
+   "lq": 510,
+   "uq": 650,
+   "bonds": 18
+  },
+  {
+   "name": "Glenview",
+   "code": "180900",
+   "median": 595,
+   "lq": 540,
+   "uq": 620,
+   "bonds": 24
+  },
+  {
+   "name": "Saint Andrews West",
+   "code": "176400",
+   "median": 595,
+   "lq": 580,
+   "uq": 680,
+   "bonds": 21
+  },
+  {
+   "name": "Chartwell",
+   "code": "177300",
+   "median": 595,
+   "lq": 568,
+   "uq": 623,
+   "bonds": 21
+  },
+  {
+   "name": "Saint Andrews East",
+   "code": "176500",
+   "median": 595,
+   "lq": 555,
+   "uq": 675,
+   "bonds": 21
+  },
+  {
+   "name": "Miropiko",
+   "code": "177700",
+   "median": 595,
+   "lq": 525,
+   "uq": 635,
+   "bonds": 24
+  },
+  {
+   "name": "Deanwell",
+   "code": "180400",
+   "median": 593,
+   "lq": 564,
+   "uq": 638,
+   "bonds": 15
+  },
+  {
+   "name": "Porritt",
+   "code": "177800",
+   "median": 590,
+   "lq": 544,
+   "uq": 623,
+   "bonds": 15
+  },
+  {
+   "name": "Nawton East",
+   "code": "177200",
+   "median": 578,
+   "lq": 548,
+   "uq": 633,
+   "bonds": 15
+  },
+  {
+   "name": "Dinsdale North",
+   "code": "177900",
+   "median": 575,
+   "lq": 540,
+   "uq": 600,
+   "bonds": 24
+  },
+  {
+   "name": "Maeroa",
+   "code": "178000",
+   "median": 575,
+   "lq": 490,
+   "uq": 620,
+   "bonds": 48
+  },
+  {
+   "name": "Forest Lake",
+   "code": "177400",
+   "median": 575,
+   "lq": 535,
+   "uq": 620,
+   "bonds": 21
+  },
+  {
+   "name": "Peachgrove",
+   "code": "179600",
+   "median": 570,
+   "lq": 360,
+   "uq": 673,
+   "bonds": 36
+  },
+  {
+   "name": "Kahikatea",
+   "code": "178800",
+   "median": 570,
+   "lq": 530,
+   "uq": 610,
+   "bonds": 36
+  },
+  {
+   "name": "Kirikiriroa",
+   "code": "179000",
+   "median": 568,
+   "lq": 505,
+   "uq": 620,
+   "bonds": 15
+  },
+  {
+   "name": "Enderley South",
+   "code": "179100",
+   "median": 568,
+   "lq": 521,
+   "uq": 640,
+   "bonds": 33
+  },
+  {
+   "name": "Hamilton East Cook",
+   "code": "180000",
+   "median": 565,
+   "lq": 509,
+   "uq": 625,
+   "bonds": 21
+  },
+  {
+   "name": "Bader",
+   "code": "180500",
+   "median": 560,
+   "lq": 530,
+   "uq": 599,
+   "bonds": 21
+  },
+  {
+   "name": "Crawshaw",
+   "code": "176800",
+   "median": 553,
+   "lq": 528,
+   "uq": 593,
+   "bonds": 24
+  },
+  {
+   "name": "Melville South",
+   "code": "180300",
+   "median": 550,
+   "lq": 360,
+   "uq": 598,
+   "bonds": 30
+  },
+  {
+   "name": "Swarbrick",
+   "code": "178700",
+   "median": 550,
+   "lq": 530,
+   "uq": 570,
+   "bonds": 57
+  },
+  {
+   "name": "Riverlea",
+   "code": "181200",
+   "median": 550,
+   "lq": 510,
+   "uq": 640,
+   "bonds": 15
+  },
+  {
+   "name": "Frankton Junction",
+   "code": "178900",
+   "median": 550,
+   "lq": 540,
+   "uq": 575,
+   "bonds": 18
+  },
+  {
+   "name": "Whitiora",
+   "code": "178300",
+   "median": 535,
+   "lq": 428,
+   "uq": 610,
+   "bonds": 75
+  },
+  {
+   "name": "Hillcrest West",
+   "code": "180600",
+   "median": 500,
+   "lq": 273,
+   "uq": 618,
+   "bonds": 36
+  },
+  {
+   "name": "Melville North",
+   "code": "180100",
+   "median": 500,
+   "lq": 285,
+   "uq": 575,
+   "bonds": 69
+  },
+  {
+   "name": "Hamilton Lake",
+   "code": "179500",
+   "median": 500,
+   "lq": 420,
+   "uq": 630,
+   "bonds": 90
+  },
+  {
+   "name": "Hamilton Central",
+   "code": "179400",
+   "median": 490,
+   "lq": 435,
+   "uq": 550,
+   "bonds": 18
+  },
+  {
+   "name": "Hillcrest East",
+   "code": "180700",
+   "median": 490,
+   "lq": 285,
+   "uq": 605,
+   "bonds": 54
+  },
+  {
+   "name": "Claudelands",
+   "code": "179300",
+   "median": 480,
+   "lq": 394,
+   "uq": 575,
+   "bonds": 60
+  },
+  {
+   "name": "Hamilton West",
+   "code": "179800",
+   "median": 458,
+   "lq": 400,
+   "uq": 618,
+   "bonds": 57
+  },
+  {
+   "name": "Silverdale",
+   "code": "180800",
+   "median": 450,
+   "lq": 280,
+   "uq": 550,
+   "bonds": 42
+  },
+  {
+   "name": "Hamilton East Village",
+   "code": "179700",
+   "median": 450,
+   "lq": 395,
+   "uq": 580,
+   "bonds": 63
+  },
+  {
+   "name": "Greensboro",
+   "code": "179900",
+   "median": 320,
+   "lq": 280,
+   "uq": 458,
+   "bonds": 198
+  }
+ ]
+}

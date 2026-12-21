@@ -50,7 +50,7 @@ export function canonicalHash(hash) {
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
 export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
 export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
-const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['dogs', '遛狗好去处', 'Dog walks'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '亲友住宿', 'Family stays'], ['travel', '出行', 'Getting around']];
+const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['dogs', '遛狗好去处', 'Dog walks'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '亲友住宿', 'Family stays'], ['travel', '出行', 'Getting around'], ['rent', '租金参考', 'Rents by area']];
 const DEAL_TABS = new Set(['blackfriday', 'festive']);
 // Seasonal deals sit before 精选住宿 (Frank 2026-12-08).
 const withDeal = deal => { const at = LIVING_CORE.findIndex(([id]) => id === 'stays'); return [...LIVING_CORE.slice(0, at), deal, ...LIVING_CORE.slice(at)]; };
