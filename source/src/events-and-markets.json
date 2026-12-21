@@ -55,17 +55,17 @@
         "2026-12-26",
         "2026-12-27"
       ],
-      "time": "Daily 11:00–14:55 (sessions every 20 min, last entry 14:20)",
+      "time": "Daily 11:00–14:55",
       "venue": "Centre Place, Level 1, 501 Victoria Street",
       "town": "Hamilton",
-      "price_zh": "成人 17.50 纽币，13–19 岁 16.50 纽币，3 岁以上儿童 15.50 纽币，3 岁以下 12.50 纽币，家庭票（2 大 2 小）60 纽币；网上订票另收手续费",
-      "price_en": "Adult $17.50, teen $16.50, child 3+ $15.50, under 3 $12.50, family (2+2) $60; booking fees apply online",
+      "price_zh": "成人 17.50 / 儿童 15.50 纽币",
+      "price_en": "Adult $17.50, child $15.50",
       "source_url": "https://www.glowshow.co.nz/glotron",
       "also": [
         "https://www.waikatonz.com/all-events/glotron/"
       ],
       "source_kind": "Official GLOtron / The Glow Show",
-      "notes_zh": "Centre Place 一楼 Fun Zone 对面，荧光迷宫约 35 分钟，同一场次可以重复走。12/21–31 每天开（12/25 圣诞节休息）。"
+      "notes_zh": "Centre Place 一楼 Fun Zone 对面，荧光迷宫约 35 分钟，每 20 分钟一场，最后一场 14:20 进；同一场次可以重复走。另有 13–19 岁 16.50、3 岁以下 12.50、家庭票（2 大 2 小）60 纽币；网上订票另收手续费。12/21–31 每天开（12/25 休息）。"
     },
     {
       "from_facebook": false,
@@ -80,7 +80,7 @@
         "2026-12-23",
         "2026-12-24"
       ],
-      "time": "Library opening hours (9:30–17:30)",
+      "time": "Library hours 9:30–17:30",
       "venue": "Hamilton Gardens Gate 2 (Hillcrest Library pop-up), Cobham Drive",
       "town": "Hamilton",
       "price_zh": "免费",
@@ -163,11 +163,11 @@
       "dates": [
         "2026-12-24"
       ],
-      "time": "14:00–19:00 (family area)",
+      "time": "14:00–19:00",
       "venue": "Cambridge Raceway, Taylor Street",
       "town": "Cambridge",
-      "price_zh": "普通入场免费（可自带野餐和饮品）",
-      "price_en": "Free entry (BYO picnic)",
+      "price_zh": "免费入场",
+      "price_en": "Free entry",
       "source_url": "https://www.cambridgeraceway.co.nz/xmas-eve/",
       "source_kind": "Official Cambridge Raceway",
       "notes_zh": "轻驾车赛马，有餐车、Mr Whippy 冰淇淋、圣诞老人和充气城堡；草坪可以铺野餐垫。另有 18 岁以上的收费区（55 纽币）。",
@@ -186,11 +186,11 @@
         "2026-12-26",
         "2026-12-27"
       ],
-      "time": "Booked sessions (see booking calendar)",
+      "time": "See booking calendar",
       "venue": "Lake Karapiro",
       "town": "Cambridge",
-      "price_zh": "需在官网订场次，票价以订票页为准",
-      "price_en": "Book a session online; see the booking page for prices",
+      "price_zh": "需网上订场次",
+      "price_en": "Book a session online",
       "source_url": "https://www.wipeout.co.nz/booking-calendar/lake-karapiro-24-30-december-2026",
       "also": [
         "https://www.wipeout.co.nz/"
@@ -209,7 +209,7 @@
         "2026-12-26"
       ],
       "time": "Centre Place 09:00–18:00; Chartwell 10:00–18:00",
-      "venue": "Centre Place and Chartwell (see times)",
+      "venue": "Centre Place / Chartwell (see times)",
       "town": "Hamilton",
       "price_zh": "免费入场",
       "price_en": "Free entry",
@@ -236,11 +236,11 @@
       "time": "09:30–16:30 (last entry 15:30)",
       "venue": "Hamilton Zoo, 183 Brymer Road",
       "town": "Hamilton",
-      "price_zh": "成人 27.50 纽币，3–15 岁 14 纽币，3 岁以下免费，家庭票（2 大 2 小）70 纽币",
-      "price_en": "Adult $27.50, child 3–15 $14, under 3 free, family (2+2) $70",
+      "price_zh": "成人 27.50 / 儿童 14 纽币",
+      "price_en": "Adult $27.50, child $14",
       "source_url": "https://hamiltonzoo.co.nz/ticket-info",
       "source_kind": "Official Hamilton Zoo",
-      "notes_zh": "每天开放，只有 12/25 圣诞节关门；15:30 最后入园。"
+      "notes_zh": "每天开放，只有 12/25 圣诞节关门；15:30 最后入园。3 岁以下免费，家庭票（2 大 2 小）70 纽币。"
     },
     {
       "from_facebook": false,
@@ -256,14 +256,14 @@
       "time": "10:00–18:00",
       "venue": "Hamilton Gardens, Cobham Drive",
       "town": "Hamilton",
-      "price_zh": "汉密尔顿居民凭地址证明办 MyGardens 通行证免费；其他成人 27.50 纽币，16 岁以下免费（也要领票）",
-      "price_en": "Free for Hamilton residents with a MyGardens pass; others $27.50, under 16 free (ticket still needed)",
+      "price_zh": "本市居民免费，其他成人 27.50 纽币",
+      "price_en": "Free for Hamilton residents; others $27.50",
       "source_url": "https://hamiltongardens.co.nz/plan-your-visit-to-hamilton-gardens",
       "also": [
         "https://hamiltongardens.co.nz/plan-your-visit-to-hamilton-gardens/tickets-and-pricing"
       ],
       "source_kind": "Official Hamilton Gardens",
-      "notes_zh": "围起来的主题花园只在 12/25 关门；游乐场、Turtle Lake 和外围花园全年开放。"
+      "notes_zh": "围起来的主题花园只在 12/25 关门；游乐场、Turtle Lake 和外围花园全年开放。汉密尔顿居民凭地址证明办免费 MyGardens 通行证；16 岁以下免费，但也要领票。"
     },
     {
       "from_facebook": false,
@@ -278,8 +278,8 @@
       "time": "18:00–23:59",
       "venue": "The Local Te Rapa, 36 Bryant Road",
       "town": "Hamilton",
-      "price_zh": "普通票 20 纽币，VIP 50 纽币（限 50 张）",
-      "price_en": "General $20, VIP $50 (50 only)",
+      "price_zh": "普通票 20 / VIP 50 纽币",
+      "price_en": "General $20, VIP $50",
       "source_url": "https://www.eventbrite.co.nz/e/zentarge-presents-after-care-tickets-2004480835137",
       "source_kind": "Eventbrite (organiser NXTLVL Events)",
       "notes_zh": "汉密尔顿本地乐队 Zentarge 的年终演出，嘉宾 Mia Downing、DJ Cully。仅限 18 岁以上，不退票。"
@@ -320,17 +320,17 @@
       "dates": [
         "2026-12-27"
       ],
-      "time": "10:00–17:00 (last arrival 15:30)",
+      "time": "10:00–17:00",
       "venue": "The Sculpture Park at Waitakaruru Arboretum, 207 Scotsman Valley Road",
       "town": "Tauwhare",
-      "price_zh": "15 岁以上每人 20 纽币，需网上预约",
-      "price_en": "$20 per person 15+, book online",
+      "price_zh": "每人 20 纽币，需预约",
+      "price_en": "$20 per person, book online",
       "source_url": "https://www.sculpturepark.co.nz/dog-days",
       "also": [
         "https://www.sculpturepark.co.nz/faqs"
       ],
       "source_kind": "Official Sculpture Park",
-      "notes_zh": "每月最后一个周日可以带狗进园，要拴绳、捡便便。全程约 2 公里、1.5 小时，园里有 100 多件雕塑。",
+      "notes_zh": "每月最后一个周日可以带狗进园，要拴绳、捡便便。票价适用 15 岁以上；最后 15:30 入园，全程约 2 公里、1.5 小时，园里有 100 多件雕塑。",
       "home": true
     },
     {
