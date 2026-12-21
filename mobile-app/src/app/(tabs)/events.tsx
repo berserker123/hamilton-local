@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { AppState, Pressable, Text, View } from 'react-native';
 import { Card, CardTitle, Chips, Empty, Meta, Section, Tag, Tags, TabScreen } from '@/components/content';
 import { useColors } from '@/constants/theme';
 import { todayNZ, useData } from '@/data';
@@ -14,7 +14,17 @@ type Filter = 'all' | 'kids' | 'ongoing' | 'markets' | string;
 export default function Events() {
   const data = useData('events');
   const days = useMemo(() => daysBetween(data.window.start, data.window.end), [data.window.start, data.window.end]);
-  const today = todayNZ();
+  const [today, setToday] = useState(todayNZ);
+  const [picked, setFilter] = useState<Filter | null>(null);
+  // Coming back to the app on a new day (it stayed open in the background) jumps to that day again.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', state => {
+      if (state !== 'active') return;
+      const now = todayNZ();
+      setToday(prev => { if (prev !== now) setFilter(null); return now; });
+    });
+    return () => sub.remove();
+  }, []);
   const { t, lang } = useLang();
   const c = useColors();
   // Open on the day the app is opened. If the online week hasn't caught up yet, pick the same weekday in that week.
@@ -22,7 +32,6 @@ export default function Events() {
   // current week falls back to the default again (that was the "周一 0 个活动" bug).
   const sameWeekday = days.find(d => new Date(`${d}T12:00:00Z`).getUTCDay() === new Date(`${today}T12:00:00Z`).getUTCDay());
   const defaultDay: Filter = days.includes(today) ? today : sameWeekday ?? days[0] ?? 'all';
-  const [picked, setFilter] = useState<Filter | null>(null);
   const filter: Filter = picked && (picked.length !== 10 || days.includes(picked)) ? picked : defaultDay;
 
   // Frank 2026-12-21: open on today (or the first day of the week), 整周 last, every day visible without sideways scrolling.
