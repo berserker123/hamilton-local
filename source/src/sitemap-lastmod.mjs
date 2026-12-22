@@ -31,6 +31,7 @@ export const PAGE_SOURCES = {
   '/talk/': ['src/data/river-talk.json'],
   '/travel/auckland/': ['src/TravelAuckland.tsx', 'src/travel-data.mjs'],
   '/play/waikato/': ['public/play/waikato'],
+  '/wallpapers/': ['public/wallpapers'],
 };
 
 const nzToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date());
