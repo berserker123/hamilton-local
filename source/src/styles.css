@@ -6542,7 +6542,7 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 .ia-root .hl-tag-price > span { display: grid; align-content: start; gap: 6px; margin: 4px 0 0 4px; }
 .ia-root .hl-tag-price em { font-size: 26px; font-style: normal; line-height: 1; }
 .ia-root .hl-tag-price small { font: 700 13px/1 var(--sans); }
-.ia-root .hl-tag-vs { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(27, 26, 23, .35); font-size: 13px; line-height: 1.5; color: #1b1a17; }
+.ia-root .hl-tag-vs { display: grid; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(27, 26, 23, .35); font-size: 13px; line-height: 1.5; color: #1b1a17; }
 .ia-root .hl-deals-wait { display: flex; gap: 6px 20px; margin-top: 14px; font-size: 14px; line-height: 1.7; color: var(--hl-muted); }
 .ia-root .hl-deals-wait > strong { flex: none; color: var(--hl-ink); }
 .ia-root .hl-deals-wait ul { flex: 1; margin: 0; padding: 0; list-style: none; }

@@ -31,7 +31,7 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
         <strong>{zh ? d.zh : d.en}</strong>
         <span className="hl-tag-store">{d.store}</span>
         <span className="hl-tag-price"><i>$</i><b>{whole}</b><span>{cents !== '00' && <em>{cents}</em>}{d.unit && <small>{d.unit}</small>}</span></span>
-        <span className="hl-tag-vs"><span>{zh ? d.vsZh.replace(/([A-Za-z])$/, "$1 ") + "卖 " : d.vsEn + " "}{money(d.vs)}</span>{d.until && <span>{zh ? `到 ${day(d.until)}` : `to ${enDay(d.until)}`}</span>}</span>
+        <span className="hl-tag-vs"><span>{zh ? d.vsZh : d.vsEn} {money(d.vs)}</span>{d.until && <span>{zh ? `到 ${day(d.until)}` : `to ${enDay(d.until)}`}</span>}</span>
       </li>;
     })}</ul>
     <div className="hl-deals-wait"><strong>{t('先别急', 'Hold off')}</strong><ul>{group.wait.map(w =>
