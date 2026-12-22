@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Waikato Hex Map · 怀卡托大地图 · Hamilton Local</title>
+  <meta name="description" content="The real Waikato region of New Zealand drawn like a 4X strategy map: hex terrain, towns, districts and map overlays, all from public data.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#E6DFD5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1d1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hamilton Local">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <!-- Social cards. Crawlers need absolute URLs: if you host your own copy, change https://hamiltonlocal.nz/play/waikato/ to its address
+       (og:url, og:image, twitter:image, canonical) and the way back in js/ui/siteLinks.js. og-image.jpg is a 1200x630 render of the home view. -->
+  <link rel="canonical" href="https://hamiltonlocal.nz/play/waikato/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hamilton Local">
+  <meta property="og:title" content="Waikato Hex Map: the real Waikato as a strategy-game map">
+  <meta property="og:description" content="The real Waikato drawn like a 4X strategy map: hex terrain, towns and districts, all from public data (Stats NZ 2023 Census and boundaries, OpenStreetMap, NOAA ETOPO1).">
+  <meta property="og:url" content="https://hamiltonlocal.nz/play/waikato/">
+  <meta property="og:image" content="https://hamiltonlocal.nz/play/waikato/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hex map of the Waikato region with town banners, in the style of a strategy game">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Waikato Hex Map: the real Waikato as a strategy-game map">
+  <meta name="twitter:description" content="The real Waikato drawn like a 4X strategy map, from public data.">
+  <meta name="twitter:image" content="https://hamiltonlocal.nz/play/waikato/og-image.jpg">
+  <meta name="twitter:image:alt" content="Hex map of the Waikato region with town banners, in the style of a strategy game">
+  <script>
+  // The map is many small files; if the server drops one, the page would stay on the loading screen for good. Inline, so
+  // it cannot be lost itself. failed(): reload, up to 3 times, then offer "Try again". ready(): the map is up (main.js).
+  window.mapBoot = (function () {
+    var KEY = "hl-waikato-reloads", MAX = 3, reloading = false, up = false;
+    function count() { try { return Number(sessionStorage.getItem(KEY)) || 0; } catch (e) { return MAX; } }
+    function keep(n) { try { if (n) sessionStorage.setItem(KEY, n); else sessionStorage.removeItem(KEY); return true; } catch (e) { return false; } }
+    function offer(text) {
+      var el = document.getElementById("loading");
+      if (up || !el) return;
+      el.className = "error";
+      el.innerHTML = '<div role="alert"><p>' + text + '</p><button type="button" class="btn">Try again</button> <a class="btn" href="/?lang=en">Go to Hamilton Local</a></div>';
+      el.querySelector("button").onclick = function () { keep(0); location.reload(); };
+    }
+    function giveUp() { offer("The map could not load. Check your connection, then try again."); }
+    var slow = setTimeout(function () { if (!reloading) offer("The map is taking longer than usual. You can keep waiting or try again."); }, 25000);
+    return {
+      failed: function () {
+        if (reloading || up) return;
+        var n = count();
+        if (n < MAX && keep(n + 1)) { reloading = true; setTimeout(function () { location.reload(); }, 500 * Math.pow(2, n)); return; }
+        clearTimeout(slow);
+        if (document.getElementById("loading")) giveUp(); else document.addEventListener("DOMContentLoaded", giveUp);
+      },
+      ready: function () { if (reloading) return; up = true; clearTimeout(slow); keep(0); },
+    };
+  })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" onerror="mapBoot.failed()">
+</head>
+<body>
+  <header id="topbar">
+    <a id="site-link" class="brand" href="/?lang=en" title="Back to Hamilton Local"><img class="brand-logo" src="hamilton-local.png" width="26" height="26" alt=""><span class="brand-text">Hamilton Local</span><span class="sr-only">Back to Hamilton Local</span></a>
+    <div id="yields" class="yields" aria-label="Regional yields"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Search towns &amp; districts" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Search towns and districts (/ or Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this view" title="Share: copy a link or download an image"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Keyboard and mouse help" title="Help (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Open the Almanac" title="What every number means and where it comes from"></button>
+    </div>
+  </header>
+
+  <section id="latest" class="latest" aria-label="Latest official figures for the region"></section>
+
+  <section id="intro" class="panel intro" role="dialog" aria-labelledby="intro-title" hidden></section>
+
+  <canvas id="map" role="img" aria-label="Hex map of the Waikato region"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Details"></aside>
+
+  <div id="lens-area">
+    <a class="site-cta" data-site-link href="/?lang=en">Explore Hamilton Local <span aria-hidden="true">→</span></a>
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Choose an overlay"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Overlay legend"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Map overlays">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resources on tiles (R)" title="Show or hide resources on tiles (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+    <!-- Required credit (ODbL, CC BY 4.0): keep it visible on the map at every size. -->
+    <div id="map-credit" class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Stats NZ (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <button id="btn-credits" type="button">Licences</button></div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimap: click to jump" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Show the minimap"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Search results" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Share" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Regional report" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Almanac">
+      <button class="close icon-btn" data-close aria-label="Close the Almanac">✕</button>
+      <nav id="pedia-nav" aria-label="Almanac pages"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">Surveying the land…</div>
+  <script type="module" src="js/main.js" onerror="mapBoot.failed()"></script>
+<!-- Cloudflare Web Analytics: production host only --><script>if(/^(www\.)?hamiltonlocal\.nz$/.test(location.hostname)){var cfb=document.createElement('script');cfb.defer=true;cfb.src='https://static.cloudflareinsights.com/beacon.min.js';cfb.setAttribute('data-cf-beacon','{"token": "e8e882dfcf6f42079e172d0a54d8579f"}');document.head.appendChild(cfb);}</script>
+</body>
+</html>

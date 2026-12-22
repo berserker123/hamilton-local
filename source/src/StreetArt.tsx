@@ -121,7 +121,7 @@ export function StreetArt({ t }: { t: T }) {
     </div>
     {shown.length === 0
       ? <p className="hl-sa-empty">{t('这一区的壁画还在按 Boon 官方地图整理，核对好再放上来。', 'Murals in this area are still being checked against the Boon map.')}</p>
-      : <div className="hl-spot-grid" data-accent="living" data-classic="">{shown.map((m, i) => <DirectoryCard key={m.id} kind="place" icon={Palette} t={t} placeholderIndex={i} label={areaLabel(m.area, t)} labelOnly onDetails={() => setOpen(m)}
+      : <div className="hl-spot-grid" data-accent="living" data-classic="">{shown.map((m, i) => <DirectoryCard key={m.id} classic kind="place" icon={Palette} t={t} placeholderIndex={i} label={areaLabel(m.area, t)} labelOnly onDetails={() => setOpen(m)}
           item={{ id: m.id, name: enTitle(m), zh: m.title_zh, area: areaLabel(m.area, t), address: m.address, introZh: m.description_zh, introEn: m.description_en, url: muralNav(m) }}>
           <p className="hl-sa-artist"><span>{t('作者', 'Artist')} · {credit(m, t)}</span>{!m.verified && <span className="hl-sa-pending">{t('待核实', 'To be verified')}</span>}</p>
         </DirectoryCard>)}</div>}

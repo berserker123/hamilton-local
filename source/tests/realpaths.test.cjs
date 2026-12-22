@@ -5,9 +5,9 @@ const routes=()=>import('../src/site-routes.mjs');
 
 test('every current section and tab round-trips through a canonical trailing-slash URL',async()=>{
   const {PAGES,readRoute,href,legacyHashPath}=await routes();
-  const tabs={tools:['bins','lookup','urgent','bus','pay','checklist','benefits','gst','units','seasonal','other'],living:['grocers','dining','places','dogs','street-art','upick','stays','travel','festive'],weekend:['picks','markets'],kids:['map','places','parties'],services:['home','trades','daily','pets','advisors']};
+  const tabs={tools:['bins','lookup','urgent','bus','pay','checklist','benefits','car','gst','units','seasonal','other'],living:['grocers','dining','places','dogs','street-art','upick','stays','travel','festive'],weekend:['picks','markets'],kids:['map','places','parties'],services:['home','trades','daily','pets','advisors']};
   const sectionPages=PAGES.filter(p=>!p.path.startsWith('/talk/')&&!p.path.startsWith('/travel/'));
-  assert.equal(sectionPages.length,39);
+  assert.equal(sectionPages.length,40);
   assert.ok(!PAGES.some(p=>p.path.startsWith('/news/')));
   assert.deepEqual(readRoute('/news/'),{route:'talk',tab:'',q:'',at:''});
   assert.deepEqual(readRoute('/news/old-story/'),{route:'talk',tab:'',q:'',at:''});
@@ -94,8 +94,8 @@ test('each static document has distinct title, description, canonical and matchi
   assert.doesNotMatch(retiredHtml,/黑五/);
   const sitemap=renderSitemap();
   const excluded=['/services/home/','/services/trades/','/services/daily/','/services/advisors/','/search/'];
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,PAGES.filter(p=>!p.noindex).length);
-  for(const path of ['/tools/bus/','/living/festive/','/services/pets/','/whatson/picks/','/living/dining/'])assert.ok(sitemap.includes('https://hamiltonlocal.nz'+path),path);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,PAGES.filter(p=>!p.noindex).length+1,'the pages and the Waikato Hex Map');
+  for(const path of ['/play/waikato/','/tools/bus/','/living/festive/','/services/pets/','/whatson/picks/','/living/dining/'])assert.ok(sitemap.includes('https://hamiltonlocal.nz'+path),path);
   assert.ok(!sitemap.includes('/living/blackfriday/'),'retired Black Friday URL is out of the sitemap');
   for(const path of excluded){
     assert.ok(!sitemap.includes('<loc>https://hamiltonlocal.nz'+path+'</loc>'),path+' must be excluded from sitemap');

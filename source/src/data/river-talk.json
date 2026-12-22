@@ -47,13 +47,105 @@
   ],
   "articles": [
     {
+      "id": "hamilton-student-start-2027",
+      "board": "levels",
+      "topics": [
+        "travel"
+      ],
+      "format": "long",
+      "layout": "hub",
+      "featured": 1,
+      "pinUntil": "2027-03-07",
+      "season": {
+        "zh": "留学生专题",
+        "en": "New student guide",
+        "with": [
+          "hamilton-student-transport",
+          "hamilton-student-discounts-2027",
+          "hamilton-second-hand-shops",
+          "hamilton-libraries-free",
+          "hamilton-rent-by-suburb",
+          "nz-student-part-time-work",
+          "convert-overseas-driver-licence-nz"
+        ]
+      },
+      "cover": "/covers/hamilton-student-start-2027.png",
+      "coverAltZh": "2 月来汉密尔顿读书封面：怀卡托大学 3 月 1 日开课，Wintec 迎新 1 月 29 日起",
+      "coverAltEn": "Cover: starting study in Hamilton, Waikato classes begin 1 March, Wintec orientation from 29 January",
+      "published": "2027-01-04",
+      "checked": "2026-12-21",
+      "validUntil": "2027-03-31",
+      "kickerZh": "留学生开学季",
+      "kickerEn": "New student guide",
+      "titleZh": "2027 年 2 月来汉密尔顿读书：从订机票到安顿下来，按顺序看这一页",
+      "titleEn": "Starting study in Hamilton in 2027: what to do, in order",
+      "answerZh": "怀卡托大学 2 月 22–26 日迎新，3 月 1 日开课；Wintec 国际学生迎新在 1 月 29 日、2 月 5 日和 2 月 19 日。出发前先办签证、保险和接机，核实不了的房东不要转押金；到了再按顺序办公交卡、买菜、打工和驾照。",
+      "answerEn": "Waikato orientation runs 22–26 February with classes from 1 March; Wintec holds international orientation on 29 January, 5 February and 19 February. Sort your visa, insurance and airport pickup before you fly, never pay a bond to someone you cannot verify, then work through buses, groceries, jobs and your licence once you arrive.",
+      "whoZh": "2027 年 2 月前后来汉密尔顿读书的留学生和他们的家人。",
+      "whoEn": "International students starting in Hamilton around February 2027, and their families.",
+      "statsZh": [
+        [
+          "怀大开课",
+          "3 月 1 日",
+          "迎新周 2 月 22–26 日"
+        ],
+        [
+          "Wintec 国际生迎新",
+          "1 月 29 日起",
+          "另有 2 月 5 日、19 日"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Waikato classes start",
+          "1 March",
+          "Orientation 22–26 Feb"
+        ],
+        [
+          "Wintec orientation",
+          "From 29 Jan",
+          "Also 5 and 19 Feb"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "University of Waikato · Key dates",
+          "url": "https://www.waikato.ac.nz/study/key-university-dates/"
+        },
+        {
+          "label": "University of Waikato · Pre-arrival checklist",
+          "url": "https://www.waikato.ac.nz/study/apply/pre-arrival-checklist-for-international-students/"
+        },
+        {
+          "label": "Wintec · International orientation",
+          "url": "https://www.wintec.ac.nz/international/studentsupport/on-your-first-day"
+        },
+        {
+          "label": "NZ Police · Rental scams",
+          "url": "https://www.police.govt.nz/node/76203"
+        },
+        {
+          "label": "Consumer Protection · Preparing to rent",
+          "url": "https://consumerprotection.govt.nz/help-product-service/buying-or-renting-a-house/preparing-to-rent"
+        }
+      ],
+      "followUp": {
+        "titleZh": "在汉密尔顿读书，或者马上要来？",
+        "titleEn": "Studying in Hamilton, or about to?",
+        "textZh": "扫码加我微信好友，备注「留学生」，我拉你进汉密尔顿留学生群。到了有不清楚的，也可以在群里问。",
+        "textEn": "Add us on WeChat with the note \"student\" and we will invite you to the Hamilton Chinese student group.",
+        "hintZh": "在微信里打开本页，可长按二维码识别；在电脑上看，用手机微信「扫一扫」即可。",
+        "hintEn": "Inside WeChat, long press the code. On a computer, scan it with WeChat on your phone."
+      }
+    },
+    {
       "id": "hamilton-early-learning-guide",
       "board": "levels",
       "topics": [
         "kids"
       ],
       "format": "long",
-      "featured": 1,
+      "featured": 2,
       "cover": "/covers/hamilton-early-learning-guide.png",
       "coverAltZh": "汉密尔顿幼儿园怎么选封面：167 家早教中心，126 家收两岁以下",
       "coverAltEn": "Cover: choosing early learning in Hamilton, 167 centres, 126 take under-2s",
@@ -147,7 +239,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 2,
+      "featured": 3,
       "cover": "/covers/hamilton-primary-intermediate-2026.png",
       "coverAltZh": "汉密尔顿小学与初中选校指南封面：43 所学校，ERO 评估、EQI、学区",
       "coverAltEn": "Cover: Hamilton primary and intermediate school guide, 43 schools, ERO reviews, Equity Index and zones",
@@ -213,7 +305,7 @@
         "kids"
       ],
       "format": "long",
-      "featured": 3,
+      "featured": 4,
       "cover": "/covers/hamilton-high-schools-2025.png",
       "coverAltZh": "汉密尔顿 15 所高中 2025 NCEA 数据一览封面：汉密尔顿市离校生 NCEA 三级达标率 55.3%，全国 59.0%",
       "coverAltEn": "Cover: Hamilton's 15 high schools, 2025 NCEA data. Hamilton City 55.3%, national average 59.0%",
@@ -820,38 +912,38 @@
       "coverAltZh": "Hamilton Pools 夏天游泳封面：学生 5 纽币，5 岁以下免费",
       "coverAltEn": "Cover: Hamilton pools, students NZ$5, under-5s free",
       "published": "2027-01-02",
-      "checked": "2026-12-12",
+      "checked": "2026-12-22",
       "validUntil": "2027-04-30",
       "kickerZh": "夏天去哪游泳",
       "kickerEn": "Where to swim",
-      "titleZh": "汉密尔顿夏天去哪游泳：两个市立泳池票价和玩法",
-      "titleEn": "Swimming in Hamilton this summer: the two city pools, prices and extras",
-      "answerZh": "汉密尔顿有两个市立泳池：Te Rapa 的 Waterworld 成人 8.80 纽币，Melville 的 Gallagher Aquatic Centre 成人 7.50 纽币。学生、65 岁以上和持社区服务卡的都是 5 纽币，5 岁以下免费。去怀卡托河游泳要格外小心。",
-      "answerEn": "Hamilton has two city pools: Waterworld in Te Rapa (adults NZ$8.80) and Gallagher Aquatic Centre in Melville (adults NZ$7.50). Students, over-65s and Community Services Card holders pay NZ$5 at both, and under-5s swim free. Take extra care swimming in the Waikato River.",
+      "titleZh": "汉密尔顿夏天去哪游泳：6 个泳池的票价和时间",
+      "titleEn": "Swimming in Hamilton this summer: six pools, prices and hours",
+      "answerZh": "汉密尔顿有两个市立泳池：Te Rapa 的 Waterworld 成人 8.80 纽币，Melville 的 Gallagher Aquatic Centre 成人 7.50 纽币。学生、65 岁以上和持社区服务卡的都是 5 纽币，5 岁以下免费。Fairfield College、Hillcrest Normal School、Te Rapa Primary 和 Hamilton Boys' High 四所学校的泳池夏天也对外开放，成人 4 到 6 纽币。去怀卡托河游泳要格外小心。",
+      "answerEn": "Hamilton has two city pools: Waterworld in Te Rapa (adults NZ$8.80) and Gallagher Aquatic Centre in Melville (adults NZ$7.50). Students, over-65s and Community Services Card holders pay NZ$5 at both, and under-5s swim free. Four school pools also open to the public this summer: Fairfield College, Hillcrest Normal School, Te Rapa Primary and Hamilton Boys' High (adults NZ$4 to NZ$6). Take extra care swimming in the Waikato River.",
       "whoZh": "想在汉密尔顿游泳、带孩子玩水的家庭和学生。",
       "whoEn": "Families and students looking for a swim in Hamilton.",
       "statsZh": [
         [
           "学生、65+、CSC",
           "5 纽币",
-          "两个泳池都一样"
+          "两个市立泳池都一样"
         ],
         [
           "5 岁以下",
           "免费",
-          "要有付费成人陪同"
+          "市立泳池，要有付费成人陪同"
         ]
       ],
       "statsEn": [
         [
           "Students, 65+, CSC",
           "NZ$5",
-          "at both pools"
+          "at both city pools"
         ],
         [
           "Under 5",
           "Free",
-          "with a paying adult"
+          "city pools, with a paying adult"
         ]
       ],
       "sources": [
@@ -862,6 +954,14 @@
         {
           "label": "Hamilton Pools · Gallagher Aquatic Centre",
           "url": "https://www.hamiltonpools.co.nz/facilities/gallagher-aquatic-centre/"
+        },
+        {
+          "label": "Hamilton Pools · Summer hours (outdoor pool and slides)",
+          "url": "https://www.hamiltonpools.co.nz/notices/summer-hours"
+        },
+        {
+          "label": "Hamilton Pools · Partner pools (schools)",
+          "url": "https://www.hamiltonpools.co.nz/facilities/partner-pools"
         },
         {
           "label": "NZ Police · Caution urged when swimming in the Waikato River",
@@ -1169,6 +1269,39 @@
     }
   ],
   "news": [
+    {
+      "id": "rego-label-ends-march-2027",
+      "date": "2026-12-15",
+      "until": "2027-03-31",
+      "topics": [
+        "travel",
+        "money"
+      ],
+      "titleZh": "明年 3 月 1 日起，车窗不用再贴 rego 标签",
+      "titleEn": "No more windscreen rego labels from 1 March 2027",
+      "bodyZh": "NZTA 宣布，从 2027 年 3 月 1 日起，续了 rego 就算有效，不再需要在挡风玻璃上贴标签。rego 本身照样要按时续，过期照样会被罚款，只是不会再因为没贴标签被罚。警察和停车管理员会直接查车牌。想要实体标签的，续 rego 时可以免费申请。NZTA 还说，WOF 和 COF 标签也会有类似变化，细节之后公布。",
+      "bodyEn": "NZTA says that from 1 March 2027, once you've renewed your rego it will be current without a windscreen label. You still need a current licence and can still be fined if it lapses, just not for a missing label. Police and parking wardens check the plate number. A physical label is free if requested at renewal. NZTA says WoF and CoF labels will see similar changes, with details to come.",
+      "takeZh": "没了标签就看不到到期日，在 NZTA 网站或 NZTA app 查一下自己的 rego 哪天到期，记到日历里。",
+      "takeEn": "Without a label you won't see the expiry date, so check it on the NZTA website or app and put it in your calendar.",
+      "source": "1News",
+      "url": "https://www.1news.co.nz/2026/12/15/drivers-can-soon-ditch-the-rego-label-from-their-windscreens/"
+    },
+    {
+      "id": "holiday-kerbside-collections-2026",
+      "date": "2026-12-14",
+      "until": "2027-01-04",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "圣诞和元旦两个周五，收垃圾改到周六",
+      "titleEn": "Friday bin collections move to Saturday over Christmas and New Year",
+      "bodyZh": "汉密尔顿市议会提醒：平时周五收垃圾的，12 月 25 日那周改到 12 月 26 日（周六）早上 7 点前放桶；1 月 1 日那周改到 1 月 2 日（周六）早上 7 点前放桶。其他收运日不变，2027 年 1 月 4 日（周一）起恢复正常。",
+      "bodyEn": "Hamilton City Council says if your usual collection day is Friday 25 December, put your bins out by 7am on Saturday 26 December; if it's Friday 1 January, put them out by 7am on Saturday 2 January. All other days stay the same, and regular collections resume from Monday 4 January 2027.",
+      "takeZh": "周五收垃圾的人家，这两个周六早上 7 点前记得把桶推出去。",
+      "takeEn": "If your bins go out on Fridays, put them out by 7am on those two Saturdays instead.",
+      "source": "Hamilton City Council",
+      "url": "https://hamilton.govt.nz/your-council/news/holiday-reminder-changes-to-hamiltons-kerbside-collections"
+    },
     {
       "id": "personal-cyber-scam-precautions",
       "date": "2026-12-12",

@@ -18,7 +18,11 @@ Phone and tablet header (below 1200px), option A, Frank 2026-11-30: the header u
 
 ## Homepage order
 
-Frank, 2026-12-14: the 剪羊毛 sheep card (HomeSheep) is the first block below the hero. It was tried inside the hero and looked out of place, so keep the hero free of it. The other blocks keep their order.
+Frank, 2026-12-19: the Waikato Hex Map strip (HomeMap) is the first block below the hero, directly above the sheep strip and twice its height. Words sit on solid navy; the map picture fills the right end.
+
+Frank, 2026-12-22: the sheep strip is off the homepage for now; the game stays at /play/sheep/ and under other tools. The next note is history.
+
+Frank, 2026-12-14: the 剪羊毛 sheep card (HomeSheep) is the first block below the hero. It was tried inside the hero and looked out of place, so keep the hero free of it. The other blocks keep their order. 2026-12-16: the big card took too much room, so it is now one slim green strip (about a third of the old height) on every screen, sheep peeking out on the right.
 
 Frank, 2026-11-30: six blocks below the hero, nothing repeated. Deals banner (Black Friday, then Festive deals 2–26 Dec); 常用工具 with the 一键查 address bar inside it, above the tool tiles (the address data loads only when someone clicks the box); 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar); 屯里食堂 (dice and occasion links); 屯里二三事; subscribe form. The stats block and the scrolling shortcuts were removed as duplicates.
 
@@ -55,6 +59,8 @@ Every section sub-tab bar uses one full-width rounded track. On a desktop the it
 免费 is honey yellow. 待确认, TBC, and TBA are dusty blue, including a 时间待确认 time label. Priced pills are clay. Closed or sold-out pills are the faded outline. 免费入场 is shown as 免费, and Free in English. Qualifiers such as 免费，需报名 stay as written.
 
 ## Header
+
+First language (Frank, 2026-12-19, src/site-lang.mjs): Chinese if Chinese is anywhere in the browser's language list, else English. A choice made before wins. When English was only guessed, a 切换到中文 button shows under the language pill.
 
 The theme control reads 换个风格 in Chinese and Switch style in English (Frank, 2026-11-27), with the sun or moon icon before the words, and matches the language pill. The language pill stays beside it. On phone widths both pills get smaller together so the logo and name still fit.
 

@@ -35,7 +35,7 @@ function StayDetail({ item, t, close }: { item: Item; t: T; close: () => void })
   }, []);
   return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-stay-detail" aria-labelledby="stay-detail-title" onCancel={e => { e.preventDefault(); close(); }}><div className="sb-modal-heading"><h2 id="stay-detail-title">{t(item.zh, item.name)}</h2><button autoFocus className="sb-action" aria-label={t('关闭', 'Close')} onClick={close}><X /></button></div><p className="ia-secondary-name">{item.name}</p>{item.photo && <figure className="ia-detail-photo"><img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /></figure>}<p>{t(item.introZh, item.introEn)}</p>{item.phone && <p><a href={"tel:" + item.phone.replace(/\s/g, "")}>{item.phone}</a>{item.mobile && <> · <a href={"tel:" + item.mobile.replace(/\s/g, "")}>{item.mobile}</a></>}</p>}<p className="sb-icon-line"><MapPin aria-hidden="true" />{item.address}</p><a className="sb-action" href={item.url} target="_blank" rel="noopener noreferrer">{t('住宿详情与预订', 'Property details & booking')}<ArrowUpRight aria-hidden="true" /></a><FeedbackLink section={item.name} /></dialog>;
 }
-export function DirectoryCard({ item, t, label, labelOnly, kind, icon, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; labelOnly?: boolean; official?: boolean; kind: CardKind; icon?: typeof Cherry; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
+export function DirectoryCard({ item, t, label, labelOnly, classic, kind, icon, placeholderIndex, children, onDetails }: { item: Item; t: T; label?: string; labelOnly?: boolean; classic?: boolean; official?: boolean; kind: CardKind; icon?: typeof Cherry; placeholderIndex?: number; children?: React.ReactNode; onDetails?: () => void }) {
   const chinese = t('中', 'en') !== 'en';
   const Icon = icon || (kind === 'stay' ? BedDouble : kind === 'pet' ? PawPrint : Cherry);
   const pill = label ? (labelOnly ? label : `${label} · ${item.area}`) : item.area;
@@ -46,7 +46,7 @@ export function DirectoryCard({ item, t, label, labelOnly, kind, icon, placehold
     <div className="hl-spot-media">
       {item.photo ? <img src={'./photos/' + item.photo} alt={item.photoAlt || item.name} /> : <div className="hl-spot-fallback" aria-hidden="true"><Icon /><PhotoPlaceholderCaption id={item.id} index={placeholderIndex} t={t} /></div>}
       <span className="hl-spot-pill">{pill}</span>
-      {onDetails ? <button type="button" className="hl-spot-info" aria-label={kind === 'stay' ? t('查看住宿详情', 'View stay details') : t('查看详情', 'View details')} onClick={() => onDetails()}><Info aria-hidden="true" /></button> : <a className="hl-spot-info" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={t('查看来源', 'View source')}><Info aria-hidden="true" /></a>}
+      {onDetails ? <button type="button" className="hl-spot-info" aria-label={kind === 'stay' ? t('查看住宿详情', 'View stay details') : t('查看来源与详情', 'View source and details')} onClick={() => onDetails()}><Info aria-hidden="true" /></button> : <a className="hl-spot-info" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={t('查看来源', 'View source')}><Info aria-hidden="true" /></a>}
     </div>
     <div className="hl-spot-body">
       <h3 lang={chinese ? 'zh-CN' : 'en-NZ'}>{chinese ? item.zh : item.name}</h3>
@@ -56,8 +56,10 @@ export function DirectoryCard({ item, t, label, labelOnly, kind, icon, placehold
       {item.phone && <p className="hl-spot-phone"><a href={'tel:' + item.phone.replace(/\s/g, '')}>{item.phone}</a></p>}
       {scenes.length > 0 && <div className="hl-spot-scenes">{scenes.slice(0, 2).map(x => <span key={x}>{x}</span>)}{scenes.length > 2 && <em>+{scenes.length - 2}</em>}</div>}
       <div className="hl-spot-foot">
-        <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
-        <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>
+        {classic
+          ? <a className="hl-spot-address" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /><span>{item.address}</span></a>
+          : <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{item.address}</span></p>}
+        {!classic && <a className="hl-spot-icon" href={mapHref} target="_blank" rel="noopener noreferrer" aria-label={t('地图 / 导航', 'Map / Directions')}><MapPin aria-hidden="true" /></a>}
         <CopyAddress address={item.address} t={t} />
         {onDetails ? <button type="button" className="hl-spot-cta hl-sr-only" onClick={() => onDetails()}>{t('查看详情', 'View details')}</button> : <a className="hl-spot-cta hl-sr-only" href={item.url} target="_blank" rel="noopener noreferrer">{t('查看详情', 'View details')}</a>}
       </div>
@@ -72,7 +74,7 @@ export function Stays({ t }: { t: T }) {
   const FILTERS: [string, string, string, string | null][] = [['all', '全部', 'All', null], ['kitchen', '带厨房', 'Kitchen', '厨房'], ['hospital', '邻近医院', 'Near hospital', '医院'], ['base', '靠近 The Base', 'Near The Base', 'The Base']];
   const word = FILTERS.find(f => f[0] === filter)?.[3];
   const shown = word ? STAYS.filter(s => s.introZh.includes(word)) : STAYS;
-  return <section id="stays" className="v25-directory"><div className="v25-directory-heading"><BilingualTitle as="h2" zh={`亲友住宿 · ${STAYS.length} 家`} en={`Family stays · ${STAYS.length}`} t={t} /><p>{t('按区域找一处落脚点，房型、价格与空房请查看住宿页面。', 'Find a place to stay by area. Check the property page for rooms, prices and availability.')}</p></div><div className="hl-filter-chips" role="group" aria-label={t('筛选住宿', 'Filter stays')}>{FILTERS.map(([id, zh, en, w]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{t(zh, en)}<span>{w ? STAYS.filter(s => s.introZh.includes(w)).length : STAYS.length}</span></button>)}</div><div className="hl-spot-grid" data-accent="living" data-classic="">{shown.map((item, index) => <DirectoryCard key={item.id} item={item} label={item.type} kind="stay" t={t} placeholderIndex={index} onDetails={() => setSelected(item)} />)}</div>{selected && <StayDetail item={selected} t={t} close={() => setSelected(null)} />}</section>;
+  return <section id="stays" className="v25-directory"><div className="v25-directory-heading"><BilingualTitle as="h2" zh={`亲友住宿 · ${STAYS.length} 家`} en={`Family stays · ${STAYS.length}`} t={t} /><p>{t('按区域找一处落脚点，房型、价格与空房请查看住宿页面。', 'Find a place to stay by area. Check the property page for rooms, prices and availability.')}</p></div><div className="hl-filter-chips" role="group" aria-label={t('筛选住宿', 'Filter stays')}>{FILTERS.map(([id, zh, en, w]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{t(zh, en)}<span>{w ? STAYS.filter(s => s.introZh.includes(w)).length : STAYS.length}</span></button>)}</div><div className="hl-spot-grid" data-accent="living" data-classic="">{shown.map((item, index) => <DirectoryCard key={item.id} item={item} label={item.type} classic kind="stay" t={t} placeholderIndex={index} onDetails={() => setSelected(item)} />)}</div>{selected && <StayDetail item={selected} t={t} close={() => setSelected(null)} />}</section>;
 }
 // Frank 2026-12-08: pet shops removed; the guide keeps pet services only. Shop data stays in pets-v25.json.
 const PET_ORDER = ['vets', 'dog-parks', 'boarding', 'grooming', 'daycare'];
@@ -87,10 +89,10 @@ export function Pets({ t }: { t: T }) {
       <BilingualTitle as="h2" zh={group.zh} en={group.en} t={t} />
       {group.id === 'dog-parks'
         ? <a className="hl-hub-card hl-hub-link" href={href('living', 'dogs')}><span className="hl-hub-row"><span className="hl-hub-copy"><span className="hl-hub-title">{t('遛狗好去处', 'Dog walks')}</span><span className="hl-hub-sub">{t('市内免牵引绳区域和可松绳时段、周边围栏狗区和海滩，以及哪些地方别带狗。', 'Off-leash areas in the city and their set times, fenced dog parks and beaches nearby, and where dogs cannot go.')}</span></span><ArrowRight className="hl-hub-arrow" aria-hidden="true" /></span></a>
-        : <div className="hl-spot-grid" data-accent="services" data-classic="">{group.items.map((item, index) => <DirectoryCard key={item.id} item={item} kind="pet" t={t} placeholderIndex={offsets[groupIndex] + index} />)}</div>}
+        : <div className="hl-spot-grid" data-accent="services" data-classic="">{group.items.map((item, index) => <DirectoryCard key={item.id} item={item} classic kind="pet" t={t} placeholderIndex={offsets[groupIndex] + index} />)}</div>}
     </section>)}
   </section>;
 }
 export function UPick({ t }: { t: T }) {
-  return <section id="upick" className="v25-directory v25-directory-group"><div className="v25-directory-heading"><BilingualTitle as="h2" zh="季节采摘" en="U-Pick farms" t={t} /><p>{t('果季与开放日随天气、成熟度和余量变化；出发前请确认开放。未核实的月份标为「待确认」。', 'Seasons and opening days vary with weather, ripeness and availability. Confirm opening before visiting. Unverified months are marked Unconfirmed.')}</p></div><div className="hl-spot-grid" data-accent="living" data-classic="">{UPICK.map((item, index) => <DirectoryCard key={item.id} item={item} t={t} kind="upick" placeholderIndex={index} official><p className="v25-season">{t(item.fruitZh, item.fruitEn)}<br />{t('采摘月份：', 'Picking months: ')}{t(item.seasonZh, item.seasonEn)}</p><p className="v25-confirm">{t('出发前请确认开放', 'Confirm opening before visiting')}</p></DirectoryCard>)}</div></section>;
+  return <section id="upick" className="v25-directory v25-directory-group"><div className="v25-directory-heading"><BilingualTitle as="h2" zh="季节采摘" en="U-Pick farms" t={t} /><p>{t('果季与开放日随天气、成熟度和余量变化；出发前请确认开放。未核实的月份标为「待确认」。', 'Seasons and opening days vary with weather, ripeness and availability. Confirm opening before visiting. Unverified months are marked Unconfirmed.')}</p></div><div className="hl-spot-grid" data-accent="living" data-classic="">{UPICK.map((item, index) => <DirectoryCard key={item.id} item={item} classic t={t} kind="upick" placeholderIndex={index} official><p className="v25-season">{t(item.fruitZh, item.fruitEn)}<br />{t('采摘月份：', 'Picking months: ')}{t(item.seasonZh, item.seasonEn)}</p><p className="v25-confirm">{t('出发前请确认开放', 'Confirm opening before visiting')}</p></DirectoryCard>)}</div></section>;
 }

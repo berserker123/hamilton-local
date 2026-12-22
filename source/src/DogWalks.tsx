@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
-import { Ban, Check } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Ban, Check, MapPin, X } from 'lucide-react';
 import DOGS from './dog-walks.json';
 import PLACES from './places.json';
 import { DirectoryHeading, BilingualTitle } from './BilingualTitle';
 import { DirectoryCard } from './LocalDirectories';
 
 type T = (zh: string, en: string) => string;
-type PhotoFields = { photo?: string; photoAlt?: string; photoCredit?: string; photoLicense?: string; photoLicenseUrl?: string; photoSource?: string };
-type Pick = { id: string; name: string; zh: string; area: string; address: string; groups: string[]; labelZh: string; labelEn: string; introZh: string; introEn: string; noteZh: string; noteEn: string; url: string; sources: string[]; photoFrom?: string };
+type PhotoFields = { photo?: string; photoAlt?: string; photoAltEn?: string; photoCredit?: string; photoLicense?: string; photoLicenseUrl?: string; photoSource?: string };
+type Pick = { id: string; name: string; zh: string; area: string; address: string; groups: string[]; labelZh: string; labelEn: string; introZh: string; introEn: string; noteZh: string; noteEn: string; url: string; sources: string[]; photoFrom?: string; photoNoteZh?: string; photoNoteEn?: string } & PhotoFields;
 type Park = { name: string; area: string; rule: string; noteZh?: string; noteEn?: string };
 
-/** Photos (with author and licence) come from the same place's record in places.json. */
-export const DOG_PICKS = (DOGS.picks as Pick[]).map(pick => {
-  const place = (PLACES as unknown as (PhotoFields & { id: string })[]).find(p => p.id === pick.photoFrom);
-  return place ? { ...pick, photo: place.photo, photoAlt: place.photoAlt, photoCredit: place.photoCredit, photoLicense: place.photoLicense, photoLicenseUrl: place.photoLicenseUrl, photoSource: place.photoSource } : pick as Pick & PhotoFields;
+/** A pick has its own photo, or borrows one (with author and licence) from a record in places.json. */
+export const DOG_PICKS: Pick[] = (DOGS.picks as Pick[]).map(pick => {
+  const place = (PLACES as unknown as (PhotoFields & { id: string; en: { photoAlt?: string } })[]).find(p => p.id === pick.photoFrom);
+  return place ? { ...pick, photo: place.photo, photoAlt: place.photoAlt, photoAltEn: place.en.photoAlt, photoCredit: place.photoCredit, photoLicense: place.photoLicense, photoLicenseUrl: place.photoLicenseUrl, photoSource: place.photoSource } : pick;
 });
 
 export const DOG_FILTERS: [string, string, string][] = [
@@ -33,8 +33,38 @@ function ParkList({ parks, t }: { parks: Park[]; t: T }) {
   </li>)}</ul>;
 }
 
+/** Same dialog as 日常好去处. */
+function DogDetail({ item, t, close }: { item: Pick; t: T; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef(document.activeElement as HTMLElement | null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const old = document.body.style.overflow;
+    dialog.showModal(); document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = old; dialog.close(); opener.current?.focus({ preventScroll: true }); };
+  }, []);
+  const outside = (e: React.MouseEvent<HTMLDialogElement>) => {
+    if (e.target !== e.currentTarget) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  };
+  return <dialog ref={ref} className="sb-modal ia-dialog sb-dark ia-place-detail" aria-labelledby="dog-detail-title" onCancel={e => { e.preventDefault(); close(); }} onClick={outside}>
+    <div className="sb-modal-heading"><h2 id="dog-detail-title">{t(item.zh, item.name)}</h2><button autoFocus className="sb-action" onClick={close} aria-label={t('关闭', 'Close')}><X /></button></div>
+    {item.photo && <figure className="ia-detail-photo"><img src={'./photos/' + item.photo} alt={t(item.photoAlt!, item.photoAltEn!)} /></figure>}
+    {t('zh', 'en') === 'zh' && <p className="ia-secondary-name">{item.name}</p>}
+    {item.photoNoteZh && <p className="hl-dogs-photo-note">{t(item.photoNoteZh, item.photoNoteEn!)}</p>}
+    <p><strong>{t(item.labelZh, item.labelEn)}</strong></p>
+    <p>{t(item.introZh, item.introEn)}</p>
+    <p>{t(item.noteZh, item.noteEn)}</p>
+    <p className="sb-icon-line"><MapPin aria-hidden="true" /><span>{item.address}</span></p>
+    <p><a className="sb-action" href={item.url} target="_blank" rel="noopener noreferrer">{t('打开来源', 'Open source')}<ArrowUpRight aria-hidden="true" /></a></p>
+  </dialog>;
+}
+
 export function DogWalks({ t }: { t: T }) {
   const [filter, setFilter] = useState('every');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = DOG_PICKS.find(p => p.id === openId);
   const inGroup = (id: string) => DOG_PICKS.filter(p => id === 'every' || p.groups.includes(id));
   const parks = DOGS.parks as Park[];
   const anyTime = parks.filter(p => p.rule === 'all'), timed = parks.filter(p => p.rule !== 'all');
@@ -42,7 +72,8 @@ export function DogWalks({ t }: { t: T }) {
   return <section id="dogs" className="v25-directory">
     <DirectoryHeading zh={`遛狗好去处 · ${DOG_PICKS.length} 处`} en={`Dog walks · ${DOG_PICKS.length}`} introZh={`哪里能松绳、哪里要牵绳、哪里别带狗去。规定会变，以现场标识为准；${DOGS.checkedAt} 核对。`} introEn={`Where dogs can run off lead, where they need a lead, and where they cannot go. Rules change, so follow the signs on site. Checked ${DOGS.checkedAt}.`} t={t} />
     <div className="hl-filter-rows"><div className="hl-filter-chips" role="group" aria-label={t('筛选遛狗去处', 'Filter dog walks')}>{DOG_FILTERS.map(([id, zh, en]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{t(zh, en)}<span>{inGroup(id).length}</span></button>)}</div></div>
-    <div className="hl-spot-grid" data-accent="living">{inGroup(filter).map((item, index) => <DirectoryCard key={item.id} item={item} label={t(item.labelZh, item.labelEn)} labelOnly kind="pet" t={t} placeholderIndex={index}><p className="hl-dogs-rule">{t(item.noteZh, item.noteEn)}</p></DirectoryCard>)}</div>
+    <div className="hl-spot-grid" data-accent="living" data-classic="">{inGroup(filter).map((item, index) => <DirectoryCard key={item.id} item={{ ...item, photoAlt: t(item.photoAlt || '', item.photoAltEn || '') }} label={t(item.labelZh, item.labelEn)} classic kind="pet" t={t} placeholderIndex={index} onDetails={() => setOpenId(item.id)}><p className="hl-dogs-rule">{t(item.noteZh, item.noteEn)}</p></DirectoryCard>)}</div>
+    {open && <DogDetail item={open} t={t} close={() => setOpenId(null)} />}
 
     <section className="hl-dogs-block" aria-labelledby="dogs-no-go">
       <h2 id="dogs-no-go">{t('这些地方别带狗', 'Leave the dog at home')}</h2>

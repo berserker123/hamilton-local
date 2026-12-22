@@ -956,12 +956,6 @@ body, .ia-root { background: var(--charcoal); color: #eeede6; font-family: var(-
   min-width: calc(100vw - var(--window-side) - var(--window-side));
   object-fit: cover;
 }
-.sb-window-ground {
-  position: absolute; inset: auto 0 0; height: 23%; overflow: hidden;
-  mask-image: linear-gradient(transparent, #000 54%);
-  -webkit-mask-image: linear-gradient(transparent, #000 54%);
-}
-.sb-window-near { animation-duration: 14s; filter: blur(1.4px); }
 .sb-window-rim {
   border: var(--window-border) solid #30362e;
   box-shadow: 0 0 0 2px #b1a68a88, 0 0 0 7px #181e1a,
@@ -5475,14 +5469,22 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact:has(> .sb-tab:n
   .hl-compact th, .hl-compact td { padding: 9px 10px; border-bottom: 1px solid var(--hl-line); text-align: left; vertical-align: middle; white-space: normal; }
   .hl-compact th { background: color-mix(in srgb, var(--hl-accent) 12%, var(--hl-surface)); font-size: 13px; }
   .hl-compact th:not(:first-child), .hl-compact td.hl-compact-num { width: 1%; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-  /* Word ratings (e.g. ERO 读/写/数) are longer than numbers: let them wrap so the page never scrolls sideways. */
   .hl-compact th:not(:first-child), .hl-compact td.hl-compact-num { white-space: normal; }
+  /* Word columns (ERO 读/写/数, attendance): left-aligned, never squeezed to one character a line. */
+  .hl-compact th.hl-compact-words, .hl-compact td.hl-compact-words { width: auto; min-width: 88px; white-space: normal; text-align: left; }
+  .hl-compact td.hl-compact-words { color: var(--hl-ink); font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .hl-compact .hl-th-sort { white-space: normal; text-align: inherit; }
+  .hl-compact-rating { display: grid; gap: 2px; margin: 0; }
+  .hl-compact-rating div { display: flex; gap: 6px; white-space: nowrap; }
+  .hl-compact-rating dt { color: var(--hl-muted); font-weight: 600; }
+  .hl-compact-rating dd { margin: 0; }
   .hl-compact td.hl-compact-num { color: var(--hl-ink); font-size: 15px; font-weight: 800; }
   .hl-compact tbody tr:last-child td { border-bottom: 0; }
   .hl-compact-name { display: grid; gap: 2px; width: 100%; padding: 0; border: 0; background: none; color: var(--hl-ink); font: inherit; text-align: left; cursor: pointer; }
   .hl-compact-name strong { font-size: 14px; font-weight: 700; line-height: 1.35; }
-  .hl-compact-name strong::after { content: ' ›'; color: var(--hl-clay); }
-  .hl-compact-open .hl-compact-name strong::after { content: ' ⌄'; }
+  .hl-compact-name strong::after { content: '\00a0›'; color: var(--hl-clay); }
+  .hl-compact-open .hl-compact-name strong::after { content: '\00a0⌄'; }
+  .hl-compact-name small span { white-space: nowrap; }
   .hl-compact-name small { color: var(--hl-muted); font-size: 11px; font-weight: 600; }
   .hl-compact-name:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 2px; border-radius: 4px; }
   .hl-compact-open td { background: color-mix(in srgb, var(--hl-accent) 7%, var(--hl-surface)); }
@@ -5940,6 +5942,8 @@ html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid 
    controls in the header, numbered progress rail underneath. Colours follow the day/night tokens. */
 .hl-tt { gap: 12px; }
 .hl-tt-head { flex-wrap: wrap; }
+.hl-tt-eyebrow a { color: inherit; text-decoration: none; }
+.hl-tt-eyebrow a:hover { text-decoration: underline; }
 .hl-tt-head-l, .hl-tt-head-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .hl-tt .hl-tt-eyebrow { margin: 0; color: var(--hl-clay); font-size: 17px; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
 .hl-tt-status { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--hl-line); color: var(--hl-muted); font-size: 12px; line-height: 1.6; }
@@ -6463,8 +6467,14 @@ html body footer.hl-ft .hl-ft-app-btn:hover { background: var(--ft-terra-hover);
 html body footer.hl-ft .hl-ft-app-btn:active { transform: scale(.96); }
 html body footer.hl-ft .hl-ft-app-btn svg { width: 15px; height: 15px; }
 html body footer.hl-ft .hl-ft-app-soon { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--ft-line); color: #D4DBD4; font-size: 13px; }
+/* QR code for /app/ (2026-12-16): only on wide screens, where the reader is not already on a phone. */
+html body footer.hl-ft .hl-ft-app-main { flex: 1; }
+.hl-ft-app-qr { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; }
+.hl-ft-app-qr img { display: block; width: 88px; height: 88px; padding: 4px; border-radius: 10px; background: #fff; }
+.hl-ft-app-qr figcaption { color: #D4DBD4; font-size: 12px; }
 @media (max-width: 900px) {
   html body footer.hl-ft .hl-ft-app { flex-direction: column; align-items: stretch; }
+  .hl-ft-app-qr { display: none; }
 }
 
 /* Home hero: app download pill beside the weather pill (2026-12-12). */
@@ -6499,34 +6509,42 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
   html body .ia-root[data-route="home"] .v22-scene-label { text-align: center; }
 }
 
-/* Homepage sheep-shearing banner (2026-12-12). The sheep stands a little taller than its card. */
-.ia-root .hl-sheep { position: relative; display: flex; align-items: center; min-height: 210px; margin: 76px 0 20px; padding: 26px 32px; border-radius: 24px; background: #47692f; color: #fffdf3; text-decoration: none; }
-.ia-root .hl-sheep-text { position: relative; display: grid; justify-items: start; gap: 10px; width: 52%; }
-.ia-root .hl-sheep strong { font: 500 34px/1.3 var(--serif); color: #fffdf3; }
-.ia-root .hl-sheep-note { max-width: 26em; font-size: 16px; line-height: 1.7; color: #eef3dc; }
-.ia-root .hl-sheep-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 0 22px; border-radius: 22px; background: #fff8e6; color: #2f4519; font-size: 16px; font-weight: 700; }
-.ia-root .hl-sheep-go svg { width: 18px; height: 18px; transition: transform .2s; }
-.ia-root .hl-sheep img { position: absolute; right: 0; bottom: 4px; width: 330px; height: auto; max-width: none; pointer-events: none; }
-.ia-root .hl-sheep:hover .hl-sheep-go svg { transform: translateX(4px); }
-.ia-root .hl-sheep:focus-visible { outline: 3px solid var(--hl-accent); outline-offset: 3px; }
+/* Homepage strip for the Waikato Hex Map (2026-12-19): one solid navy strip, map on the right. */
+.ia-root .hl-map { position: relative; display: flex; align-items: center; gap: 28px; height: 128px; margin: 48px 0 0; padding: 0 24px; overflow: hidden; border-radius: 16px; background: #16293b; color: #fff8e6; text-decoration: none; }
+.ia-root .hl-map-text { display: grid; gap: 6px; }
+.ia-root .hl-map strong { display: inline-flex; align-items: center; gap: 6px; font: 500 30px/1.25 var(--serif); color: #f3d999; }
+.ia-root .hl-map-arrow { display: none; width: 20px; height: 20px; flex: none; }
+.ia-root .hl-map-sub { font-size: 15px; line-height: 1.5; color: #fff8e6; }
+.ia-root .hl-map-go { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px; border-radius: 20px; background: #f3d999; color: #16293b; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ia-root .hl-map-go svg { width: 16px; height: 16px; transition: transform .2s; }
+.ia-root .hl-map:hover .hl-map-go svg { transform: translateX(4px); }
+.ia-root .hl-map img { position: absolute; top: 0; right: 0; width: 46%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+.ia-root .hl-map:focus-visible { outline: 3px solid var(--hl-accent); outline-offset: 3px; }
+.ia-root .hl-map:has(img) { padding-right: calc(46% + 20px); justify-content: space-between; }
+@media (max-width: 1023px) { .ia-root .hl-map-go { display: none; } .ia-root .hl-map-arrow { display: block; } }
 @media (max-width: 640px) {
-  .ia-root .hl-sheep { min-height: 156px; margin: 58px 0 8px; padding: 18px; border-radius: 20px; }
-  .ia-root .hl-sheep-text { width: 34%; gap: 12px; }
-  .ia-root .hl-sheep strong { font-size: 24px; }
-  .ia-root .hl-sheep strong span { display: block; }
-  .ia-root .hl-sheep-note { display: none; }
-  .ia-root .hl-sheep-go { padding: 0 16px; font-size: 15px; white-space: nowrap; }
-  .ia-root .hl-sheep img { bottom: 2px; width: min(69%, 310px); }
+  .ia-root .hl-map { height: 112px; margin-top: 44px; padding-left: 18px; border-radius: 14px; }
+  .ia-root .hl-map:has(img) { padding-right: calc(38% + 12px); }
+  .ia-root .hl-map img { width: 38%; }
+  .ia-root .hl-map strong { font-size: 22px; }
+  .ia-root .hl-map-sub { font-size: 13px; }
 }
-@media (max-width: 380px) { .ia-root .hl-sheep img { width: 64%; } }
-@media (prefers-reduced-motion: reduce) { .ia-root .hl-sheep-go svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ia-root .hl-map-go svg { transition: none; } }
+
+/* Offer 中文 under the language pill when English was only guessed from the browser (2026-12-19). */
+.ia-root .sb-header-actions { position: relative; }
+.ia-root .hl-lang-offer { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; display: flex; align-items: center; border-radius: 12px; background: #a8452a; color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+@media (max-width: 1199px) { .ia-root .hl-lang-offer { right: 32px; } }
+@media (max-width: 374px) { .ia-root .hl-lang-offer { position: fixed; top: 62px; right: 12px; } .ia-root .hl-map strong { font-size: 19px; } .ia-root .hl-map-arrow { display: none; } .ia-root .hl-map-sub { font-size: 12px; line-height: 1.35; } }
+.ia-root .hl-lang-offer button { min-height: 44px; border: 0; background: none; color: #fff; cursor: pointer; }
+.ia-root .hl-lang-offer-go { padding: 0 4px 0 18px; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.ia-root .hl-lang-offer-x { width: 44px; font-size: 20px; }
+
 
 /* 遛狗好去处 (Frank 2026-12-14): blocks under the cards. */
 /* The compact cards clip text; here the rules are the point, so cards grow to show them in full. */
-html body .ia-root #dogs .hl-spot-grid .hl-spot { height: auto; min-height: 124px; }
-html body .ia-root #dogs .hl-spot-grid .hl-spot-copy { display: block; overflow: visible; white-space: normal; -webkit-line-clamp: none; margin-bottom: 4px; }
-html body .ia-root #dogs .hl-spot-grid .hl-spot-pill { white-space: normal; border-radius: 12px; }
-html body .ia-root #dogs .hl-spot-grid .hl-dogs-rule { margin: 0 0 8px; color: var(--hl-clay); font-size: 13px; line-height: 1.55; }
+.hl-dogs-rule { margin: 0 0 12px; color: var(--hl-clay); font-size: 14px; line-height: 1.6; }
+.hl-dogs-photo-note { color: var(--hl-muted); font-size: 13px; }
 .hl-dogs-block { margin-top: 36px; color: var(--hl-ink); }
 .hl-dogs-block h2 { margin: 0 0 8px; font-size: 22px; font-weight: 700; line-height: 1.4; }
 .hl-dogs-block h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; line-height: 1.5; }
@@ -6543,6 +6561,66 @@ html body .ia-root #dogs .hl-spot-grid .hl-dogs-rule { margin: 0 0 8px; color: v
 .hl-dogs-points.is-ban svg { color: var(--hl-clay); }
 @media (max-width: 1023px) { .hl-dogs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .hl-dogs-list, .hl-dogs-points { grid-template-columns: minmax(0, 1fr); } }
+
+/* 本地生活 tab row: the pill glides to the chosen tab; edges with more tabs fade (Frank 2026-12-19). */
+.hl-tab-pill { display: none; }
+html body .ia-root[data-route="living"] .ia-tabs.hl-tabs-slide { position: relative; isolation: isolate; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.hl-tabs-slide .hl-tab-pill { display: block; position: absolute; z-index: -1; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 999px; background: var(--hl-fill); transition: transform .38s cubic-bezier(.3, 1.2, .4, 1), width .38s cubic-bezier(.3, 1.2, .4, 1); pointer-events: none; }
+html[data-theme="night"] .hl-tabs-slide .hl-tab-pill[data-for="festive"] { background: #c8603f; }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact.hl-tabs-slide .sb-tab[role="tab"][aria-selected="true"], html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact.hl-tabs-slide .sb-tab[role="tab"][aria-selected="true"]:hover { background: transparent; }
+html body .ia-root[data-route="living"] .ia-tabs.hl-tabs-slide .sb-tab { transition: color .25s; }
+.hl-tabs-slide[data-more-right] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.hl-tabs-slide[data-more-left] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.hl-tabs-slide[data-more-left][data-more-right] { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+@media (prefers-reduced-motion: reduce) { .hl-tabs-slide .hl-tab-pill { transition: none; } }
+
+/* WOF / Rego reminders (/tools/car/, 2026-12-20) */
+.hl-car { display:flex; flex-direction:column; gap:22px; }
+.hl-car-form { padding:24px; display:flex; flex-direction:column; gap:18px; }
+.hl-car-who { margin:0; font-size:15px; color:var(--hl-ink); }
+.hl-car-row { padding:18px 0 4px; border-top:1px solid var(--hl-line); }
+.hl-car-row:first-of-type { border-top:0; padding-top:0; }
+.hl-car-row-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:12px; }
+.hl-car-row-head label { font:500 17px/1.6 var(--serif); color:var(--hl-ink); }
+.hl-car-row-head input, .hl-car-due select { min-height:44px; padding:8px 12px; border:1px solid var(--hl-control); border-radius:10px; background:var(--hl-surface); color:var(--hl-ink); font-size:15px; }
+.hl-car-row-head input { flex:1 1 0; width:auto; min-width:0; max-width:320px; }
+.hl-car-row-head { flex-wrap:nowrap; }
+.hl-car-dues { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.hl-car-due { border:0; margin:0; padding:0; min-width:0; display:flex; flex-wrap:wrap; gap:8px; }
+.hl-car-due legend { width:100%; margin-bottom:6px; font-size:14px; color:var(--hl-muted); }
+.hl-car-due select { flex:1 1 120px; }
+.hl-car-due select:disabled { opacity:.55; }
+.hl-car-remove, .hl-car-add, .hl-car-unsub { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:6px 14px; border:1px solid var(--hl-control); border-radius:999px; background:transparent; color:var(--hl-ink); font-size:14px; cursor:pointer; }
+.hl-car-remove { margin-left:auto; padding:6px 10px; }
+.hl-car-remove svg, .hl-car-add svg { width:16px; height:16px; }
+.hl-car-add { align-self:flex-start; }
+.hl-car-unsub { color:var(--hl-muted); }
+.hl-car-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.hl-car-email { margin:0; }
+.hl-car-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.hl-car-help { padding:24px; }
+.hl-car-help ul { list-style:disc; padding-left:20px; margin:12px 0; }
+.hl-car-help li { margin:0 0 8px; font-size:14px; line-height:1.85; color:var(--hl-ink); }
+.hl-car-help a { color:var(--hl-accent); text-decoration:underline; text-underline-offset:3px; }
+.hl-car :is(button, input, select):focus-visible { outline:2px solid var(--hl-accent); outline-offset:3px; }
+/* Hero quick links in two rows lined up with the search box (Frank 2026-12-20) */
+html body .ia-root .ia-quick-links { flex-direction: column; flex-wrap: nowrap; gap: 6px; width: 100%; max-width: 484px; margin-inline: auto; }
+.ia-quick-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.ia-quick-row--main { flex-wrap: nowrap; gap: 10px; }
+html body .ia-root .ia-quick-row--main a.ia-quick-lookup { flex: 1 1 auto; min-width: 0; min-height: 36px; white-space: normal; text-align: center; line-height: 1.35; padding: 4px 10px; font-size: 12px; }
+@media (max-width: 640px) { .ia-quick-row--main { gap: 8px; } .ia-quick-row { gap: 2px 10px; } }
+html body .ia-root .ia-quick-row--main a.ia-quick-lookup { flex-wrap: wrap; align-content: center; column-gap: 0; }
+html body .ia-root .ia-quick-row--main a.ia-quick-car { column-gap: .3em; }
+.ia-quick-row--main a.ia-quick-lookup > span { white-space: nowrap; }
+
+/* Season guide cards (layout: 'hub' long reads): same size as the 日常好去处 cards. */
+.hl-longread a.hl-guide-card { color: var(--hl-ink); text-decoration: none; }
+.hl-longread a.hl-guide-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.hl-longread .hl-guide-card h3 { margin: 0 0 6px; }
+.hl-longread .hl-guide-card .hl-spot-copy { margin: 0; font-size: 14px; line-height: 1.6; }
+.hl-longread-guide td:last-child { white-space: normal; min-width: 9em; }
+@media (max-width: 600px) { .hl-longread-guide th, .hl-longread-guide td { padding: 9px 8px; white-space: normal; } }
+.hl-guide-card .hl-spot-media { aspect-ratio: 1200 / 630; }
 
 /* 壁画打卡 (handoff 2026-12-15). Pin colours by area. */
 .hl-sa { --sa-cbd: #C2532B; --sa-east: #2F6F8F; --sa-frankton: #7A4E9C; --sa-dinsdale: #B8860B; --sa-other: #4E5C26; }
@@ -6584,4 +6662,3 @@ html[data-theme="night"] .hl-sa-pending { color: #E2B95F; border-color: #E2B95F;
 .hl-sa-facts dd { margin: 0; }
 @media (max-width: 639px) { .hl-sa-map { height: 300px; } .hl-sa-route { grid-template-columns: minmax(0, 1fr); } .hl-sa-hero { height: 110px; } }
 html[data-theme="night"] .hl-sa-popup span { color: #555; }
-#street-art .hl-spot-grid[data-classic] .hl-spot-foot > .hl-spot-icon { display: none; }

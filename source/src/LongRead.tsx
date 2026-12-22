@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { DirectoryTable } from './DirectoryTable';
-import { INTERACTIVE_MIN_ROWS, applyTable, defaultMetric, eqiColumn, filterColumns, metricColumns, nextSort, sortableColumns } from './table-model.mjs';
+import { INTERACTIVE_MIN_ROWS, applyTable, defaultMetric, eqiColumn, filterColumns, metricColumns, nameFirst, nextSort, ratingParts, sortableColumns } from './table-model.mjs';
 
 /**
  * Renders the small Markdown subset used by long-form Tron Talk articles:
@@ -89,7 +89,8 @@ export type TableLabels = {
 /** Tables this wide read badly on a phone, so small screens get a compact three-column table instead. */
 export const COMPACT_MIN_COLUMNS = 6;
 
-function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; labels: TableLabels }) {
+function DataTable({ head: rawHead, rows: rawRows, labels }: { head: string[]; rows: string[][]; labels: TableLabels }) {
+  const { head, rows } = useMemo(() => nameFirst(rawHead, rawRows), [rawHead, rawRows]);
   const interactive = rows.length >= INTERACTIVE_MIN_ROWS;
   const compact = interactive || head.length >= COMPACT_MIN_COLUMNS;
   const sortable = useMemo(() => sortableColumns(head, rows), [head, rows]);
@@ -107,7 +108,7 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
   // An address column reads under the name on wide screens, so the table needs no sideways scroll.
   const addr = plainHead.indexOf('地址');
   const [open, setOpen] = useState<string | null>(null);
-  const tagText = (row: string[]) => row.map((cell, j) => j > 0 && tagCols[j] && cell ? (/^(有|无|Yes|No)$/.test(cell) ? plainHead[j] + '：' + cell : cell) : '').filter(Boolean).join(' · ');
+  const tagText = (row: string[]) => row.map((cell, j) => j > 0 && tagCols[j] && cell ? (/^(有|无|Yes|No)$/.test(cell) ? plainHead[j] + '：' + cell : cell) : '').filter(Boolean);
   const sortHead = (j: number) => {
     const on = sort.sortCol === j;
     return interactive && sortable[j]
@@ -122,18 +123,25 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
   </div>;
   // Phones: school | one chosen measure | EQI, so a column of numbers can be compared at a glance.
   const showEqi = eqi > 0 && eqi !== metric;
+  // Word columns (ERO wording, attendance) need room to read; "读/写/数" ratings go one per line.
+  const wordy = !sortable[metric];
+  const rated = wordy && rows.some(row => ratingParts(head[metric], row[metric]));
+  const metricCell = (row: string[]) => {
+    const parts = ratingParts(head[metric], row[metric]);
+    return parts ? <dl className="hl-compact-rating">{parts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <Inline text={row[metric]} />;
+  };
   const compactView = compact && <div className="hl-compact">
     {metrics.length > 1 && <label className="hl-compact-pick"><span>{labels.show}</span>
       <select value={metric} onChange={e => setMetric(Number(e.target.value))}>{metrics.map(col => <option key={col} value={col}>{plainHead[col]}</option>)}</select></label>}
-    <table><thead><tr><th scope="col" aria-sort={ariaSort(0)}>{sortHead(0)}</th><th scope="col" aria-sort={ariaSort(metric)}>{sortHead(metric)}</th>{showEqi && <th scope="col" aria-sort={ariaSort(eqi)}>{sortHead(eqi)}</th>}</tr></thead>
+    <table><thead><tr><th scope="col" aria-sort={ariaSort(0)}>{sortHead(0)}</th><th scope="col" className={wordy ? 'hl-compact-words' : undefined} aria-sort={ariaSort(metric)}>{rated ? plainHead[metric].replace(/\s*\S+$/, '') || plainHead[metric] : sortHead(metric)}</th>{showEqi && <th scope="col" aria-sort={ariaSort(eqi)}>{sortHead(eqi)}</th>}</tr></thead>
       <tbody>{shown.map((row, r) => {
         const key = row[0] + r;
         const isOpen = open === key;
         return <React.Fragment key={key}>
           <tr className={isOpen ? 'hl-compact-open' : undefined}>
             <td><button type="button" className="hl-compact-name" aria-expanded={isOpen} aria-label={labels.details + '：' + row[0]} onClick={() => setOpen(isOpen ? null : key)}>
-              <strong><Inline text={row[0]} /></strong>{tagText(row) && <small>{tagText(row)}</small>}</button></td>
-            <td className="hl-compact-num"><Inline text={row[metric]} /></td>
+              <strong><Inline text={row[0]} /></strong>{tagText(row).length > 0 && <small>{tagText(row).map((tag, i) => <React.Fragment key={i}>{i > 0 && ' · '}<span>{tag}</span></React.Fragment>)}</small>}</button></td>
+            <td className={wordy ? 'hl-compact-words' : 'hl-compact-num'}>{metricCell(row)}</td>
             {showEqi && <td className="hl-compact-num">{row[eqi]}</td>}
           </tr>
           {isOpen && <tr className="hl-compact-detail"><td colSpan={showEqi ? 3 : 2}><dl>{row.map((cell, j) => j > 0 && !tagCols[j] ? <div key={j}><dt>{plainHead[j]}</dt><dd><Inline text={cell} /></dd></div> : null)}</dl></td></tr>}
@@ -156,13 +164,27 @@ function DataTable({ head, rows, labels }: { head: string[]; rows: string[][]; l
   </div>;
 }
 
-export function LongRead({ source, labels }: { source: string; labels: TableLabels }) {
+// Season guides: a list where every item is "[title](/path/)：what it covers" becomes a row of cards.
+// The app and the static page show the same list as plain links.
+const CARD_ITEM = /^\[([^\]]+)\]\((\/[^)\s]+)\)：(.+)$/;
+export type CardMedia = (href: string) => React.ReactNode;
+function LinkCards({ items, media }: { items: string[]; media: CardMedia }) {
+  return <div className="hl-spot-grid hl-guide-grid" data-accent="living" data-classic="">{items.map(item => {
+    const [, title, href, text] = CARD_ITEM.exec(item)!;
+    return <a key={href} className="hl-spot hl-guide-card" href={href}>
+      <div className="hl-spot-media">{media(href)}</div>
+      <div className="hl-spot-body"><h3>{title}</h3><p className="hl-spot-copy">{text}</p></div>
+    </a>;
+  })}</div>;
+}
+
+export function LongRead({ source, labels, cardMedia }: { source: string; labels: TableLabels; cardMedia?: CardMedia }) {
   const blocks = parseLongRead(source);
-  return <div className="hl-longread">{blocks.map((block, index) => {
+  return <div className={'hl-longread' + (cardMedia ? ' hl-longread-guide' : '')}>{blocks.map((block, index) => {
     switch (block.kind) {
       case 'h': return block.level === 2 ? <h2 key={index}><Inline text={block.text} /></h2> : <h3 key={index}><Inline text={block.text} /></h3>;
       case 'p': return <p key={index}><Inline text={block.text} /></p>;
-      case 'ul': return <ul key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>;
+      case 'ul': return cardMedia && block.items.every(item => CARD_ITEM.test(item)) ? <LinkCards key={index} items={block.items} media={cardMedia} /> : <ul key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>;
       case 'ol': return <ol key={index}>{block.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ol>;
       case 'hr': return <hr key={index} />;
       case 'table': return block.head.some(h => h.replace(/\*\*/g, '') === '地址') && block.rows.length >= INTERACTIVE_MIN_ROWS

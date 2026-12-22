@@ -4,7 +4,7 @@
 // Frank 2026-12-12: grow traffic from Google search.
 import fs from 'node:fs';
 import path from 'node:path';
-import { liveArticles, talkHref } from './river-talk.mjs';
+import { liveArticles, releasedLinks, talkHref } from './river-talk.mjs';
 import { SITE_ORIGIN } from './site-routes.mjs';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -199,7 +199,7 @@ export function createSeoStatic(srcDir, extra = {}) {
   return function apply(html, page) {
     if (page.noindex) return html;
     const article = byPath.get(page.path);
-    const body = article ? articleBody(article, longReads) : bodies[page.path]?.();
+    const body = article ? articleBody(article, { [article.id]: longReads[article.id] && releasedLinks(longReads[article.id], talk) }) : bodies[page.path]?.();
     const ld = [breadcrumb(page)];
     if (article) ld.push({
       '@context': 'https://schema.org', '@type': 'Article', headline: article.titleZh, description: article.answerZh,

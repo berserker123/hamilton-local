@@ -53,12 +53,26 @@ test('page renders in both languages with rules, set times and bans', () => {
   for (const banned of data.noGo) { assert.ok(zh.includes(banned.zh), banned.zh); assert.ok(en.includes(banned.en), banned.en); }
 });
 
-test('cards show the rule in full: no clipped height, rule-only label', () => {
-  const css = require('node:fs').readFileSync('src/styles.css', 'utf8');
-  assert.match(css, /#dogs \.hl-spot-grid \.hl-spot \{ height: auto;/);
+test('big cards like 日常好去处: photo on top, the rule on the card, details in a dialog', () => {
   const zh = render('zh');
+  assert.ok(zh.includes('class="hl-spot-grid" data-accent="living" data-classic=""'));
   assert.equal((zh.match(/class="hl-dogs-rule"/g) || []).length, data.picks.length);
-  assert.ok(zh.includes('<span class="hl-spot-pill">全围栏可松绳</span>'));
+  assert.equal((zh.match(/<button type="button" class="hl-spot-cta/g) || []).length, data.picks.length);
+  assert.equal((zh.match(/<a class="hl-spot-address"/g) || []).length, data.picks.length);
+  assert.ok(zh.includes('<span class="hl-spot-pill">全围栏可松绳 · Forest Lake</span>'));
+});
+
+test('photos exist, carry author and licence, and say so when they show somewhere nearby', () => {
+  const fs = require('node:fs');
+  const { DOG_PICKS } = load(`export { DOG_PICKS } from './src/DogWalks';`);
+  const shown = DOG_PICKS.filter(p => p.photo);
+  assert.equal(shown.length, 14);
+  // The live site serves the repository root, and the build does not copy photos there.
+  for (const p of shown) { assert.ok(fs.existsSync('public/photos/' + p.photo), p.photo); assert.ok(fs.existsSync('../photos/' + p.photo), 'root ' + p.photo); assert.ok(p.photoAlt && p.photoAltEn, p.id); }
+  // Frank's own photos need no credit line.
+  const own = ['dogs-claudelands', 'dogs-tamahere'];
+  for (const p of data.picks.filter(p => p.photo && !own.includes(p.id))) for (const key of ['photoCredit', 'photoLicense', 'photoLicenseUrl', 'photoSource']) assert.ok(p[key], p.id + ' ' + key);
+  for (const id of ['dogs-pukete', 'dogs-horotiu', 'dogs-ngaruawahia', 'dogs-aroaro']) { const p = data.picks.find(x => x.id === id); assert.ok(p.photoNoteZh && p.photoNoteEn, id); }
 });
 
 test('no filter is ever empty', () => {

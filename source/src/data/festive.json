@@ -10,7 +10,7 @@
     "productUrl": "https://www.harveynorman.co.nz/home-appliances/coffee-and-beverages/coffee-machines/nespresso-breville-essenza-mini-solo-espresso-machine-black.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=4432697",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 266.0,
     "lowestPrice90d": 189.0,
     "historyVerified": true,
@@ -29,7 +29,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$266.00，同范围最低 NZ$189.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -56,11 +56,11 @@
     "nameEn": "De'Longhi Magnifica Plus ECAM320.70.SB",
     "category": "家居",
     "store": "Harvey Norman",
-    "salePrice": 1149,
+    "salePrice": 1099,
     "productUrl": "https://www.harveynorman.co.nz/home-appliances/coffee-and-beverages/coffee-machines/delonghi-magnifica-plus-fully-automatic-espresso-machine-silver-black-ecam320.70.sb.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15789114",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 1599.0,
     "lowestPrice90d": 998.0,
     "historyVerified": true,
@@ -79,7 +79,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1599.00，同范围最低 NZ$998.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -95,7 +95,7 @@
       "selectedShop": null,
       "evidence": "de-longhi-magnifica-plus-ecam320-70-sb-hn-spy"
     },
-    "discountPercent": 28.1,
+    "discountPercent": 31.3,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1599.00，同范围最低 NZ$998.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "gift": true
   },
@@ -110,7 +110,7 @@
     "productUrl": "https://www.harveynorman.co.nz/home-appliances/kitchen-appliances/kettles/smeg-50s-style-1.7l-kettle-matte-white-klf03whmau.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=4566568",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 319.0,
     "lowestPrice90d": 259.0,
     "historyVerified": true,
@@ -129,7 +129,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$319.00，同范围最低 NZ$259.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -160,7 +160,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/sodastream-ultimate-black-silver-60l-plug-in/N253203.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=20321137",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 399.0,
     "lowestPrice90d": 250.0,
     "historyVerified": true,
@@ -179,7 +179,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-10-12 至 2026-12-11，61 个日终价格中位数 NZ$399.00，同范围最低 NZ$250.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -210,7 +210,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/nespresso-vertuo-up-coffee-machine-bundle-by-breville---ink-black/N248099.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16742824",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 369.0,
     "lowestPrice90d": 298.0,
     "historyVerified": true,
@@ -229,7 +229,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$369.00，同范围最低 NZ$298.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -260,7 +260,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/therabody-theragun-wave-duo/N247101.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5751430",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 168.0,
     "lowestPrice90d": 119.0,
     "historyVerified": true,
@@ -279,7 +279,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$168.00，同范围最低 NZ$119.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -310,7 +310,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/HOMMIX40795",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13390912",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 179.0,
     "lowestPrice90d": 139.0,
     "historyVerified": true,
@@ -329,7 +329,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$179.00，同范围最低 NZ$139.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -361,7 +361,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/HOMLRA0006",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14874153",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 119.0,
     "lowestPrice90d": 99.0,
     "historyVerified": true,
@@ -380,7 +380,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$119.00，同范围最低 NZ$99.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -413,7 +413,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/ecovacs-x11-omnicyclone-bagless-robotic-vacuum-cleaner",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15371875",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 1745.0,
     "lowestPrice90d": 1469.0,
     "historyVerified": true,
@@ -432,7 +432,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1745.00，同范围最低 NZ$1469.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -458,13 +458,13 @@
     "nameEn": "Dyson V10 Konical",
     "category": "家居",
     "store": "PB Tech",
-    "salePrice": 586.99,
+    "salePrice": 538,
     "productUrl": "https://www.pbtech.co.nz/product/HOMDYS626407",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16317294",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 647.0,
-    "lowestPrice90d": 586.99,
+    "lowestPrice90d": 538,
     "historyVerified": true,
     "verdict": "真优惠",
     "blackFridayConfirmed": false,
@@ -481,7 +481,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$647.00，同范围最低 NZ$586.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -497,7 +497,7 @@
       "selectedShop": null,
       "evidence": "dyson-v10-konical-pb-spy"
     },
-    "discountPercent": 9.3,
+    "discountPercent": 16.8,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$647.00，同范围最低 NZ$586.99。"
   },
   {
@@ -511,7 +511,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/philips-3000-series-9l-dual-basket-airfryer-white/N253289.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14480606",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 329.0,
     "lowestPrice90d": 224.0,
     "historyVerified": true,
@@ -530,7 +530,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$329.00，同范围最低 NZ$224.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -561,7 +561,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/DVAAMZ13988",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15666643",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 99.0,
     "lowestPrice90d": 55.0,
     "historyVerified": true,
@@ -580,7 +580,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$99.00，同范围最低 NZ$55.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -611,7 +611,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/DVAAMZ87315",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15735943",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 99.0,
     "lowestPrice90d": 60.0,
     "historyVerified": true,
@@ -630,7 +630,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$99.00，同范围最低 NZ$60.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -657,11 +657,11 @@
     "nameEn": "Amazon Echo Dot Max (2025) Glacier White",
     "category": "数码",
     "store": "PB Tech",
-    "salePrice": 154.99,
+    "salePrice": 144.99,
     "productUrl": "https://www.pbtech.co.nz/product/SPKAMZ113237",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15648775",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 229.0,
     "lowestPrice90d": 139.0,
     "historyVerified": true,
@@ -680,7 +680,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$229.00，同范围最低 NZ$139.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -696,7 +696,7 @@
       "selectedShop": null,
       "evidence": "amazon-echo-dot-max-2025-glacier-white-pb-spy"
     },
-    "discountPercent": 32.3,
+    "discountPercent": 36.7,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$229.00，同范围最低 NZ$139.00。",
     "gift": true
   },
@@ -711,7 +711,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/SPKAMZ113284",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15648784",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 399.0,
     "lowestPrice90d": 259.0,
     "historyVerified": true,
@@ -730,7 +730,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$399.00，同范围最低 NZ$259.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -756,12 +756,12 @@
     "nameZh": "Marshall Willen II 便携蓝牙音箱",
     "nameEn": "Marshall Willen II Black & Brass",
     "category": "数码",
-    "store": "PB Tech",
-    "salePrice": 137.99,
-    "productUrl": "https://www.pbtech.co.nz/product/SPKMAR254088",
+    "store": "JB Hi-Fi",
+    "salePrice": 138,
+    "productUrl": "https://www.jbhifi.co.nz/products/marshall-willen-ii-portable-bluetooth-speaker-black-brass",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13818334",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 193.86,
     "lowestPrice90d": 137.99,
     "historyVerified": true,
@@ -769,20 +769,20 @@
     "blackFridayConfirmed": false,
     "saleEnds": null,
     "sourceUrls": [
-      "https://www.pbtech.co.nz/product/SPKMAR254088",
+      "https://www.jbhifi.co.nz/products/marshall-willen-ii-portable-bluetooth-speaker-black-brass",
       "https://pricespy.co.nz/product.php?p=13818334"
     ],
     "addedAt": "2026-12-11",
     "sources": [
-      "https://www.pbtech.co.nz/product/SPKMAR254088",
+      "https://www.jbhifi.co.nz/products/marshall-willen-ii-portable-bluetooth-speaker-black-brass",
       "https://pricespy.co.nz/product.php?p=13818334"
     ],
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$193.86，同范围最低 NZ$137.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "retailer-page",
+      "extraction": "browser"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -811,7 +811,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/marshall-motif-ii-anc-true-wireless-in-ear-headphones-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=11992287",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 367.0,
     "lowestPrice90d": 248.0,
     "historyVerified": true,
@@ -830,7 +830,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$367.00，同范围最低 NZ$248.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -861,7 +861,7 @@
     "productUrl": "https://www.harveynorman.co.nz/headphones-and-speakers/headphones/bose-ultra-2nd-gen-true-wireless-open-ear-headphones-black-897806-0010.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17978061",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 488.0,
     "lowestPrice90d": 348.0,
     "historyVerified": true,
@@ -880,7 +880,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-18 至 2026-12-11，85 个日终价格中位数 NZ$488.00，同范围最低 NZ$348.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -911,7 +911,7 @@
     "productUrl": "https://www.harveynorman.co.nz/headphones-and-speakers/headphones/sony-wh-ch730n-noise-cancelling-wireless-over-ear-headphones-blue.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17127432",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 188.0,
     "lowestPrice90d": 145.0,
     "historyVerified": true,
@@ -930,7 +930,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$188.00，同范围最低 NZ$145.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -951,56 +951,6 @@
     "gift": true
   },
   {
-    "id": "beats-studio-buds-pb",
-    "name": "Beats Studio Buds+",
-    "nameZh": "Beats Studio Buds+ 降噪耳机",
-    "nameEn": "Beats Studio Buds+",
-    "category": "数码",
-    "store": "PB Tech",
-    "salePrice": 175,
-    "productUrl": "https://www.pbtech.co.nz/product/HSTBTS5511113",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=11231848",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 217.99,
-    "lowestPrice90d": 175.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.pbtech.co.nz/product/HSTBTS5511113",
-      "https://pricespy.co.nz/product.php?p=11231848"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.pbtech.co.nz/product/HSTBTS5511113",
-      "https://pricespy.co.nz/product.php?p=11231848"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$217.99，同范围最低 NZ$175.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 11231848,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "beats-studio-buds-pb-spy"
-    },
-    "discountPercent": 19.7,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$217.99，同范围最低 NZ$175.00。",
-    "gift": true
-  },
-  {
     "id": "jbl-live-flex-3-silver-pb",
     "name": "JBL Live Flex 3 Silver",
     "nameZh": "JBL Live Flex 3 降噪耳机（银）",
@@ -1011,7 +961,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/HSTJBL6146989",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13582134",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 207.99,
     "lowestPrice90d": 128.0,
     "historyVerified": true,
@@ -1030,7 +980,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$207.99，同范围最低 NZ$128.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1059,11 +1009,11 @@
     "nameEn": "Fitbit Inspire 3 Black/Morning Glow",
     "category": "数码",
     "store": "PB Tech",
-    "salePrice": 97,
+    "salePrice": 89,
     "productUrl": "https://www.pbtech.co.nz/product/WTHFIT5586252",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=6999473",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 146.52,
     "lowestPrice90d": 89.0,
     "historyVerified": true,
@@ -1082,7 +1032,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$146.52，同范围最低 NZ$89.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1098,7 +1048,7 @@
       "selectedShop": null,
       "evidence": "fitbit-inspire-3-black-morning-glow-pb-spy"
     },
-    "discountPercent": 33.8,
+    "discountPercent": 39.3,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$146.52，同范围最低 NZ$89.00。",
     "gift": true,
     "offerNote": "结账时输入优惠码 GIFTBIT 才是这个价；不用码是 $168.99。PB Tech 圣诞 Gift Grab，售完即止。",
@@ -1110,12 +1060,12 @@
     "nameZh": "Fitbit Charge 6 手环（黑）",
     "nameEn": "Fitbit Charge 6 Black",
     "category": "数码",
-    "store": "Noel Leeming",
-    "salePrice": 179,
-    "productUrl": "https://www.noelleeming.co.nz/p/fitbit-charge-6-black/N223884.html",
+    "store": "PB Tech",
+    "salePrice": 168,
+    "productUrl": "https://www.pbtech.co.nz/product/WTHFIT89420",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=12304899",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 251.46,
     "lowestPrice90d": 164.0,
     "historyVerified": true,
@@ -1123,18 +1073,18 @@
     "blackFridayConfirmed": false,
     "saleEnds": null,
     "sourceUrls": [
-      "https://www.noelleeming.co.nz/p/fitbit-charge-6-black/N223884.html",
+      "https://www.pbtech.co.nz/product/WTHFIT89420",
       "https://pricespy.co.nz/product.php?p=12304899"
     ],
     "addedAt": "2026-12-11",
     "sources": [
-      "https://www.noelleeming.co.nz/p/fitbit-charge-6-black/N223884.html",
+      "https://www.pbtech.co.nz/product/WTHFIT89420",
       "https://pricespy.co.nz/product.php?p=12304899"
     ],
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$251.46，同范围最低 NZ$164.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1150,9 +1100,11 @@
       "selectedShop": null,
       "evidence": "fitbit-charge-6-black-nl-spy"
     },
-    "discountPercent": 28.8,
+    "discountPercent": 33.2,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$251.46，同范围最低 NZ$164.00。",
-    "gift": true
+    "gift": true,
+    "offerNote": "结账时输入优惠码 GIFTBIT 才是这个价；不用码是 $289。",
+    "offerNoteEn": "Price needs promo code GIFTBIT at checkout; $289 without the code."
   },
   {
     "id": "amazon-kindle-scribe-16gb-2024-premium-pen-nl",
@@ -1165,7 +1117,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/amazon-kindle-scribe-16gb-includes-premium-pen-2024/N237349.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13948968",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 729.0,
     "lowestPrice90d": 489.0,
     "historyVerified": true,
@@ -1184,7 +1136,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$729.00，同范围最低 NZ$489.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1214,7 +1166,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/amazon-kindle-paperwhitecolorsoft-leather-cover-for-12th-gen---green/N233602.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15792713",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 69.0,
     "lowestPrice90d": 39.5,
     "historyVerified": true,
@@ -1233,7 +1185,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$69.00，同范围最低 NZ$39.50。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1264,7 +1216,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/amazon-echo-dot-5th-gen-smart-speaker-with-alexa---charcoal/N215282.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=7135425",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 84.29,
     "lowestPrice90d": 47.91,
     "historyVerified": true,
@@ -1283,7 +1235,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$84.29，同范围最低 NZ$47.91。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1314,7 +1266,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/sony-ult-tower-7-wireless-party-speaker",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17050756",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 838.0,
     "lowestPrice90d": 648.0,
     "historyVerified": true,
@@ -1333,7 +1285,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$838.00，同范围最低 NZ$648.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1363,7 +1315,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/sonos-ray-soundbar-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=6237003",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 398.0,
     "lowestPrice90d": 259.0,
     "historyVerified": true,
@@ -1382,7 +1334,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$398.00，同范围最低 NZ$259.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1412,7 +1364,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/bose-quietcomfort-headphones-gen-2-rosewood-mauve",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16958369",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 545.0,
     "lowestPrice90d": 438.0,
     "historyVerified": true,
@@ -1431,7 +1383,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$545.00，同范围最低 NZ$438.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1462,7 +1414,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/oura-ring-4-ceramic-size-14-tide",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15552652",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 519.0,
     "lowestPrice90d": 415.0,
     "historyVerified": true,
@@ -1481,7 +1433,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$519.00，同范围最低 NZ$415.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1512,7 +1464,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/ring-indoor-cam-2nd-gen-white",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=11725179",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 50.0,
     "lowestPrice90d": 27.0,
     "historyVerified": true,
@@ -1531,7 +1483,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$50.00，同范围最低 NZ$27.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1562,7 +1514,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/CAAFUJ0881",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13033281",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 119.0,
     "lowestPrice90d": 105.0,
     "historyVerified": true,
@@ -1581,7 +1533,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$119.00，同范围最低 NZ$105.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1602,55 +1554,6 @@
     "gift": true
   },
   {
-    "id": "apple-ipadair11-m3-1tb-jb",
-    "name": "Apple iPad Air 11-inch M3 1TB Wi-Fi Space Grey",
-    "nameZh": "苹果 iPad Air 11英寸 M3（1TB，Wi-Fi，深空灰）",
-    "nameEn": "Apple iPad Air 11-inch M3 1TB Wi-Fi Space Grey",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 1647.0,
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-ipad-air-11-inch-m3-1tb-wi-fi-space-grey",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14498357",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 2042.0,
-    "lowestPrice90d": 1647.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-ipad-air-11-inch-m3-1tb-wi-fi-space-grey",
-      "https://pricespy.co.nz/product.php?p=14498357"
-    ],
-    "addedAt": "2026-12-07",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-ipad-air-11-inch-m3-1tb-wi-fi-space-grey",
-      "https://pricespy.co.nz/product.php?p=14498357"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2042.00，同范围最低 NZ$1647.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 14498357,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "apple-ipadair11-m3-1tb-jb-spy"
-    },
-    "discountPercent": 19.3,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2042.00，同范围最低 NZ$1647.00。"
-  },
-  {
     "id": "spigen-dual-grip-nintendo-switch-2-case-black-pb",
     "name": "Spigen Dual Grip Nintendo Switch 2 Case Black",
     "nameZh": "Spigen 任天堂 Switch 2 握把保护壳",
@@ -1661,7 +1564,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/GAMSGP1003",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14896462",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 40.0,
     "lowestPrice90d": 27.99,
     "historyVerified": true,
@@ -1680,7 +1583,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$40.00，同范围最低 NZ$27.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1703,56 +1606,6 @@
     "offerNoteEn": "Price needs promo code XMAS at checkout; $40 without the code. PB Tech Christmas Gift Grab, while stocks last."
   },
   {
-    "id": "powera-protection-case-for-nintendo-switch-2-kir-jb",
-    "name": "PowerA Protection Case for Nintendo Switch 2 (Kirby)",
-    "nameZh": "PowerA Switch 2 保护包（卡比）",
-    "nameEn": "PowerA Protection Case for Nintendo Switch 2 (Kirby)",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 29.0,
-    "productUrl": "https://www.jbhifi.co.nz/products/powera-protection-case-for-nintendo-switch-2-kirby-mouthful",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16031322",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 39.0,
-    "lowestPrice90d": 29.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/powera-protection-case-for-nintendo-switch-2-kirby-mouthful",
-      "https://pricespy.co.nz/product.php?p=16031322"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/powera-protection-case-for-nintendo-switch-2-kirby-mouthful",
-      "https://pricespy.co.nz/product.php?p=16031322"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$39.00，同范围最低 NZ$29.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16031322,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "powera-protection-case-for-nintendo-switch-2-kir-jb-spy"
-    },
-    "discountPercent": 25.6,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$39.00，同范围最低 NZ$29.00。",
-    "gift": true
-  },
-  {
     "id": "bose-qc-jb",
     "name": "Bose QuietComfort Earbuds (Black)",
     "nameZh": "Bose QuietComfort 真无线降噪耳机（黑）",
@@ -1763,7 +1616,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/bose-quietcomfort-earbuds-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13877830",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 281.0,
     "lowestPrice90d": 218.0,
     "historyVerified": true,
@@ -1782,7 +1635,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$281.00，同范围最低 NZ$218.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -1813,7 +1666,7 @@
     "productUrl": "https://www.lego.com/en-nz/product/klombo-77077",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14628379",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 149.0,
     "lowestPrice90d": 121.0,
     "historyVerified": true,
@@ -1832,7 +1685,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$149.00，同范围最低 NZ$121.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -1863,7 +1716,7 @@
     "productUrl": "https://www.lego.com/en-nz/product/durrr-burger-restaurant-77076",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14628489",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 89.0,
     "lowestPrice90d": 72.0,
     "historyVerified": true,
@@ -1882,7 +1735,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$89.00，同范围最低 NZ$72.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -1913,7 +1766,7 @@
     "productUrl": "https://www.lego.com/en-nz/product/fortune-firecracker-80118",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16948933",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 125.0,
     "lowestPrice90d": 115.0,
     "historyVerified": true,
@@ -1932,7 +1785,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$125.00，同范围最低 NZ$115.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -1963,7 +1816,7 @@
     "productUrl": "https://www.lego.com/en-nz/product/christmas-table-decoration-40743",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13853373",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 69.97,
     "lowestPrice90d": 65.72,
     "historyVerified": true,
@@ -1982,7 +1835,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$69.97，同范围最低 NZ$65.72。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -2013,7 +1866,7 @@
     "productUrl": "https://www.lego.com/en-nz/product/wreath-10340",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13649616",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 179.99,
     "lowestPrice90d": 179.99,
     "historyVerified": true,
@@ -2032,7 +1885,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$179.99，同范围最低 NZ$179.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -2063,7 +1916,7 @@
     "productUrl": "https://www.lego.com/en-nz/product/ice-cream-trip-with-bluey-10458",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14573233",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 40.0,
     "lowestPrice90d": 34.99,
     "historyVerified": true,
@@ -2082,7 +1935,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$40.00，同范围最低 NZ$34.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -2113,7 +1966,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/card-game-magic-the-gathering-trading-card-game-teenage-mutant-ninja-turtles-booster-tin",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=19261274",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 30.0,
     "lowestPrice90d": 28.0,
     "historyVerified": true,
@@ -2132,7 +1985,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$30.00，同范围最低 NZ$28.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2153,104 +2006,6 @@
     "gift": true
   },
   {
-    "id": "apple-iphone-air-256gb-jb",
-    "name": "Apple iPhone Air 256GB (Sky Blue)",
-    "nameZh": "苹果 iPhone Air 256GB（天蓝色，其他三色同价）",
-    "nameEn": "Apple iPhone Air 256GB (Sky Blue)",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 1549,
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-iphone-air-256gb-sky-blue",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14640012",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 1949.0,
-    "lowestPrice90d": 1533.0,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-air-256gb-sky-blue",
-      "https://pricespy.co.nz/product.php?p=14640012"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-air-256gb-sky-blue",
-      "https://pricespy.co.nz/product.php?p=14640012"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1949.00，同范围最低 NZ$1533.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 14640012,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "apple-iphone-air-256gb-jb-spy"
-    },
-    "discountPercent": 20.5,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1949.00，同范围最低 NZ$1533.00。PriceSpy 把相关颜色或版本合并在同一条目。"
-  },
-  {
-    "id": "apple-iphone-air-512gb-jb",
-    "name": "Apple iPhone Air 512GB (Sky Blue)",
-    "nameZh": "苹果 iPhone Air 512GB（天蓝色，其他三色同价）",
-    "nameEn": "Apple iPhone Air 512GB (Sky Blue)",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 1949,
-    "productUrl": "https://www.jbhifi.co.nz/products/apple-iphone-air-512gb-sky-blue",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14639993",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 2249.0,
-    "lowestPrice90d": 1799.0,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-air-512gb-sky-blue",
-      "https://pricespy.co.nz/product.php?p=14639993"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/apple-iphone-air-512gb-sky-blue",
-      "https://pricespy.co.nz/product.php?p=14639993"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2249.00，同范围最低 NZ$1799.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 14639993,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "apple-iphone-air-512gb-jb-spy"
-    },
-    "discountPercent": 13.3,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2249.00，同范围最低 NZ$1799.00。PriceSpy 把相关颜色或版本合并在同一条目。"
-  },
-  {
     "id": "dyson-supersonic-travel-492459-01-hn",
     "name": "Dyson Supersonic Travel Hair Dryer (Ceramic Pink/Rose Gold) 492459-01",
     "nameZh": "戴森 Supersonic Travel 便携吹风机（陶瓷粉/玫瑰金）",
@@ -2261,7 +2016,7 @@
     "productUrl": "https://www.harveynorman.co.nz/personal-care-and-health/hair-care/blow-dryers/dyson-supersonic-travel-hair-dryer-ceramic-pink-rose-gold-492459-01.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16526065",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 497.0,
     "lowestPrice90d": 390.0,
     "historyVerified": true,
@@ -2280,7 +2035,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$497.00，同范围最低 NZ$390.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2301,57 +2056,6 @@
     "gift": true
   },
   {
-    "id": "samsung-galaxy-z-flip7-fe-128gb-pb",
-    "name": "Samsung Galaxy Z Flip7 FE 5G Dual SIM 8GB+128GB (Black)",
-    "nameZh": "三星 Galaxy Z Flip7 FE 5G 128GB 折叠屏手机（黑）",
-    "nameEn": "Samsung Galaxy Z Flip7 FE 5G Dual SIM 8GB+128GB (Black)",
-    "category": "数码",
-    "store": "PB Tech",
-    "salePrice": 991.71,
-    "productUrl": "https://www.pbtech.co.nz/product/MPHSAM0476101",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15035888",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 1699.0,
-    "lowestPrice90d": 946.66,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.pbtech.co.nz/product/MPHSAM0476101",
-      "https://pricespy.co.nz/product.php?p=15035888"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.pbtech.co.nz/product/MPHSAM0476101",
-      "https://pricespy.co.nz/product.php?p=15035888"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-10-16 至 2026-12-11，57 个日终价格中位数 NZ$1699.00，同范围最低 NZ$946.66。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 15035888,
-      "variantIds": [],
-      "windowStart": "2026-10-16",
-      "windowEnd": "2026-12-11",
-      "dayCount": 57,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "samsung-galaxy-z-flip7-fe-128gb-pb-spy"
-    },
-    "discountPercent": 41.6,
-    "notes": "PriceSpy 同款全市场最低价；2026-10-16 至 2026-12-11，57 个日终价格中位数 NZ$1699.00，同范围最低 NZ$946.66。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "offerNote": "结账时输入优惠码 CLEARANCE 才是这个价；不用码是 $1699。",
-    "offerNoteEn": "Price needs promo code CLEARANCE at checkout; $1699 without the code."
-  },
-  {
     "id": "samsung-galaxy-z-fold7-1tb-jb",
     "name": "Samsung Galaxy Z Fold7 5G 1TB (Jetblack)",
     "nameZh": "三星 Galaxy Z Fold7 5G 1TB（黑）",
@@ -2362,7 +2066,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/samsung-galaxy-z-fold7-5g-1tb-jetblack",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14645856",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 4097.0,
     "lowestPrice90d": 3597.0,
     "historyVerified": true,
@@ -2381,7 +2085,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$4097.00，同范围最低 NZ$3597.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2411,7 +2115,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-wi-fi-256gb-grey",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15363955",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 2038.0,
     "lowestPrice90d": 1707.0,
     "historyVerified": true,
@@ -2430,7 +2134,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2038.00，同范围最低 NZ$1707.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2460,7 +2164,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-wi-fi-512gb-grey",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15364005",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 2240.82,
     "lowestPrice90d": 1917.0,
     "historyVerified": true,
@@ -2479,7 +2183,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2240.82，同范围最低 NZ$1917.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2509,7 +2213,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-5g-256gb-grey",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15315983",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 2196.0,
     "lowestPrice90d": 1897.0,
     "historyVerified": true,
@@ -2528,7 +2232,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2196.00，同范围最低 NZ$1897.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2558,7 +2262,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/TVSAM826365/Samsung-R85H-65-Micro-RGB-4K-Vision-AI-Smart-TV",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16030868",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 2940.0,
     "lowestPrice90d": 2194.99,
     "historyVerified": true,
@@ -2577,7 +2281,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2940.00，同范围最低 NZ$2194.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2597,66 +2301,17 @@
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2940.00，同范围最低 NZ$2194.99。"
   },
   {
-    "id": "samsung-frame-pro-65-ls03hw-nl",
-    "name": "Samsung 65\" LS03HW The Frame Pro Vision AI Smart TV",
-    "nameZh": "三星 The Frame Pro 65 英寸 艺术电视（LS03HW）",
-    "nameEn": "Samsung 65\" LS03HW The Frame Pro Vision AI Smart TV",
-    "category": "数码",
-    "store": "Noel Leeming",
-    "salePrice": 3329,
-    "productUrl": "https://www.noelleeming.co.nz/p/samsung-65-inch-ls03hw-the-frame-pro-vision-ai-smart-tv/N251700.html",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16511197",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 3595.0,
-    "lowestPrice90d": 3175.0,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.noelleeming.co.nz/p/samsung-65-inch-ls03hw-the-frame-pro-vision-ai-smart-tv/N251700.html",
-      "https://pricespy.co.nz/product.php?p=16511197"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.noelleeming.co.nz/p/samsung-65-inch-ls03hw-the-frame-pro-vision-ai-smart-tv/N251700.html",
-      "https://pricespy.co.nz/product.php?p=16511197"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$3595.00，同范围最低 NZ$3175.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16511197,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "samsung-frame-pro-65-ls03hw-nl-spy"
-    },
-    "discountPercent": 7.4,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$3595.00，同范围最低 NZ$3175.00。"
-  },
-  {
     "id": "samsung-odyssey-g3-g30h-27-nl",
     "name": "Samsung 27\" Odyssey G3 (G30H) FHD 200Hz IPS Gaming Monitor",
     "nameZh": "三星 Odyssey G3 G30H 27 英寸 200Hz 电竞显示器",
     "nameEn": "Samsung 27\" Odyssey G3 (G30H) FHD 200Hz IPS Gaming Monitor",
     "category": "数码",
     "store": "Noel Leeming",
-    "salePrice": 229,
+    "salePrice": 219,
     "productUrl": "https://www.noelleeming.co.nz/p/samsung-27-odyssey-g3-%28g30h%29-fhd-200hz-ips-gaming-monitor/N255927.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=17003682",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 248.0,
     "lowestPrice90d": 210.0,
     "historyVerified": true,
@@ -2675,7 +2330,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-21 至 2026-12-11，82 个日终价格中位数 NZ$248.00，同范围最低 NZ$210.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2691,7 +2346,7 @@
       "selectedShop": null,
       "evidence": "samsung-odyssey-g3-g30h-27-nl-spy"
     },
-    "discountPercent": 7.7,
+    "discountPercent": 11.7,
     "notes": "PriceSpy 同款全市场最低价；2026-09-21 至 2026-12-11，82 个日终价格中位数 NZ$248.00，同范围最低 NZ$210.00。"
   },
   {
@@ -2705,7 +2360,7 @@
     "productUrl": "https://www.harveynorman.co.nz/headphones-and-speakers/headphones/over-ear-headphones/bose-quietcomfort-ultra-2nd-gen-active-noise-cancelling-wireless-over-ear-headphones-black-890101-0100.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15417587",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 655.0,
     "lowestPrice90d": 433.0,
     "historyVerified": true,
@@ -2724,7 +2379,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$655.00，同范围最低 NZ$433.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2745,69 +2400,19 @@
     "gift": true
   },
   {
-    "id": "bose-quietcomfort-ultra-earbuds-2nd-gen-midnight-violet-hn",
-    "name": "Bose QuietComfort Ultra (2nd Gen) True Wireless Earbuds - Black",
-    "nameZh": "Bose QuietComfort Ultra 真无线降噪耳机（第二代，黑）",
-    "nameEn": "Bose QuietComfort Ultra (2nd Gen) True Wireless Earbuds - Black",
-    "category": "数码",
-    "store": "Noel Leeming",
-    "salePrice": 298,
-    "productUrl": "https://www.noelleeming.co.nz/p/bose-quietcomfort-ultra-earbuds-%282nd-gen%29---black/N244042.html",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14968498",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 433.0,
-    "lowestPrice90d": 298.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": "2026-12-15",
-    "sourceUrls": [
-      "https://www.noelleeming.co.nz/p/bose-quietcomfort-ultra-earbuds-%282nd-gen%29---black/N244042.html",
-      "https://pricespy.co.nz/product.php?p=14968498"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.noelleeming.co.nz/p/bose-quietcomfort-ultra-earbuds-%282nd-gen%29---black/N244042.html",
-      "https://pricespy.co.nz/product.php?p=14968498"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$433.00，同范围最低 NZ$298.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 14968498,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "bose-quietcomfort-ultra-earbuds-2nd-gen-midnight-violet-hn-spy"
-    },
-    "discountPercent": 31.2,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$433.00，同范围最低 NZ$298.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "gift": true
-  },
-  {
     "id": "sennheiser-momentum-true-wireless-5-copper-pb",
     "name": "Sennheiser MOMENTUM True Wireless 5 - Copper (700352)",
     "nameZh": "森海塞尔 MOMENTUM True Wireless 5 真无线降噪耳机（铜色）",
     "nameEn": "Sennheiser MOMENTUM True Wireless 5 - Copper (700352)",
     "category": "数码",
     "store": "PB Tech",
-    "salePrice": 435,
+    "salePrice": 365,
     "productUrl": "https://www.pbtech.co.nz/product/HSTSEN700352",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16976209",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 497.5,
-    "lowestPrice90d": 435.0,
+    "lowestPrice90d": 365,
     "historyVerified": true,
     "verdict": "真优惠",
     "blackFridayConfirmed": false,
@@ -2824,7 +2429,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$497.50，同范围最低 NZ$435.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2840,61 +2445,9 @@
       "selectedShop": null,
       "evidence": "sennheiser-momentum-true-wireless-5-copper-pb-spy"
     },
-    "discountPercent": 12.6,
+    "discountPercent": 26.6,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$497.50，同范围最低 NZ$435.00。",
     "gift": true
-  },
-  {
-    "id": "sony-wh-1000xm5-smoky-pink-pb",
-    "name": "Sony WH-1000XM5 Wireless NC Headphones - Smoky Pink Limited Edition",
-    "nameZh": "索尼 WH-1000XM5 头戴降噪耳机（烟粉限量款）",
-    "nameEn": "Sony WH-1000XM5 Wireless NC Headphones - Smoky Pink Limited Edition",
-    "category": "数码",
-    "store": "PB Tech",
-    "salePrice": 398,
-    "productUrl": "https://www.pbtech.co.nz/product/HSTSNY010053",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=6219512",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 439.0,
-    "lowestPrice90d": 388.0,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.pbtech.co.nz/product/HSTSNY010053",
-      "https://pricespy.co.nz/product.php?p=6219512"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.pbtech.co.nz/product/HSTSNY010053",
-      "https://pricespy.co.nz/product.php?p=6219512"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$439.00，同范围最低 NZ$388.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 6219512,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "sony-wh-1000xm5-smoky-pink-pb-spy"
-    },
-    "discountPercent": 9.3,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$439.00，同范围最低 NZ$388.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "gift": true,
-    "offerNote": "结账时输入优惠码 PBDEAL 才是这个价；不用码是 $444。",
-    "offerNoteEn": "Price needs promo code PBDEAL at checkout; $444 without the code."
   },
   {
     "id": "nothing-cmf-buds-2-dark-grey-pb",
@@ -2907,7 +2460,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/HSTNTG10600098",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14595239",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 99.0,
     "lowestPrice90d": 45.0,
     "historyVerified": true,
@@ -2926,7 +2479,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$99.00，同范围最低 NZ$45.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -2959,7 +2512,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/apple-watch-series-11-42mm-space-grey-aluminium-case-gps-sport-band-s-m-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15415955",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 639.99,
     "lowestPrice90d": 577.0,
     "historyVerified": true,
@@ -2978,7 +2531,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$639.99，同范围最低 NZ$577.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3009,7 +2562,7 @@
     "productUrl": "https://www.noelleeming.co.nz/p/apple-watch-series-11-cellular-42mm-gold-titanium-case-with-light-blush-sport-band-sm/N245760.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15415994",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 1184.48,
     "lowestPrice90d": 1085.0,
     "historyVerified": true,
@@ -3028,7 +2581,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1184.48，同范围最低 NZ$1085.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3059,7 +2612,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/apple-watch-ultra-3-49mm-black-titanium-case-gps-cellular-black-alpine-loop-medium",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15415908",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 1383.0,
     "lowestPrice90d": 1298.99,
     "historyVerified": true,
@@ -3078,7 +2631,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1383.00，同范围最低 NZ$1298.99。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3109,7 +2662,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/garmin-fenix-8-47mm-amoled-sapphire-edition-carbon-grey-titanium-with-black-pebble-grey-band",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13877829",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 1998.0,
     "lowestPrice90d": 999.0,
     "historyVerified": true,
@@ -3128,7 +2681,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$1998.00，同范围最低 NZ$999.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3159,7 +2712,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/garmin-forerunner-265-sports-watch-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=8200163",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 598.0,
     "lowestPrice90d": 448.0,
     "historyVerified": true,
@@ -3178,7 +2731,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$598.00，同范围最低 NZ$448.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3199,105 +2752,6 @@
     "gift": true
   },
   {
-    "id": "garmin-fenix-8-47mm-solar-sapphire-nl",
-    "name": "Garmin Fenix 8 47mm Sapphire Solar - Carbon Gray Titanium",
-    "nameZh": "佳明 fēnix 8 47mm 太阳能蓝宝石版（碳灰钛）",
-    "nameEn": "Garmin Fenix 8 47mm Sapphire Solar - Carbon Gray Titanium",
-    "category": "数码",
-    "store": "Noel Leeming",
-    "salePrice": 1699,
-    "productUrl": "https://www.noelleeming.co.nz/p/garmin-fenix-8-47mm-sapphire-solar---carbon-gray-titanium-with-black-pebble-gray-band/N231509.html",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14076075",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 2197.0,
-    "lowestPrice90d": 1699.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.noelleeming.co.nz/p/garmin-fenix-8-47mm-sapphire-solar---carbon-gray-titanium-with-black-pebble-gray-band/N231509.html",
-      "https://pricespy.co.nz/product.php?p=14076075"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.noelleeming.co.nz/p/garmin-fenix-8-47mm-sapphire-solar---carbon-gray-titanium-with-black-pebble-gray-band/N231509.html",
-      "https://pricespy.co.nz/product.php?p=14076075"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2197.00，同范围最低 NZ$1699.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 14076075,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "garmin-fenix-8-47mm-solar-sapphire-nl-spy"
-    },
-    "discountPercent": 22.7,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$2197.00，同范围最低 NZ$1699.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "gift": true
-  },
-  {
-    "id": "sony-bravia-theatre-bar-7-jb",
-    "name": "Sony BRAVIA Theatre Bar 7 Soundbar (HT-A7100)",
-    "nameZh": "索尼 BRAVIA Theatre Bar 7 回音壁",
-    "nameEn": "Sony BRAVIA Theatre Bar 7 Soundbar (HT-A7100)",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 998,
-    "productUrl": "https://www.jbhifi.co.nz/products/sony-bravia-theatre-bar-7-soundbar",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16461200",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 1199.0,
-    "lowestPrice90d": 998.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/sony-bravia-theatre-bar-7-soundbar",
-      "https://pricespy.co.nz/product.php?p=16461200"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/sony-bravia-theatre-bar-7-soundbar",
-      "https://pricespy.co.nz/product.php?p=16461200"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-22 至 2026-12-11，81 个日终价格中位数 NZ$1199.00，同范围最低 NZ$998.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16461200,
-      "variantIds": [],
-      "windowStart": "2026-09-22",
-      "windowEnd": "2026-12-11",
-      "dayCount": 81,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "sony-bravia-theatre-bar-7-jb-spy"
-    },
-    "discountPercent": 16.8,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-22 至 2026-12-11，81 个日终价格中位数 NZ$1199.00，同范围最低 NZ$998.00。"
-  },
-  {
     "id": "sony-bravia-theatre-system-6-jb",
     "name": "Sony BRAVIA Theatre System 6 (HT-S60)",
     "nameZh": "索尼 BRAVIA Theatre System 6 家庭影院套装",
@@ -3308,7 +2762,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/sony-bravia-theatre-system-6",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14576334",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 997.0,
     "lowestPrice90d": 758.0,
     "historyVerified": true,
@@ -3327,7 +2781,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$997.00，同范围最低 NZ$758.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3357,7 +2811,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/tcl-85-c6l-qd-mini-led-4k-uhd-google-tv-with-gemini-2026",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16694965",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 3685.0,
     "lowestPrice90d": 2988.0,
     "historyVerified": true,
@@ -3376,7 +2830,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$3685.00，同范围最低 NZ$2988.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3396,117 +2850,17 @@
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$3685.00，同范围最低 NZ$2988.00。"
   },
   {
-    "id": "dreame-aero-straight-pro-jb",
-    "name": "Dreame Aero Straight Pro Hair Straightener",
-    "nameZh": "追觅 AeroStraight Pro 直发夹板",
-    "nameEn": "Dreame Aero Straight Pro Hair Straightener",
-    "category": "家居",
-    "store": "JB Hi-Fi",
-    "salePrice": 598,
-    "productUrl": "https://www.jbhifi.co.nz/products/dreame-aero-straight-pro",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16243218",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 784.0,
-    "lowestPrice90d": 497.0,
-    "historyVerified": true,
-    "verdict": "一般",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/dreame-aero-straight-pro",
-      "https://pricespy.co.nz/product.php?p=16243218"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/dreame-aero-straight-pro",
-      "https://pricespy.co.nz/product.php?p=16243218"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$784.00，同范围最低 NZ$497.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 16243218,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "dreame-aero-straight-pro-jb-spy"
-    },
-    "discountPercent": 23.7,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$784.00，同范围最低 NZ$497.00。PriceSpy 把相关颜色或版本合并在同一条目。",
-    "gift": true
-  },
-  {
-    "id": "dreame-miracle-pro-silk-hair-dryer-jb",
-    "name": "Dreame Miracle Pro Silk Hair Dryer",
-    "nameZh": "追觅 Miracle Pro Silk 吹风机",
-    "nameEn": "Dreame Miracle Pro Silk Hair Dryer",
-    "category": "家居",
-    "store": "JB Hi-Fi",
-    "salePrice": 498,
-    "productUrl": "https://www.jbhifi.co.nz/products/dreame-miracle-pro-silk-hair-dryer",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16046087",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 599.0,
-    "lowestPrice90d": 497.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/dreame-miracle-pro-silk-hair-dryer",
-      "https://pricespy.co.nz/product.php?p=16046087"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/dreame-miracle-pro-silk-hair-dryer",
-      "https://pricespy.co.nz/product.php?p=16046087"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$599.00，同范围最低 NZ$497.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16046087,
-      "variantIds": [],
-      "windowStart": "2026-09-11",
-      "windowEnd": "2026-12-11",
-      "dayCount": 92,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "dreame-miracle-pro-silk-hair-dryer-jb-spy"
-    },
-    "discountPercent": 16.9,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$599.00，同范围最低 NZ$497.00。",
-    "gift": true
-  },
-  {
     "id": "ninja-crispi-4-in-1-glass-air-fryer-cyberspace-nl",
     "name": "Ninja Crispi 4-in-1 Portable Glass 3.8L Air Fryer - Cyberspace (FN101GY)",
     "nameZh": "Ninja Crispi 4合1 便携玻璃空气炸锅（Cyberspace）",
     "nameEn": "Ninja Crispi 4-in-1 Portable Glass 3.8L Air Fryer - Cyberspace (FN101GY)",
     "category": "家居",
     "store": "Noel Leeming",
-    "salePrice": 199,
+    "salePrice": 189,
     "productUrl": "https://www.noelleeming.co.nz/p/ninja-crispi-4-in-1-portable-glass-air-fryer---cyberspace/N244945.html",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14419856",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 218.0,
     "lowestPrice90d": 178.0,
     "historyVerified": true,
@@ -3525,7 +2879,7 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$218.00，同范围最低 NZ$178.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3541,7 +2895,7 @@
       "selectedShop": null,
       "evidence": "ninja-crispi-4-in-1-glass-air-fryer-cyberspace-nl-spy"
     },
-    "discountPercent": 8.7,
+    "discountPercent": 13.3,
     "notes": "PriceSpy 同款全市场最低价；2026-09-11 至 2026-12-11，92 个日终价格中位数 NZ$218.00，同范围最低 NZ$178.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "gift": true
   },
@@ -3556,7 +2910,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-neutrogena-hydro-boost-water-gel-with-hyaluronic-acid-50ml-36485347/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=951104",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 19.99,
     "lowestPrice90d": 17.99,
     "historyVerified": true,
@@ -3575,7 +2929,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$19.99，同窗口最低 NZ$17.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3608,7 +2962,7 @@
     "productUrl": "https://www.heathcotes.co.nz/remington-precison-personal-groomer-pg025au",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=3567110",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 20.0,
     "lowestPrice90d": 18.0,
     "historyVerified": true,
@@ -3627,7 +2981,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$20.00，同窗口最低 NZ$18.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3658,7 +3012,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/kogan-international-ravensburger-himeji-castle-japan-puzzle-1000pc-jigsaw-41014636/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14431889",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 46.99,
     "lowestPrice90d": 41.99,
     "historyVerified": true,
@@ -3677,7 +3031,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$46.99，同窗口最低 NZ$41.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3710,7 +3064,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/kogan-international-ravensburger-mushroom-cottage-puzzle-1000pc-jigsaw-41014641/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15460286",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 47.99,
     "lowestPrice90d": 43.99,
     "historyVerified": true,
@@ -3729,7 +3083,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$47.99，同窗口最低 NZ$43.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3762,7 +3116,7 @@
     "productUrl": "https://www.heathcotes.co.nz/remington-3-in-1-multi-style-curl-wave-hair-styler-ci97ms3au",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=7340451",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 64.99,
     "lowestPrice90d": 56.0,
     "historyVerified": true,
@@ -3781,7 +3135,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$64.99，同窗口最低 NZ$56.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3812,7 +3166,7 @@
     "productUrl": "https://www.heathcotes.co.nz/remington-duracut-rotary-shaver-green-rc3370au",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16756036",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 74.99,
     "lowestPrice90d": 65.0,
     "historyVerified": true,
@@ -3831,7 +3185,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$74.99，同窗口最低 NZ$65.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3862,7 +3216,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-ticket-to-ride-europe-1749317/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=353923",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 84.99,
     "lowestPrice90d": 79.99,
     "historyVerified": true,
@@ -3881,7 +3235,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$84.99，同窗口最低 NZ$79.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3914,7 +3268,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-ravensburger-seasons-illustration-puzzle-2000pc-jigsaw-38785262/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=11822503",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 99.99,
     "lowestPrice90d": 94.99,
     "historyVerified": true,
@@ -3933,7 +3287,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$99.99，同窗口最低 NZ$94.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -3956,58 +3310,6 @@
     "offerNoteEn": "Listed at the non-member price; no Primate membership required."
   },
   {
-    "id": "mountain-warehouse-traveller-50-teal",
-    "name": "Mountain Warehouse Traveller 50 Lightweight Summer Sleeping Bag - Teal",
-    "nameZh": "Mountain Warehouse Traveller 50 轻量夏季睡袋（蓝绿色，常规长度）",
-    "nameEn": "Mountain Warehouse Traveller 50 Lightweight Summer Sleeping Bag - Teal",
-    "category": "家居",
-    "store": "Mountain Warehouse",
-    "salePrice": 49.99,
-    "productUrl": "https://www.mountainwarehouse.com/nz/p/023169/mw/traveller-50-lightweight-summer-sleeping-bag/",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=2484256",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": 59.99,
-    "lowestPrice90d": 49.99,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.mountainwarehouse.com/nz/p/023169/mw/traveller-50-lightweight-summer-sleeping-bag/",
-      "https://pricespy.co.nz/product.php?p=2484256"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.mountainwarehouse.com/nz/p/023169/mw/traveller-50-lightweight-summer-sleeping-bag/",
-      "https://pricespy.co.nz/product.php?p=2484256"
-    ],
-    "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$59.99，同窗口最低 NZ$49.99。PriceSpy 合并同型号不同颜色/长度报价；收录的是蓝绿色常规长度200cm。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "pricespy-same-store-offer",
-      "extraction": "webfetch"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": false,
-      "productId": 2484256,
-      "variantIds": [],
-      "windowStart": "2026-09-12",
-      "windowEnd": "2026-12-11",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from the public PriceSpy THREE_MONTHS chart, forward-filled within the 90-day window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "2484256-history.json"
-    },
-    "discountPercent": 16.7,
-    "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$59.99，同窗口最低 NZ$49.99。PriceSpy 合并同型号不同颜色/长度报价；收录的是蓝绿色常规长度200cm。",
-    "gift": true,
-    "offerNote": "蓝绿色、常规长度200cm；夏季轻量睡袋（舒适温度20°C）。选择该颜色及长度查看NZ$49.99。",
-    "offerNoteEn": "Teal, regular length 200cm; lightweight summer sleeping bag (comfort temperature 20°C). Select this colour and length for NZ$49.99."
-  },
-  {
     "id": "derwent-inktense-24-ma",
     "name": "Derwent Inktense Watercolour Pencils Tin of 24",
     "nameZh": "得韵 Inktense 24色水溶彩铅铁盒套装",
@@ -4018,7 +3320,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-derwent-inktense-watercolour-pencils-tin-of-24-33800665/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=6960023",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 84.99,
     "lowestPrice90d": 62.99,
     "historyVerified": true,
@@ -4037,7 +3339,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$84.99，同窗口最低 NZ$62.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -4066,13 +3368,13 @@
     "nameEn": "Alice in Wonderland Set of 3 Mini Notebooks (Mini Notebook Collections)",
     "category": "家居",
     "store": "Fishpond",
-    "salePrice": 10.95,
+    "salePrice": 10.82,
     "productUrl": "https://www.fishpond.co.nz/Books/Alice-Wonderland-Set-of-3-Mini-Notebooks-Flame-Tree-Studio-Created-by/9781787559141",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13177443",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 13.99,
-    "lowestPrice90d": 10.96,
+    "lowestPrice90d": 10.82,
     "historyVerified": true,
     "verdict": "真优惠",
     "blackFridayConfirmed": false,
@@ -4089,7 +3391,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$13.99，同窗口最低 NZ$10.96。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -4105,7 +3407,7 @@
       "selectedShop": null,
       "evidence": "13177443-history.json"
     },
-    "discountPercent": 21.7,
+    "discountPercent": 22.7,
     "notes": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$13.99，同窗口最低 NZ$10.96。",
     "gift": true,
     "offerNote": "三本装，约14×8.9cm；商家显示有货，预计12月21–24日送达，另收标准运费NZ$5.95。"
@@ -4121,7 +3423,7 @@
     "productUrl": "https://www.gameslab.co.nz/products/bicycle-bridge-size-playing-cards-large-print",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16076166",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 14.97,
     "lowestPrice90d": 12.45,
     "historyVerified": true,
@@ -4140,8 +3442,8 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$14.97，同窗口最低 NZ$12.45。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "retailer-page",
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
     "historyScope": "market",
@@ -4172,7 +3474,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-bodum-chambord-french-press-coffee-maker-3-cup-30211646/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=868514",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 45.44,
     "lowestPrice90d": 39.99,
     "historyVerified": true,
@@ -4191,7 +3493,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$45.44，同窗口最低 NZ$39.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -4223,7 +3525,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-lost-ocean-23051297/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=7726240",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 27.33,
     "lowestPrice90d": 21.99,
     "historyVerified": true,
@@ -4242,7 +3544,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$27.33，同窗口最低 NZ$21.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -4274,7 +3576,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-calvin-klein-my-euphoria-edp-50ml-38909109/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=11929097",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 99.99,
     "lowestPrice90d": 69.99,
     "historyVerified": true,
@@ -4293,7 +3595,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$99.99，同窗口最低 NZ$69.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -4325,7 +3627,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-sunbeam-vitasteam-3-tier-steamer-33886265/",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=2447319",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 62.0,
     "lowestPrice90d": 49.0,
     "historyVerified": true,
@@ -4344,7 +3646,7 @@
     "historyNote": "PriceSpy 同款全市场日终最低价；2026-09-12 至 2026-12-11（往前90天，含首尾91个日终价格），中位数 NZ$62.00，同窗口最低 NZ$49.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "pricespy-same-store-offer",
       "extraction": "webfetch"
     },
@@ -4376,7 +3678,7 @@
     "productUrl": "https://lindenleaves.com/products/memories-nourishing-hand-cream-purse-size-boxed",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4393,7 +3695,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$11.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4414,7 +3716,7 @@
     "productUrl": "https://www.palmers.co.nz/products/998168896",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4431,7 +3733,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$12.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4452,7 +3754,7 @@
     "productUrl": "https://www.devonportchocolates.co.nz/products/christmas-bauble-green-dark",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4469,7 +3771,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$13.90 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4486,17 +3788,17 @@
     "nameEn": "Orphan X by Gregg Hurwitz (Paperback)",
     "category": "家居",
     "store": "The Warehouse",
-    "salePrice": 14.0,
+    "salePrice": 10.5,
     "productUrl": "https://www.thewarehouse.co.nz/p/orphan-x-by-gregg-hurwitz/R2168143.html",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
     "verdict": "待核实",
     "blackFridayConfirmed": false,
-    "saleEnds": null,
+    "saleEnds": "2026-12-24",
     "sourceUrls": [
       "https://www.thewarehouse.co.nz/p/orphan-x-by-gregg-hurwitz/R2168143.html"
     ],
@@ -4507,7 +3809,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$14.00 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4528,7 +3830,7 @@
     "productUrl": "https://millyskitchen.co.nz/products/sweet-rapture-date-balsamic-treacle-lady-alchemy",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4545,7 +3847,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$15.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4566,7 +3868,7 @@
     "productUrl": "https://www.trilogyproducts.co.nz/products/limited-edition-treats-gift-set",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4583,7 +3885,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4604,7 +3906,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-the-thursday-murder-club-33869543/",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4621,7 +3923,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$19.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4630,44 +3932,6 @@
     "gift": true,
     "offerNote": "英文畅销成人推理小说平装本（ISBN 9780241988268）；按无需 Primate 会员的公开非会员价收录。",
     "offerNoteEn": "Bestselling adult mystery paperback (ISBN 9780241988268); listed at the public non-Primate price."
-  },
-  {
-    "id": "kokako-christmas-mahana-drinking-chocolate-bundle",
-    "name": "Kōkako Christmas Mahana Coffee & Drinking Chocolate Bundle",
-    "nameZh": "Kōkako 圣诞有机咖啡与热巧礼盒（Mahana 200g + 热巧）",
-    "nameEn": "Kōkako Christmas Mahana Coffee & Drinking Chocolate Bundle",
-    "category": "家居",
-    "store": "Kōkako Organic Coffee",
-    "salePrice": 25.42,
-    "productUrl": "https://www.kokako.co.nz/products/christmas-bundle-mahana-drinking-chocolate",
-    "priceSpyUrl": null,
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
-    "typicalPrice": null,
-    "lowestPrice90d": null,
-    "historyVerified": false,
-    "verdict": "待核实",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.kokako.co.nz/products/christmas-bundle-mahana-drinking-chocolate"
-    ],
-    "addedAt": "2026-12-11",
-    "sources": [
-      "https://www.kokako.co.nz/products/christmas-bundle-mahana-drinking-chocolate"
-    ],
-    "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$25.42 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "webfetch"
-    },
-    "discountPercent": null,
-    "notes": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$25.42 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
-    "gift": true,
-    "offerNote": "新西兰有机咖啡烘焙品牌圣诞组合，含 200g Mahana 拼配咖啡（可选豆或研磨度）与有机热巧。",
-    "offerNoteEn": "NZ organic roaster Christmas bundle: 200g Mahana Blend (choice of grind) plus Drinking Chocolate."
   },
   {
     "id": "palmers-tidy-garden-kit",
@@ -4680,7 +3944,7 @@
     "productUrl": "https://www.palmers.co.nz/products/998168907",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4697,7 +3961,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4718,7 +3982,7 @@
     "productUrl": "https://www.trilogyproducts.co.nz/products/limited-edition-pamper-gift-set",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4735,7 +3999,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$29.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4756,7 +4020,7 @@
     "productUrl": "https://www.livinglightcandles.co.nz/products/french-linen-collection",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4773,7 +4037,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$31.90 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4794,7 +4058,7 @@
     "productUrl": "https://lindenleaves.com/products/summer-duo",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4811,7 +4075,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$39.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4832,7 +4096,7 @@
     "productUrl": "https://www.palmers.co.nz/products/998168904",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4849,7 +4113,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$44.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4870,7 +4134,7 @@
     "productUrl": "https://nz.yeti.com/products/rambler-6-oz-espresso-mug-2pk",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4887,7 +4151,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$55.00 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4908,7 +4172,7 @@
     "productUrl": "https://www.ecoya.co.nz/products/ecoya-bergamot-neroli-madison-candle-400g-madi566",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4925,7 +4189,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$64.95 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4946,7 +4210,7 @@
     "productUrl": "https://www.palmers.co.nz/products/998168910",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -4963,7 +4227,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$64.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -4984,7 +4248,7 @@
     "productUrl": "https://www.mightyape.co.nz/mn/buy/mighty-ape-azul-board-game-27597547/",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -5001,7 +4265,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$67.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -5022,7 +4286,7 @@
     "productUrl": "https://lindenleaves.com/products/pink-petal-fragrance-diffuser-and-hand-cream-set",
     "priceSpyUrl": null,
     "currency": "NZD",
-    "checkedAt": "2026-12-14T16:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": null,
     "lowestPrice90d": null,
     "historyVerified": false,
@@ -5039,7 +4303,7 @@
     "historyNote": "2026-12-11 已在新西兰商家页面核对公开现价 NZ$74.99 且有货；按圣诞礼物送礼选品收录，未以 PriceSpy 90天历史折扣作为筛选门槛。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T03:30:00.000Z",
+      "at": "2026-12-18T05:50:00.000Z",
       "evidence": "retailer-page",
       "extraction": "webfetch"
     },
@@ -5048,55 +4312,6 @@
     "gift": true,
     "offerNote": "新西兰本土香氛礼盒，含 100ml 无火藤条香薰与 100ml 滋润护手霜。",
     "offerNoteEn": "NZ home & body gift set containing 100ml reed fragrance diffuser and 100ml nourishing hand cream."
-  },
-  {
-    "id": "shark-turboblade-ultra-tower-fan-hc",
-    "name": "Shark TurboBlade Ultra Bladeless Tower Fan (Charcoal)",
-    "nameZh": "Shark TurboBlade 无叶塔扇（炭灰）",
-    "nameEn": "Shark TurboBlade Ultra Bladeless Tower Fan (Charcoal)",
-    "category": "家居",
-    "store": "Heathcotes",
-    "salePrice": 298,
-    "productUrl": "https://www.heathcotes.co.nz/shark-turboblade-ultra-powerful-bladeless-tower-fan-charcoal-tf202sanz",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16054365",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
-    "typicalPrice": 375.0,
-    "lowestPrice90d": 298.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.heathcotes.co.nz/shark-turboblade-ultra-powerful-bladeless-tower-fan-charcoal-tf202sanz",
-      "https://pricespy.co.nz/product.php?p=16054365"
-    ],
-    "addedAt": "2026-12-14",
-    "sources": [
-      "https://www.heathcotes.co.nz/shark-turboblade-ultra-powerful-bladeless-tower-fan-charcoal-tf202sanz",
-      "https://pricespy.co.nz/product.php?p=16054365"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$375.00，同范围最低 NZ$298.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16054365,
-      "variantIds": [],
-      "windowStart": "2026-09-14",
-      "windowEnd": "2026-12-14",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "shark-turboblade-ultra-tower-fan-hc-spy"
-    },
-    "discountPercent": 20.5,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$375.00，同范围最低 NZ$298.00。"
   },
   {
     "id": "marshall-kilburn-iii-cream-pb",
@@ -5109,7 +4324,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/SPKMAR255282",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14811065",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 635.0,
     "lowestPrice90d": 497.98,
     "historyVerified": true,
@@ -5128,9 +4343,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$635.00，同范围最低 NZ$497.98。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5159,7 +4374,7 @@
     "productUrl": "https://www.heathcotes.co.nz/garmin-venu-x1-moss-with-titanium-caseback-and-moss-comfortfit-nylon-band-010-02980-05",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14886013",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 1399.0,
     "lowestPrice90d": 998.0,
     "historyVerified": true,
@@ -5178,9 +4393,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1399.00，同范围最低 NZ$998.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5209,7 +4424,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/HDDSDK32200",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5643467",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 840.0,
     "lowestPrice90d": 608.99,
     "historyVerified": true,
@@ -5228,9 +4443,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$840.00，同范围最低 NZ$608.99。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5260,7 +4475,7 @@
     "productUrl": "https://www.heathcotes.co.nz/garmin-dash-cam-mini-3-010-02899-10",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13853437",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 285.0,
     "lowestPrice90d": 198.0,
     "historyVerified": true,
@@ -5279,9 +4494,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$285.00，同范围最低 NZ$198.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5310,7 +4525,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/CAMPLD009161",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=14498703",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 309.01,
     "lowestPrice90d": 239.0,
     "historyVerified": true,
@@ -5329,9 +4544,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$309.01，同范围最低 NZ$239.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5350,55 +4565,6 @@
     "gift": true
   },
   {
-    "id": "mova-e40-ultra-jb",
-    "name": "Mova E40 Ultra Robot Vacuum",
-    "nameZh": "Mova E40 Ultra 扫拖机器人",
-    "nameEn": "Mova E40 Ultra Robot Vacuum",
-    "category": "家居",
-    "store": "JB Hi-Fi",
-    "salePrice": 698,
-    "productUrl": "https://www.jbhifi.co.nz/products/mova-e40-ultra-robotic-vacuum",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=15371066",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
-    "typicalPrice": 897.0,
-    "lowestPrice90d": 698.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/mova-e40-ultra-robotic-vacuum",
-      "https://pricespy.co.nz/product.php?p=15371066"
-    ],
-    "addedAt": "2026-12-14",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/mova-e40-ultra-robotic-vacuum",
-      "https://pricespy.co.nz/product.php?p=15371066"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$897.00，同范围最低 NZ$698.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 15371066,
-      "variantIds": [],
-      "windowStart": "2026-09-14",
-      "windowEnd": "2026-12-14",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "mova-e40-ultra-jb-spy"
-    },
-    "discountPercent": 22.2,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$897.00，同范围最低 NZ$698.00。"
-  },
-  {
     "id": "tp-link-deco-m4-3pack-pb",
     "name": "TP-Link Deco M4 Whole-Home Mesh Wi-Fi (3-pack)",
     "nameZh": "TP-Link Deco M4 全屋 Mesh 路由（三只装）",
@@ -5409,7 +4575,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/NETTPL9403",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=5101705",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 299.0,
     "lowestPrice90d": 229.0,
     "historyVerified": true,
@@ -5428,9 +4594,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$299.00，同范围最低 NZ$229.00。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5450,55 +4616,6 @@
     "offerNoteEn": "Price needs promo code XMAS at checkout; $299 without the code. PB Tech Christmas Gift Grab, while stocks last."
   },
   {
-    "id": "lg-65-nu85-2026-jb",
-    "name": "LG 65\" NU85 4K Smart TV (2026)",
-    "nameZh": "LG 65 英寸 NU85 4K 智能电视（2026）",
-    "nameEn": "LG 65\" NU85 4K Smart TV (2026)",
-    "category": "数码",
-    "store": "JB Hi-Fi",
-    "salePrice": 1196,
-    "productUrl": "https://www.jbhifi.co.nz/products/lg-65-nu85-nano-ai-uhd-4k-smart-tv-2026",
-    "priceSpyUrl": "https://pricespy.co.nz/product.php?p=16700100",
-    "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
-    "typicalPrice": 1394.0,
-    "lowestPrice90d": 1196.0,
-    "historyVerified": true,
-    "verdict": "真优惠",
-    "blackFridayConfirmed": false,
-    "saleEnds": null,
-    "sourceUrls": [
-      "https://www.jbhifi.co.nz/products/lg-65-nu85-nano-ai-uhd-4k-smart-tv-2026",
-      "https://pricespy.co.nz/product.php?p=16700100"
-    ],
-    "addedAt": "2026-12-14",
-    "sources": [
-      "https://www.jbhifi.co.nz/products/lg-65-nu85-nano-ai-uhd-4k-smart-tv-2026",
-      "https://pricespy.co.nz/product.php?p=16700100"
-    ],
-    "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1394.00，同范围最低 NZ$1196.00。",
-    "currentPriceRecheck": {
-      "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
-    },
-    "historyScope": "market",
-    "historyEvidence": {
-      "exactVariant": true,
-      "productId": 16700100,
-      "variantIds": [],
-      "windowStart": "2026-09-14",
-      "windowEnd": "2026-12-14",
-      "dayCount": 91,
-      "method": "Median of daily end-of-day market-low prices from PriceSpy price history (THREE_MONTHS), forward-filled. Lowest point in the same window. No retailer was/RRP prices.",
-      "selectedShop": null,
-      "evidence": "lg-65-nu85-2026-jb-spy"
-    },
-    "discountPercent": 14.2,
-    "notes": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$1394.00，同范围最低 NZ$1196.00。"
-  },
-  {
     "id": "sandisk-nintendo-pokemon-512gb-pb",
     "name": "SanDisk Nintendo Switch Pokémon 512GB microSDXC",
     "nameZh": "闪迪 任天堂 Switch 宝可梦联名 512GB 存储卡",
@@ -5509,7 +4626,7 @@
     "productUrl": "https://www.pbtech.co.nz/product/MEMSDK33243",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13825880",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 419.0,
     "lowestPrice90d": 205.85,
     "historyVerified": true,
@@ -5528,9 +4645,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$419.00，同范围最低 NZ$205.85。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
@@ -5559,7 +4676,7 @@
     "productUrl": "https://www.jbhifi.co.nz/products/sonos-ace-active-noise-cancelling-over-ear-headphones-black",
     "priceSpyUrl": "https://pricespy.co.nz/product.php?p=13584258",
     "currency": "NZD",
-    "checkedAt": "2026-12-14T17:30:00+13:00",
+    "checkedAt": "2026-12-18T18:50:00+13:00",
     "typicalPrice": 448.0,
     "lowestPrice90d": 335.0,
     "historyVerified": true,
@@ -5578,9 +4695,9 @@
     "historyNote": "PriceSpy 同款全市场最低价；2026-09-14 至 2026-12-14，91 个日终价格中位数 NZ$448.00，同范围最低 NZ$335.00。PriceSpy 把相关颜色或版本合并在同一条目。",
     "currentPriceRecheck": {
       "status": "verified",
-      "at": "2026-12-14T04:30:00.000Z",
-      "evidence": "retailer-page",
-      "extraction": "browser"
+      "at": "2026-12-18T05:50:00.000Z",
+      "evidence": "pricespy-same-store-offer",
+      "extraction": "webfetch"
     },
     "historyScope": "market",
     "historyEvidence": {
