@@ -1,0 +1,33 @@
+{
+  "checked": "2026-12-22",
+  "from": "2026-12-21",
+  "to": "2026-12-27",
+  "groups": [
+    {
+      "id": "grocery", "zh": "超市用品", "en": "Groceries",
+      "buy": [
+        {"zh": "整条牛排 Scotch fillet", "en": "Whole scotch fillet", "store": "New World Rototuna", "price": 29.99, "unit": "/kg", "vsZh": "Woolworths", "vsEn": "Woolworths", "vs": 39.99, "until": "2026-12-24"},
+        {"zh": "Fab Gold 洗衣液 1.8L", "en": "Fab Gold laundry liquid 1.8L", "store": "The Warehouse", "price": 9.99, "vsZh": "New World", "vsEn": "New World", "vs": 13.89, "until": "2026-12-24"},
+        {"zh": "Dove 香皂 4 块", "en": "Dove soap bars, 4 pack", "store": "The Warehouse", "price": 5.27, "vsZh": "PAK'nSAVE", "vsEn": "PAK'nSAVE", "vs": 8.29, "until": "2026-12-24"},
+        {"zh": "Whittaker's 巧克力 250g", "en": "Whittaker's block 250g", "store": "PAK'nSAVE", "price": 5.99, "vsZh": "New World", "vsEn": "New World", "vs": 8.49, "until": "2026-12-27"}
+      ],
+      "wait": [
+        {"zh": "烤猪腿：Woolworths 写省 $5，$7.99/kg", "en": "Pork leg roast: Woolworths says save $5, $7.99/kg", "tipZh": "PAK'nSAVE 只要 $6.89/kg", "tipEn": "PAK'nSAVE is $6.89/kg"},
+        {"zh": "Persil 洗衣粉 2kg：The Warehouse 写省 $6.99，$12", "en": "Persil powder 2kg: The Warehouse says save $6.99, $12", "tipZh": "New World 只要 $10.99", "tipEn": "New World is $10.99"}
+      ]
+    },
+    {
+      "id": "other", "zh": "家电家居", "en": "Home and tech",
+      "buy": [
+        {"zh": "Philips 空气炸锅 6.2L", "en": "Philips air fryer 6.2L", "store": "Briscoes", "price": 58, "vsZh": "黑五", "vsEn": "Black Friday", "vs": 69, "until": "2026-12-29"},
+        {"zh": "Dyson V8 Advanced 吸尘器", "en": "Dyson V8 Advanced vacuum", "store": "Briscoes", "price": 379, "vsZh": "Heathcotes", "vsEn": "Heathcotes", "vs": 397},
+        {"zh": "ZIP 空气炸锅 3L", "en": "ZIP air fryer 3L", "store": "Briscoes", "price": 39, "vsZh": "黑五", "vsEn": "Black Friday", "vs": 49},
+        {"zh": "Sunbeam 玻璃水壶 1.7L", "en": "Sunbeam glass kettle 1.7L", "store": "Briscoes", "price": 39, "vsZh": "Folders", "vsEn": "Folders", "vs": 74}
+      ],
+      "wait": [
+        {"zh": "Google TV Streamer：Noel Leeming $228", "en": "Google TV Streamer: Noel Leeming $228", "tipZh": "近 3 个月最低 $159", "tipEn": "3-month low $159"},
+        {"zh": "Samsung 655L 冰箱：Heathcotes $2,197", "en": "Samsung 655L fridge: Heathcotes $2,197", "tipZh": "近 3 个月最低 $1,699", "tipEn": "3-month low $1,699"}
+      ]
+    }
+  ]
+}
