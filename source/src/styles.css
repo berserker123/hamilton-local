@@ -6525,7 +6525,7 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 @media (prefers-reduced-motion: reduce) { .ia-root .hl-map-arrow { transition: none; } }
 /* The map and the wallpapers share one row (Frank 2026-12-22); phones and small tablets stack them. */
 .ia-root .hl-home-links { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 12px; margin-top: 17px; }
-@media (max-width: 900px) { .ia-root .hl-home-links { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .ia-root .hl-home-links { grid-template-columns: minmax(0, 1fr); } }
 /* Homepage wallpaper button (Frank's home-button-snippet, 2026-12-22) */
 .ia-root .hl-wall-btn { display: flex; align-items: center; gap: 12px; height: 60px; padding: 8px 16px 8px 10px; border: 1px solid rgba(214,184,124,.45); border-radius: 12px; background: rgba(214,184,124,.08); color: inherit; text-decoration: none; transition: background .2s, border-color .2s; }
 .ia-root .hl-wall-btn:hover { background: rgba(214,184,124,.18); border-color: #d6b87c; }
