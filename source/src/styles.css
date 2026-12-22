@@ -6551,7 +6551,8 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 @media (max-width: 760px) {
   .ia-root .hl-deals { padding-top: 40px; }
   .ia-root .hl-deals-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-left: 8px; padding-right: 8px; }
-  .ia-root .hl-tag { padding: 10px; }
+  .ia-root .hl-tag { padding: 10px 8px; }
+  .ia-root .hl-tag-vs { font-size: 12.5px; letter-spacing: -.01em; }
   .ia-root .hl-tag-price b { font-size: 48px; }
   .ia-root .hl-tag-price em { font-size: 21px; }
   .ia-root .hl-deals-wait { flex-direction: column; }
