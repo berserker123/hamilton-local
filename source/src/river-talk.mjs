@@ -81,13 +81,23 @@ export function featuredArticles(data, now = Date.now()) {
  *  featured it still shows the newest articles, so the homepage always links into Tron Talk.
  *  An article with `pinUntil` (a season guide) leads the banner until that date. */
 export const BANNER_LIMIT = 5;
+const pinnedArticle = (data, now) => activeArticles(data, now).find(article => article.pinUntil && isCurrent(article.pinUntil, now));
+/** While a pinned guide has a `season`, the homepage section takes its name and shows only the guide and
+ *  the articles in `season.with` (Frank 2026-12-22: 屯里二三事 becomes 留学生专题). Ends with `pinUntil`. */
+export function bannerSeason(data, now = Date.now()) {
+  const article = pinnedArticle(data, now);
+  return article?.season ? { id: article.id, ...article.season } : null;
+}
 export function bannerArticles(data, now = Date.now()) {
-  const pinned = activeArticles(data, now).filter(article => article.pinUntil && isCurrent(article.pinUntil, now)).slice(0, 1);
-  const featured = featuredArticles(data, now).filter(article => !pinned.includes(article));
+  const pin = pinnedArticle(data, now);
+  const pinned = pin ? [pin] : [];
+  const season = bannerSeason(data, now);
+  const inSeason = article => !season || season.with.includes(article.id);
+  const featured = featuredArticles(data, now).filter(article => !pinned.includes(article) && inSeason(article));
   const picked = new Set([...pinned, ...featured].map(article => article.id));
   const rank = article => article.home ?? Number.MAX_SAFE_INTEGER;
   const rest = activeArticles(data, now)
-    .filter(article => !picked.has(article.id))
+    .filter(article => !picked.has(article.id) && inSeason(article))
     .sort((a, b) => b.published.localeCompare(a.published) || rank(a) - rank(b));
   // Frank 2026-12-12: newest articles lead; the featured long read sits second to last.
   const before = Math.max(0, BANNER_LIMIT - pinned.length - featured.length - 1);

@@ -5,7 +5,7 @@ import LONG from './data/talk-long.json';
 import { LongRead } from './LongRead';
 import { BilingualTitle } from './BilingualTitle';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -23,7 +23,7 @@ type Article = (typeof DATA.articles)[number] & {
   prompts?: PromptBlock[];
   format?: 'long';
   featured?: number;
-  layout?: 'hub'; pinUntil?: string;
+  layout?: 'hub'; pinUntil?: string; season?: { zh: string; en: string; with: string[] };
   cover?: string; coverAltZh?: string; coverAltEn?: string;
   kickerZh?: string; kickerEn?: string;
   statsZh?: string[][]; statsEn?: string[][];
@@ -117,7 +117,7 @@ const POSTERS = [
   ['linear-gradient(135deg, #1E4E5A 0%, #2E6F7D 100%)', '#BAE6FD'],
 ];
 
-function BannerSlide({ article, t, i, count }: { article: Article; t: T; i: number; count: number }) {
+function BannerSlide({ article, t, i, count, section }: { article: Article; t: T; i: number; count: number; section: string }) {
   const lang = uiLang(t);
   const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const board = boardOf(article.board);
@@ -134,7 +134,7 @@ function BannerSlide({ article, t, i, count }: { article: Article; t: T; i: numb
       </span>
     </a>
     <div className="hl-tt-body">
-      <p className="hl-tt-meta"><span className="hl-tt-pill">{article.featured ? t('专题', 'Feature') : text(board.zh, board.en)}</span><span className="hl-tt-sub">{article.featured ? text(board.zh, board.en) : t('屯里二三事', 'Tron Talk')}</span><time className="hl-tt-date" dateTime={article.published}>{formatTalkDate(article.published, lang)}</time></p>
+      <p className="hl-tt-meta"><span className="hl-tt-pill">{article.featured ? t('专题', 'Feature') : text(board.zh, board.en)}</span><span className="hl-tt-sub">{article.featured ? text(board.zh, board.en) : section}</span><time className="hl-tt-date" dateTime={article.published}>{formatTalkDate(article.published, lang)}</time></p>
       <h3 className="hl-tt-title"><a href={href}>{text(article.titleZh, article.titleEn)}</a></h3>
       <p className="hl-tt-excerpt">{text(article.answerZh, article.answerEn)}</p>
       <div className="hl-tt-foot"><span className="hl-tt-tags">{article.topics.map(id => <span key={id}>{topicLabel(id, t)}</span>)}</span><a className="hl-tt-cta" href={href}>{t('读全文', 'Read')}<span aria-hidden="true">→</span></a></div>
@@ -149,6 +149,7 @@ const ROTATE_MS = 5000;
  *  stays still for people who ask for reduced motion. The numbered rail jumps straight to an article. */
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
+  const season = bannerSeason(DATA, now ?? Date.now());
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -178,11 +179,11 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const lang = uiLang(t);
   const moving = count > 1 && !paused && !stopped && !still;
   const auto = !stopped && !still;
-  return <section className="sb-container hl-feature-band hl-feature-rotator hl-tt" aria-roledescription={count > 1 ? t('轮播', 'carousel') : undefined} aria-label={t('本期专题', 'Featured')} data-testid="talk-feature"
+  return <section className="sb-container hl-feature-band hl-feature-rotator hl-tt" aria-roledescription={count > 1 ? t('轮播', 'carousel') : undefined} aria-label={season ? t(season.zh, season.en) : t('本期专题', 'Featured')} data-testid="talk-feature"
     onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
     onFocus={() => setPaused(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false); }}>
     <div className="hl-feature-head hl-tt-head">
-      <div className="hl-tt-head-l"><h2 className="hl-feature-eyebrow hl-tt-eyebrow">{t('本期专题 · 屯里二三事', 'Featured · Tron Talk')}</h2>
+      <div className="hl-tt-head-l"><h2 className="hl-feature-eyebrow hl-tt-eyebrow">{season ? <a href={talkHref(season.id)}>{t(season.zh, season.en)}</a> : t('本期专题 · 屯里二三事', 'Featured · Tron Talk')}</h2>
         {count > 1 && <span className="hl-tt-status" aria-hidden="true"><i className={auto ? 'is-live' : ''} />{auto ? t('自动轮播', 'Auto-playing') : t('已暂停', 'Paused')}</span>}</div>
       <div className="hl-tt-head-r">
         {count > 1 && <div className="hl-tt-ctrl">
@@ -190,7 +191,7 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
           {!still && <button type="button" aria-label={stopped ? t('继续轮播', 'Resume') : t('暂停轮播', 'Pause')} aria-pressed={stopped} onClick={() => setStopped(s => !s)}>{stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>}
           <button type="button" aria-label={t('下一篇', 'Next article')} onClick={() => go(index + 1)}><ChevronRight aria-hidden="true" /></button>
         </div>}
-        <a className="hl-brief-more hl-tt-more" href={talkHref()}>{t('更多文章', 'More articles')}</a>
+        <a className="hl-brief-more hl-tt-more" href={talkHref(season?.id)}>{season ? t('进入专题', 'Open the guide') : t('更多文章', 'More articles')}</a>
       </div>
     </div>
     <div className="hl-rotator-viewport hl-tt-viewport"
@@ -198,7 +199,7 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
       onTouchEnd={e => { const start = touchX.current; touchX.current = null; if (start === null) return; const dx = e.changedTouches[0].clientX - start; if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1)); }}>
       <div className="hl-rotator-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {items.map((article, i) => <div key={article.id} className="hl-rotator-slide" role="group" aria-roledescription={t('幻灯片', 'slide')} aria-label={`${i + 1} / ${count}`} aria-hidden={i !== index} {...(i !== index ? { inert: '' } : {})}>
-          <BannerSlide article={article} t={t} i={i} count={count} />
+          <BannerSlide article={article} t={t} i={i} count={count} section={season ? t(season.zh, season.en) : t('屯里二三事', 'Tron Talk')} />
         </div>)}
       </div>
     </div>

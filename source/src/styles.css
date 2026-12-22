@@ -5942,6 +5942,8 @@ html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid 
    controls in the header, numbered progress rail underneath. Colours follow the day/night tokens. */
 .hl-tt { gap: 12px; }
 .hl-tt-head { flex-wrap: wrap; }
+.hl-tt-eyebrow a { color: inherit; text-decoration: none; }
+.hl-tt-eyebrow a:hover { text-decoration: underline; }
 .hl-tt-head-l, .hl-tt-head-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .hl-tt .hl-tt-eyebrow { margin: 0; color: var(--hl-clay); font-size: 17px; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
 .hl-tt-status { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--hl-line); color: var(--hl-muted); font-size: 12px; line-height: 1.6; }

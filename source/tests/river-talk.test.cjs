@@ -254,7 +254,7 @@ test('new-arrival article does not direct general migrants into the student chec
 });
 
 test('scheduled articles (future published date) stay hidden until their day in New Zealand',async()=>{
-  const {isReleased,activeArticles,bannerArticles,talkHref}=await model();
+  const {isReleased,activeArticles,bannerArticles,bannerSeason,talkHref}=await model();
   const {PAGES,renderSitemap}=await import('../src/site-routes.mjs');
   const {buildAppData}=await import('../src/app-data.mjs');
   const a={id:'x',published:'2027-01-13'};
@@ -271,7 +271,9 @@ test('scheduled articles (future published date) stay hidden until their day in 
     assert.ok(!activeArticles(data).some(y=>y.id===x.id),x.id+' not listed yet');
     const day=at(x.published,'08:00:00');
     assert.ok(activeArticles(data,day).some(y=>y.id===x.id),x.id+' listed on its day');
-    assert.ok(bannerArticles(data,day).some(y=>y.id===x.id),x.id+' in the banner on its day');
+    // During a season (Frank 2026-12-22) the homepage section holds only that season's articles.
+    const season=bannerSeason(data,day);
+    if(!season||season.id===x.id||season.with.includes(x.id))assert.ok(bannerArticles(data,day).some(y=>y.id===x.id),x.id+' in the banner on its day');
   }
 });
 
@@ -293,4 +295,23 @@ test('the student season guide leads the banner, links only to released articles
   assert.equal(guideFor(data.articles.find(a=>a.id==='hamilton-rent-by-suburb'),data,bodies,at('2027-02-01')).id,id);
   assert.equal(guideFor(guide,data,bodies,at('2027-02-01')),undefined);
   assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
+});
+
+test('the homepage section becomes 留学生专题 from 18 January to 7 March, then goes back (Frank 2026-12-22)',async()=>{
+  const {bannerArticles,bannerSeason,activeArticles,BANNER_LIMIT}=await model();
+  const id='hamilton-student-start-2027';
+  assert.equal(bannerSeason(data,at('2027-01-17','23:59:00')),null);
+  for(const day of ['2027-01-18','2027-01-23','2027-01-30','2027-03-07']){
+    const season=bannerSeason(data,at(day)), banner=bannerArticles(data,at(day));
+    assert.equal(season.zh,'留学生专题',day);
+    assert.equal(season.id,id);
+    assert.equal(banner[0].id,id,day+' guide first');
+    assert.equal(banner.length,BANNER_LIMIT,day);
+    assert.ok(banner.slice(1).every(a=>season.with.includes(a.id)),day+' student articles only');
+  }
+  assert.ok(data.articles.find(a=>a.id===id).season.with.every(x=>data.articles.some(a=>a.id===x)),'every listed article exists');
+  assert.equal(bannerSeason(data,at('2027-03-08','00:01:00')),null);
+  const after=bannerArticles(data,at('2027-03-08'));
+  assert.notEqual(after[0].id,id);
+  assert.equal(after.length,Math.min(BANNER_LIMIT,activeArticles(data,at('2027-03-08')).length));
 });
