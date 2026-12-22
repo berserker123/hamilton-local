@@ -1,15 +1,18 @@
 # Releases scheduled Tron Talk articles (a future "published" date in source/src/data/river-talk.json).
 # Frank 2026-12-12: articles written ahead for his holiday go live on their day without his computer.
-# Every day just after midnight in New Zealand: if an article is due today, rebuild the site,
+# Several times a day: if an article's date has come but its page is not on main yet, rebuild the site,
 # run the tests and push the built files to main (GitHub Pages serves main).
+# GitHub starts scheduled runs hours late or drops them, so one run a day is not enough; a missed or
+# failed run is picked up by the next one, also on a later day.
 name: Release scheduled articles
 on:
   schedule:
     - cron: '5 11 * * *'   # 00:05 NZDT (01:05 NZST in winter)
+    - cron: '23 14,17,20,23,2,5 * * *'   # 03:23, 06:23, 09:23, 12:23, 15:23, 18:23 NZDT
   workflow_dispatch:
     inputs:
       force:
-        description: 'Rebuild even if no article is due today'
+        description: 'Rebuild even if no article is waiting'
         type: boolean
         default: false
 permissions:
@@ -28,16 +31,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Anything due today?
+      - name: Anything due and not on the site yet?
         id: due
         working-directory: source
         run: |
           node -e "
+            const fs=require('fs');
             const d=require('./src/data/river-talk.json');
             const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland'}).format(new Date());
-            const due=d.articles.filter(a=>!a.draft&&a.published===today).map(a=>a.id);
+            const due=d.articles.filter(a=>!a.draft&&a.published<=today&&!fs.existsSync('../talk/'+a.id+'/index.html')).map(a=>a.id);
             console.log('NZ date',today,'due:',due.join(', ')||'none');
-            require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'due='+(due.length?'yes':'no')+'\n');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,'due='+(due.length?'yes':'no')+'\n');
           "
       - name: Build
         if: steps.due.outputs.due == 'yes' || inputs.force
@@ -53,9 +57,13 @@ jobs:
           git config user.name "hamilton-local-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- . ':!out'
-          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
-          git commit -m "Release scheduled articles ($(TZ=Pacific/Auckland date +%F))"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Release scheduled articles ($(TZ=Pacific/Auckland date +%F))"
+            git push origin HEAD:main
+          fi
+          # Always ask Pages to deploy, so a manual run with "force" also repairs a failed deployment.
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
         env:
           GH_TOKEN: ${{ github.token }}
