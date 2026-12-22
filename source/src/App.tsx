@@ -43,6 +43,7 @@ import { pickLang } from './site-lang.mjs';
 import { FoodGuide } from './FoodGuide';
 import { LivingMeta } from './LivingHub';
 import { DogWalks, DOG_PICKS } from './DogWalks';
+import { StreetArt, SHOWN_MURALS } from './StreetArt';
 import { CopyAddress, openCardOnClick } from './CardBits';
 import FOOD_DATA from './data/food-guide.json';
 import STAYS_DATA from './stays-v25.json';
@@ -91,7 +92,7 @@ function Empty({ t, title, detail }: { t: T; title?: string; detail?: string }) 
   return <div className="ia-empty sb-card" data-testid="empty-state"><span className="sb-icon-disc"><BookOpen /></span><p className="ia-kicker">{t('慢慢整理，认真收录', 'A guide worth taking time over')}</p><h2>{title || t('内容整理中', 'Coming soon')}</h2><p>{detail || t('确认好实用的信息，再和你分享。', 'We’re gathering useful local information to share here.')}</p></div>;
 }
 // Counts on the 本地生活 tabs (Frank 2026-12-09 mockup), straight from the lists.
-const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, dogs: DOG_PICKS.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
+const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, dogs: DOG_PICKS.length, 'street-art': SHOWN_MURALS.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
 function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 'search'>; tab: string; t: T }) {
   const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
   const tabs = navTabs(route, opts);
@@ -188,6 +189,7 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'dogs') return <DogWalks t={t} />;
+  if (tab === 'street-art') return <StreetArt t={t} />;
   if (tab === 'stays') return <Stays t={t} />;
   if (tab === 'travel') return <TravelHub t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;
@@ -223,7 +225,7 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   }
   const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
   return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
-  <div className="hl-spot-grid" data-accent="living">{markets.map((s, index) => {
+  <div className="hl-spot-grid" data-accent="living" data-classic="">{markets.map((s, index) => {
     const viewpoint = MARKET_STREET_VIEW[s.id as keyof typeof MARKET_STREET_VIEW];
     return <article key={s.id} data-market-id={s.id} className="hl-spot">
       <div className="hl-spot-media">

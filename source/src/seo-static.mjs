@@ -115,6 +115,11 @@ function dogsBody(d) {
     + '</ul><h2>这些地方别带狗</h2><ul>' + d.noGo.map(n => `<li>${esc(n.zh)}</li>`).join('') + '</ul>';
 }
 
+function streetArtBody(d) {
+  return '<h1>汉密尔顿壁画打卡</h1><p>位置和作者来自 Street Art Cities 与新闻报道，待和 Boon 官方地图核对（' + esc(d.checkedAt) + '）。</p><ul>'
+    + d.murals.map(m => `<li><strong>${esc(m.title_zh)}</strong>，作者 ${esc(m.artist)}${m.year ? '（' + m.year + '）' : ''}，${esc(m.address)}${m.description_zh ? '：' + esc(m.description_zh) : ''}</li>`).join('') + '</ul>';
+}
+
 function staysBody(stays) {
   return '<h1>汉密尔顿亲友住宿</h1><ul>'
     + stays.map(s => `<li><strong>${esc(s.zh || s.name)}</strong>（${esc(s.type || '')}，${esc(s.area || '')}）：${esc(s.introZh || '')}</li>`).join('') + '</ul>';
@@ -182,6 +187,7 @@ export function createSeoStatic(srcDir, extra = {}) {
     '/living/dining/': () => diningBody(readJson(path.join(srcDir, 'data', 'food-guide.json'))),
     '/living/places/': () => placesBody(readJson(path.join(srcDir, 'places.json'))),
     '/living/dogs/': () => dogsBody(readJson(path.join(srcDir, 'dog-walks.json'))),
+    '/living/street-art/': () => streetArtBody(readJson(path.join(srcDir, 'street-art.json'))),
     '/living/upick/': () => upickBody(readJson(path.join(srcDir, 'upick-v25.json'))),
     '/living/stays/': () => staysBody(readJson(path.join(srcDir, 'stays-v25.json'))),
     '/tools/checklist/': () => checklistBody(readJson(path.join(srcDir, 'data', 'student-arrival.json'))),
