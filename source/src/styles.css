@@ -6574,9 +6574,9 @@ html[data-theme="night"] .ia-root .hl-deal img { border-radius: 8px; background:
 .ia-root .hl-deals-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ia-root .hl-deals-list .hl-deal img { flex: none; width: 34px; height: 34px; }
 .ia-root .hl-deals-list .hl-deal-text { flex: 1; flex-wrap: nowrap; gap: 8px; }
-.ia-root .hl-deals-list .hl-deal strong { font-size: 14.5px; line-height: 1.3; white-space: nowrap; }
+.ia-root .hl-deals-list .hl-deal strong { font-size: 14.5px; line-height: 1.3; }
 .ia-root .hl-deals-list .hl-deal-text > :not(strong) { flex: none; }
-.ia-root .hl-deals-list .hl-deal strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ia-root .hl-deals-list .hl-deal strong { min-width: 0; }
 .ia-root .hl-deals-list .hl-deal-store { padding: 0 8px; font-size: 12.5px; line-height: 19px; }
 .ia-root .hl-deals-list .hl-deal-price { margin-left: auto; font-size: 15.5px; }
 .ia-root .hl-deals-list .hl-deal-vs { font-size: 13px; }
