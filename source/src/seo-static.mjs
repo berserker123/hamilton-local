@@ -59,7 +59,11 @@ export function markdownToHtml(md) {
 const list = items => items?.length ? '<ul>' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
 const sources = items => items?.length ? '<h2>来源</h2><ul>' + items.map(s => '<li><a href="' + esc(s.url) + '">' + esc(s.label) + '</a></li>').join('') + '</ul>' : '';
 const nav = '<nav><a href="/">Hamilton Local 首页</a> · <a href="/talk/">屯里二三事</a> · <a href="/living/dining/">屯里食堂</a> · <a href="/living/places/">日常好去处</a> · <a href="/whatson/picks/">本周活动</a> · <a href="/tools/">实用工具</a></nav>';
-const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7}.hl-static nav{font-size:14px;margin-bottom:16px}.hl-static h1{font-size:26px;font-weight:700;margin:8px 0}.hl-static h2,.hl-static h3{font-size:19px;font-weight:700;margin:20px 0 6px}.hl-static p,.hl-static ul,.hl-static ol{margin:8px 0}.hl-static ul,.hl-static ol{padding-left:22px;list-style:disc}.hl-static table{border-collapse:collapse;margin:12px 0}.hl-static th,.hl-static td{border:1px solid #8884;padding:4px 8px;text-align:left}</style>';
+const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7}.hl-static nav{font-size:14px;margin-bottom:16px}.hl-static h1{font-size:26px;font-weight:700;margin:8px 0}.hl-static h2,.hl-static h3{font-size:19px;font-weight:700;margin:20px 0 6px}.hl-static p,.hl-static ul,.hl-static ol{margin:8px 0}.hl-static ul,.hl-static ol{padding-left:22px;list-style:disc}.hl-static table{border-collapse:collapse;margin:12px 0}.hl-static th,.hl-static td{border:1px solid #8884;padding:4px 8px;text-align:left}'
+  // Visitors with JavaScript get a plain background instead of a flash of this text while app.js loads.
+  // It appears after 6 seconds if the app still has not started; without JavaScript it shows at once.
+  + '.hl-js .hl-static{animation:hl-static-in 0s linear 6s both!important}@keyframes hl-static-in{from{visibility:hidden}to{visibility:visible}}</style>'
+  + "<script>document.documentElement.classList.add('hl-js')</script>";
 const wrap = inner => '<div class="hl-static">' + nav + '<main>' + inner + '</main></div>';
 
 function articleBody(article, longReads) {

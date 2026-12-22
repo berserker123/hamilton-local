@@ -22,3 +22,13 @@ test('key pages carry readable text and structured data in their static HTML',()
   assert.match(read('search'),/<div id="root"><\/div>/);
   assert.match(fs.readFileSync(path.join(root,'dist','404.html'),'utf8'),/<div id="root"><\/div>/);
 });
+
+test('static text stays hidden while the app loads, and shows when it does not',()=>{
+  const read=p=>fs.readFileSync(path.join(root,'dist',p,'index.html'),'utf8');
+  for(const p of ['.','living/dining']){
+    const html=read(p),head=html.slice(0,html.indexOf('</head>'));
+    assert.match(head,/<script>document\.documentElement\.classList\.add\('hl-js'\)<\/script>/,p);
+    assert.match(head,/\.hl-js \.hl-static\{animation:hl-static-in 0s linear 6s both!important\}/,p);
+    assert.doesNotMatch(html,/<html[^>]*hl-js/,p);
+  }
+});
