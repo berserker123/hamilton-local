@@ -6,10 +6,10 @@
     {
       "id": "grocery", "zh": "超市用品", "en": "Groceries",
       "buy": [
-        {"zh": "整条牛排 Scotch fillet", "en": "Whole scotch fillet", "store": "New World Rototuna", "price": 29.99, "unit": "/kg", "vsZh": "Woolworths 卖", "vsEn": "Woolworths", "vs": 39.99, "until": "2026-12-24"},
-        {"zh": "Fab Gold 洗衣液 1.8L", "en": "Fab Gold laundry liquid 1.8L", "store": "The Warehouse", "price": 9.99, "vsZh": "New World 卖", "vsEn": "New World", "vs": 13.89, "until": "2026-12-24"},
-        {"zh": "Dove 香皂 4 块", "en": "Dove soap bars, 4 pack", "store": "The Warehouse", "price": 5.27, "vsZh": "PAK'nSAVE 卖", "vsEn": "PAK'nSAVE", "vs": 8.29, "until": "2026-12-24"},
-        {"zh": "Whittaker's 巧克力 250g", "en": "Whittaker's block 250g", "store": "PAK'nSAVE", "price": 5.99, "vsZh": "New World 卖", "vsEn": "New World", "vs": 8.49, "until": "2026-12-27"}
+        {"art": "steak", "zh": "整条牛排 Scotch fillet", "en": "Whole scotch fillet", "store": "New World Rototuna", "price": 29.99, "unit": "/kg", "vsZh": "Woolworths 卖", "vsEn": "Woolworths", "vs": 39.99, "until": "2026-12-24"},
+        {"art": "laundry", "zh": "Fab Gold 洗衣液 1.8L", "en": "Fab Gold laundry liquid 1.8L", "store": "The Warehouse", "price": 9.99, "vsZh": "New World 卖", "vsEn": "New World", "vs": 13.89, "until": "2026-12-24"},
+        {"art": "soap", "zh": "Dove 香皂 4 块", "en": "Dove soap bars, 4 pack", "store": "The Warehouse", "price": 5.27, "vsZh": "PAK'nSAVE 卖", "vsEn": "PAK'nSAVE", "vs": 8.29, "until": "2026-12-24"},
+        {"art": "chocolate", "zh": "Whittaker's 巧克力 250g", "en": "Whittaker's block 250g", "store": "PAK'nSAVE", "price": 5.99, "vsZh": "New World 卖", "vsEn": "New World", "vs": 8.49, "until": "2026-12-27"}
       ],
       "wait": [
         {"zh": "Finish 洗碗块 90 块：The Warehouse 写省 $8.99，$38", "en": "Finish dishwasher tablets, 90: The Warehouse says save $8.99, $38", "tipZh": "同店 100 块装 $39.99，单块更便宜", "tipEn": "Same store, 100 for $39.99: less per tablet"},
@@ -19,10 +19,10 @@
     {
       "id": "other", "zh": "家电家居", "en": "Home and tech",
       "buy": [
-        {"zh": "Philips 空气炸锅 6.2L", "en": "Philips air fryer 6.2L", "store": "Briscoes", "price": 58, "vsZh": "黑五卖", "vsEn": "Black Friday", "vs": 69, "until": "2026-12-29"},
-        {"zh": "Sony CH730N 降噪耳机", "en": "Sony CH730N headphones", "store": "Noel Leeming", "price": 145, "vsZh": "近 3 个月最高", "vsEn": "3-month high", "vs": 229},
-        {"zh": "ZIP 空气炸锅 3L", "en": "ZIP air fryer 3L", "store": "Briscoes", "price": 39, "vsZh": "黑五卖", "vsEn": "Black Friday", "vs": 49},
-        {"zh": "Sunbeam 玻璃水壶 1.7L", "en": "Sunbeam glass kettle 1.7L", "store": "Briscoes", "price": 39, "vsZh": "Folders 卖", "vsEn": "Folders", "vs": 74}
+        {"art": "airfryer-large", "zh": "Philips 空气炸锅 6.2L", "en": "Philips air fryer 6.2L", "store": "Briscoes", "price": 58, "vsZh": "黑五卖", "vsEn": "Black Friday", "vs": 69, "until": "2026-12-29"},
+        {"art": "headphones", "zh": "Sony CH730N 降噪耳机", "en": "Sony CH730N headphones", "store": "Noel Leeming", "price": 145, "vsZh": "近 3 个月最高", "vsEn": "3-month high", "vs": 229},
+        {"art": "airfryer-small", "zh": "ZIP 空气炸锅 3L", "en": "ZIP air fryer 3L", "store": "Briscoes", "price": 39, "vsZh": "黑五卖", "vsEn": "Black Friday", "vs": 49},
+        {"art": "kettle", "zh": "Sunbeam 玻璃水壶 1.7L", "en": "Sunbeam glass kettle 1.7L", "store": "Briscoes", "price": 39, "vsZh": "Folders 卖", "vsEn": "Folders", "vs": 74}
       ],
       "wait": [
         {"zh": "Google TV Streamer：Noel Leeming $228", "en": "Google TV Streamer: Noel Leeming $228", "tipZh": "近 3 个月最低 $159", "tipEn": "3-month low $159"},
