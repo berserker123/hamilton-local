@@ -31,8 +31,8 @@ const COVERS = [
     sub: '能开多久 · 要考什么 · 汉密尔顿在哪办',
     stats: [['国外驾照最多开', '12 个月', '2026.11.1 起入境'], ['中国驾照换照', '157.70', '纽币，两门一次过']] },
   { id: 'hamilton-swimming-pools', bg: '#1f4a5c', lines: ['汉密尔顿', '夏天去哪'], mark: '游泳',
-    sub: 'Waterworld · Gallagher Aquatic Centre',
-    stats: [['学生、65+、CSC', '5 纽币', '两个泳池都一样'], ['5 岁以下', '免费', '要有付费成人陪同']] },
+    sub: '两个市立泳池 · 4 所学校泳池',
+    stats: [['学生、65+、CSC', '5 纽币', '两个市立泳池都一样'], ['5 岁以下', '免费', '要有付费成人陪同']] },
   { id: 'hamilton-second-hand-shops', bg: '#4a2f2a', lines: ['留学生搬家', '先逛'], mark: '二手店',
     sub: '慈善二手店 · 网上买二手注意事项',
     stats: [['慈善二手店', '5 家', 'Hospice 和 St John'], ['私人卖家', '不受', '消费者保障法保护']] },
@@ -45,6 +45,9 @@ const COVERS = [
   { id: 'hamilton-libraries-free', bg: '#3f2f4a', lines: ['汉密尔顿', '图书馆'], mark: '免费用',
     sub: '借书卡 · 电子书 · 打印 · 太平绅士',
     stats: [['市立图书馆', '7 家', '住汉密尔顿办卡免费'], ['黑白打印', '0.20', '纽币，A4 每面']] },
+  { id: 'hamilton-student-start-2027', bg: '#1f4d3a', lines: ['2 月来', '汉密尔顿'], mark: '读书',
+    sub: '日期 · 住处 · 公交 · 打工 · 驾照 · 吃饭',
+    stats: [['怀卡托大学开课', '3 月 1 日', '迎新周 2 月 22–26 日'], ['Wintec 国际生迎新', '1 月 29 日', '另有 2 月 5 日、19 日']] },
 ];
 // Optional: COVER_IDS=a,b renders only those covers; FONT_CSS_DIR=<@fontsource dir> uses @fontsource
 // Noto fonts instead of the Windows font files (for machines without them).

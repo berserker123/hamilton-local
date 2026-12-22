@@ -38,12 +38,14 @@ import { navigate } from './navigate';
 import { RiverTalkPage, TalkFeatureBanner } from './RiverTalk';
 import { talkHref } from './river-talk.mjs';
 import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
+import { HomeDeals } from './HomeDeals';
 import { HomeMap } from './HomeMap';
-import { HomeSheep } from './HomeSheep';
+import { HomeWallpapers } from './HomeWallpapers';
 import { pickLang } from './site-lang.mjs';
 import { FoodGuide } from './FoodGuide';
 import { LivingMeta } from './LivingHub';
 import { DogWalks, DOG_PICKS } from './DogWalks';
+import { StreetArt, SHOWN_MURALS } from './StreetArt';
 import { CopyAddress, openCardOnClick } from './CardBits';
 import FOOD_DATA from './data/food-guide.json';
 import STAYS_DATA from './stays-v25.json';
@@ -56,7 +58,6 @@ import { TravelAuckland, TravelLink, TravelHub, GoSplitCard } from './TravelAuck
 import { Subscribe } from './Subscribe';
 import { AppDownload, HeroAppLink } from './AppDownload';
 import { SearchResults } from './SearchResults';
-import { RentGuide } from './RentGuide';
 import { dealsSearchPlaceholder, resolveSearch } from './search';
 installCardStyle();
 
@@ -93,7 +94,7 @@ function Empty({ t, title, detail }: { t: T; title?: string; detail?: string }) 
   return <div className="ia-empty sb-card" data-testid="empty-state"><span className="sb-icon-disc"><BookOpen /></span><p className="ia-kicker">{t('慢慢整理，认真收录', 'A guide worth taking time over')}</p><h2>{title || t('内容整理中', 'Coming soon')}</h2><p>{detail || t('确认好实用的信息，再和你分享。', 'We’re gathering useful local information to share here.')}</p></div>;
 }
 // Counts on the 本地生活 tabs (Frank 2026-12-09 mockup), straight from the lists.
-const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, dogs: DOG_PICKS.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
+const livingCount = (id: string): number | undefined => ({ dining: FOOD_DATA.places.length, grocers: SUPERMARKETS.length, places: DAILY_PLACES.length, dogs: DOG_PICKS.length, 'street-art': SHOWN_MURALS.length, stays: STAYS_DATA.length } as Record<string, number>)[id];
 function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 'search'>; tab: string; t: T }) {
   const opts = typeof location === 'undefined' ? {} : { search: location.search, hostname: location.hostname };
   const tabs = navTabs(route, opts);
@@ -190,8 +191,8 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   if (tab === 'blackfriday' || tab === 'festive') return <BlackFriday t={t} query={q} tab={tab} />;
   if (tab === 'upick') return <UPick t={t} />;
   if (tab === 'dogs') return <DogWalks t={t} />;
+  if (tab === 'street-art') return <StreetArt t={t} />;
   if (tab === 'stays') return <Stays t={t} />;
-  if (tab === 'rent') return <RentGuide t={t} />;
   if (tab === 'travel') return <TravelHub t={t} />;
   if (tab === 'dining') return <FoodGuide t={t} />;
   if (tab === 'places') {
@@ -226,7 +227,7 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
   }
   const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
   return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
-  <div className="hl-spot-grid" data-accent="living">{markets.map((s, index) => {
+  <div className="hl-spot-grid" data-accent="living" data-classic="">{markets.map((s, index) => {
     const viewpoint = MARKET_STREET_VIEW[s.id as keyof typeof MARKET_STREET_VIEW];
     return <article key={s.id} data-market-id={s.id} className="hl-spot">
       <div className="hl-spot-media">
@@ -358,7 +359,7 @@ function Home({ lang, t, scene }: { lang: Lang; t: T; scene: number }) {
   }
   return <><section className="sb-hero"><HeroMedia scene={scene} /><div className="sb-hero-shade" />{readHeroMode() === "window" && <span className="v22-scene-label" aria-hidden="true">{lang === 'zh' ? <><span className="v22-scene-zh">{SCENES[scene].zh}</span><span className="v22-scene-dot"> · </span><span className="v22-scene-en">{SCENES[scene].en}</span></> : SCENES[scene].en}</span>}<div className="sb-hero-content"><div className="sb-sticker"><Sparkles size={14} />{t('Hamilton 与 Waikato 的日常生活指南', 'Your everyday guide to Hamilton & Waikato')}</div><h1 className="sb-h1" tabIndex={-1} key={lang}><BlurText className="sb-h1a" text={t('在汉密尔顿，', 'Life in Hamilton,')} /><BlurText className="sb-h1b" delay={120} text={t('把日子过得更顺手', 'made a little easier')} /></h1><p className="sb-lead">{t('从一日三餐到周末时光，从带娃出门到日常琐事。\n在这里，找到离生活近一点的信息。', 'From the weekly shop to a weekend outside. Find the local information that makes everyday life a little easier.')}</p><form className="sb-search ia-hero-search" onSubmit={search}><Search /><input type="search" aria-label={t('搜索本地信息', 'Search local information')} placeholder={dealsSearchPlaceholder('home', t, dealsOpts)} value={query} onChange={e => setQuery(e.target.value)} /><button className="sb-btn" type="submit">{t('搜索', 'Search')}</button></form><div className="ia-quick-links"><div className="ia-quick-row ia-quick-row--main"><a className="ia-quick-lookup" href={href('tools', 'lookup')}>{lang === 'zh' ? <><span>一键查：输入地址看学区、</span><span>急诊、家庭医生</span></> : 'Address lookup: zones, urgent care, GPs'}</a><a className="ia-quick-lookup ia-quick-car" href={href('tools', 'car')}>{lang === 'zh' ? <><span>WOF / Rego</span><span>到期提醒</span></> : 'WOF & rego reminders'}</a></div><div className="ia-quick-row"><a href={href('tools', 'pay')}>{t('税后收入计算', 'Take-home pay')}</a><a href={href('tools', 'checklist')}>{t('留学生到达清单', 'Student arrival checklist')}</a><a href={href('tools', 'other', undefined, 'tool-school-terms')}>{t('学期与假期', 'Terms & holidays')}</a><a href={href('tools', 'other', undefined, 'tool-find-school')}>{t('学区查询', 'School zones')}</a></div></div><a href="#overview" onClick={e => { e.preventDefault(); document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' }); }} className="sb-ghost ia-explore">{t('看看本地生活', 'Explore local life')}<ArrowDown /></a></div><div className="sb-hero-weather"><OutLink id="metservice-hamilton" className="sb-pill ia-weather"><Sun />{t('Hamilton 天气 · 查看预报', 'Hamilton weather · View forecast')}</OutLink><HeroAppLink t={t} /></div><span className="sb-hero-location">Hamilton · Waikato · New Zealand</span></section>
   {/* Frank 2026-11-30: six blocks, no repeats. The stats and scrolling shortcuts were dropped as duplicates. */}
-  <div id="overview"><HomeMap t={t} lang={lang} /><HomeSheep t={t} /><TalkFeatureBanner t={t} /></div><HomeWeek t={t} /><HomeDirectory t={t} cats={SERVICE_CATS} /><HomeFood t={t} /></>;
+  <div id="overview"><HomeDeals t={t} lang={lang} /><div className="sb-container hl-home-links"><HomeMap t={t} lang={lang} /><HomeWallpapers t={t} lang={lang} /></div><TalkFeatureBanner t={t} /></div><HomeWeek t={t} /><HomeDirectory t={t} cats={SERVICE_CATS} /><HomeFood t={t} /></>;
 }
 export default function App() {
   const [state, setState] = useState(readRoute);

@@ -4,7 +4,7 @@
 // Frank 2026-12-12: grow traffic from Google search.
 import fs from 'node:fs';
 import path from 'node:path';
-import { liveArticles, talkHref } from './river-talk.mjs';
+import { liveArticles, releasedLinks, talkHref } from './river-talk.mjs';
 import { SITE_ORIGIN } from './site-routes.mjs';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,7 +59,11 @@ export function markdownToHtml(md) {
 const list = items => items?.length ? '<ul>' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
 const sources = items => items?.length ? '<h2>来源</h2><ul>' + items.map(s => '<li><a href="' + esc(s.url) + '">' + esc(s.label) + '</a></li>').join('') + '</ul>' : '';
 const nav = '<nav><a href="/">Hamilton Local 首页</a> · <a href="/talk/">屯里二三事</a> · <a href="/living/dining/">屯里食堂</a> · <a href="/living/places/">日常好去处</a> · <a href="/whatson/picks/">本周活动</a> · <a href="/tools/">实用工具</a></nav>';
-const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7}.hl-static nav{font-size:14px;margin-bottom:16px}.hl-static h1{font-size:26px;font-weight:700;margin:8px 0}.hl-static h2,.hl-static h3{font-size:19px;font-weight:700;margin:20px 0 6px}.hl-static p,.hl-static ul,.hl-static ol{margin:8px 0}.hl-static ul,.hl-static ol{padding-left:22px;list-style:disc}.hl-static table{border-collapse:collapse;margin:12px 0}.hl-static th,.hl-static td{border:1px solid #8884;padding:4px 8px;text-align:left}</style>';
+const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7}.hl-static nav{font-size:14px;margin-bottom:16px}.hl-static h1{font-size:26px;font-weight:700;margin:8px 0}.hl-static h2,.hl-static h3{font-size:19px;font-weight:700;margin:20px 0 6px}.hl-static p,.hl-static ul,.hl-static ol{margin:8px 0}.hl-static ul,.hl-static ol{padding-left:22px;list-style:disc}.hl-static table{border-collapse:collapse;margin:12px 0}.hl-static th,.hl-static td{border:1px solid #8884;padding:4px 8px;text-align:left}'
+  // Visitors with JavaScript get a plain background instead of a flash of this text while app.js loads.
+  // It appears after 6 seconds if the app still has not started; without JavaScript it shows at once.
+  + '.hl-js .hl-static{animation:hl-static-in 0s linear 6s both!important}@keyframes hl-static-in{from{visibility:hidden}to{visibility:visible}}</style>'
+  + "<script>document.documentElement.classList.add('hl-js')</script>";
 const wrap = inner => '<div class="hl-static">' + nav + '<main>' + inner + '</main></div>';
 
 function articleBody(article, longReads) {
@@ -113,6 +117,11 @@ function dogsBody(d) {
     + `</ul><h2>市内免牵引绳区域（${d.parks.length} 处）</h2><ul>`
     + d.parks.map(p => `<li>${esc(p.name)}（${esc(p.area)}）：${esc(times[p.rule])}${p.noteZh ? '。' + esc(p.noteZh) : ''}</li>`).join('')
     + '</ul><h2>这些地方别带狗</h2><ul>' + d.noGo.map(n => `<li>${esc(n.zh)}</li>`).join('') + '</ul>';
+}
+
+function streetArtBody(d) {
+  return '<h1>汉密尔顿壁画打卡</h1><p>位置和作者来自 Street Art Cities 与新闻报道，待和 Boon 官方地图核对（' + esc(d.checkedAt) + '）。</p><ul>'
+    + d.murals.map(m => `<li><strong>${esc(m.title_zh)}</strong>，作者 ${esc(m.artist)}${m.year ? '（' + m.year + '）' : ''}，${esc(m.address)}${m.description_zh ? '：' + esc(m.description_zh) : ''}</li>`).join('') + '</ul>';
 }
 
 function staysBody(stays) {
@@ -182,6 +191,7 @@ export function createSeoStatic(srcDir, extra = {}) {
     '/living/dining/': () => diningBody(readJson(path.join(srcDir, 'data', 'food-guide.json'))),
     '/living/places/': () => placesBody(readJson(path.join(srcDir, 'places.json'))),
     '/living/dogs/': () => dogsBody(readJson(path.join(srcDir, 'dog-walks.json'))),
+    '/living/street-art/': () => streetArtBody(readJson(path.join(srcDir, 'street-art.json'))),
     '/living/upick/': () => upickBody(readJson(path.join(srcDir, 'upick-v25.json'))),
     '/living/stays/': () => staysBody(readJson(path.join(srcDir, 'stays-v25.json'))),
     '/tools/checklist/': () => checklistBody(readJson(path.join(srcDir, 'data', 'student-arrival.json'))),
@@ -193,7 +203,7 @@ export function createSeoStatic(srcDir, extra = {}) {
   return function apply(html, page) {
     if (page.noindex) return html;
     const article = byPath.get(page.path);
-    const body = article ? articleBody(article, longReads) : bodies[page.path]?.();
+    const body = article ? articleBody(article, { [article.id]: longReads[article.id] && releasedLinks(longReads[article.id], talk) }) : bodies[page.path]?.();
     const ld = [breadcrumb(page)];
     if (article) ld.push({
       '@context': 'https://schema.org', '@type': 'Article', headline: article.titleZh, description: article.answerZh,
