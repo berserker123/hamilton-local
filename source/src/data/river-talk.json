@@ -912,38 +912,38 @@
       "coverAltZh": "Hamilton Pools 夏天游泳封面：学生 5 纽币，5 岁以下免费",
       "coverAltEn": "Cover: Hamilton pools, students NZ$5, under-5s free",
       "published": "2027-01-02",
-      "checked": "2026-12-12",
+      "checked": "2026-12-22",
       "validUntil": "2027-04-30",
       "kickerZh": "夏天去哪游泳",
       "kickerEn": "Where to swim",
-      "titleZh": "汉密尔顿夏天去哪游泳：两个市立泳池票价和玩法",
-      "titleEn": "Swimming in Hamilton this summer: the two city pools, prices and extras",
-      "answerZh": "汉密尔顿有两个市立泳池：Te Rapa 的 Waterworld 成人 8.80 纽币，Melville 的 Gallagher Aquatic Centre 成人 7.50 纽币。学生、65 岁以上和持社区服务卡的都是 5 纽币，5 岁以下免费。去怀卡托河游泳要格外小心。",
-      "answerEn": "Hamilton has two city pools: Waterworld in Te Rapa (adults NZ$8.80) and Gallagher Aquatic Centre in Melville (adults NZ$7.50). Students, over-65s and Community Services Card holders pay NZ$5 at both, and under-5s swim free. Take extra care swimming in the Waikato River.",
+      "titleZh": "汉密尔顿夏天去哪游泳：6 个泳池的票价和时间",
+      "titleEn": "Swimming in Hamilton this summer: six pools, prices and hours",
+      "answerZh": "汉密尔顿有两个市立泳池：Te Rapa 的 Waterworld 成人 8.80 纽币，Melville 的 Gallagher Aquatic Centre 成人 7.50 纽币。学生、65 岁以上和持社区服务卡的都是 5 纽币，5 岁以下免费。Fairfield College、Hillcrest Normal School、Te Rapa Primary 和 Hamilton Boys' High 四所学校的泳池夏天也对外开放，成人 4 到 6 纽币。去怀卡托河游泳要格外小心。",
+      "answerEn": "Hamilton has two city pools: Waterworld in Te Rapa (adults NZ$8.80) and Gallagher Aquatic Centre in Melville (adults NZ$7.50). Students, over-65s and Community Services Card holders pay NZ$5 at both, and under-5s swim free. Four school pools also open to the public this summer: Fairfield College, Hillcrest Normal School, Te Rapa Primary and Hamilton Boys' High (adults NZ$4 to NZ$6). Take extra care swimming in the Waikato River.",
       "whoZh": "想在汉密尔顿游泳、带孩子玩水的家庭和学生。",
       "whoEn": "Families and students looking for a swim in Hamilton.",
       "statsZh": [
         [
           "学生、65+、CSC",
           "5 纽币",
-          "两个泳池都一样"
+          "两个市立泳池都一样"
         ],
         [
           "5 岁以下",
           "免费",
-          "要有付费成人陪同"
+          "市立泳池，要有付费成人陪同"
         ]
       ],
       "statsEn": [
         [
           "Students, 65+, CSC",
           "NZ$5",
-          "at both pools"
+          "at both city pools"
         ],
         [
           "Under 5",
           "Free",
-          "with a paying adult"
+          "city pools, with a paying adult"
         ]
       ],
       "sources": [
@@ -954,6 +954,10 @@
         {
           "label": "Hamilton Pools · Gallagher Aquatic Centre",
           "url": "https://www.hamiltonpools.co.nz/facilities/gallagher-aquatic-centre/"
+        },
+        {
+          "label": "Hamilton Pools · Partner pools (schools)",
+          "url": "https://www.hamiltonpools.co.nz/facilities/partner-pools"
         },
         {
           "label": "NZ Police · Caution urged when swimming in the Waikato River",
