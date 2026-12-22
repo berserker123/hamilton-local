@@ -5,6 +5,6 @@ test('wallpaper page is deployed with its counter and every file it links to',()
   assert.equal(html,fs.readFileSync(path.join(site,'wallpapers/index.html'),'utf8'),'deployed copy matches the build');
   assert.equal(html.split('Cloudflare Web Analytics').length-1,1);
   const files=new Set([...html.matchAll(/(?:href|src)="(img\/[^"]+)"/g)].map(m=>m[1]));
-  assert.equal(files.size,25,'12 originals, 12 thumbnails and the zip');
+  assert.equal(files.size,27,'13 originals, 13 thumbnails and the zip');
   for(const f of files)assert.ok(fs.existsSync(path.join(site,'wallpapers',f)),f);
 });
