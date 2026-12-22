@@ -12,9 +12,6 @@ test('其他工具 links to 剪羊毛 in both languages',()=>{
   const app=read('src/App.tsx');
   assert.ok(app.includes('href="/play/sheep/"')&&app.includes('剪羊毛 · 解压小游戏')&&app.includes('Shear the sheep'));
 });
-test('the homepage sheep card opens the game and keeps the heavy loop out of first paint',()=>{
-  const c=read('src/HomeSheep.tsx');
-  assert.ok(c.includes('href="/play/sheep/"')&&c.includes('IntersectionObserver')&&c.includes('saveData')&&c.includes('prefers-reduced-motion'));
-  const size=n=>fs.statSync(path.join(root,'dist/play/sheep',n)).size;
-  assert.ok(size('still.webp')<60*1024,'still');assert.ok(size('loop.webp')<800*1024,'loop');
+test('the homepage no longer shows the sheep; the game stays under other tools',()=>{
+  assert.ok(!read('src/App.tsx').includes('HomeSheep'));
 });

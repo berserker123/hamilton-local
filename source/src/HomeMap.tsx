@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 type T = (zh: string, en: string) => string;
 
-/** Homepage strip for the Waikato Hex Map (/play/waikato/): twice the height of the sheep strip, words on a solid colour, the map on the right. */
+/** Homepage strip for the Waikato Hex Map (/play/waikato/): words on a solid colour, the map on the right. */
 export function HomeMap({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
   return <div className="sb-container"><a className="hl-map" data-testid="home-map" href="/play/waikato/">
     <span className="hl-map-text">
