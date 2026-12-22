@@ -6549,7 +6549,7 @@ html[data-theme="night"] .ia-root { --hl-deal-card: #2f2c27; --hl-deal-tray: #26
 .ia-root .hl-deal-price { font-weight: 700; color: var(--hl-deal-price); white-space: nowrap; }
 .ia-root .hl-deal-price small { margin-left: 1px; font: 500 12px/1 var(--sans); color: var(--hl-muted); }
 .ia-root .hl-deal-vs { color: var(--hl-muted); white-space: nowrap; }
-.ia-root .hl-deal img { object-fit: contain; mix-blend-mode: multiply; }
+.ia-root .hl-deal img { border-radius: 8px; object-fit: contain; mix-blend-mode: multiply; }
 html[data-theme="night"] .ia-root .hl-deal img { border-radius: 8px; background: #fff; mix-blend-mode: normal; }
 .ia-root .hl-deals-cards .hl-deal { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; column-gap: 7px; min-height: 87px; padding: 3px 2px 3px 6px; border: 1px solid var(--hl-deal-line); border-radius: 11px; background: var(--hl-deal-card); box-shadow: var(--hl-deal-shadow); box-sizing: border-box; }
 .ia-root .hl-deals-cards .hl-deal img { width: 70px; height: 70px; }
