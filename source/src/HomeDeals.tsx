@@ -3,7 +3,7 @@ import { ChevronDown, Clock, Timer } from 'lucide-react';
 import DEALS from './data/deals.json';
 
 type T = (zh: string, en: string) => string;
-type Buy = { art: string; zh: string; en: string; store: string; price: number; unit?: string; vsZh: string; vsEn: string; vs: number; until?: string; long?: boolean };
+type Buy = { art: string; zh: string; en: string; store: string; price: number; unit?: string; vsZh: string; vsEn: string; vs: number; until?: string; long?: boolean; url?: string };
 
 const nzToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date());
 const day = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8))}`;
@@ -28,7 +28,8 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
     const until = d.until && (zh ? `到 ${day(d.until)}` : `to ${enDay(d.until)}`);
     const vs = zh ? d.vsZh : d.vsEn;
     const inline = vs.length < 5;
-    return <li key={d.zh} className={'hl-deal' + (d.long ? ' is-long' : '')}>
+    const Box = d.url ? 'a' : 'div';
+    return <li key={d.zh}><Box className={'hl-deal' + (d.long ? ' is-long' : '')} {...(d.url && { href: d.url, target: '_blank', rel: 'noopener noreferrer' })}>
     <img className={d.art.endsWith('.svg') ? 'is-drawn' : undefined} src={`/photos/deals/${d.art}`} alt="" width="72" height="72" loading="lazy" />
     <span className="hl-deal-text">
       <strong>{zh ? d.zh : d.en}</strong>
@@ -36,7 +37,7 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
       <span className="hl-deal-price">{money(d.price)}{d.unit && <small>{d.unit}</small>}{until && !inline && <small className="hl-deal-until">{until}</small>}</span>
       <span className="hl-deal-vs">{vs} {money(d.vs)}{until && inline && ` · ${until}`}</span>
     </span>
-  </li>;
+  </Box></li>;
   };
   const waitItem = (w: typeof group.wait[number]) => {
     const [name, rest] = (zh ? w.zh.replace('：', ': ') : w.en).split(': ');
