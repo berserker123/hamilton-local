@@ -1,0 +1,33 @@
+{
+  "source": "Tenancy Services market rent",
+  "sourceUrl": "https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/",
+  "from": "2026-05",
+  "to": "2026-10",
+  "areas": [
+    {"name": "Bader", "rent": {"house3": 510, "house2": 470}},
+    {"name": "Beerescourt", "rent": {"house3": 580, "house4": 660, "house2": 545}},
+    {"name": "Chartwell", "rent": {"house3": 588, "house4": 670, "house2": 550}},
+    {"name": "Claudelands", "rent": {"house3": 580, "house4": 635, "house2": 480, "flat2": 380}},
+    {"name": "Dinsdale", "rent": {"house3": 560, "house4": 620, "house2": 490, "flat2": 420}},
+    {"name": "Enderley", "rent": {"house3": 520, "house4": 600, "house2": 495}},
+    {"name": "Fairfield", "rent": {"house3": 550, "house4": 620, "house2": 513}},
+    {"name": "Fairview Downs", "rent": {"house3": 550, "house4": 630}},
+    {"name": "Flagstaff", "rent": {"house3": 650, "house4": 740, "house2": 570, "room": 300}},
+    {"name": "Forest Lake", "rent": {"house3": 580, "house4": 635, "house2": 520}},
+    {"name": "Frankton", "rent": {"house3": 550, "house4": 550, "house2": 500, "flat2": 390, "room": 245}},
+    {"name": "Glenview", "rent": {"house3": 580, "house4": 620, "house2": 530, "flat2": 420}},
+    {"name": "Hamilton Central", "rent": {"room": 235}},
+    {"name": "Hamilton East", "rent": {"house3": 560, "house4": 610, "house2": 495, "flat2": 390, "room": 260}},
+    {"name": "Hamilton Lake", "rent": {"house3": 610, "house4": 650, "house2": 520, "flat2": 425}},
+    {"name": "Hillcrest", "rent": {"house3": 560, "house4": 610, "house2": 500, "flat2": 425, "room": 260}},
+    {"name": "Huntington", "rent": {"house3": 650, "house4": 740, "house2": 570}},
+    {"name": "Maeroa", "rent": {"house3": 560, "house4": 595, "house2": 470}},
+    {"name": "Melville", "rent": {"house3": 550, "house4": 595, "house2": 500, "flat2": 430, "room": 253}},
+    {"name": "Nawton", "rent": {"house3": 530, "house4": 580, "house2": 500}},
+    {"name": "Pukete", "rent": {"house3": 580, "house4": 650, "house2": 530}},
+    {"name": "Rototuna North", "rent": {"house3": 660, "house4": 743, "house2": 560}},
+    {"name": "Saint Andrews", "rent": {"house3": 575, "house4": 650, "house2": 520}},
+    {"name": "Silverdale", "rent": {"house3": 540, "house4": 630, "house2": 490, "room": 260}},
+    {"name": "Whitiora", "rent": {"house3": 595, "house4": 625, "house2": 510, "flat2": 395, "room": 270}}
+  ]
+}

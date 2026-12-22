@@ -75,3 +75,55 @@ html { color-scheme: light; }
   .v22-phonebook i { display: none; }
   .v22-toolbox-lid { transform: translateY(-16px) rotate(-18deg); }
 }
+
+/* Rent check (/tools/rent/) */
+.hl-rent { display: grid; gap: 20px; max-width: 920px; }
+.hl-rent-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--hl-line); border-radius: 22px; background: var(--hl-surface); overflow: hidden; }
+.hl-rent-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; padding: 24px; }
+.hl-rent-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.hl-rent-field > :is(label, legend) { padding: 0; color: var(--hl-muted); font-size: 13px; }
+.hl-rent-field legend { margin-bottom: 8px; }
+.hl-rent-field select, .hl-rent-money { width: 100%; min-height: 48px; border: 1px solid var(--hl-control); border-radius: 12px; background: var(--hl-surface); color: var(--hl-ink); font: inherit; font-size: 16px; }
+.hl-rent-field select { padding: 0 14px; }
+.hl-rent-money { display: flex; box-sizing: border-box; align-items: center; gap: 8px; padding: 0 14px; }
+.hl-rent-money input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: none; color: var(--hl-ink); font: inherit; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hl-rent-money input::placeholder { color: var(--hl-muted); font-weight: 400; opacity: .7; }
+.hl-rent-money span { color: var(--hl-muted); font-size: 14px; white-space: nowrap; }
+.hl-rent-types { display: flex; flex-wrap: wrap; gap: 8px; }
+.hl-rent-types button { min-height: 44px; padding: 0 14px; border: 1px solid var(--hl-control); border-radius: 999px; background: none; color: var(--hl-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.hl-rent-types button[aria-pressed="true"] { border-color: var(--hl-fill); background: var(--hl-fill); color: var(--hl-on-fill); font-weight: 600; }
+.hl-rent :is(select, button):focus-visible, .hl-rent-money:focus-within { outline: 2px solid var(--hl-accent); outline-offset: 2px; }
+.hl-rent-result { display: grid; gap: 6px; align-content: center; padding: 24px; background: var(--hl-accent-soft); }
+.hl-rent-result :is(p, div) { margin: 0; color: var(--hl-ink); font-size: 15px; line-height: 1.7; }
+.hl-rent-result .hl-rent-big { font-size: 38px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.hl-rent-big small { font-size: 16px; font-weight: 500; letter-spacing: 0; }
+.hl-rent-chart { padding: 20px 20px 10px; border: 1px solid var(--hl-line); border-radius: 22px; background: var(--hl-surface); }
+.hl-rent-chart h3 { margin: 0 0 4px; color: var(--hl-ink); font-size: 18px; }
+.hl-rent-chart > p { margin: 0 0 12px; color: var(--hl-muted); font-size: 13px; line-height: 1.6; }
+.hl-rent-list { list-style: none; margin: 0; padding: 0; }
+.hl-rent-list button { display: grid; grid-template-columns: 150px minmax(0, 1fr) 52px; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: none; color: var(--hl-ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.hl-rent-list button:hover { background: color-mix(in srgb, var(--hl-accent) 7%, transparent); }
+.hl-rent-list button[aria-pressed="true"] { background: var(--hl-accent-soft); font-weight: 700; }
+.hl-rent-list b { text-align: right; font-variant-numeric: tabular-nums; }
+.hl-rent-track { position: relative; height: 10px; }
+.hl-rent-track i { position: absolute; inset: 0 auto 0 0; border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--hl-accent) 42%, transparent); }
+.hl-rent-list button[aria-pressed="true"] .hl-rent-track i { background: var(--hl-accent); }
+.hl-rent-track em { position: absolute; top: -17px; bottom: -17px; width: 2px; margin-left: -1px; background: var(--hl-ink); }
+.hl-rent-notes { margin: 0; padding-left: 18px; list-style: disc; color: var(--hl-muted); font-size: 13px; line-height: 1.8; }
+.hl-rent-notes a { color: var(--hl-accent); text-decoration: underline; text-underline-offset: 3px; }
+/* Thirteen tools share one bar on desktop: each label gets at least the width it needs. Tablets, and English at any width, use two rows. */
+@media (min-width: 981px) { html body .ia-root .ia-tabs.ia-tabs-compact:has(#tab-bus) { grid-template-columns: none; grid-auto-columns: minmax(max-content, 1fr); gap: 0; } }
+@media (min-width: 721px) and (max-width: 980px) { html body .ia-root .ia-tabs.ia-tabs-compact:has(#tab-bus) { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); border-radius: 24px; } }
+@media (min-width: 721px) { html[lang^="en"] body .ia-root .ia-tabs.ia-tabs-compact:has(#tab-bus) { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); border-radius: 24px; } }
+/* Homepage quick links: the address lookup takes a row, WOF and rent share the next one. */
+html body .ia-root .ia-quick-row--main { flex-wrap: wrap; }
+html body .ia-root .ia-quick-row--main a.ia-quick-lookup { flex: 1 1 100%; }
+html body .ia-root .ia-quick-row--main a:is(.ia-quick-car, .ia-quick-rent) { flex: 1 1 0; }
+@media (max-width: 700px) {
+  .hl-rent-card { grid-template-columns: minmax(0, 1fr); }
+  .hl-rent-form, .hl-rent-result { padding: 18px; }
+  .hl-rent-result .hl-rent-big { font-size: 32px; }
+  .hl-rent-chart { padding: 16px 10px 8px; }
+  .hl-rent-chart > :is(h3, p) { padding: 0 8px; }
+  .hl-rent-list button { grid-template-columns: 116px minmax(0, 1fr) 44px; gap: 8px; }
+}
