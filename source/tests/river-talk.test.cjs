@@ -284,7 +284,7 @@ test('the student season guide leads the banner, links only to released articles
   const id='hamilton-student-start-2027', guide=data.articles.find(a=>a.id===id);
   const links=now=>[...releasedLinks(bodies[id],data,at(now)).matchAll(/\]\((\/[^)]+)\)/g)].map(m=>m[1]);
   const late=['/talk/hamilton-student-discounts-2027/','/talk/hamilton-student-transport/'];
-  assert.ok(late.every(l=>!links('2027-01-18').includes(l)),'scheduled articles are not linked early');
+  assert.ok(late.every(l=>!links('2027-01-04').includes(l)),'scheduled articles are not linked early');
   assert.ok(late.every(l=>links('2027-01-30').includes(l)),'and appear on their day');
   for(const l of links('2027-01-30')){
     const talk=talkIdFromPath(l);
@@ -297,16 +297,17 @@ test('the student season guide leads the banner, links only to released articles
   assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
 });
 
-test('the homepage section becomes 留学生专题 from 18 January to 7 March, then goes back (Frank 2026-12-22)',async()=>{
+test('the homepage section becomes 留学生专题 from 4 January to 7 March, then goes back (Frank 2026-12-22)',async()=>{
   const {bannerArticles,bannerSeason,activeArticles,BANNER_LIMIT}=await model();
   const id='hamilton-student-start-2027';
-  assert.equal(bannerSeason(data,at('2027-01-17','23:59:00')),null);
-  for(const day of ['2027-01-18','2027-01-23','2027-01-30','2027-03-07']){
+  assert.equal(bannerSeason(data,at('2027-01-03','23:59:00')),null);
+  for(const day of ['2027-01-04','2027-01-09','2027-01-16','2027-01-23','2027-01-30','2027-03-07']){
     const season=bannerSeason(data,at(day)), banner=bannerArticles(data,at(day));
     assert.equal(season.zh,'留学生专题',day);
     assert.equal(season.id,id);
     assert.equal(banner[0].id,id,day+' guide first');
-    assert.equal(banner.length,BANNER_LIMIT,day);
+    // Three student articles are already out on 4 January; the libraries one (9 January) fills the fifth slot.
+    assert.equal(banner.length,day<'2027-01-09'?4:BANNER_LIMIT,day);
     assert.ok(banner.slice(1).every(a=>season.with.includes(a.id)),day+' student articles only');
   }
   assert.ok(data.articles.find(a=>a.id===id).season.with.every(x=>data.articles.some(a=>a.id===x)),'every listed article exists');
