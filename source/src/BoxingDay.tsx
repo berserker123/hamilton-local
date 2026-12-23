@@ -89,7 +89,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
         <p className="bd-note">{t('付款前打开便宜那家的商品页给店员看，能不能谈成由店里决定。', 'Show staff the cheaper product page before you pay; the store decides.')}</p></div>
     </div>
 
-    <p className="bd-foot">{t('「平时」是同款 8 月底到 11 月底市场最低价的中位数；「标价」是店家自己写的原价，我们没有核过。', '“Usually” is the median of the lowest market price from late August to late November. “Listed” is the store’s own original price, which we haven’t verified.')}{isFestivePeriod(now) && <> <a href={href('living', 'festive')}>{t('看圣诞好价', 'See Festive deals')}</a></>}</p>
+    <p className="bd-foot">{t('「平时」是同款 8 月底到 11 月底市场最低价的中位数；「标价」是店家自己写的原价，我们没有核过。', '“Usually” is the median of the lowest market price from late August to mid-December. “Listed” is the store’s own original price, which we haven’t verified.')}{isFestivePeriod(now) && <> <a href={href('living', 'festive')}>{t('看圣诞好价', 'See Festive deals')}</a></>}</p>
   </section>;
 }
 
