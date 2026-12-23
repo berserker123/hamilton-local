@@ -337,11 +337,11 @@
    "en": "JBL Go 5 speaker",
    "store": "JB Hi-Fi",
    "price": 35,
-   "was": 69,
-   "wasKind": "typical",
+   "was": 58,
+   "wasKind": "store",
    "url": "https://www.jbhifi.co.nz/products/jbl-go-5-mini-bluetooth-speaker-black",
-   "whyZh": "比平时便宜约 49%",
-   "whyEn": "About 49% below its usual price"
+   "whyZh": "比标价低约 40%",
+   "whyEn": "About 40% below the ticket price"
   },
   {
    "id": "firetv",
