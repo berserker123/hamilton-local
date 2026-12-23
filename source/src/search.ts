@@ -1,5 +1,5 @@
 import { href } from './site-routes.mjs';
-import { showDealsTab, showFestive } from './festive-window.mjs';
+import { isBoxingDay, showDealsTab, showFestive } from './festive-window.mjs';
 import { SUPERMARKETS } from './local-data';
 import PLACES from './places.json';
 import PLAYGROUNDS from './playgrounds.json';
@@ -216,6 +216,7 @@ export function resolveSearch(query: string, opts: { now?: number; search?: stri
     return href('kids', 'map');
   }
 
+  if (/节礼日|boxing\s*day/i.test(q) && isBoxingDay(opts.now)) return href('living', 'boxing-day');
   if (FESTIVE_GENERIC.test(q)) return dealsPath(opts);
   if (BLACKFRIDAY_GENERIC.test(q) && showDealsTab(opts)) return dealsPath(opts);
   if (isMeaningfulToken(q) && currentDeals(opts).some(d => matchesDealQuery(d, q))) {

@@ -1,7 +1,7 @@
 // Shared by the SPA and the static GitHub Pages build.
 import riverTalkData from './data/river-talk.json' with { type: 'json' };
 import { liveArticles, talkHref, talkIdFromPath } from './river-talk.mjs';
-import { FESTIVE_META, isAfterFestive, showFestive, showDealsTab } from './festive-window.mjs';
+import { FESTIVE_META, isAfterFestive, isBoxingDay, showFestive, showDealsTab } from './festive-window.mjs';
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 import { SEO_META } from './seo-meta.mjs';
 // Frank 2026-12-10: 实用工具 after 亲子遛娃, before 便民黄页.
@@ -50,12 +50,13 @@ export function canonicalHash(hash) {
 export const SITE_ORIGIN = 'https://hamiltonlocal.nz';
 export const BLACKFRIDAY_TAB = ['blackfriday', '黑五专区', 'Black Friday'];
 export const FESTIVE_TAB = ['festive', '圣诞好价', 'Festive deals'];
+export const BOXING_TAB = ['boxing-day', 'Boxing Day', 'Boxing Day'];
 const LIVING_CORE = [['grocers', '亚超与杂货', 'Asian grocers'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['dogs', '遛狗好去处', 'Dog walks'], ['street-art', '壁画打卡', 'Street art'], ['upick', '季节采摘', 'U-Pick farms'], ['stays', '亲友住宿', 'Family stays'], ['travel', '出行', 'Getting around']];
-const DEAL_TABS = new Set(['blackfriday', 'festive']);
+const DEAL_TABS = new Set(['blackfriday', 'festive', 'boxing-day']);
 // Seasonal deals sit before 精选住宿 (Frank 2026-12-08).
-const withDeal = deal => { const at = LIVING_CORE.findIndex(([id]) => id === 'stays'); return [...LIVING_CORE.slice(0, at), deal, ...LIVING_CORE.slice(at)]; };
+const withDeal = (...deals) => { const at = LIVING_CORE.findIndex(([id]) => id === 'stays'); return [...LIVING_CORE.slice(0, at), ...deals, ...LIVING_CORE.slice(at)]; };
 export const TABS = {
-  living: withDeal(FESTIVE_TAB),
+  living: withDeal(FESTIVE_TAB, BOXING_TAB),
   weekend: [['picks', '活动日历', 'Events Calendar'], ['markets', '周末集市', 'Weekend markets']],
   kids: [['map', 'Playground 地图', 'Playground map'], ['places', '遛娃好去处', 'Family outings'], ['parties', '派对与场地', 'Parties & venues']],
   services: [['daily', '生活便民', 'Everyday services'], ['home', '房屋维护', 'Home maintenance'], ['trades', '专业工种', 'Skilled trades'], ['pets', '宠物指南', 'Pet Guide'], ['advisors', '专业顾问', 'Professional Advice']],
@@ -102,6 +103,8 @@ export function href(route, tab, q, at) {
 // Frank 2026-12-10 mockup: no overview; 屯里二三事 first (and the /living/ landing), festive deals last while in season.
 export const LIVING_NAV = [['talk', '屯里二三事', 'Tron Talk'], ['dining', '屯里食堂', 'Tron Eats'], ['places', '日常好去处', 'Everyday outings'], ['dogs', '遛狗好去处', 'Dog walks'], ['street-art', '壁画打卡', 'Street art'], ['grocers', '亚超与杂货', 'Asian grocers'], ['stays', '亲友住宿', 'Family stays']];
 export function livingNavTabs(opts = {}) {
+  // One seasonal slot: Boxing Day takes it from festive deals on 24 December.
+  if (isBoxingDay(opts.now)) return [...LIVING_NAV, BOXING_TAB];
   return showFestive(opts) ? [...LIVING_NAV, FESTIVE_TAB] : LIVING_NAV;
 }
 
@@ -153,6 +156,11 @@ const festivePage = CORE_PAGES.find(page => page.path === '/living/festive/');
 if (festivePage) {
   festivePage.zh = { title: FESTIVE_META.zh.title, description: FESTIVE_META.zh.description };
   festivePage.en = { title: FESTIVE_META.en.title, description: FESTIVE_META.en.description };
+}
+const boxingPage = CORE_PAGES.find(page => page.path === '/living/boxing-day/');
+if (boxingPage) {
+  boxingPage.zh = { title: 'Boxing Day 哪些值得出门？汉密尔顿 2026 购物指南 · Hamilton Local', description: '哪些去店里买，哪些在家下单，哪些别买。新西兰 Boxing Day 2026 商品、手机套餐和游戏价格，加上汉密尔顿商场 26 号开门时间。' };
+  boxingPage.en = { title: 'Boxing Day 2026: what is worth leaving home for? · Hamilton Local', description: 'What to buy in store, what to order and what to skip in the NZ Boxing Day 2026 sales, with mobile plans, games and Hamilton opening times for 26 December.' };
 }
 // Black Friday was retired on 2026-12-02 (Frank): the old URL still opens, shows festive deals,
 // points search engines at /living/festive/ and stays out of the sitemap.

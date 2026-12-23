@@ -9,7 +9,7 @@ import { DicePick } from './FoodGuide';
 import { placeNames } from './place-names';
 import { href } from './site-routes.mjs';
 import { talkHref } from './river-talk.mjs';
-import { showFestive } from './festive-window.mjs';
+import { isBoxingDay, showFestive } from './festive-window.mjs';
 
 type T = (zh: string, en: string) => string;
 type Place = { free?: boolean; zh: string; name: string };
@@ -61,6 +61,7 @@ export function LivingHub({ t, places, lang }: { t: T; places: Place[]; lang: 'z
   const festive = typeof location === 'undefined' ? showFestive() : showFestive({ search: location.search, hostname: location.hostname });
   const more = [
     { href: talkHref(), icon: <Newspaper />, zh: '屯里二三事', en: 'Tron Talk' },
+    ...(isBoxingDay() ? [{ href: href('living', 'boxing-day'), icon: <Gift />, zh: 'Boxing Day', en: 'Boxing Day' }] : []),
     ...(festive ? [{ href: href('living', 'festive'), icon: <Gift />, zh: '圣诞好价', en: 'Festive deals' }] : []),
     ...(!season ? [{ href: href('living', 'upick'), icon: <Cherry />, zh: '季节采摘', en: 'U-Pick farms' }] : []),
     { href: href('living', 'travel'), icon: <MapPinned />, zh: '出行', en: 'Getting around' },

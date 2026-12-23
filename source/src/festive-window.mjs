@@ -1,6 +1,9 @@
 // NZ-date window for the festive deals section, plus a localhost-only preview hook.
 export const FESTIVE_START = '2026-12-02';
 export const FESTIVE_END = '2026-12-26';
+// Boxing Day special (Frank, 2026-12-24): the last offer listed ends 11 January.
+export const BOXING_START = '2026-12-24';
+export const BOXING_END = '2027-01-11';
 
 export function nzDateString(now = Date.now()) {
   return new Intl.DateTimeFormat('en-CA', {
@@ -14,6 +17,11 @@ export function nzDateString(now = Date.now()) {
 export function isFestivePeriod(now = Date.now()) {
   const d = nzDateString(now);
   return d >= FESTIVE_START && d <= FESTIVE_END;
+}
+
+export function isBoxingDay(now = Date.now()) {
+  const d = nzDateString(now);
+  return d >= BOXING_START && d <= BOXING_END;
 }
 
 export function isBlackFridayPeriod(now = Date.now()) {
