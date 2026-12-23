@@ -6856,3 +6856,6 @@ html[data-theme="night"] .hl-sa-popup span { color: #555; }
   .bd-starts a > span { grid-column: 2; }
   .bd-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 }
+/* Living tabs stay on one row and scroll when they do not fit; the sliding pill is drawn for a single row. */
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact::-webkit-scrollbar { display: none; }
