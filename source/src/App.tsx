@@ -5,7 +5,7 @@ import { placeNames } from './place-names';
 import { Search, Trash2, Bus, Stethoscope, MapPin, Clock, Calendar, ArrowUpRight, ArrowDown, ArrowRight, X, Globe, Sparkles, Sun, Moon, Store, Trees, Wrench, BookOpen, ShieldCheck, Info, Scissors } from 'lucide-react';
 import { LogoMark } from './Logo';
 import { BlurText, Reveal, HeroMedia } from './Motion';
-import { SUPERMARKETS, URGENT, ROUTES, TEXT, LAKE_BAND } from './local-data';
+import { SUPERMARKETS, GROCERS_CHECKED, URGENT, ROUTES, TEXT, LAKE_BAND } from './local-data';
 import { LookupTool } from './LookupTool';
 import { BenefitsTool } from './BenefitsTool';
 import { BinDetails, BinWeek } from './BinGuide';
@@ -229,8 +229,8 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
     </div>;
     return <><div id="everyday-places"><DirectoryHeading eyebrow="PLACES" zh={`日常好去处 · ${DAILY_PLACES.length} 处`} en={`Everyday outings · ${DAILY_PLACES.length}`} introZh="从公园到步道，找一处适合今天出门的地方。" introEn="Find a park, a walk or somewhere to spend a little time outside." t={t} />{filterBar}{q && <div className="ia-list-toolbar"><p>{t('搜索', 'Search')}: {q}</p><button className="sb-action" onClick={() => setQ('')}>{t('清除搜索', 'Clear search')}<X /></button></div>}{places.length ? <PlaceGrid places={places} lang={lang} t={t} accent="living" classic /> : <Empty t={t} title={t('没有匹配的地点', 'No matching places')} detail={t('试试其他关键词，或清除搜索。', 'Try another keyword or clear your search.')} />}</div></>;
   }
-  const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
-  return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="按门店、区域或地址，查找日常采买的去处。" introEn="Find everyday grocery stops by store, suburb or address." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
+  const markets = SUPERMARKETS.filter(s => [s.name, s.zhName, s.address, s.suburb, ...s.tags.zh, ...s.tags.en, s.goodFor.zh, s.goodFor.en].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
+  return <><DirectoryHeading eyebrow="GROCERY" zh={`亚超与杂货 · ${SUPERMARKETS.length} 家`} en={`Asian grocers · ${SUPERMARKETS.length}`} introZh="每家适合买什么、离怀卡托大学多远，一眼看完再出门。" introEn="What each store is good for, and how far it is from the University of Waikato." t={t} /><div className="ia-list-toolbar"><p>{t(`${SUPERMARKETS.length} 家门店 · ${MARKET_CHECKED} 家已核对 · ${MARKET_PENDING} 家品牌待核实`, `${SUPERMARKETS.length} stores · ${MARKET_CHECKED} checked · ${MARKET_PENDING} brand unconfirmed`)}</p><label className="ia-inline-search"><Search /><input type="search" aria-label={t('搜索亚超', 'Search grocers')} value={q} onChange={e => setQ(e.target.value)} placeholder={t('门店、区域或地址', 'Store, suburb or address')} />{q && <button aria-label={t('清除搜索', 'Clear search')} onClick={() => setQ('')}><X /></button>}</label></div>
   <div className="hl-spot-grid" data-accent="living" data-classic="">{markets.map((s, index) => {
     const viewpoint = MARKET_STREET_VIEW[s.id as keyof typeof MARKET_STREET_VIEW];
     return <article key={s.id} data-market-id={s.id} className="hl-spot">
@@ -241,7 +241,8 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
       <div className="hl-spot-body">
         <h3 lang={lang === 'zh' ? 'zh-CN' : 'en-NZ'}>{lang === 'zh' ? s.zhName : s.name}</h3>
         <p className="hl-spot-en" lang={lang === 'zh' ? 'en-NZ' : 'zh-CN'}>{lang === 'zh' ? s.name : s.zhName}</p>
-        <p className="hl-spot-copy">{s.tags[lang].join(' · ')}</p>
+        <p className="hl-spot-copy"><strong>{t('适合买：', 'Good for: ')}</strong>{s.goodFor[lang]}</p>
+        <p className="hl-spot-copy"><strong>{t('离怀大：', 'From the uni: ')}</strong>{t(`${s.uni.km} 公里，开车约 ${s.uni.min} 分钟`, `${s.uni.km} km, about ${s.uni.min} min by car`)}</p>
         <p className="hl-spot-address"><MapPin aria-hidden="true" /><span>{s.address}</span></p>
         <p className="hl-spot-copy">{s.hours ? s.hours[lang] : t('营业时间待确认', 'Hours unconfirmed')}</p>
         {s.phone && <p className="hl-spot-phone"><a href={'tel:' + s.phone.replace(/\s/g, '')}>{s.phone}</a></p>}
@@ -255,7 +256,8 @@ function Living({ tab, query, lang, t, toast }: { tab: string; query: string; la
     </article>;
   })}</div>
   {!markets.length && <Empty t={t} title={t('没有匹配的门店', 'No matching stores')} detail={t('试试其他区域，或清除搜索。', 'Try another suburb or clear your search.')} />}
-  <p className="ia-section-note">{t('营业时间沿用现有资料，出发前请确认。jany.io / edan.io 为第三方目录信息，非商家官网。', 'Hours come from the existing records; confirm before visiting. jany.io / edan.io are third-party directory listings, not official business sites.')}</p></>;
+  <p className="ia-section-note">{t('正在找房子？看看', 'Looking for a place to live? See ')}<a href={talkHref('hamilton-rent-by-suburb')} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('各区租金', 'rents by suburb')}</a>{t('，或', ' or ')}<a href={href('tools', 'lookup')} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('输入地址查学区', 'look up school zones by address')}</a>{t('。', '.')}</p>
+  <p className="ia-section-note">{t(`核对于 ${GROCERS_CHECKED}，节假日营业时间可能不同。路程从怀大 Knighton Road 算起，按不堵车估算（路线数据 © OpenStreetMap contributors）。`, `Checked ${GROCERS_CHECKED}; public holiday hours may differ. Distances are from the university on Knighton Road, without traffic (route data © OpenStreetMap contributors).`)}</p></>;
 }
 function Weekend({ tab, t }: { tab: string; t: T }) {
   return <WeekendAgenda key={tab === 'festivals' ? 'picks' : tab} mode={tab === 'markets' ? 'markets' : 'picks'} t={t} />;

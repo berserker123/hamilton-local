@@ -54,7 +54,7 @@ export function computeLastmods(sourceRoot) {
   }
   const talk = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'src', 'data', 'river-talk.json'), 'utf8'));
   for (const a of liveArticles(talk)) {
-    const date = String(a.checked || a.published || '').slice(0, 10);
+    const date = String(a.updated || a.checked || a.published || '').slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(date)) out[talkHref(a.id)] = date;
   }
   return out;

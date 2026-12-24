@@ -5,6 +5,7 @@ import { ArrowUpRight, MapPin } from 'lucide-react';
 import DATA from './events-and-markets.json';
 import { AGENDA } from './agenda-data';
 import { chineseDate, englishDate } from './agenda-dates';
+import { eventLinkLabel } from './event-links.mjs';
 import { displayPrice, priceTone } from './weekend-status';
 
 type T = (zh: string, en: string) => string;
@@ -24,9 +25,10 @@ const festivals = AGENDA.festivals.map(item => 'dates' in item ? item : {
 });
 export { chineseDate };
 const agendaDate = (date: string, t: T) => t(chineseDate(date), englishDate(date));
-function Sources({ item, t }: { item: { source_url: string; also?: string[] }; t: T }) {
+function Sources({ item, t }: { item: { source_url: string; source_kind?: string; also?: string[] }; t: T }) {
+  const label = eventLinkLabel(item);
   const urls = [item.source_url];
-  return <div className="wa-sources caption-4">{urls.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${t('查看来源', 'View source')} ${i + 1}${url.includes('facebook.com') ? ' Facebook' : ''}`} className="wa-source">{url.includes('openfoodnetwork.nz') ? t('来源待确认', 'Source unconfirmed') : i === 0 ? t('来源', 'Source') : url.includes('facebook.com') ? 'Facebook' : t(`来源 ${i + 1}`, `Source ${i + 1}`)}<ArrowUpRight aria-hidden="true" /></a>)}</div>;
+  return <div className="wa-sources caption-4">{urls.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={t(label.zh, label.en) + (url.includes('facebook.com') ? ' Facebook' : '')} className="wa-source">{url.includes('openfoodnetwork.nz') ? t('来源待确认', 'Source unconfirmed') : i === 0 ? t(label.zh, label.en) : url.includes('facebook.com') ? 'Facebook' : t(`来源 ${i + 1}`, `Source ${i + 1}`)}<ArrowUpRight aria-hidden="true" /></a>)}</div>;
 }
 function eventNotes(item: Event) {
   const notes: string[] = [];

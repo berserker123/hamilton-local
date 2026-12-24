@@ -32,3 +32,25 @@ test('static text stays hidden while the app loads, and shows when it does not',
     assert.doesNotMatch(html,/<html[^>]*hl-js/,p);
   }
 });
+
+test('event links are labelled by who runs the page, and appear in the static text',async()=>{
+  const {eventLinkLabel}=await import(require('node:url').pathToFileURL(path.join(root,'src/event-links.mjs')).href);
+  const zh=(source_url,source_kind)=>eventLinkLabel({source_url,source_kind}).zh;
+  assert.equal(zh('https://www.glowshow.co.nz/glotron','Official GLOtron'),'主办方官网');
+  assert.equal(zh('https://www.lovethecentre.co.nz/events/x/'),'主办方官网');
+  assert.equal(zh('https://www.eventfinda.co.nz/2026/x','Official organiser listing'),'活动详情');
+  assert.equal(zh('https://example.co.nz/x'),'活动详情');
+  assert.equal(zh('','') ,'活动详情');
+  const events=JSON.parse(fs.readFileSync(path.join(root,'src/events-and-markets.json'),'utf8')).events_this_week;
+  const html=fs.readFileSync(path.join(root,'dist/whatson/index.html'),'utf8');
+  for(const e of events)assert.ok(html.includes('href="'+e.source_url.replace(/&/g,'&amp;')+'"'),e.id);
+});
+
+test('grocers, rents and the school zone lookup link to each other',()=>{
+  const read=p=>fs.readFileSync(path.join(root,'dist',p,'index.html'),'utf8');
+  const rent='/talk/hamilton-rent-by-suburb/',grocers='/living/grocers/',lookup='/tools/lookup/';
+  for(const [page,links] of [[rent,[grocers,lookup]],[grocers,[rent,lookup]],[lookup,[rent,grocers]]])
+    for(const link of links)assert.ok(read(page).split('<main>')[1].includes('href="'+link+'"'),page+' -> '+link);
+  assert.match(read(grocers),/适合买：.*离怀卡托大学 [\d.]+ 公里/);
+  assert.match(read(rent),/更新于 <time/);
+});
