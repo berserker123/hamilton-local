@@ -239,12 +239,12 @@
    "en": "Samsung Tab S11 Ultra 256GB",
    "store": "JB Hi-Fi",
    "price": 1707,
-   "was": 1998,
+   "was": 2039,
    "wasKind": "typical",
-   "wasStore": "JB Hi-Fi",
+   "wasStore": "Noel Leeming",
    "url": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-wi-fi-256gb-grey",
-   "whyZh": "比平时便宜约 15%",
-   "whyEn": "About 15% below usual"
+   "whyZh": "比平时便宜约 16%",
+   "whyEn": "About 16% below usual"
   },
   {
    "id": "lenovo-l24e",
@@ -282,12 +282,12 @@
    "en": "Apple Watch S11 42mm",
    "store": "JB Hi-Fi",
    "price": 577,
-   "was": 647,
+   "was": 641,
    "wasKind": "typical",
-   "wasStore": "JB Hi-Fi",
+   "wasStore": "PB Tech",
    "url": "https://www.jbhifi.co.nz/products/apple-watch-series-11-42mm-space-grey-aluminium-case-gps-sport-band-s-m-black",
-   "whyZh": "比平时便宜约 11%",
-   "whyEn": "About 11% below usual"
+   "whyZh": "比平时便宜约 10%",
+   "whyEn": "About 10% below usual"
   },
   {
    "id": "lg-qned80",
@@ -329,7 +329,7 @@
    "price": 348,
    "was": 448,
    "wasKind": "typical",
-   "wasStore": "JB Hi-Fi",
+   "wasStore": "Noel Leeming",
    "url": "https://www.jbhifi.co.nz/products/sonos-ace-active-noise-cancelling-over-ear-headphones-black",
    "whyZh": "比平时便宜约 22%",
    "whyEn": "About 22% below usual"
@@ -346,8 +346,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.jbhifi.co.nz/products/sony-bravia-theatre-system-6",
-   "whyZh": "比平时便宜约 14%",
-   "whyEn": "About 14% below usual"
+   "whyZh": "比平时便宜约 14%；Harvey Norman $745 更低",
+   "whyEn": "About 14% below usual; Harvey Norman is lower at $745"
   },
   {
    "id": "dyson-v10",
@@ -357,12 +357,12 @@
    "en": "Dyson V10 Konical",
    "store": "PB Tech",
    "price": 538,
-   "was": 586.99,
+   "was": 599,
    "wasKind": "typical",
-   "wasStore": "PB Tech",
+   "wasStore": "Harvey Norman",
    "url": "https://www.pbtech.co.nz/product/HOMDYS626407",
-   "whyZh": "比平时便宜约 8%",
-   "whyEn": "About 8% below usual",
+   "whyZh": "比平时便宜约 10%",
+   "whyEn": "About 10% below usual",
    "until": "2027-01-04"
   },
   {
@@ -618,10 +618,10 @@
    "price": 179,
    "was": 249,
    "wasKind": "typical",
-   "wasStore": "JB Hi-Fi",
+   "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/apple-airpods-5/N256234.html",
-   "whyZh": "比 JB 便宜约 28%；这家 11 月底卖过 $175",
-   "whyEn": "About 28% below JB; this store had it at $175 in late November",
+   "whyZh": "比平时便宜约 28%，每人限购 1 副",
+   "whyEn": "About 28% below usual, one per customer",
    "until": "2027-01-06"
   },
   {
@@ -632,7 +632,7 @@
    "en": "LG C6 OLED TV, 65″",
    "store": "Harvey Norman",
    "price": 2668,
-   "was": 3695,
+   "was": 3948,
    "wasKind": "typical",
    "wasStore": "Harvey Norman",
    "url": "https://www.harveynorman.co.nz/tv-and-audio/televisions/lg-65-c6-smart-4k-oled-evo-ai-tv-2026-with-webos-26.html",
@@ -648,12 +648,12 @@
    "en": "LG QNED70 TV, 75″",
    "store": "Noel Leeming",
    "price": 1599,
-   "was": 1899,
+   "was": 2489,
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/lg-75-inch-qned70-ai-4k-led-smart-tv/N251745.html",
-   "whyZh": "比平时便宜约 16%，每人限购 1 台",
-   "whyEn": "About 16% below usual, one per customer",
+   "whyZh": "比平时便宜约 36%，每人限购 1 台",
+   "whyEn": "About 36% below usual, one per customer",
    "until": "2027-01-06"
   },
   {
@@ -664,12 +664,12 @@
    "en": "Sony WH-CH530 headphones",
    "store": "Noel Leeming",
    "price": 49,
-   "was": 65,
+   "was": 78,
    "wasKind": "typical",
-   "wasStore": "Noel Leeming",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/sony-wh-ch530-wireless-on-ear-headphones---black/N254396.html",
-   "whyZh": "比平时便宜约 25%，没有降噪",
-   "whyEn": "About 25% below usual; no noise cancelling",
+   "whyZh": "比平时便宜约 37%，没有降噪",
+   "whyEn": "About 37% below usual; no noise cancelling",
    "until": "2027-01-06"
   },
   {
@@ -680,9 +680,9 @@
    "en": "JBL Charge 6 speaker",
    "store": "Harvey Norman",
    "price": 148,
-   "was": 178,
+   "was": 208,
    "wasKind": "typical",
-   "wasStore": "Noel Leeming",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.harveynorman.co.nz/headphones-and-speakers/speaker/portable-speakers/jbl-charge-6-portable-bluetooth-speaker-black-jblcharge6blk.html",
    "whyZh": "只限 26 号，网上零点开始",
    "whyEn": "26 Dec only, online from midnight",
@@ -696,12 +696,12 @@
    "en": "JBL PartyBox Encore 2",
    "store": "Noel Leeming",
    "price": 399,
-   "was": 428,
+   "was": 485,
    "wasKind": "typical",
-   "wasStore": "Noel Leeming",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/jbl-partybox-encore-2-portable-party-speaker-with-2-mics/N244071.html",
-   "whyZh": "带 2 支麦克风，比平时便宜约 7%",
-   "whyEn": "Comes with 2 mics, about 7% below usual",
+   "whyZh": "带 2 支麦克风，比平时便宜约 18%",
+   "whyEn": "Comes with 2 mics, about 18% below usual",
    "until": "2027-01-06"
   },
   {
@@ -716,8 +716,8 @@
    "wasKind": "typical",
    "wasStore": "PB Tech",
    "url": "https://www.noelleeming.co.nz/p/tp-link-tapo-d205-2k-3mp-tapo-smart-doorbell-camera/N257777.html",
-   "whyZh": "比 PB Tech 平时便宜约一半",
-   "whyEn": "About half PB Tech’s usual price",
+   "whyZh": "比平时便宜约一半",
+   "whyEn": "About half the usual price",
    "until": "2027-01-06"
   },
   {
@@ -728,12 +728,12 @@
    "en": "Samsung Tab A11+ 128GB",
    "store": "Harvey Norman",
    "price": 337,
-   "was": 388,
+   "was": 438,
    "wasKind": "typical",
-   "wasStore": "Harvey Norman",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.harveynorman.co.nz/computers/tablet-and-accessories/tablets/samsung-galaxy-tab-a11-plus-11-128gb-wi-fi-android-tablet-grey.html",
-   "whyZh": "比平时便宜约 13%",
-   "whyEn": "About 13% below usual"
+   "whyZh": "比平时便宜约 23%",
+   "whyEn": "About 23% below usual"
   },
   {
    "id": "vertuo-pop",
@@ -912,34 +912,34 @@
    "whyEn": "From the PlayStation Store"
   },
   {
-   "id": "dell-27",
-   "v": "skip",
+   "id": "s26",
+   "v": "home",
    "cat": "devices",
-   "zh": "戴尔 27 寸 4K 显示器 S2725QC",
-   "en": "Dell 27″ 4K monitor S2725QC",
-   "store": "PB Tech",
-   "price": 635.11,
-   "was": 528,
+   "zh": "三星 S26 256GB",
+   "en": "Samsung S26 256GB",
+   "store": "NotBadTech",
+   "price": 1299,
+   "was": 1488,
    "wasKind": "typical",
-   "wasStore": "JB Hi-Fi",
-   "url": "https://www.pbtech.co.nz/product/MONDEL16276/Dell-S2725QC-27-4K-UHD-120Hz-USB-C-Business-Monito",
-   "whyZh": "比 JB 平时还贵；JB 今天也只要 $588",
-   "whyEn": "Dearer than JB’s usual; JB has it at $588 today"
+   "wasStore": "PB Tech",
+   "url": "https://notbadtech.co.nz/products/samsung-galaxy-s26-256gb-white",
+   "whyZh": "小网店，比几家大店都便宜；2 年保修",
+   "whyEn": "A small online store, cheaper than the big chains; 2-year warranty"
   },
   {
    "id": "s26-ultra",
-   "v": "skip",
+   "v": "home",
    "cat": "devices",
    "zh": "三星 S26 Ultra 256GB",
    "en": "Samsung S26 Ultra 256GB",
    "store": "Noel Leeming",
    "price": 1799,
-   "was": 1666,
+   "was": 2121,
    "wasKind": "typical",
-   "wasStore": "JB Hi-Fi",
+   "wasStore": "PB Tech",
    "url": "https://www.noelleeming.co.nz/p/samsung-galaxy-s26-ultra-256gb---black/N249060.html",
-   "whyZh": "写着省 $950，可 JB 11 月 17 日起卖 $1,666",
-   "whyEn": "Tagged “Save $950”, but JB has had it at $1,666 since 17 November",
+   "whyZh": "小网店 NotBadTech $1,749；大店 11 月卖过 $1,666",
+   "whyEn": "Small store NotBadTech has it at $1,749; chains had it at $1,666 in November",
    "until": "2027-01-06"
   },
   {
@@ -950,12 +950,12 @@
    "en": "iPad 11″ A16 128GB",
    "store": "Noel Leeming",
    "price": 854,
-   "was": 811,
+   "was": 825,
    "wasKind": "typical",
-   "wasStore": "Noel Leeming",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/apple-ipad-11-inch-with-a16-chip-128gb-wifi---silver/N238635.html",
-   "whyZh": "比这家自己平时还贵；11 月 JB 卖过 $798",
-   "whyEn": "Dearer than this store’s own usual; JB had it at $798 in November",
+   "whyZh": "没比平时便宜；11 月卖过 $811",
+   "whyEn": "No cheaper than usual; it was $811 in November",
    "until": "2027-01-06"
   },
   {
@@ -970,8 +970,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/sonos-sub-mini---black/N214518.html",
-   "whyZh": "近 3 个月一直是这个价",
-   "whyEn": "It has been this price for 3 months",
+   "whyZh": "平时也常卖这个价",
+   "whyEn": "Often sells at this price",
    "until": "2026-12-31"
   },
   {
@@ -1094,6 +1094,38 @@
    "whyZh": "车灯发黄可以自己磨亮",
    "whyEn": "Clears yellowed headlights at home",
    "until": "2026-12-27"
+  },
+  {
+   "id": "spinner",
+   "v": "home",
+   "cat": "tech",
+   "zh": "JBL Spinner 黑胶唱机",
+   "en": "JBL Spinner turntable",
+   "store": "JB Hi-Fi",
+   "price": 374,
+   "was": 583,
+   "wasKind": "typical",
+   "wasStore": "Noel Leeming",
+   "url": "https://www.jbhifi.co.nz/products/jbl-spinner-bt-bluetooth-turntable-white-gold",
+   "whyZh": "比平时便宜约 36%；11 月卖过 $355",
+   "whyEn": "About 36% below usual; it was $355 in November",
+   "until": "2027-01-06"
+  },
+  {
+   "id": "lg-s20a",
+   "v": "home",
+   "cat": "tech",
+   "zh": "LG S20A 回音壁",
+   "en": "LG S20A soundbar",
+   "store": "JB Hi-Fi",
+   "price": 145,
+   "was": 224,
+   "wasKind": "typical",
+   "wasStore": "Noel Leeming",
+   "url": "https://www.jbhifi.co.nz/products/lg-s20a-2-0ch-soundbar-with-dolby-digital",
+   "whyZh": "比平时便宜约 35%",
+   "whyEn": "About 35% below usual",
+   "until": "2027-01-06"
   }
  ],
  "cats": [

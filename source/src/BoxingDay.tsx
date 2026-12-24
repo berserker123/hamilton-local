@@ -47,7 +47,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
       <h2 id="bd-title">{t('Boxing Day，哪些值得出门？', 'Boxing Day: what’s worth leaving home for?')}</h2>
       <p>{t('大部分不用出门。便宜的小件去店里买，省下运费；贵的在家下单；还有几样现在买并不划算。', 'Most of it isn’t. Buy small, cheap things in store to save the shipping, order the expensive ones from home, and skip a few that aren’t good value now.')}</p>
       <nav className="bd-jumps" aria-label={t('按结论看', 'By verdict')}>{jumps.map(([v, label]) => <a key={v} className={'bd-jump bd-jump-' + v} href={'#bd-' + v} onClick={e => { e.preventDefault(); setCat('all'); requestAnimationFrame(() => document.getElementById('bd-' + v)?.scrollIntoView({ block: 'start' })); }}><b>{total(v)}</b>{label}</a>)}</nav>
-      <p className="bd-checked">{t(`${DATA.checkedZh}查的价，随时会变，也可能卖完。“平时”是写明的那家店近 3 个月的中间价，来自 PriceSpy 的历史记录。`, `Prices checked on ${DATA.checkedEn}. They can change or sell out. “Usually” is the named store’s median price over about 3 months, from PriceSpy’s price history.`)}</p>
+      <p className="bd-checked">{t(`${DATA.checkedZh}查的价，随时会变，也可能卖完。“平时”是写明的那家大店近 3 个月的中间价，来自 PriceSpy 的历史记录；几家大店不一样时，取较低的。`, `Prices checked on ${DATA.checkedEn}. They can change or sell out. “Usually” is the named chain’s median price over about 3 months, from PriceSpy’s price history; where chains differ, we use a lower one.`)}</p>
     </header>
 
     {starts.length > 0 && <div className="bd-block">
