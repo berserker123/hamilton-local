@@ -297,10 +297,12 @@ test('the student season guide leads the banner, links only to released articles
   assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
 });
 
-test('the student guide is out early but stays off the homepage until 4 January (Frank 2026-12-25)',async()=>{
+test('an article with pinFrom is readable early but stays off the homepage until that day',async()=>{
   const {activeArticles,bannerArticles,bannerSeason,featuredArticles,homeFeed}=await model();
-  const id='hamilton-student-start-2027', guide=data.articles.find(a=>a.id===id);
-  assert.equal(guide.pinFrom,'2027-01-04');
+  const live=JSON.parse(fs.readFileSync('src/data/river-talk.json','utf8'));
+  const id='hamilton-student-start-2027', guide=live.articles.find(a=>a.id===id);
+  assert.equal(guide.pinFrom,'2026-12-25','the student guide leads the homepage from Christmas Day (Frank)');
+  const data={...live,articles:live.articles.map(a=>a.id===id?{...a,pinFrom:'2027-01-04'}:a)};
   for(const now of [at(guide.published),at('2027-01-03','23:59:00')]){
     assert.ok(activeArticles(data,now).some(a=>a.id===id),'readable in /talk/');
     assert.equal(bannerSeason(data,now),null);
@@ -311,16 +313,16 @@ test('the student guide is out early but stays off the homepage until 4 January 
   assert.equal(bannerArticles(data,at('2027-01-04','00:01:00'))[0].id,id);
 });
 
-test('the homepage section becomes 留学生专题 from 4 January to 7 March, then goes back (Frank 2026-12-22)',async()=>{
+test('the homepage section becomes 留学生专题 from 25 December to 7 March, then goes back (Frank 2026-12-22, start moved 2026-12-25)',async()=>{
   const {bannerArticles,bannerSeason,activeArticles,BANNER_LIMIT}=await model();
   const id='hamilton-student-start-2027';
-  assert.equal(bannerSeason(data,at('2027-01-03','23:59:00')),null);
-  for(const day of ['2027-01-04','2027-01-09','2027-01-16','2027-01-23','2027-01-30','2027-03-07']){
+  assert.equal(bannerSeason(data,at('2026-12-24','23:59:00')),null);
+  for(const day of ['2026-12-25','2027-01-02','2027-01-04','2027-01-09','2027-01-16','2027-01-23','2027-01-30','2027-03-07']){
     const season=bannerSeason(data,at(day)), banner=bannerArticles(data,at(day));
     assert.equal(season.zh,'留学生专题',day);
     assert.equal(season.id,id);
     assert.equal(banner[0].id,id,day+' guide first');
-    // Three student articles are already out on 4 January; the libraries one (9 January) fills the fifth slot.
+    // Three student articles are already out at the start; the libraries one (9 January) fills the fifth slot.
     assert.equal(banner.length,day<'2027-01-09'?4:BANNER_LIMIT,day);
     assert.ok(banner.slice(1).every(a=>season.with.includes(a.id)),day+' student articles only');
   }
