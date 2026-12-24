@@ -55,7 +55,7 @@
       "format": "long",
       "layout": "hub",
       "featured": 1,
-      "pinUntil": "2027-03-07",
+      "pinFrom": "2027-01-04", "pinUntil": "2027-03-07",
       "season": {
         "zh": "留学生专题",
         "en": "New student guide",
@@ -72,7 +72,7 @@
       "cover": "/covers/hamilton-student-start-2027.png",
       "coverAltZh": "2 月来汉密尔顿读书封面：怀卡托大学 3 月 1 日开课，Wintec 迎新 1 月 29 日起",
       "coverAltEn": "Cover: starting study in Hamilton, Waikato classes begin 1 March, Wintec orientation from 29 January",
-      "published": "2027-01-04",
+      "published": "2026-12-25",
       "checked": "2026-12-21",
       "validUntil": "2027-03-31",
       "kickerZh": "留学生开学季",

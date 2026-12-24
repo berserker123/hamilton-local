@@ -6868,3 +6868,70 @@ html[data-theme="night"] .hl-sa-popup span { color: #555; }
 /* Living tabs stay on one row and scroll when they do not fit; the sliding pill is drawn for a single row. */
 html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact::-webkit-scrollbar { display: none; }
+
+/* New student guide opening (Frank 2026-12-25): a road travelled by scrolling. Same colours as the article cover, day and night.
+   Without .jr[data-live] this is the finished picture at its normal height. */
+.jr { --jr-top: 100px; --jr-cream: #FDF4E7; --jr-clay: #A3451D; --jr-ink: #1F1D1A; max-width: 1180px; margin: 0 auto 28px; padding: 0 24px; }
+.jr-stage { position: relative; display: flex; flex-direction: column; height: calc(100svh - var(--jr-top) - 20px); min-height: 440px; max-height: 760px; overflow: hidden; border-radius: 24px; background: #214D3A; color: var(--jr-cream); isolation: isolate; }
+.jr[data-live] { height: calc(100svh + 130vh); }
+.jr[data-live] .jr-stage { position: sticky; top: var(--jr-top); }
+.ia-root .jr p.jr-title { margin: 0; padding: 34px 44px 0; font-family: var(--serif); font-size: clamp(34px, 5vw, 60px); font-weight: 700; line-height: 1.2; }
+.jr-line { display: block; overflow: hidden; }
+.jr-line > span { display: inline-block; }
+.jr-title mark { padding: 0 .08em; background: var(--jr-clay); color: inherit; }
+.jr-map { flex: 1; width: 100%; min-height: 0; padding: 6px 20px 14px; overflow: visible; }
+.jr-sun { position: absolute; z-index: -2; top: 34px; right: 9%; width: 120px; height: 120px; border-radius: 50%; background: #E9B44C; }
+.jr-hills { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 62%; }
+.jr-hill-far { fill: #2B5F48; }
+.jr-hill-near { fill: #1B4030; }
+.jr-track, .jr-road { fill: none; stroke-linecap: round; }
+.jr-track { stroke: rgba(253, 244, 231, .3); stroke-width: 4; stroke-dasharray: 2 12; }
+.jr-road { stroke: #E9B44C; stroke-width: 7; }
+.jr-tree path { fill: #5E8F5A; }
+.jr-tree .jr-trunk { fill: #8A5A34; }
+.jr-stop { cursor: pointer; outline: none; }
+.jr-dot { fill: var(--jr-cream); stroke: var(--jr-clay); stroke-width: 5; }
+.jr-on rect { fill: var(--jr-cream); }
+.jr-on text { fill: var(--jr-ink); }
+.jr-on .jr-no { fill: var(--jr-clay); }
+.jr-off { opacity: 0; }
+.jr-off rect { fill: #214D3A; stroke: rgba(253, 244, 231, .45); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.jr-off text { fill: var(--jr-cream); }
+.jr[data-live] .jr-off, .jr-wait .jr-off { opacity: 1; }
+.jr-wait :is(.jr-on, .jr-road, .jr-rider, .jr-tree) { opacity: 0; }
+.jr-name { font-size: 19px; font-weight: 700; }
+.jr-note { font-size: 14px; }
+.jr-stop:is(:hover, :focus-visible) rect { stroke: #E9B44C; stroke-width: 4; stroke-dasharray: none; }
+.jr-rider circle { fill: var(--jr-clay); stroke: var(--jr-cream); stroke-width: 3; }
+.jr-ride { color: var(--jr-cream); opacity: 0; }
+.jr:not([data-ride]) [data-ride="2"], .jr[data-ride="0"] [data-ride="0"], .jr[data-ride="1"] [data-ride="1"], .jr[data-ride="2"] [data-ride="2"] { opacity: 1; }
+.jr-hint { position: absolute; right: 0; bottom: 14px; left: 0; display: none; align-items: center; justify-content: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; }
+.jr-hint svg { width: 18px; height: 18px; }
+.jr[data-live] .jr-hint { display: flex; }
+.jr-body { position: relative; }
+.jr-body h2 { position: relative; scroll-margin-top: 110px; }
+.jr-rail { position: absolute; top: 34px; bottom: 0; left: -17px; width: 4px; border-radius: 4px; background: var(--hl-line); }
+.jr-rail i { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--hl-fill); transform-origin: 50% 0; }
+.jr-body h2::before { content: ''; position: absolute; top: 27px; left: -23px; width: 16px; height: 16px; border: 4px solid var(--hl-surface); border-radius: 50%; background: var(--hl-fill); box-sizing: border-box; box-shadow: 0 0 0 2px var(--hl-fill); }
+.jr-body-live h2:not(.jr-here)::before { background: var(--hl-line); box-shadow: 0 0 0 2px var(--hl-line); transform: scale(.7); }
+.jr-body h2::before { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1), background-color .2s; }
+.hl-talk-page:has(.jr) { overflow-x: clip; }
+@media (max-width: 1199px) { .jr { --jr-top: 110px; } }
+@media (max-width: 900px) {
+  .jr { padding: 0 12px; margin-bottom: 18px; }
+  .jr-stage { max-height: 900px; border-radius: 18px; }
+  .ia-root .jr p.jr-title { padding: 18px 20px 0; font-size: clamp(28px, 8.4vw, 48px); }
+  .jr-map { padding: 8px 8px 10px; }
+  .jr-sun { top: 16px; right: 7%; width: 76px; height: 76px; }
+  .jr-name { font-size: 17px; }
+  .jr-note { font-size: 13.5px; }
+  .jr-rail { left: -12px; width: 3px; }
+  .jr-body h2::before { left: -17px; width: 13px; height: 13px; border-width: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jr-line > span { animation: jr-rise .7s cubic-bezier(.2, .8, .2, 1); }
+  .jr-line + .jr-line > span { animation-duration: 1s; }
+  .jr[data-live] .jr-hint svg { animation: jr-nudge 1.4s ease-in-out infinite; }
+}
+@keyframes jr-rise { from { transform: translateY(105%); } }
+@keyframes jr-nudge { 50% { transform: translateY(5px); } }

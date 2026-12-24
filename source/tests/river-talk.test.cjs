@@ -297,6 +297,20 @@ test('the student season guide leads the banner, links only to released articles
   assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
 });
 
+test('the student guide is out early but stays off the homepage until 4 January (Frank 2026-12-25)',async()=>{
+  const {activeArticles,bannerArticles,bannerSeason,featuredArticles,homeFeed}=await model();
+  const id='hamilton-student-start-2027', guide=data.articles.find(a=>a.id===id);
+  assert.equal(guide.pinFrom,'2027-01-04');
+  for(const now of [at(guide.published),at('2027-01-03','23:59:00')]){
+    assert.ok(activeArticles(data,now).some(a=>a.id===id),'readable in /talk/');
+    assert.equal(bannerSeason(data,now),null);
+    assert.ok(!bannerArticles(data,now).some(a=>a.id===id));
+    assert.ok(!featuredArticles(data,now).some(a=>a.id===id));
+    assert.ok(!homeFeed(data,now).some(e=>e.item.id===id));
+  }
+  assert.equal(bannerArticles(data,at('2027-01-04','00:01:00'))[0].id,id);
+});
+
 test('the homepage section becomes 留学生专题 from 4 January to 7 March, then goes back (Frank 2026-12-22)',async()=>{
   const {bannerArticles,bannerSeason,activeArticles,BANNER_LIMIT}=await model();
   const id='hamilton-student-start-2027';

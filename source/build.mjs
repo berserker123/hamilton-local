@@ -36,6 +36,8 @@ const lookupFiles=fs.readdirSync('public/lookup').filter(name=>name.endsWith('.j
 fs.mkdirSync(path.join(dist,'lookup'),{recursive:true});
 for(const name of lookupFiles)fs.copyFileSync(path.join('public',name),path.join(dist,name));
 await build({entryPoints:['src/main.tsx'],bundle:true,minify:true,format:'iife',loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"production"'},outfile:path.join(dist,'app.js')});
+// Scroll scene of the new student guide, fetched by that page only (src/StudentJourney.tsx).
+await build({entryPoints:['src/student-journey.ts'],bundle:true,minify:true,format:'iife',outfile:path.join(dist,'journey.js')});
 execFileSync(process.execPath,['node_modules/tailwindcss/lib/cli.js','-c','tailwind.config.js','-i','src/styles.css','-o',path.join(dist,'app.css'),'--minify'],{stdio:'inherit'});
 fs.writeFileSync(path.join(dist,'app.css'),fs.readFileSync('node_modules/leaflet/dist/leaflet.css','utf8')+'\n'+fs.readFileSync(path.join(dist,'app.css'),'utf8')+'\n'+fs.readFileSync('src/page-experience.css','utf8'));
 fs.cpSync('node_modules/leaflet/dist/images',path.join(dist,'images'),{recursive:true});
@@ -50,7 +52,7 @@ const {SUPERMARKETS,GROCERS_CHECKED}=await import('data:text/javascript;base64,'
 const lookupVersion=lookupFiles.length?JSON.parse(fs.readFileSync(path.join('public',lookupFiles[lookupFiles.length-1]),'utf8')).version:'';
 const seoStatic=createSeoStatic(path.join(root,'src'),{supermarkets:SUPERMARKETS,grocersChecked:GROCERS_CHECKED,lookupVersion});
 const repoRoot=path.resolve(root,'..');
-const generated=['app.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...Object.values(GOSPLIT_EXTRA).map(e=>e.path.slice(1)+'index.html'),...lookupFiles,...coverFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
+const generated=['app.js','journey.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...Object.values(GOSPLIT_EXTRA).map(e=>e.path.slice(1)+'index.html'),...lookupFiles,...coverFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
 for(const page of PAGES){
   const file=path.join(dist,page.path.slice(1),'index.html');
   fs.mkdirSync(path.dirname(file),{recursive:true});

@@ -3,6 +3,7 @@ import { Bed, Bus, Calculator, CheckSquare, ChevronLeft, ChevronRight, HeartPuls
 import DATA from './data/river-talk.json';
 import LONG from './data/talk-long.json';
 import { LongRead } from './LongRead';
+import { StudentJourney } from './StudentJourney';
 import { BilingualTitle } from './BilingualTitle';
 import {
   TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
@@ -24,7 +25,7 @@ type Article = (typeof DATA.articles)[number] & {
   prompts?: PromptBlock[];
   format?: 'long';
   featured?: number;
-  layout?: 'hub'; pinUntil?: string; season?: { zh: string; en: string; with: string[] };
+  layout?: 'hub'; pinFrom?: string; pinUntil?: string; season?: { zh: string; en: string; with: string[] };
   cover?: string; coverAltZh?: string; coverAltEn?: string;
   kickerZh?: string; kickerEn?: string;
   statsZh?: string[][]; statsEn?: string[][];
@@ -283,17 +284,19 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
   const body = releasedLinks(LONG_BODIES[article.id], DATA, now);
   const guide = guideFor(article, DATA, LONG_BODIES, now) as Article | undefined;
   const tl = (article as Article & { tableLabels?: { searchZh: string; searchEn: string; noteZh: string; noteEn: string; unitZh: string; emptyZh: string; emptyEn: string; quick?: { zh: string; en: string; col: string; is?: string; not?: string; has?: boolean }[] } }).tableLabels;
+  const journey = article.id === 'hamilton-student-start-2027';
   return <section className="hl-news-page hl-talk-page" aria-labelledby="hl-talk-title" data-testid="talk-article">
+    {journey && <StudentJourney t={t} />}
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-talk-article hl-talk-long">
       <Crumb t={t} title={t(boardOf(article.board).zh, boardOf(article.board).en)} />
-      {article.cover && <figure className="hl-talk-cover"><img src={article.cover} alt={text(article.coverAltZh || article.titleZh, article.coverAltEn || article.titleEn)} width={1200} height={630} /></figure>}
+      {article.cover && !journey && <figure className="hl-talk-cover"><img src={article.cover} alt={text(article.coverAltZh || article.titleZh, article.coverAltEn || article.titleEn)} width={1200} height={630} /></figure>}
       <div className="hl-talk-article-labels"><span className="hl-feature-kicker"><span>{t('专题', 'Feature')}</span></span><BoardLabel id={article.board} t={t} /><TopicTags topics={article.topics} t={t} /></div>
       <h1 id="hl-talk-title" className="hl-news-title" tabIndex={-1}>{text(article.titleZh, article.titleEn)}</h1>
       <p className="hl-talk-meta">{t('发布于 ', 'Published ')}{formatTalkDate(article.published, lang)}{article.updated && <>{t(' · 更新于 ', ' · Updated ')}{formatTalkDate(article.updated, lang)}</>}{t(' · 数据核对于 ', ' · Data checked ')}{formatTalkDate(article.checked, lang)}</p>
       {!isCurrent(article.validUntil, now) && <p className="hl-talk-expired" role="status">{t('这篇已过有效期，数据可能更新了，请以官方信息为准。', 'This article has passed its review date. Check official sources.')}</p>}
       {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English{article.topics.includes('kids') ? '; the tables use school names as they appear in official records' : ''}.</p>}
       <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
-      <div lang="zh-CN"><LongRead source={body} cardMedia={article.layout === 'hub' ? guideMedia : undefined} labels={{
+      <div lang="zh-CN" className={journey ? 'jr-body' : undefined}>{journey && <span className="jr-rail" aria-hidden="true"><i /></span>}<LongRead source={body} cardMedia={article.layout === 'hub' ? guideMedia : undefined} labels={{
         table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),
         search: tl ? t(tl.searchZh, tl.searchEn) : t('搜学校名', 'Search schools'),
         all: t('全部', 'All'),
