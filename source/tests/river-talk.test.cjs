@@ -322,10 +322,12 @@ test('the homepage section becomes 留学生专题 from 25 December to 7 March, 
     assert.equal(season.zh,'留学生专题',day);
     assert.equal(season.id,id);
     assert.equal(banner[0].id,id,day+' guide first');
-    // Three student articles are already out at the start; the libraries one (9 January) fills the fifth slot.
-    assert.equal(banner.length,day<'2027-01-09'?4:BANNER_LIMIT,day);
-    assert.ok(banner.slice(1).every(a=>season.with.includes(a.id)),day+' student articles only');
+    // Three student articles are already out at the start; the summer pools one (2 January, added by Frank 2026-12-25) fills the fifth slot.
+    assert.equal(banner.length,day<'2027-01-02'?4:BANNER_LIMIT,day);
+    assert.ok(banner.slice(1).every(a=>season.with.includes(a.id)),day+' season articles only');
   }
+  assert.equal(bannerArticles(data,at('2027-01-02'))[1].id,'hamilton-swimming-pools');
+  assert.ok(!bannerArticles(data,at('2027-01-01')).some(a=>a.id==='hamilton-swimming-pools'));
   assert.ok(data.articles.find(a=>a.id===id).season.with.every(x=>data.articles.some(a=>a.id===x)),'every listed article exists');
   assert.equal(bannerSeason(data,at('2027-03-08','00:01:00')),null);
   const after=bannerArticles(data,at('2027-03-08'));

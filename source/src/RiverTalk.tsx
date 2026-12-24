@@ -146,6 +146,9 @@ function BannerSlide({ article, t, i, count, section }: { article: Article; t: T
 
 const ROTATE_MS = 5000;
 
+/** While a season runs (留学生专题), the homepage puts the banner above the price comparison (Frank 2026-12-25). */
+export const talkSeasonOn = () => !!bannerSeason(DATA);
+
 /** Homepage banner (Frank 2026-12-09 compact design): up to five articles in one short card that
  *  rotates every 5 s (Frank 2026-12-09; was 7 s). It pauses on hover, focus or touch, and when the reader presses pause, and
  *  stays still for people who ask for reduced motion. The numbered rail jumps straight to an article. */
