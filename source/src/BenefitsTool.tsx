@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, RotateCcw, ShieldCheck } from 'lucide-react';
 import { BilingualTitle } from './BilingualTitle';
 import { Subscribe, SubscribeTopic } from './Subscribe';
+import { slideDetails, useSmoothDetails } from './gsap-motion';
 import { Answers, BENEFITS, BenefitId, CHECKED_ON, Question, QUESTIONS, STATUS_LABEL, evaluate, isComplete } from './benefits-model';
 
 type T = (zh: string, en: string) => string;
@@ -19,7 +20,7 @@ const EMPTY: Answers = { ages: [], care: [] };
 function openCard(id: BenefitId) {
   const card = document.getElementById('benefit-' + id) as HTMLDetailsElement | null;
   if (!card) return;
-  card.open = true;
+  if (!card.open || card.classList.contains('is-closing')) slideDetails(card, true);
   card.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   card.querySelector('summary')?.focus({ preventScroll: true });
 }
@@ -62,12 +63,14 @@ function QuestionField({ q, index, answers, setAnswers, t }: { q: Question; inde
 
 export function BenefitsTool({ t }: { t: T }) {
   const [answers, setAnswers] = useState<Answers>(EMPTY);
+  const root = useRef<HTMLElement>(null);
+  useSmoothDetails(root);
   const complete = isComplete(answers);
   const results = complete ? evaluate(answers) : [];
   const answered = [answers.visa, answers.stay, answers.ages.length, answers.care.length, answers.working !== undefined, answers.income].filter(Boolean).length;
   const benefitName = (id: BenefitId) => { const b = BENEFITS.find(x => x.id === id)!; return t(b.zh, b.en); };
 
-  return <section id="tool-benefits" className="v25g-tools hl-ben">
+  return <section ref={root} id="tool-benefits" className="v25g-tools hl-ben">
     <div className="v25-directory-heading v25g-heading">
       <BilingualTitle as="h2" zh="我家能领哪些补贴" en="Family Benefits Navigator" t={t} />
       <p className="v25g-intro">{t('6 道题，看看你家可能符合哪些育儿和托儿补贴：20 小时免费早教、FamilyBoost、Best Start、托儿补贴和课后班补贴。', 'Six questions to see which childcare and family payments you may qualify for: 20 Hours ECE, FamilyBoost, Best Start, Childcare Subsidy and OSCAR.')}</p>

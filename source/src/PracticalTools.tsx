@@ -1,6 +1,6 @@
 import { href } from './site-routes.mjs';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Calculator, CheckSquare, ChevronDown, Ruler, Fish, HeartPulse, ArrowRightLeft, ArrowRight, BookOpen, BedDouble } from 'lucide-react';
+import { ArrowUpRight, Calculator, Check, CheckSquare, ChevronDown, Ruler, Fish, HeartPulse, ArrowRightLeft, ArrowRight, BookOpen, BedDouble } from 'lucide-react';
 import { BilingualTitle } from './BilingualTitle';
 import { BedSizeGuide } from './BedSizes';
 import SOURCES from './tool-sources.json';
@@ -9,6 +9,7 @@ import STUDENT_ARRIVAL from './data/student-arrival.json';
 import RIVER_TALK from './data/river-talk.json';
 import { activeArticles, talkHref } from './river-talk.mjs';
 import { Subscribe } from './Subscribe';
+import { gsap, reducedMotion, useGSAP, useSmoothDetails } from './gsap-motion';
 import { ABSOLUTE_ZERO, MAX_WEEKLY_HOURS, PAY_RULES, KIWISAVER_RATES, calculatePay, calculateGST, convertUnits, formatUnitResult, parseNumber, Unit, UnitKind } from './tool-calculators';
 import { MERAS_NOTE, SCALE_DISCLAIMERS, conversionLabel, formatScaleDate, hourlyInput, offeredOccupations, pendingLine, quoteScale, scaleTitle, stepTitle, todayISO } from './pay-scales';
 
@@ -60,6 +61,24 @@ const talkById = (id: string) => activeArticles(RIVER_TALK).find(article => arti
 export function ArrivalChecklist({ t }: { t:T }) {
   const english = t('中','en') === 'en';
   const [done, setDone] = useState<string[]>([]);
+  const root = useRef<HTMLElement>(null);
+  const bar = useRef<HTMLProgressElement>(null);
+  const shown = useRef(0);
+  const ticked = useRef(false);
+  const complete = done.length === STUDENT_ARRIVAL.length;
+  useSmoothDetails(root);
+  useGSAP(() => {
+    const el = bar.current;
+    if (!el) return;
+    // React has already set the new value, so start again from what was on screen. Saved progress loads without motion.
+    if (!ticked.current || reducedMotion()) { shown.current = done.length; return; }
+    gsap.fromTo(el, { value: shown.current }, { value: done.length, duration: .4, ease: 'power2.out', overwrite: true, onUpdate: () => { shown.current = el.value; } });
+    if (!complete) return;
+    gsap.timeline({ delay: .3 })
+      .from('.sa-done', { autoAlpha: 0, duration: .2 })
+      .from('.sa-done-mark', { scale: 0, duration: .45, ease: 'back.out(2.2)' }, '<')
+      .fromTo('.sa-done-dot', { x: 0, y: 0, scale: 1, autoAlpha: 1 }, { x: i => Math.cos(i * Math.PI / 4) * 24, y: i => Math.sin(i * Math.PI / 4) * 24, scale: .3, autoAlpha: 0, duration: .6, ease: 'power2.out', immediateRender: false }, '<.1');
+  }, { dependencies: [done.length], scope: root });
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('hl-student-arrival-2026-12') || '[]');
@@ -67,20 +86,21 @@ export function ArrivalChecklist({ t }: { t:T }) {
     } catch { /* Browser storage is optional. */ }
   }, []);
   function toggle(id: string) {
+    ticked.current = true;
     setDone(previous => {
       const next = previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id];
       try { localStorage.setItem('hl-student-arrival-2026-12', JSON.stringify(next)); } catch { /* Keep in-memory progress usable. */ }
       return next;
     });
   }
-  return <section id="tool-checklist" className="v25g-tools sa-checklist">
+  return <section ref={root} id="tool-checklist" className="v25g-tools sa-checklist">
     <ToolHeading zh="留学生到达清单" en="Student arrival checklist" introZh="刚到汉密尔顿上学，按时间顺序把这几件事办好，每一步都连到官方网站。" introEn="Settle into student life in Hamilton, with official links for each step." t={t} />
     <p className="sa-checked">{t('资料核对于 2026 年 12 月，开学前会再复查。','Checked in December 2026; we will review this again before term starts.')}</p>
     <div className="sa-progress">
-    <p role="status">{t('已完成','Completed')} {done.length} / 14</p>
-    <progress className="sa-progress-bar" value={done.length} max={14} aria-label={t('清单进度','Checklist progress')} />
-    <p>{t('勾选进度只保存在这台设备的浏览器里，换手机或清除浏览器数据后会消失。','Your progress is saved only in the browser on this device. It will disappear if you change phones or clear your browser data.')}</p>
+    <p role="status">{t('已完成','Completed')} {done.length} / 14{complete && <span className="sa-done"><span className="sa-done-mark" aria-hidden="true"><Check />{Array.from({ length: 8 }, (_, i) => <i key={i} className="sa-done-dot" />)}</span>{t('全部办好了','All done')}</span>}</p>
+    <progress ref={bar} className="sa-progress-bar" value={done.length} max={14} aria-label={t('清单进度','Checklist progress')} />
     </div>
+    <p className="sa-note">{t('勾选进度只保存在这台设备的浏览器里，换手机或清除浏览器数据后会消失。','Your progress is saved only in the browser on this device. It will disappear if you change phones or clear your browser data.')}</p>
     {[['出发前','Before departure'],['到达第一周','First week'],['第一个月','First month']].map(([zh,en], group) => <div key={group}>
       <h3 className="sa-group-title">{t(zh,en)}</h3>
       <div className="v25g-checklist">{STUDENT_ARRIVAL.filter(item => item.group === group).map(item => <div key={item.id}>

@@ -2080,7 +2080,7 @@ html:not([data-cards]) .ia-place-detail .ia-highlights { display: flex; }
 .v25g-check-card summary::-webkit-details-marker { display:none; }
 .v25g-check-card summary>div { flex:1; min-width:0; }
 .v25g-check-card summary>svg { width:20px; flex:none; transition:transform .2s; }
-.v25g-check-card[open] summary>svg { transform:rotate(180deg); }
+.v25g-check-card[open]:not(.is-closing) summary>svg { transform:rotate(180deg); }
 .v25g-check-card summary .ia-kicker { font-size:10px; margin:0 0 6px; }
 .v25g-check-card summary h3 { font:500 21px/1.5 var(--serif); }
 .v25g-step-index { width:43px; height:43px; flex:none; display:grid; place-items:center; border:1px solid #6b7454; border-radius:50%; color:#dce5b1; font:400 18px var(--serif); }
@@ -6424,13 +6424,21 @@ html[data-theme="night"] .hl-eats-pick { background: rgba(30,28,25,.9); color: #
 @media (prefers-reduced-motion: reduce) { .hl-eats-die, .hl-eats-card { animation: none; } }
 /* Student arrival checklist: scoped layout for both themes. */
 .sa-checklist .sa-checked { margin:20px 0 12px; color:var(--hl-muted); font-size:13px; line-height:1.7; }
-.sa-progress { display:grid; gap:12px; padding:20px 24px; border:1px solid var(--hl-line); border-radius:16px; background:var(--hl-surface); }
-.sa-progress p { margin:0; color:var(--hl-muted); font-size:13px; line-height:1.7; }
+/* Stays under the fixed header, so the count and bar are in view whichever item is ticked. */
+.sa-progress { position:sticky; top:100px; z-index:5; box-shadow:0 -12px 0 var(--hl-canvas); display:grid; gap:12px; padding:16px 24px 18px; border:1px solid var(--hl-line); border-radius:16px; background:var(--hl-surface); }
+.sa-checklist .sa-note { margin:10px 0 0; color:var(--hl-muted); font-size:13px; line-height:1.7; }
+.sa-item { scroll-margin-top:190px; }
+.sa-progress p { margin:0; }
 .sa-progress p[role="status"] { color:var(--hl-ink); font-size:16px; font-weight:700; }
+.sa-done { display:inline-flex; align-items:center; gap:8px; margin-left:14px; color:var(--hl-accent); }
+.sa-done-mark { position:relative; display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--hl-fill); color:var(--hl-surface); }
+.sa-done-mark svg { width:14px; height:14px; stroke-width:3; }
+.sa-done-dot { position:absolute; top:50%; left:50%; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:var(--hl-accent); visibility:hidden; }
 .sa-progress-bar { appearance:none; display:block; width:100%; height:8px; overflow:hidden; border:0; border-radius:999px; background:var(--hl-accent-soft); color:var(--hl-fill); }
 .sa-progress-bar::-webkit-progress-bar { background:var(--hl-accent-soft); border-radius:999px; }
 .sa-progress-bar::-webkit-progress-value { background:var(--hl-fill); border-radius:999px; }
 .sa-progress-bar::-moz-progress-bar { background:var(--hl-fill); border-radius:999px; }
+@media (max-width: 1199px) { .sa-progress { top:108px; } }
 .sa-checklist .sa-group-title { margin:36px 0 18px; padding-bottom:12px; border-bottom:1px solid var(--hl-line); color:var(--hl-ink); font:600 24px/1.4 var(--serif); }
 .sa-item summary input { flex:none; width:24px; height:24px; margin:0; accent-color:var(--hl-fill); cursor:pointer; }
 .sa-item summary p { margin:5px 0 0; color:var(--hl-muted); font-size:13px; line-height:1.65; }
@@ -6444,7 +6452,8 @@ html[data-theme="night"] .hl-eats-pick { background: rgba(30,28,25,.9); color: #
 .sa-subscribe .hl-sub { width:100%; max-width:none; margin:0; padding:0; }
 .sa-subscribe .hl-sub-card { padding:0; border:0; border-radius:0; }
 @media (max-width:640px) {
- .sa-progress, .sa-subscribe { padding:18px 16px; }
+ .sa-progress { gap:8px; padding:10px 16px 14px; }
+ .sa-subscribe { padding:18px 16px; }
  .sa-checklist .sa-group-title { margin-top:30px; font-size:22px; }
  .sa-item summary { display:grid; grid-template-columns:24px 28px minmax(0,1fr) 16px; align-items:start; gap:8px; padding:18px 12px; }
  .sa-item summary .v25g-step-index { width:28px; height:28px; font-size:14px; }

@@ -37,6 +37,7 @@ import SECTION_PHOTOS from './section-photos.json';
 import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
 import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab } from './site-routes.mjs';
 import { navigate } from './navigate';
+import { gsap, reducedMotion, useGSAP } from './gsap-motion';
 import { RiverTalkPage, TalkFeatureBanner } from './RiverTalk';
 import { talkHref } from './river-talk.mjs';
 import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
@@ -387,6 +388,16 @@ export default function App() {
   function toast(text: string) { setMessage(text); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setMessage(''), 3200); }
   useEffect(() => { const change = () => { setState(readRoute()); setModal(null); }; window.addEventListener('hl-navigate', change); return () => { window.removeEventListener('hl-navigate', change); clearTimeout(toastTimer.current); }; }, []);
   useEffect(() => { try { localStorage.setItem('hl-lang', lang); } catch {} applyDocumentMeta(location.pathname, lang, location.search, location.hostname); }, [lang, state]);
+  // A short fade when the page or tab changes. It starts before the browser paints, so the new page never shows at full strength first.
+  const faded = useRef({ route: state.route, tab: state.tab });
+  useGSAP(() => {
+    const last = faded.current;
+    if (last.route === state.route && last.tab === state.tab) return;
+    faded.current = { route: state.route, tab: state.tab };
+    if (reducedMotion()) return;
+    const target = (last.route === state.route && document.getElementById('section-panel')) || document.getElementById('main');
+    if (target) gsap.fromTo(target, { opacity: .35 }, { opacity: 1, duration: .18, ease: 'power1.out', overwrite: true, clearProps: 'opacity' });
+  }, { dependencies: [state.route, state.tab] });
   const previousRoute = useRef(state.route);
   useEffect(() => {
     const routeChanged = previousRoute.current !== state.route;

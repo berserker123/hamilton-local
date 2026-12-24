@@ -12,7 +12,9 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "lucide-react": "1.67.0",
-    "leaflet": "1.9.4"
+    "leaflet": "1.9.4",
+    "gsap": "3.15.1",
+    "@gsap/react": "2.1.2"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
