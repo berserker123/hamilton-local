@@ -26,6 +26,7 @@ export const PAGE_SOURCES = {
   '/tools/checklist/': ['src/data/student-arrival.json'],
   '/tools/pay/': ['src/pay-scales.json'],
   '/tools/benefits/': ['src/benefits-model.ts'],
+  '/tools/bins/': ['src/BinGuide.tsx', 'src/bin-model.ts'],
   '/tools/car/': ['src/CarReminders.tsx'],
   '/tools/rent/': ['src/data/rent-suburbs.json'],
   '/services/pets/': ['src/pets-v25.json'],
