@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, HeartPulse, MapPin, Search, Smile, Stethoscope } from 'lucide-react';
 import { href } from './site-routes.mjs';
+import { talkHref } from './river-talk.mjs';
 import { BilingualTitle } from './BilingualTitle';
 import { URGENT } from './local-data';
 import PLAYGROUNDS from './playgrounds.json';
@@ -83,6 +84,7 @@ export function LookupTool({ t, lazy = false, compact = false }: { t: T; lazy?: 
         t('地址只在你的浏览器里查，不会发送给我们或任何人。', 'Your address is looked up in your browser and is never sent to us or anyone else.')}</p>
     </div>
     {picked && index && <LookupResults address={picked} index={index} chinese={chinese} t={t} />}
+    {!compact && <p className="v25g-hint">{t('租房前也可以看看', 'Renting? Also see ')}<a href={talkHref('hamilton-rent-by-suburb')} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('各区租金', 'rents by suburb')}</a>{t('和', ' and ')}<a href={href('living', 'grocers')} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('亚超在哪、离怀大多远', 'Asian grocers and their distance from the university')}</a>{t('。', '.')}</p>}
     <footer className="v25g-sources hl-lookup-sources"><span>{t('数据：地址来自 LINZ（CC BY 4.0，2026-11-28 下载）；学区边界来自教育部（CC BY 3.0 NZ，2026-10-02 版）；没有门牌号的活动场地位置来自 OpenStreetMap（© OpenStreetMap contributors，ODbL）。', 'Data: addresses from LINZ (CC BY 4.0, downloaded 2026-11-28); enrolment zones from the Ministry of Education (CC BY 3.0 NZ, 2 Oct 2026 edition); event venues without a street number from OpenStreetMap (© OpenStreetMap contributors, ODbL).')}</span></footer>
   </section>;
 }

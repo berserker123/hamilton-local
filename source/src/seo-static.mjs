@@ -4,6 +4,7 @@
 // Frank 2026-12-12: grow traffic from Google search.
 import fs from 'node:fs';
 import path from 'node:path';
+import { eventLinkLabel } from './event-links.mjs';
 import { liveArticles, releasedLinks, talkHref } from './river-talk.mjs';
 import { SITE_ORIGIN } from './site-routes.mjs';
 
@@ -67,7 +68,7 @@ const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24
 const wrap = inner => '<div class="hl-static">' + nav + '<main>' + inner + '</main></div>';
 
 function articleBody(article, longReads) {
-  const head = `<article><h1>${esc(article.titleZh)}</h1><p><time datetime="${esc(article.published)}">${esc(article.published)}</time></p>`;
+  const head = `<article><h1>${esc(article.titleZh)}</h1><p><time datetime="${esc(article.published)}">${esc(article.published)}</time>${article.updated ? `，更新于 <time datetime="${esc(article.updated)}">${esc(article.updated)}</time>` : ''}</p>`;
   if (longReads[article.id]) {
     const md = longReads[article.id].replace(/^#\s+.*\n/, '');
     return head + `<p>${esc(article.answerZh)}</p>` + markdownToHtml(md) + sources(article.sources) + '</article>';
@@ -134,7 +135,8 @@ const dateRange = dates => { const d = [...(dates || [])].sort(); return !d.leng
 const firstDay = e => [...(e.dates || [])].sort()[0] || '9999';
 const eventsSorted = data => [...data.events_this_week].sort((a, b) => (firstDay(a) + a.id).localeCompare(firstDay(b) + b.id));
 const allMarkets = data => [...(data.markets.already_on_site || []), ...(data.markets.hamilton_new || []), ...(data.markets.waikato_other || [])];
-const eventLine = e => '<li><strong>' + esc(e.title_zh) + '</strong>：' + esc(dateRange(e.dates)) + (e.time ? ' ' + esc(e.time) : '') + '，' + esc([e.venue, e.town].filter(Boolean).join('，')) + (e.price_zh ? '，' + esc(e.price_zh) : '') + '</li>';
+const eventLink = e => /^https?:/.test(e.source_url || '') ? '（<a href="' + esc(e.source_url) + '">' + eventLinkLabel(e).zh + '</a>）' : '';
+const eventLine = e => '<li><strong>' + esc(e.title_zh) + '</strong>：' + esc(dateRange(e.dates)) + (e.time ? ' ' + esc(e.time) : '') + '，' + esc([e.venue, e.town].filter(Boolean).join('，')) + (e.price_zh ? '，' + esc(e.price_zh) : '') + eventLink(e) + '</li>';
 
 function homeBody(events, articles) {
   const links = [['/whatson/', '本周活动和周末集市'], ['/living/grocers/', '亚超与杂货店'], ['/living/dining/', '屯里食堂：餐厅推荐'], ['/living/upick/', '季节采摘：蓝莓、草莓'], ['/tools/lookup/', '地址一键查：学区、急诊、家庭医生'], ['/kids/', '亲子遛娃'], ['/tools/', '实用工具'], ['/talk/', '屯里二三事：学校、市政和生活攻略']];
@@ -150,13 +152,15 @@ function whatsonBody(events) {
   return '<h1>汉密尔顿本周活动（' + esc(events.week_label_zh) + '）</h1>'
     + '<p>新西兰汉密尔顿（怀卡托）本周和周末的活动，附时间、地点和价格；时间和票价以主办方为准。</p>'
     + '<h2>活动（' + list.length + ' 项）</h2><ul>' + list.map(eventLine).join('') + '</ul>'
-    + '<h2>周末集市（' + markets.length + ' 个）</h2><ul>' + markets.map(m => '<li><strong>' + esc(m.title_zh) + '</strong>：' + esc([m.day, m.hours].filter(Boolean).join(' ')) + '，' + esc([m.venue, m.town].filter(Boolean).join('，')) + '</li>').join('') + '</ul>';
+    + '<h2>周末集市（' + markets.length + ' 个）</h2><ul>' + markets.map(m => '<li><strong>' + esc(m.title_zh) + '</strong>：' + esc([m.day, m.hours].filter(Boolean).join(' ')) + '，' + esc([m.venue, m.town].filter(Boolean).join('，')) + eventLink(m) + '</li>').join('') + '</ul>';
 }
 
-function grocersBody(stores) {
+function grocersBody(stores, checked) {
   return '<h1>汉密尔顿亚超和杂货店（' + stores.length + ' 家）</h1>'
-    + '<p>新西兰汉密尔顿（怀卡托）的亚洲超市和中国杂货店；营业时间可能变化，出发前请先确认。</p><ul>'
-    + stores.map(s => '<li><strong>' + esc([s.zhName, s.name].filter(Boolean).join(' ')) + '</strong>（' + esc(s.suburb || '') + '）' + esc(s.address || '') + (s.hours && s.hours.zh ? '；' + esc(s.hours.zh) : '') + (s.phone ? '；电话 ' + esc(s.phone) : '') + (s.verificationStatus === 'verified' ? '' : '（品牌待核实）') + '</li>').join('') + '</ul>';
+    + '<p>新西兰汉密尔顿（怀卡托）的亚洲超市和中国杂货店；营业时间可能变化，出发前请先确认。' + (checked ? '核对于 ' + esc(checked) + '。' : '') + '</p><ul>'
+    + stores.map(s => '<li><strong>' + esc([s.zhName, s.name].filter(Boolean).join(' ')) + '</strong>（' + esc(s.suburb || '') + '）' + esc(s.address || '') + (s.hours && s.hours.zh ? '；' + esc(s.hours.zh) : '') + (s.phone ? '；电话 ' + esc(s.phone) : '') + (s.verificationStatus === 'verified' ? '' : '（品牌待核实）')
+      + '。适合买：' + esc(s.goodFor.zh) + '。离怀卡托大学 ' + s.uni.km + ' 公里，开车约 ' + s.uni.min + ' 分钟。</li>').join('') + '</ul>'
+    + '<p>找房子可以看<a href="' + talkHref('hamilton-rent-by-suburb') + '">汉密尔顿各区租金</a>，或<a href="/tools/lookup/">输入地址查学区</a>。</p>';
 }
 
 function lookupBody(lookupVersion) {
@@ -168,6 +172,7 @@ function lookupBody(lookupVersion) {
     + '<li>家庭医生（GP）：打开 Healthpoint，按离这个地址的远近排好；是否收新病人以诊所为准。</li>'
     + '<li>附近活动和游乐场：来自网站本周活动表和收录的游乐场。</li></ul>'
     + (lookupVersion ? '<h2>数据来源</h2><p>' + esc(lookupVersion) + '</p>' : '')
+    + '<p>租房前也可以看<a href="' + talkHref('hamilton-rent-by-suburb') + '">汉密尔顿各区租金</a>和<a href="/living/grocers/">亚超在哪、离怀大多远</a>。</p>'
     + '<p>查询需要开启 JavaScript。</p>';
 }
 
@@ -197,7 +202,7 @@ export function createSeoStatic(srcDir, extra = {}) {
     '/tools/checklist/': () => checklistBody(readJson(path.join(srcDir, 'data', 'student-arrival.json'))),
     '/': () => homeBody(readJson(path.join(srcDir, 'events-and-markets.json')), articles),
     '/whatson/': () => whatsonBody(readJson(path.join(srcDir, 'events-and-markets.json'))),
-    ...(extra.supermarkets ? { '/living/grocers/': () => grocersBody(extra.supermarkets) } : {}),
+    ...(extra.supermarkets ? { '/living/grocers/': () => grocersBody(extra.supermarkets, extra.grocersChecked) } : {}),
     '/tools/lookup/': () => lookupBody(extra.lookupVersion),
   };
   return function apply(html, page) {
@@ -207,7 +212,7 @@ export function createSeoStatic(srcDir, extra = {}) {
     const ld = [breadcrumb(page)];
     if (article) ld.push({
       '@context': 'https://schema.org', '@type': 'Article', headline: article.titleZh, description: article.answerZh,
-      inLanguage: 'zh-Hans', datePublished: article.published, dateModified: article.checked || article.published,
+      inLanguage: 'zh-Hans', datePublished: article.published, dateModified: article.updated || article.checked || article.published,
       ...(article.cover ? { image: SITE_ORIGIN + article.cover } : {}),
       mainEntityOfPage: SITE_ORIGIN + page.path,
       author: { '@type': 'Organization', name: 'Hamilton Local', url: SITE_ORIGIN + '/' },

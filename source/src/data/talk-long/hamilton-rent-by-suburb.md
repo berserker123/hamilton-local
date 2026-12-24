@@ -63,8 +63,11 @@
 
 带孩子的家庭租房前，可以先用[一键查](/tools/lookup/)输入地址，看看属于哪些学校的学区。
 
+平时要去亚超买菜，可以看[汉密尔顿亚超](/living/grocers/)，每家都写了适合买什么、离怀大多远。
+
 ## 数据说明
 
+- 租金数据截至 2026 年 10 月 31 日。
 - 数据来自 Tenancy Services 市场租金工具，2026 年 5 月 1 日至 10 月 31 日登记的私人押金，中位周租。
 - 全市数据来自 Tenancy Services 按地区的月度押金数据（Hamilton City，CC BY 3.0 NZ，署名 MBIE）。
 - 想查某个区、某种房型的最新数字，可以到 Tenancy Services 官网的 Market rent 页面自己查。
