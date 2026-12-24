@@ -26,6 +26,10 @@ Frank, 2026-12-14: the 剪羊毛 sheep card (HomeSheep) is the first block below
 
 Frank, 2026-11-30: six blocks below the hero, nothing repeated. Deals banner (Black Friday, then Festive deals 2–26 Dec); 常用工具 with the 一键查 address bar inside it, above the tool tiles (the address data loads only when someone clicks the box); 本周活动 (six picks marked `home` in events-and-markets.json, linking to the full calendar); 屯里食堂 (dice and occasion links); 屯里二三事; subscribe form. The stats block and the scrolling shortcuts were removed as duplicates.
 
+## Let the layout explain
+
+Frank, 2026-12-25: no unnecessary helper labels or explanations. The layout itself should explain; put the effort into the interface and the interaction. Keep words a reader cannot infer (dates, prices, sources, checked dates, what happens to their data) and give screen readers the words that icons replace.
+
 ## Titles
 
 Chinese is line one. English is line two. Do not swap them.

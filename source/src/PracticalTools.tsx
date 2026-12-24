@@ -97,7 +97,7 @@ export function ArrivalChecklist({ t }: { t:T }) {
     <ToolHeading zh="留学生到达清单" en="Student arrival checklist" introZh="刚到汉密尔顿上学，按时间顺序把这几件事办好，每一步都连到官方网站。" introEn="Settle into student life in Hamilton, with official links for each step." t={t} />
     <p className="sa-checked">{t('资料核对于 2026 年 12 月，开学前会再复查。','Checked in December 2026; we will review this again before term starts.')}</p>
     <div className="sa-progress">
-    <p role="status">{t('已完成','Completed')} {done.length} / 14{complete && <span className="sa-done"><span className="sa-done-mark" aria-hidden="true"><Check />{Array.from({ length: 8 }, (_, i) => <i key={i} className="sa-done-dot" />)}</span>{t('全部办好了','All done')}</span>}</p>
+    <p role="status"><span className="sr-only">{t('已完成','Completed')} </span>{done.length} / 14{complete && <span className="sa-done"><span className="sa-done-mark" aria-hidden="true"><Check />{Array.from({ length: 8 }, (_, i) => <i key={i} className="sa-done-dot" />)}</span><span className="sr-only">{t('全部办好了','All done')}</span></span>}</p>
     <progress ref={bar} className="sa-progress-bar" value={done.length} max={14} aria-label={t('清单进度','Checklist progress')} />
     </div>
     <p className="sa-note">{t('勾选进度只保存在这台设备的浏览器里，换手机或清除浏览器数据后会消失。','Your progress is saved only in the browser on this device. It will disappear if you change phones or clear your browser data.')}</p>

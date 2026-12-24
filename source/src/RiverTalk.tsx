@@ -290,12 +290,12 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
     <div className="sb-container"><article className="hl-brief-card hl-news-card hl-talk-article hl-talk-long">
       <Crumb t={t} title={t(boardOf(article.board).zh, boardOf(article.board).en)} />
       {article.cover && !journey && <figure className="hl-talk-cover"><img src={article.cover} alt={text(article.coverAltZh || article.titleZh, article.coverAltEn || article.titleEn)} width={1200} height={630} /></figure>}
-      <div className="hl-talk-article-labels"><span className="hl-feature-kicker"><span>{t('专题', 'Feature')}</span></span><BoardLabel id={article.board} t={t} /><TopicTags topics={article.topics} t={t} /></div>
+      {!journey && <div className="hl-talk-article-labels"><span className="hl-feature-kicker"><span>{t('专题', 'Feature')}</span></span><BoardLabel id={article.board} t={t} /><TopicTags topics={article.topics} t={t} /></div>}
       <h1 id="hl-talk-title" className="hl-news-title" tabIndex={-1}>{text(article.titleZh, article.titleEn)}</h1>
-      <p className="hl-talk-meta">{t('发布于 ', 'Published ')}{formatTalkDate(article.published, lang)}{article.updated && <>{t(' · 更新于 ', ' · Updated ')}{formatTalkDate(article.updated, lang)}</>}{t(' · 数据核对于 ', ' · Data checked ')}{formatTalkDate(article.checked, lang)}</p>
+      <p className="hl-talk-meta">{t('发布于 ', 'Published ')}{formatTalkDate(article.published, lang)}{article.updated && <>{t(' · 更新于 ', ' · Updated ')}{formatTalkDate(article.updated, lang)}</>}{!journey && <>{t(' · 数据核对于 ', ' · Data checked ')}{formatTalkDate(article.checked, lang)}</>}</p>
       {!isCurrent(article.validUntil, now) && <p className="hl-talk-expired" role="status">{t('这篇已过有效期，数据可能更新了，请以官方信息为准。', 'This article has passed its review date. Check official sources.')}</p>}
       {lang === 'en' && <p className="hl-talk-note" lang="en">This guide is written in Chinese. The summary below is in English{article.topics.includes('kids') ? '; the tables use school names as they appear in official records' : ''}.</p>}
-      <div className="hl-talk-answer"><strong>{t('一句话', 'In short')}</strong><p>{text(article.answerZh, article.answerEn)}</p></div>
+      <div className="hl-talk-answer">{!journey && <strong>{t('一句话', 'In short')}</strong>}<p>{text(article.answerZh, article.answerEn)}</p></div>
       <div lang="zh-CN" className={journey ? 'jr-body' : undefined}>{journey && <span className="jr-rail" aria-hidden="true"><i /></span>}<LongRead source={body} cardMedia={article.layout === 'hub' ? guideMedia : undefined} labels={{
         table: t('数据表，可左右滑动', 'Data table, scrolls sideways'),
         search: tl ? t(tl.searchZh, tl.searchEn) : t('搜学校名', 'Search schools'),

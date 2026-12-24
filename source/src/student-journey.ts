@@ -32,7 +32,7 @@ window.hlJourney = ({ gsap, scene, body }) => {
   scene.dataset.live = '';
   const context = gsap.context(() => {
     const END = .94;
-    const road = { p: .04 };
+    const from = Number(scene.dataset.from), road = { p: from };
     travel(road.p);
     const timeline = gsap.timeline({
       defaults: { ease: 'none' },
@@ -44,7 +44,7 @@ window.hlJourney = ({ gsap, scene, body }) => {
       .fromTo('.jr-hill-near', { x: 150 }, { x: -150, duration: 1 }, 0)
       .to('.jr-hint', { autoAlpha: 0, duration: .08 }, .06)
       .to({}, { duration: .001 }, 1);
-    const at = (fraction: number) => Math.max(0, (fraction - .04) / .96 * END);
+    const at = (fraction: number) => Math.max(0, (fraction - from) / (1 - from) * END);
     q('.jr-stop').forEach((stop, i) => {
       timeline.fromTo(stop.querySelector('.jr-on'), { autoAlpha: 0, scale: .55, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: .07, ease: 'back.out(1.8)' }, at(reached[i]) - .045)
         .to(stop.querySelector('.jr-off'), { opacity: 0, duration: .02 }, at(reached[i]) - .01)

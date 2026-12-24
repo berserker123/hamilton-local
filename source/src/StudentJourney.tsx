@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Bus, Footprints, Plane } from 'lucide-react';
+import { ArrowDown, Bus, BriefcaseBusiness, CalendarDays, FileCheck, Footprints, HeartPulse, House, IdCard, Plane, PlaneLanding, ShoppingBasket, Sofa, Ticket, Trees, Utensils } from 'lucide-react';
 import { gsap, reducedMotion } from './gsap-motion';
 
 /**
@@ -9,24 +9,25 @@ import { gsap, reducedMotion } from './gsap-motion';
  */
 type T = (zh: string, en: string) => string;
 
+// Icons show what each stop covers; the notes are only read out by screen readers.
 // One stop for each numbered section of the article, in the same order (checked in tests/student-journey.test.cjs).
 export const STOPS = [
-  { zh: '先记日期', en: 'Dates first', noteZh: '怀大 3 月 1 日开课', noteEn: 'Waikato starts 1 March' },
-  { zh: '出发前', en: 'Before you fly', noteZh: '签证、接机、租房', noteEn: 'Visa, pickup, rent' },
-  { zh: '到了的第一周', en: 'First week', noteZh: '公交、买菜、家具', noteEn: 'Buses, food, furniture' },
-  { zh: '第一个月', en: 'First month', noteZh: '打工、驾照、看病', noteEn: 'Work, licence, health' },
-  { zh: '出去走走', en: 'Out and about', noteZh: '吃饭、活动、好去处', noteEn: 'Food, events, places' },
+  { zh: '先记日期', en: 'Dates first', noteZh: '怀大 3 月 1 日开课', noteEn: 'Waikato starts 1 March', icons: [CalendarDays] },
+  { zh: '出发前', en: 'Before you fly', noteZh: '签证、接机、租房', noteEn: 'Visa, pickup, rent', icons: [FileCheck, PlaneLanding, House] },
+  { zh: '到了的第一周', en: 'First week', noteZh: '公交、买菜、家具', noteEn: 'Buses, food, furniture', icons: [Bus, ShoppingBasket, Sofa] },
+  { zh: '第一个月', en: 'First month', noteZh: '打工、驾照、看病', noteEn: 'Work, licence, health', icons: [BriefcaseBusiness, IdCard, HeartPulse] },
+  { zh: '出去走走', en: 'Out and about', noteZh: '吃饭、活动、好去处', noteEn: 'Food, events, places', icons: [Utensils, Ticket, Trees] },
 ];
 
-type Layout = { w: number; h: number; start: number[]; stops: number[][]; upright: boolean; card: [number, number]; cards: number[][]; trees: number[][] };
+type Layout = { w: number; h: number; start: number[]; stops: number[][]; upright: boolean; from: number; card: [number, number]; cards: number[][]; trees: number[][] };
 const WIDE: Layout = {
-  w: 1100, h: 440, upright: false, start: [-240, 250], card: [196, 74],
+  w: 1100, h: 440, upright: false, from: .19, start: [-240, 250], card: [196, 74],
   stops: [[110, 160], [330, 290], [550, 160], [770, 290], [990, 160]],
   cards: [[12, 58], [232, 318], [452, 58], [672, 318], [892, 58]],
   trees: [[205, 150, 1], [30, 330, 1.3], [440, 170, .9], [560, 300, 1.4], [660, 140, 1], [880, 170, 1.1], [905, 350, 1.4], [1060, 270, 1]],
 };
 const TALL: Layout = {
-  w: 350, h: 478, upright: true, start: [200, -6], card: [196, 60],
+  w: 350, h: 478, upright: true, from: .015, start: [200, -6], card: [196, 60],
   stops: [[36, 44], [314, 136], [36, 228], [314, 320], [36, 412]],
   cards: [[62, 14], [92, 106], [62, 198], [92, 290], [62, 382]],
   trees: [[300, 62, .9], [40, 140, .8], [306, 236, .9], [44, 326, .8], [312, 420, 1]],
@@ -94,7 +95,7 @@ export function StudentJourney({ t }: { t: T }) {
 
   const road = legs(layout);
   const [cw, ch] = layout.card;
-  return <div ref={scene} className={'jr' + (waiting ? ' jr-wait' : '')} data-testid="student-journey"><div className="jr-stage">
+  return <div ref={scene} className={'jr' + (waiting ? ' jr-wait' : '')} data-from={layout.from} data-testid="student-journey"><div className="jr-stage">
     <div className="jr-sun" aria-hidden="true" />
     <svg className="jr-hills" viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true">
       <path className="jr-hill jr-hill-far" d="M-200 300V150C-60 60 80 70 220 140S480 210 640 120 940 40 1100 130 1420 190 1600 90V300Z" />
@@ -110,7 +111,7 @@ export function StudentJourney({ t }: { t: T }) {
       <g aria-hidden="true">{road.map(d => <path key={d} className="jr-road" d={d} />)}</g>
       {STOPS.map((stop, i) => {
         const [x, y] = layout.stops[i], [cx, cy] = layout.cards[i], title = t(stop.zh, stop.en), note = t(stop.noteZh, stop.noteEn);
-        const words = <><text x={cx + 14} y={cy + ch / 2 - 5} className="jr-name"><tspan className="jr-no">{i + 1}</tspan><tspan dx="8">{title}</tspan></text><text x={cx + 14} y={cy + ch / 2 + 17} className="jr-note">{note}</text></>;
+        const words = <><text x={cx + 14} y={cy + ch / 2 - 5} className="jr-name"><tspan className="jr-no">{i + 1}</tspan><tspan dx="8">{title}</tspan></text>{stop.icons.map((Icon, k) => <Icon key={k} x={cx + 14 + k * 30} y={cy + ch / 2 + 2} width={20} height={20} />)}</>;
         return <g key={i} className="jr-stop" role="button" tabIndex={0} aria-label={`${i + 1} ${title}：${note}`} onClick={() => goTo(i)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); goTo(i); } }}>
           <circle className="jr-dot" cx={x} cy={y} r="9" />
           <g className="jr-off" aria-hidden="true"><rect x={cx} y={cy} width={cw} height={ch} rx="10" />{words}</g>
@@ -124,6 +125,6 @@ export function StudentJourney({ t }: { t: T }) {
         <Footprints className="jr-ride" data-ride="2" x={-12} y={-12} width={24} height={24} />
       </g>
     </svg>
-    <p className="jr-hint" aria-hidden="true"><ArrowDown />{t('往下滑，走一遍', 'Scroll to travel the road')}</p>
+    <p className="jr-hint" aria-hidden="true"><ArrowDown /></p>
   </div></div>;
 }
