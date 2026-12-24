@@ -119,6 +119,11 @@ export const SEO_META = {
     '汉密尔顿养宠物指南：兽医、宠物寄养、美容和狗狗公园等服务清单，附地址和官网。',
     'Pet services in Hamilton NZ: vets, boarding, grooming, dog parks',
     'Pet services in Hamilton, New Zealand: vets, boarding, grooming, dog parks and more, with addresses and websites.'),
+  // Only pets have listings so far (2026-12-24); name other trades here once they have real entries.
+  '/services/': t('汉密尔顿便民黄页：宠物服务和本地商家免费入驻',
+    '新西兰汉密尔顿（怀卡托）中文便民黄页：现有兽医、宠物寄养、洗护美容和狗狗日托清单，附地址和电话。家政、维修、水电、会计等分类正在招募商家，免费入驻，填表核实后上线。',
+    'Local services in Hamilton NZ: pet care and free business listings',
+    'A Chinese-English services directory for Hamilton, New Zealand. Pet care listings are up now, with vets, boarding, grooming and daycare. Local businesses in other trades can apply for a free listing.'),
   '/talk/': t('屯里二三事：汉密尔顿学校、幼儿园、市政和生活攻略',
     '汉密尔顿中文攻略和新闻解读：高中 NCEA 数据、小学初中选校、幼儿园选园、市政预算和 rates、新移民留学生办事，讲清跟你有什么关系。',
     'Tron Talk: Hamilton NZ schools, council news and life guides',
