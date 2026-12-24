@@ -6,7 +6,7 @@ import { href } from './site-routes.mjs';
 
 type T = (zh: string, en: string) => string;
 type Verdict = 'go' | 'home' | 'skip' | 'virtual';
-type Item = { id: string; v: Verdict; cat: string; zh: string; en: string; store: string; price: number; was: number; wasKind: string; url: string; whyZh: string; whyEn: string; until?: string };
+type Item = { id: string; v: Verdict; cat: string; zh: string; en: string; store: string; price: number; was: number; wasKind: string; wasStore?: string; url: string; whyZh: string; whyEn: string; until?: string };
 type Start = { at: string; day?: boolean; end?: string; store: string; zh: string; en: string; url: string };
 
 const money = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-NZ') : n.toFixed(2));
@@ -35,7 +35,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
       <span className="bd-store">{i.store}</span>
       <strong>{zh ? i.zh : i.en}</strong>
       <span className="bd-price">{money(i.price)}<small>{i.wasKind === 'typical'
-        ? (i.v === 'skip' ? t(`平时 ${money(i.was)}`, `usually ${money(i.was)}`) : <>{t('平时 ', 'usually ')}<s>{money(i.was)}</s></>)
+        ? (i.v === 'skip' ? t(`${i.wasStore} 平时 ${money(i.was)}`, `usually ${money(i.was)} at ${i.wasStore}`) : <>{t(`${i.wasStore} 平时 `, `${i.wasStore} usually `)}<s>{money(i.was)}</s></>)
         : <>{t('标价 ', 'listed ')}<s>{money(i.was)}</s></>}</small></span>
       <span className="bd-why">{zh ? i.whyZh : i.whyEn}</span>
     </span>
@@ -47,7 +47,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
       <h2 id="bd-title">{t('Boxing Day，哪些值得出门？', 'Boxing Day: what’s worth leaving home for?')}</h2>
       <p>{t('大部分不用出门。便宜的小件去店里买，省下运费；贵的在家下单；还有几样现在买并不划算。', 'Most of it isn’t. Buy small, cheap things in store to save the shipping, order the expensive ones from home, and skip a few that aren’t good value now.')}</p>
       <nav className="bd-jumps" aria-label={t('按结论看', 'By verdict')}>{jumps.map(([v, label]) => <a key={v} className={'bd-jump bd-jump-' + v} href={'#bd-' + v} onClick={e => { e.preventDefault(); setCat('all'); requestAnimationFrame(() => document.getElementById('bd-' + v)?.scrollIntoView({ block: 'start' })); }}><b>{total(v)}</b>{label}</a>)}</nav>
-      <p className="bd-checked">{t(`${DATA.checkedZh}查的价，随时会变，也可能卖完。`, `Prices checked on ${DATA.checkedEn}. They can change or sell out.`)}</p>
+      <p className="bd-checked">{t(`${DATA.checkedZh}查的价，随时会变，也可能卖完。“平时”是写明的那家店近 3 个月的中间价，来自 PriceSpy 的历史记录。`, `Prices checked on ${DATA.checkedEn}. They can change or sell out. “Usually” is the named store’s median price over about 3 months, from PriceSpy’s price history.`)}</p>
     </header>
 
     {starts.length > 0 && <div className="bd-block">
