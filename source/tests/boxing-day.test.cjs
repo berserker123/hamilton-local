@@ -16,6 +16,7 @@ test('every Boxing Day item has a price, a retailer link, a photo and a reason',
     assert.ok(i.zh && i.en && i.whyZh && i.whyEn, i.id);
     assert.ok(fs.existsSync(`public/photos/boxing-day/${i.id}.webp`), i.id + ' photo');
     assert.ok(fs.existsSync(`../photos/boxing-day/${i.id}.webp`), i.id + ' root photo');
+    if (i.wasKind === 'typical') assert.ok(['JB Hi-Fi', 'Noel Leeming', 'Harvey Norman', 'PB Tech', 'Farmers'].includes(i.wasStore), i.id + ' must name a major store for its usual price');
     if (i.v === 'skip') assert.ok(i.wasKind === 'typical' && i.price >= i.was, i.id + ' must not be cheaper than usual');
     else assert.ok(i.price < i.was, i.id + ' must be cheaper');
   }
