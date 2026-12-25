@@ -1,6 +1,6 @@
 {
- "checkedZh": "12/25 上午",
- "checkedEn": "the morning of 25 Dec",
+ "checkedZh": "12/25 傍晚",
+ "checkedEn": "the evening of 25 Dec",
  "items": [
   {
    "id": "glasses",
@@ -126,21 +126,8 @@
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/living-co-pedestal-fan---40cm-white/R2680712.html",
    "whyZh": "大件便宜货，顺路去店里拿",
-   "whyEn": "Cheap and bulky, so pick it up in store"
-  },
-  {
-   "id": "honor-x6d",
-   "v": "home",
-   "cat": "devices",
-   "zh": "荣耀 X6d 5G 128GB",
-   "en": "HONOR X6d 5G 128GB",
-   "store": "JB Hi-Fi",
-   "price": 288,
-   "was": 349,
-   "wasKind": "store",
-   "url": "https://www.jbhifi.co.nz/products/honor-x6d-5g-128gb-midnight-black",
-   "whyZh": "备用机或给老人用",
-   "whyEn": "A spare phone or a simple first one"
+   "whyEn": "Cheap and bulky, so pick it up in store",
+   "until": "2026-12-29"
   },
   {
    "id": "honor-600",
@@ -151,10 +138,11 @@
    "store": "JB Hi-Fi",
    "price": 799,
    "was": 1199,
-   "wasKind": "store",
+   "wasKind": "typical",
    "url": "https://www.jbhifi.co.nz/products/honor-600-5g-256gb-black",
-   "whyZh": "近 3 个月最低价",
-   "whyEn": "Lowest price in 3 months"
+   "whyZh": "比平时便宜约 33%；11 月也卖过 $799",
+   "whyEn": "About 33% below usual; also $799 in November",
+   "wasStore": "JB Hi-Fi"
   },
   {
    "id": "s25-ultra",
@@ -162,14 +150,14 @@
    "cat": "devices",
    "zh": "三星 S25 Ultra 256GB",
    "en": "Samsung S25 Ultra 256GB",
-   "store": "PB Tech",
-   "price": 1583,
-   "was": 2398.99,
-   "wasKind": "store",
-   "url": "https://www.pbtech.co.nz/product/MPHSAM0093800/Samsung-Galaxy-S25-Ultra-5G-Dual-SIM-Smartphone",
-   "whyZh": "输码 CLEARANCE；近 3 个月都在这个价位",
-   "whyEn": "Use code CLEARANCE; it has been around this price for 3 months",
-   "until": "2027-01-04"
+   "store": "JB Hi-Fi",
+   "price": 1548,
+   "was": 1729,
+   "wasKind": "typical",
+   "url": "https://www.jbhifi.co.nz/products/samsung-galaxy-s25-ultra-256gb-titanium-black",
+   "whyZh": "比平时便宜约 10%；PB Tech 11 月卖过 $1,533",
+   "whyEn": "About 10% below usual; PB Tech had it at $1,533 in November",
+   "wasStore": "Noel Leeming"
   },
   {
    "id": "fold7",
@@ -212,8 +200,8 @@
    "was": 2899,
    "wasKind": "store",
    "url": "https://www.jbhifi.co.nz/products/victus-15-fa2722tx-15-6-fhd-144hz-gaming-laptop-intel-core-i5geforce-rtx-3050",
-   "whyZh": "限购 1 台；26 号 Harvey Norman 有 i7 款 $1,198",
-   "whyEn": "One per customer; Harvey Norman has an i7 model at $1,198 on the 26th",
+   "whyZh": "每人限购 1 台",
+   "whyEn": "Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -245,20 +233,6 @@
    "url": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-wi-fi-256gb-grey",
    "whyZh": "比平时便宜约 16%",
    "whyEn": "About 16% below usual"
-  },
-  {
-   "id": "lenovo-l24e",
-   "v": "home",
-   "cat": "devices",
-   "zh": "联想 24 寸显示器",
-   "en": "Lenovo 24″ monitor",
-   "store": "JB Hi-Fi",
-   "price": 138,
-   "was": 199,
-   "wasKind": "store",
-   "url": "https://www.jbhifi.co.nz/products/lenovo-l24e-4a-24-full-hd-100hz-monitor",
-   "whyZh": "全高清，办公上网课够用",
-   "whyEn": "Full HD, fine for work and study"
   },
   {
    "id": "omen-27",
@@ -297,11 +271,12 @@
    "en": "LG QNED80B TV, 65″",
    "store": "JB Hi-Fi",
    "price": 1288,
-   "was": 2158.4,
-   "wasKind": "store",
+   "was": 1898,
+   "wasKind": "typical",
    "url": "https://www.jbhifi.co.nz/products/lg-65-qned80b-evo-ai-mini-led-4k-smart-tv-2026",
-   "whyZh": "近 3 个月最低价",
-   "whyEn": "Lowest price in 3 months"
+   "whyZh": "比平时便宜约 32%；11 月也卖过 $1,288",
+   "whyEn": "About 32% below usual; also $1,288 in November",
+   "wasStore": "JB Hi-Fi"
   },
   {
    "id": "r85h",
@@ -340,14 +315,15 @@
    "cat": "tech",
    "zh": "索尼 BRAVIA 6 家庭影院",
    "en": "Sony BRAVIA Theatre System 6",
-   "store": "JB Hi-Fi",
-   "price": 768,
+   "store": "Noel Leeming",
+   "price": 745,
    "was": 898,
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
-   "url": "https://www.jbhifi.co.nz/products/sony-bravia-theatre-system-6",
-   "whyZh": "比平时便宜约 14%；Harvey Norman $745 更低",
-   "whyEn": "About 14% below usual; Harvey Norman is lower at $745"
+   "url": "https://www.noelleeming.co.nz/p/sony-theatre-system-6/N242972.html",
+   "whyZh": "比平时便宜约 17%；JB 现在 $768",
+   "whyEn": "About 17% below usual; JB has it at $768",
+   "until": "2027-01-06"
   },
   {
    "id": "dyson-v10",
@@ -732,8 +708,9 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.harveynorman.co.nz/computers/tablet-and-accessories/tablets/samsung-galaxy-tab-a11-plus-11-128gb-wi-fi-android-tablet-grey.html",
-   "whyZh": "比平时便宜约 23%",
-   "whyEn": "About 23% below usual"
+   "whyZh": "比平时便宜约 23%，每人限购 1 台",
+   "whyEn": "About 23% below usual, limit 1 per customer",
+   "until": "2027-01-05"
   },
   {
    "id": "vertuo-pop",
@@ -748,7 +725,8 @@
    "wasStore": "Harvey Norman",
    "url": "https://www.harveynorman.co.nz/home-appliances/coffee-and-beverages/coffee-machines/nespresso-delonghi-vertuo-pop-solo-espresso-machine-black.html",
    "whyZh": "JB 11 月也卖过 $84；胶囊要另外买",
-   "whyEn": "JB also had it at $84 in November; pods are extra"
+   "whyEn": "JB also had it at $84 in November; pods are extra",
+   "until": "2027-01-05"
   },
   {
    "id": "slushi",
@@ -778,7 +756,8 @@
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/bestway-fastset-8ft-pool-with-pump/R3080618.html",
    "whyZh": "比标价低约 59%",
-   "whyEn": "About 59% below the ticket price"
+   "whyEn": "About 59% below the ticket price",
+   "until": "2027-01-05"
   },
   {
    "id": "tent6",
@@ -792,7 +771,8 @@
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/navigator-south-hahei-ii-6-person-tent/R3003824.html",
    "whyZh": "比标价低 30%",
-   "whyEn": "30% below the ticket price"
+   "whyEn": "30% below the ticket price",
+   "until": "2027-01-05"
   },
   {
    "id": "umbrella",
@@ -806,7 +786,8 @@
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/living-co-aluminium-cantilever-umbrella-black/R3082986.html",
    "whyZh": "比标价低 40%；底座看清要不要另买",
-   "whyEn": "40% below the ticket price; base weights cost extra"
+   "whyEn": "40% below the ticket price; base weights cost extra",
+   "until": "2026-12-29"
   },
   {
    "id": "pizza-oven",
@@ -820,7 +801,8 @@
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/gascraft-pizza-oven/R3082274.html",
    "whyZh": "比标价低 40%",
-   "whyEn": "40% below the ticket price"
+   "whyEn": "40% below the ticket price",
+   "until": "2026-12-29"
   },
   {
    "id": "portal2",
@@ -909,7 +891,8 @@
    "wasKind": "store",
    "url": "https://store.playstation.com/en-nz/product/UP0006-PPSA34015_00-27STANDARDBUNDLE",
    "whyZh": "在 PlayStation 商店买",
-   "whyEn": "From the PlayStation Store"
+   "whyEn": "From the PlayStation Store",
+   "until": "2027-01-08"
   },
   {
    "id": "s26",
@@ -923,8 +906,8 @@
    "wasKind": "typical",
    "wasStore": "PB Tech",
    "url": "https://notbadtech.co.nz/products/samsung-galaxy-s26-256gb-white",
-   "whyZh": "小网店，比几家大店都便宜；2 年保修",
-   "whyEn": "A small online store, cheaper than the big chains; 2-year warranty"
+   "whyZh": "小网店，2 年保修；大店 11 月最低也要 $1,336",
+   "whyEn": "Small online store, 2-year warranty; the chains’ lowest in November was $1,336"
   },
   {
    "id": "s26-ultra",
@@ -934,12 +917,12 @@
    "en": "Samsung S26 Ultra 256GB",
    "store": "Noel Leeming",
    "price": 1799,
-   "was": 2121,
+   "was": 2148,
    "wasKind": "typical",
-   "wasStore": "PB Tech",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/samsung-galaxy-s26-ultra-256gb---black/N249060.html",
-   "whyZh": "小网店 NotBadTech $1,749；大店 11 月卖过 $1,666",
-   "whyEn": "Small store NotBadTech has it at $1,749; chains had it at $1,666 in November",
+   "whyZh": "小网店 NotBadTech $1,749；大店 11 月卖过 $1,664",
+   "whyEn": "$1,749 at NotBadTech, a small online store; chains had it at $1,664 in November",
    "until": "2027-01-06"
   },
   {
@@ -954,8 +937,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/apple-ipad-11-inch-with-a16-chip-128gb-wifi---silver/N238635.html",
-   "whyZh": "没比平时便宜；11 月卖过 $811",
-   "whyEn": "No cheaper than usual; it was $811 in November",
+   "whyZh": "没比平时便宜；JB 11 月卖过 $798",
+   "whyEn": "No cheaper than usual; JB had it at $798 in November",
    "until": "2027-01-06"
   },
   {

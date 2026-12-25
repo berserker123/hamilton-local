@@ -57,7 +57,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
         <strong>{s.store}</strong><span>{zh ? s.zh : s.en}</span></a></li>; })}</ol>
     </div>}
 
-    <div className="bd-cats" role="group" aria-label={t('按品类看', 'By category')}>{[['all', '全部', 'All'], ...DATA.cats].map(([id, z, e]) =>
+    <div className="bd-cats" role="group" aria-label={t('按品类看', 'By category')}>{[['all', '全部', 'All'], ...DATA.cats.filter(([id]) => live.some(i => i.cat === id) || (id === 'digital' && plans.length > 0))].map(([id, z, e]) =>
       <button key={id} type="button" aria-pressed={cat === id} onClick={() => setCat(id)}>{zh ? z : e}</button>)}</div>
 
     {of('go').length > 0 && <section aria-labelledby="bd-go">
@@ -89,7 +89,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
         <p className="bd-note">{t('付款前打开便宜那家的商品页给店员看，能不能谈成由店里决定。', 'Show staff the cheaper product page before you pay; the store decides.')}</p></div>
     </div>
 
-    <p className="bd-foot">{t('「平时」是同款近 3 个月市场最低价的中位数；「标价」是店家自己写的原价，我们没有核过。', '“Usually” is the median of the lowest market price over about the last 3 months. “Listed” is the store’s own original price, which we haven’t verified.')}{isFestivePeriod(now) && <> <a href={href('living', 'festive')}>{t('看圣诞好价', 'See Festive deals')}</a></>}</p>
+    <p className="bd-foot">{t('「标价」是店家自己写的原价，我们没有核过。', '“Listed” is the store’s own original price, which we haven’t verified.')}{isFestivePeriod(now) && <> <a href={href('living', 'festive')}>{t('看圣诞好价', 'See Festive deals')}</a></>}</p>
   </section>;
 }
 
