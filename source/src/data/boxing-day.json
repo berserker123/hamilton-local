@@ -1,6 +1,6 @@
 {
- "checkedZh": "12/25 傍晚",
- "checkedEn": "the evening of 25 Dec",
+ "checkedZh": "12/26 上午",
+ "checkedEn": "the morning of 26 Dec",
  "items": [
   {
    "id": "glasses",
@@ -152,12 +152,12 @@
    "en": "Samsung S25 Ultra 256GB",
    "store": "JB Hi-Fi",
    "price": 1548,
-   "was": 1729,
+   "was": 1722,
    "wasKind": "typical",
    "url": "https://www.jbhifi.co.nz/products/samsung-galaxy-s25-ultra-256gb-titanium-black",
-   "whyZh": "比平时便宜约 10%；PB Tech 11 月卖过 $1,533",
-   "whyEn": "About 10% below usual; PB Tech had it at $1,533 in November",
-   "wasStore": "Noel Leeming"
+   "whyZh": "常打折到约 $1,550",
+   "whyEn": "Often drops to about $1,550",
+   "wasStore": "PB Tech"
   },
   {
    "id": "fold7",
@@ -200,8 +200,8 @@
    "was": 2899,
    "wasKind": "store",
    "url": "https://www.jbhifi.co.nz/products/victus-15-fa2722tx-15-6-fhd-144hz-gaming-laptop-intel-core-i5geforce-rtx-3050",
-   "whyZh": "每人限购 1 台",
-   "whyEn": "Limit 1 per customer",
+   "whyZh": "每人限购 1 台；26 号当天 Harvey Norman 有 i7 款 $1,198",
+   "whyEn": "Limit 1 per customer; on 26 Dec only, Harvey Norman has an i7 model at $1,198",
    "until": "2027-01-06"
   },
   {
@@ -231,8 +231,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-wi-fi-256gb-grey",
-   "whyZh": "比平时便宜约 16%",
-   "whyEn": "About 16% below usual"
+   "whyZh": "12/3 起就是这个价，不用赶",
+   "whyEn": "It has been this price since 3 December"
   },
   {
    "id": "omen-27",
@@ -260,8 +260,8 @@
    "wasKind": "typical",
    "wasStore": "PB Tech",
    "url": "https://www.jbhifi.co.nz/products/apple-watch-series-11-42mm-space-grey-aluminium-case-gps-sport-band-s-m-black",
-   "whyZh": "比平时便宜约 10%",
-   "whyEn": "About 10% below usual"
+   "whyZh": "12/10 起就是这个价，不用赶",
+   "whyEn": "It has been this price since 10 December"
   },
   {
    "id": "lg-qned80",
@@ -286,12 +286,12 @@
    "en": "Samsung R85H TV, 65″",
    "store": "PB Tech",
    "price": 1979,
-   "was": 2787,
+   "was": 2568,
    "wasKind": "typical",
-   "wasStore": "PB Tech",
+   "wasStore": "JB Hi-Fi",
    "url": "https://www.pbtech.co.nz/product/TVSAM826365/Samsung-R85H-65-Micro-RGB-4K-Vision-AI-Smart-TV",
-   "whyZh": "比平时便宜约 29%，免运费",
-   "whyEn": "About 29% below usual, free shipping",
+   "whyZh": "比平时便宜约 23%；JB 现在 $1,988",
+   "whyEn": "About 23% below usual; JB has it at $1,988",
    "until": "2027-01-04"
   },
   {
@@ -306,8 +306,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.jbhifi.co.nz/products/sonos-ace-active-noise-cancelling-over-ear-headphones-black",
-   "whyZh": "比平时便宜约 22%",
-   "whyEn": "About 22% below usual"
+   "whyZh": "12 月初就是这个价，不用赶",
+   "whyEn": "It has been this price since early December"
   },
   {
    "id": "bravia",
@@ -321,8 +321,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/sony-theatre-system-6/N242972.html",
-   "whyZh": "比平时便宜约 17%；JB 现在 $768",
-   "whyEn": "About 17% below usual; JB has it at $768",
+   "whyZh": "比平时便宜约 17%；10 月底卖过 $758",
+   "whyEn": "About 17% below usual; $758 in late October",
    "until": "2027-01-06"
   },
   {
@@ -337,8 +337,8 @@
    "wasKind": "typical",
    "wasStore": "Harvey Norman",
    "url": "https://www.pbtech.co.nz/product/HOMDYS626407",
-   "whyZh": "比平时便宜约 10%",
-   "whyEn": "About 10% below usual",
+   "whyZh": "12 月中起就是这个价，不用赶",
+   "whyEn": "It has been this price since mid-December",
    "until": "2027-01-04"
   },
   {
@@ -550,8 +550,8 @@
    "was": 99.99,
    "wasKind": "store",
    "url": "https://www.babybunting.co.nz/product/fisher-price-sand-n-surf-water-table-130725",
-   "whyZh": "活动到 1/10，不用赶 26 号",
-   "whyEn": "On until 10 Jan, no rush on the 26th",
+   "whyZh": "活动到 1/10；价格是 12/25 查的",
+   "whyEn": "On until 10 Jan; price checked 25 Dec",
    "until": "2027-01-10"
   },
   {
@@ -565,8 +565,8 @@
    "was": 239.99,
    "wasKind": "store",
    "url": "https://www.babybunting.co.nz/product/dr-browns-electric-clean-steam-steriliser-and-dryer-121374",
-   "whyZh": "活动到 1/10，不用赶 26 号",
-   "whyEn": "On until 10 Jan, no rush on the 26th",
+   "whyZh": "活动到 1/10；价格是 12/25 查的",
+   "whyEn": "On until 10 Jan; price checked 25 Dec",
    "until": "2027-01-10"
   },
   {
@@ -580,8 +580,8 @@
    "was": 499,
    "wasKind": "store",
    "url": "https://www.babybunting.co.nz/product/britax-grow-with-you-convertible-booster-black-126241",
-   "whyZh": "购物车里再减 5%；先确认适合孩子和车",
-   "whyEn": "Another 5% off in cart; check it fits your child and car",
+   "whyZh": "购物车里再减 5%；先确认适合孩子和车；价格是 12/25 查的",
+   "whyEn": "Another 5% off in cart; check it fits your child and car; price checked 25 Dec",
    "until": "2027-01-10"
   },
   {
@@ -596,8 +596,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/apple-airpods-5/N256234.html",
-   "whyZh": "比平时便宜约 28%，每人限购 1 副",
-   "whyEn": "About 28% below usual, one per customer",
+   "whyZh": "比平时便宜约 28%，11 月卖过 $175；每人限购 1 副",
+   "whyEn": "About 28% below usual; $175 in November. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -612,8 +612,8 @@
    "wasKind": "typical",
    "wasStore": "Harvey Norman",
    "url": "https://www.harveynorman.co.nz/tv-and-audio/televisions/lg-65-c6-smart-4k-oled-evo-ai-tv-2026-with-webos-26.html",
-   "whyZh": "只限 26 号，网上零点开始；JB 现在 $3,188",
-   "whyEn": "26 Dec only, online from midnight; JB has it at $3,188 now",
+   "whyZh": "只限 26 号；JB 和 Noel Leeming 今天同价",
+   "whyEn": "26 Dec only; JB and Noel Leeming match it today",
    "until": "2026-12-26"
   },
   {
@@ -623,13 +623,13 @@
    "zh": "LG QNED70 电视 75 寸",
    "en": "LG QNED70 TV, 75″",
    "store": "Noel Leeming",
-   "price": 1599,
+   "price": 1595,
    "was": 2489,
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/lg-75-inch-qned70-ai-4k-led-smart-tv/N251745.html",
-   "whyZh": "比平时便宜约 36%，每人限购 1 台",
-   "whyEn": "About 36% below usual, one per customer",
+   "whyZh": "比平时便宜约 36%，11 月约 $1,899；每人限购 1 台",
+   "whyEn": "About 36% below usual; about $1,899 in November. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -654,15 +654,15 @@
    "cat": "tech",
    "zh": "JBL Charge 6 音箱",
    "en": "JBL Charge 6 speaker",
-   "store": "Harvey Norman",
-   "price": 148,
+   "store": "Noel Leeming",
+   "price": 149,
    "was": 208,
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
-   "url": "https://www.harveynorman.co.nz/headphones-and-speakers/speaker/portable-speakers/jbl-charge-6-portable-bluetooth-speaker-black-jblcharge6blk.html",
-   "whyZh": "只限 26 号，网上零点开始",
-   "whyEn": "26 Dec only, online from midnight",
-   "until": "2026-12-26"
+   "url": "https://www.noelleeming.co.nz/p/jbl-charge-6-portable-bluetooth-speaker---sand/N257169.html",
+   "whyZh": "比平时便宜约 28%；Harvey Norman 26 号当天 $148",
+   "whyEn": "About 28% below usual; $148 at Harvey Norman on 26 Dec only",
+   "until": "2027-01-06"
   },
   {
    "id": "encore2",
@@ -676,8 +676,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/jbl-partybox-encore-2-portable-party-speaker-with-2-mics/N244071.html",
-   "whyZh": "带 2 支麦克风，比平时便宜约 18%",
-   "whyEn": "Comes with 2 mics, about 18% below usual",
+   "whyZh": "带 2 支麦克风；常打折到约 $400",
+   "whyEn": "Comes with 2 mics; often drops to about $400",
    "until": "2027-01-06"
   },
   {
@@ -708,8 +708,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.harveynorman.co.nz/computers/tablet-and-accessories/tablets/samsung-galaxy-tab-a11-plus-11-128gb-wi-fi-android-tablet-grey.html",
-   "whyZh": "比平时便宜约 23%，每人限购 1 台",
-   "whyEn": "About 23% below usual, limit 1 per customer",
+   "whyZh": "常打折到约 $400，11 月卖过 $335；每人限购 1 台",
+   "whyEn": "Often drops to about $400; $335 in November. Limit 1 per customer",
    "until": "2027-01-05"
   },
   {
@@ -720,9 +720,9 @@
    "en": "Nespresso Vertuo Pop",
    "store": "Harvey Norman",
    "price": 84,
-   "was": 249,
+   "was": 240,
    "wasKind": "typical",
-   "wasStore": "Harvey Norman",
+   "wasStore": "Noel Leeming",
    "url": "https://www.harveynorman.co.nz/home-appliances/coffee-and-beverages/coffee-machines/nespresso-delonghi-vertuo-pop-solo-espresso-machine-black.html",
    "whyZh": "JB 11 月也卖过 $84；胶囊要另外买",
    "whyEn": "JB also had it at $84 in November; pods are extra",
@@ -740,8 +740,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/ninja-slushi-professional-frozen-drink-maker/N237267.html",
-   "whyZh": "比平时便宜约一半，每人限购 1 台",
-   "whyEn": "About half the usual price, one per customer",
+   "whyZh": "11 月卖过 $257，现在更低；每人限购 1 台",
+   "whyEn": "It was $257 in November, and this is lower. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -931,14 +931,14 @@
    "cat": "devices",
    "zh": "iPad 11 寸 A16 128GB",
    "en": "iPad 11″ A16 128GB",
-   "store": "Noel Leeming",
-   "price": 854,
+   "store": "JB Hi-Fi",
+   "price": 848,
    "was": 825,
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
-   "url": "https://www.noelleeming.co.nz/p/apple-ipad-11-inch-with-a16-chip-128gb-wifi---silver/N238635.html",
-   "whyZh": "没比平时便宜；JB 11 月卖过 $798",
-   "whyEn": "No cheaper than usual; JB had it at $798 in November",
+   "url": "https://www.jbhifi.co.nz/products/apple-ipad-11-inch-a16-128gb-wi-fi-silver",
+   "whyZh": "没比平时便宜，11 月卖过 $798",
+   "whyEn": "No cheaper than usual; it was $798 in November",
    "until": "2027-01-06"
   },
   {
@@ -999,8 +999,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.jbhifi.co.nz/products/bose-smart-ultra-soundbar-with-dolby-atmos-black",
-   "whyZh": "比平时便宜约 46%",
-   "whyEn": "About 46% below usual",
+   "whyZh": "常打折到约 $1,000，9 月卖过 $848",
+   "whyEn": "Often drops to about $1,000; it was $848 in September",
    "until": "2027-01-06"
   },
   {
@@ -1106,8 +1106,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.jbhifi.co.nz/products/lg-s20a-2-0ch-soundbar-with-dolby-digital",
-   "whyZh": "比平时便宜约 35%",
-   "whyEn": "About 35% below usual",
+   "whyZh": "常打折到约 $150",
+   "whyEn": "Often drops to about $150",
    "until": "2027-01-06"
   }
  ],
