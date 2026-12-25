@@ -38,7 +38,7 @@ import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
 import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab } from './site-routes.mjs';
 import { navigate } from './navigate';
 import { gsap, reducedMotion, useGSAP } from './gsap-motion';
-import { RiverTalkPage, TalkFeatureBanner, talkSeasonOn } from './RiverTalk';
+import { RiverTalkPage, TalkFeatureBanner, talkBannerCredits, talkSeasonOn } from './RiverTalk';
 import { talkHref } from './river-talk.mjs';
 import { HomeFood, HomeLookup, HomeWeek } from './HomeSections';
 import { HomeDeals } from './HomeDeals';
@@ -267,7 +267,7 @@ function Weekend({ tab, t }: { tab: string; t: T }) {
 type FootCredit = { id: string; zh: string; name: string; photoCredit?: string; photoLicense?: string; photoLicenseUrl?: string; photoSource?: string };
 const MAP_CREDIT: FootCredit = { id: 'waikato-map', zh: '怀卡托大地图', name: 'Waikato Hex Map', photoCredit: '© OpenStreetMap contributors, Stats NZ', photoLicense: 'ODbL / CC BY 4.0', photoLicenseUrl: 'https://www.openstreetmap.org/copyright', photoSource: '/play/waikato/' };
 function footerCredits(route: string, tab: string): FootCredit[] {
-  const shown: FootCredit[] = route === 'home' ? [MAP_CREDIT] : route === 'kids' && tab === 'places' ? familyOutings() : route === 'living' && tab === 'places' ? DAILY_PLACES : route === 'living' && tab === 'dogs' ? DOG_PICKS : route === 'living' && tab === 'stays' ? STAY_PHOTOS : [];
+  const shown: FootCredit[] = route === 'home' ? [MAP_CREDIT, ...talkBannerCredits()] : route === 'kids' && tab === 'places' ? familyOutings() : route === 'living' && tab === 'places' ? DAILY_PLACES : route === 'living' && tab === 'dogs' ? DOG_PICKS : route === 'living' && tab === 'stays' ? STAY_PHOTOS : [];
   return shown.filter(p => p.photoCredit);
 }
 function FamilyOutings({ lang, t }: { lang: Lang; t: T }) {

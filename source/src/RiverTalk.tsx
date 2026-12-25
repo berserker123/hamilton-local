@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bed, Bus, Calculator, CheckSquare, ChevronLeft, ChevronRight, HeartPulse, MapPin, Pause, Plane, Play, ShoppingBasket } from 'lucide-react';
+import { Armchair, Baby, Bed, Briefcase, Bus, Calculator, Car, CheckSquare, ChevronLeft, ChevronRight, GraduationCap, HeartPulse, House, LibraryBig, MapPin, Newspaper, Pause, PiggyBank, Plane, Play, School, ShoppingBasket, Waves } from 'lucide-react';
 import DATA from './data/river-talk.json';
 import LONG from './data/talk-long.json';
 import { LongRead } from './LongRead';
 import { StudentJourney } from './StudentJourney';
 import { BilingualTitle } from './BilingualTitle';
+import { TALK_PHOTOS, talkPhotoCredits } from './talk-photos';
 import {
   TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
@@ -110,7 +111,7 @@ function FeatureCard({ article, t, lead }: { article: Article; t: T; lead?: bool
   </article>;
 }
 
-// Poster colours for the slides, in order (Frank's compact carousel design, 2026-12-09). Decorative only.
+// Drawn panel for an article without a photo: colours by slide order, decorative only.
 const POSTERS = [
   ['linear-gradient(135deg, #1A3C2E 0%, #2C5C47 100%)', '#F4C47C'],
   ['linear-gradient(135deg, #163047 0%, #244B6E 100%)', '#F6D365'],
@@ -119,27 +120,33 @@ const POSTERS = [
   ['linear-gradient(135deg, #1E4E5A 0%, #2E6F7D 100%)', '#BAE6FD'],
 ];
 
-function BannerSlide({ article, t, i, count, section }: { article: Article; t: T; i: number; count: number; section: string }) {
+// Icons for the numbered tabs; an article not listed here gets the newspaper.
+const TALK_ICONS: Record<string, typeof Bus> = {
+  'hamilton-student-start-2027': GraduationCap, 'hamilton-rent-by-suburb': House, 'nz-student-part-time-work': Briefcase, 'convert-overseas-driver-licence-nz': Car,
+  'hamilton-swimming-pools': Waves, 'hamilton-libraries-free': LibraryBig, 'hamilton-second-hand-shops': Armchair, 'hamilton-student-discounts-2027': PiggyBank, 'hamilton-student-transport': Bus,
+  'hamilton-early-learning-guide': Baby, 'hamilton-primary-intermediate-guide': School, 'hamilton-high-schools-2025': School,
+};
+const talkIcon = (id: string) => TALK_ICONS[id] || Newspaper;
+
+// Chinese titles wrap after \uFF1A or \uFF0C rather than in the middle of a word.
+const phrases = (title: string) => (title.match(/[^\uFF1A\uFF0C]+[\uFF1A\uFF0C]?/g) || [title]).map((part, i) => <span key={i}>{part}</span>);
+
+function BannerSlide({ article, t, i }: { article: Article; t: T; i: number }) {
   const lang = uiLang(t);
   const text = (zh: string, en: string) => (lang === 'en' ? en : zh);
-  const board = boardOf(article.board);
-  const [label, value] = ((lang === 'en' ? article.statsEn : article.statsZh) || [])[0] || [];
+  const stats = (lang === 'en' ? article.statsEn : article.statsZh) || [];
+  const photo = TALK_PHOTOS[article.id];
   const [bg, accent] = POSTERS[i % POSTERS.length];
-  const short = text(article.kickerZh || article.titleZh, article.kickerEn || article.titleEn);
-  const href = talkHref(article.id);
+  const Icon = talkIcon(article.id);
   return <article className="hl-tt-card" data-feature={article.id}>
-    <a className="hl-tt-poster" href={href} tabIndex={-1} aria-hidden="true" style={{ '--tt-bg': bg, '--tt-accent': accent } as React.CSSProperties}>
-      <span className="hl-tt-poster-top"><span className="hl-tt-brand"><i />Hamilton Local</span><span className="hl-tt-count">{String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span></span>
-      <span className="hl-tt-poster-bottom">
-        <span className="hl-tt-poster-copy"><span className="hl-tt-poster-eyebrow">{board.en}</span><strong>{short}</strong></span>
-        {value && <span className="hl-tt-stat"><b>{value}</b><small>{label}</small></span>}
-      </span>
-    </a>
     <div className="hl-tt-body">
-      <p className="hl-tt-meta"><span className="hl-tt-pill">{article.featured ? t('专题', 'Feature') : text(board.zh, board.en)}</span><span className="hl-tt-sub">{article.featured ? text(board.zh, board.en) : section}</span><time className="hl-tt-date" dateTime={article.published}>{formatTalkDate(article.published, lang)}</time></p>
-      <h3 className="hl-tt-title"><a href={href}>{text(article.titleZh, article.titleEn)}</a></h3>
+      <h3 className="hl-tt-title"><a href={talkHref(article.id)}>{phrases(text(article.titleZh, article.titleEn))}</a></h3>
       <p className="hl-tt-excerpt">{text(article.answerZh, article.answerEn)}</p>
-      <div className="hl-tt-foot"><span className="hl-tt-tags">{article.topics.map(id => <span key={id}>{topicLabel(id, t)}</span>)}</span><a className="hl-tt-cta" href={href}>{t('读全文', 'Read')}<span aria-hidden="true">→</span></a></div>
+      {stats.length > 0 && <dl className="hl-tt-stats">{stats.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>)}</dl>}
+      <div className="hl-tt-foot"><span className="hl-tt-cta" aria-hidden="true">{t('读全文', 'Read')}<span>→</span></span><time className="hl-tt-date" dateTime={article.published}>{formatTalkDate(article.published, lang)}</time></div>
+    </div>
+    <div className="hl-tt-media" aria-hidden="true" style={photo ? undefined : { background: bg, color: accent }}>
+      {photo ? <img src={'/photos/' + photo.file} alt="" loading="lazy" style={{ objectPosition: photo.position }} /> : <Icon />}
     </div>
   </article>;
 }
@@ -149,9 +156,12 @@ const ROTATE_MS = 5000;
 /** While a season runs (留学生专题), the homepage puts the banner above the price comparison (Frank 2026-12-25). */
 export const talkSeasonOn = () => !!bannerSeason(DATA);
 
-/** Homepage banner (Frank 2026-12-09 compact design): up to five articles in one short card that
- *  rotates every 5 s (Frank 2026-12-09; was 7 s). It pauses on hover, focus or touch, and when the reader presses pause, and
- *  stays still for people who ask for reduced motion. The numbered rail jumps straight to an article. */
+/** Credits for the photos the homepage banner is showing (site footer). */
+export const talkBannerCredits = () => talkPhotoCredits((bannerArticles(DATA, Date.now()) as Article[]).map(article => article.id));
+
+/** Homepage banner (Frank's design, 2026-12-25): numbered tabs over one large card, words left and photo right, up to five articles.
+ *  It rotates every 5 s. It pauses on hover, focus or touch, and when the reader presses pause, and stays still for people who
+ *  ask for reduced motion. The tab on show fills as its time runs out; tabs jump straight to an article. */
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
   const season = bannerSeason(DATA, now ?? Date.now());
@@ -161,7 +171,13 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const [still, setStill] = useState(false);
   const [hidden, setHidden] = useState(false);
   const touchX = useRef<number | null>(null);
+  const rail = useRef<HTMLDivElement>(null);
   const count = items.length;
+  // Phones scroll the tabs sideways: keep the one on show in view without moving the page.
+  useEffect(() => {
+    const box = rail.current, tab = box?.children[index] as HTMLElement | undefined;
+    if (box && tab && box.scrollWidth > box.clientWidth) box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+  }, [index, still]);
   useEffect(() => {
     const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
     if (!mq) return;
@@ -183,38 +199,39 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const go = (next: number) => setIndex((next + count) % count);
   const lang = uiLang(t);
   const moving = count > 1 && !paused && !stopped && !still;
-  const auto = !stopped && !still;
-  return <section className="sb-container hl-feature-band hl-feature-rotator hl-tt" aria-roledescription={count > 1 ? t('轮播', 'carousel') : undefined} aria-label={season ? t(season.zh, season.en) : t('本期专题', 'Featured')} data-testid="talk-feature"
+  return <section className="sb-container hl-tt" aria-roledescription={count > 1 ? t('轮播', 'carousel') : undefined} aria-label={season ? t(season.zh, season.en) : t('屯里二三事', 'Tron Talk')} data-testid="talk-feature"
     onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
     onFocus={() => setPaused(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false); }}>
-    <div className="hl-feature-head hl-tt-head">
-      <div className="hl-tt-head-l"><h2 className="hl-feature-eyebrow hl-tt-eyebrow">{season ? <a href={talkHref(season.id)}>{t(season.zh, season.en)}</a> : t('本期专题 · 屯里二三事', 'Featured · Tron Talk')}</h2>
-        {count > 1 && <span className="hl-tt-status" aria-hidden="true"><i className={auto ? 'is-live' : ''} />{auto ? t('自动轮播', 'Auto-playing') : t('已暂停', 'Paused')}</span>}</div>
+    <div className="hl-tt-head">
+      <h2>{season ? t(season.zh, season.en) : t('屯里二三事', 'Tron Talk')}</h2>
       <div className="hl-tt-head-r">
-        {count > 1 && <div className="hl-tt-ctrl">
-          <button type="button" aria-label={t('上一篇', 'Previous article')} onClick={() => go(index - 1)}><ChevronLeft aria-hidden="true" /></button>
+        {count > 1 && <div className={'hl-tt-ctrl' + (still ? ' is-still' : '')}>
+          <button type="button" className="hl-tt-step" aria-label={t('上一篇', 'Previous article')} onClick={() => go(index - 1)}><ChevronLeft aria-hidden="true" /></button>
           {!still && <button type="button" aria-label={stopped ? t('继续轮播', 'Resume') : t('暂停轮播', 'Pause')} aria-pressed={stopped} onClick={() => setStopped(s => !s)}>{stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>}
-          <button type="button" aria-label={t('下一篇', 'Next article')} onClick={() => go(index + 1)}><ChevronRight aria-hidden="true" /></button>
+          <button type="button" className="hl-tt-step" aria-label={t('下一篇', 'Next article')} onClick={() => go(index + 1)}><ChevronRight aria-hidden="true" /></button>
         </div>}
-        <a className="hl-brief-more hl-tt-more" href={talkHref(season?.id)}>{season ? t('进入专题', 'Open the guide') : t('更多文章', 'More articles')}</a>
+        <a className="hl-tt-more" href={talkHref(season?.id)}>{season ? t('进入专题', 'Open the guide') : t('更多文章', 'More articles')}<span aria-hidden="true">→</span></a>
       </div>
     </div>
+    {count > 1 && <div ref={rail} className="hl-tt-rail" role="tablist" aria-label={t('选择文章', 'Choose an article')}>
+      {items.map((article, i) => {
+        const Icon = talkIcon(article.id);
+        return <button type="button" role="tab" key={article.id} aria-selected={i === index} className="hl-tt-tab" onClick={() => go(i)}>
+          <span className="hl-tt-num">{String(i + 1).padStart(2, '0')}</span><Icon aria-hidden="true" />
+          <span className="hl-tt-name">{lang === 'en' ? article.kickerEn || article.titleEn : article.kickerZh || article.titleZh}</span>
+          {i === index && moving && <i key={index} className="hl-tt-fill" aria-hidden="true" style={{ animationDuration: ROTATE_MS + 'ms' }} />}
+        </button>;
+      })}
+    </div>}
     <div className="hl-rotator-viewport hl-tt-viewport"
       onTouchStart={e => { touchX.current = e.touches[0].clientX; setPaused(true); }}
       onTouchEnd={e => { const start = touchX.current; touchX.current = null; if (start === null) return; const dx = e.changedTouches[0].clientX - start; if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1)); }}>
       <div className="hl-rotator-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {items.map((article, i) => <div key={article.id} className="hl-rotator-slide" role="group" aria-roledescription={t('幻灯片', 'slide')} aria-label={`${i + 1} / ${count}`} aria-hidden={i !== index} {...(i !== index ? { inert: '' } : {})}>
-          <BannerSlide article={article} t={t} i={i} count={count} section={season ? t(season.zh, season.en) : t('屯里二三事', 'Tron Talk')} />
+          <BannerSlide article={article} t={t} i={i} />
         </div>)}
       </div>
     </div>
-    {count > 1 && <div className="hl-rotator-tabs hl-tt-rail" role="tablist" aria-label={t('选择文章', 'Choose an article')}>
-      {items.map((article, i) => <button type="button" role="tab" key={article.id} aria-selected={i === index} className={'hl-rotator-tab' + (i === index ? ' is-active' : '')} onClick={() => go(i)}>
-        <span className="hl-rotator-num">{String(i + 1).padStart(2, '0')}</span>
-        <span className="hl-rotator-title">{lang === 'en' ? article.kickerEn || article.titleEn : article.kickerZh || article.titleZh}</span>
-        <span className="hl-rotator-bar" aria-hidden="true"><i key={index + (moving ? 'm' : 's')} className={i === index && moving ? 'is-running' : i === index ? 'is-full' : ''} style={{ animationDuration: ROTATE_MS + 'ms' }} /></span>
-      </button>)}
-    </div>}
   </section>;
 }
 
