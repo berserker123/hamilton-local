@@ -1285,19 +1285,18 @@
    "whyEn": "Entry model; add $8 shipping online"
   },
   {
-   "id": "whistle-dress",
+   "id": "nike-socks",
    "v": "home",
    "cat": "fashion",
-   "zh": "Whistle 纯棉连衣裙",
-   "en": "Whistle cotton midi dress",
-   "store": "Farmers",
-   "price": 59,
-   "was": 119.99,
+   "zh": "Nike 运动袜 6 双装",
+   "en": "Nike cushioned socks, 6 pack",
+   "store": "Rebel Sport",
+   "price": 29.24,
+   "was": 44.99,
    "wasKind": "store",
-   "url": "https://www.farmers.co.nz/women/fashion/dresses/whistle-cotton-midi-dress-soft-blue-7064600",
-   "whyZh": "几个牌子的连衣裙都是 $59",
-   "whyEn": "Dresses from several brands are all $59",
-   "until": "2027-01-04"
+   "url": "https://www.rebelsport.co.nz/product/8189382/nike-every-day-cushioned-6-pack-sock/",
+   "whyZh": "比标价低 35%，合 $4.87 一双",
+   "whyEn": "35% below list, $4.87 a pair"
   },
   {
    "id": "nb-530",
