@@ -6895,3 +6895,17 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact::-webkit-scroll
 }
 @keyframes jr-rise { from { transform: translateY(105%); } }
 @keyframes jr-nudge { 50% { transform: translateY(5px); } }
+
+/* Tron Prices: one pill slides between the shops and between the categories (src/useGlidePill.ts).
+   Chip outline (-2) < pill (-1) < label, so the pill passes over the chips and under the words. */
+.hl-glide-pill { display: none; }
+.ia-root .hl-glide { position: relative; isolation: isolate; }
+.ia-root .hl-glide > .hl-glide-pill { display: block; position: absolute; z-index: -1; left: 0; top: 0; width: 0; border-radius: 22px; background: var(--hl-deal-on); pointer-events: none; }
+.ia-root .hl-glide > button { z-index: auto; transition: color .2s; }
+.ia-root .hl-deals-tabs.hl-glide > .hl-glide-pill { background: none; }
+.ia-root .hl-deals-tabs.hl-glide > .hl-glide-pill::before { content: ''; position: absolute; inset: 4px 0; border-radius: 18px; background: var(--hl-deal-on); }
+.ia-root .hl-deals-tabs.hl-glide > button[aria-pressed="true"]::before { content: none; }
+.ia-root .hl-deals-cats.hl-glide > button, .ia-root .hl-deals-cats.hl-glide > button[aria-pressed="true"] { position: relative; border-color: transparent; background: none; }
+.ia-root .hl-deals-cats.hl-glide > button::before { content: ''; position: absolute; z-index: -2; inset: -1px; border: 1px solid var(--hl-deal-line); border-radius: inherit; background: var(--hl-deal-card); }
+.ia-root .hl-deals-cats.hl-glide small { transition: color .2s; }
+@media (prefers-reduced-motion: reduce) { .ia-root .hl-glide > button, .ia-root .hl-deals-cats.hl-glide small { transition: none; } }

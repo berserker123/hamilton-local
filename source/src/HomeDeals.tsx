@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Clock, Timer } from 'lucide-react';
 import DEALS from './data/deals.json';
+import { useGlidePill } from './useGlidePill';
 import { chainOf, chainsIn, saving, vsLabel, type Deal } from './deal-model';
 
 type T = (zh: string, en: string) => string;
@@ -24,6 +25,7 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
   const [chain, setChain] = useState('');
   const [all, setAll] = useState(false);
   const [first] = useState(firstCards);
+  const shopPill = useGlidePill(), catPill = useGlidePill();
   const today = nzToday();
   if (today > DEALS.to) return null;
   const zh = lang === 'zh';
@@ -62,16 +64,17 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
     <div className="hl-deals-head">
       <div><h2>{zh ? '屯里比价' : 'Tron Prices'}</h2>
         <p><Clock aria-hidden="true" />{zh ? `${day(DEALS.checked)} 查价格 · 每周一更新` : `Checked ${enDay(DEALS.checked)} · updated every Monday`}</p></div>
-      {chains.length > 1 && <div className="hl-deals-tabs" role="group" aria-label={t('哪家便宜', 'Cheapest at')}>{['', ...chains].map(name =>
-        <button key={name} type="button" aria-pressed={name === chain} disabled={!!name && !live.some(d => chainOf(d.store) === name && (!cat || d.cat === cat))} onClick={() => { setChain(name); setAll(false); }}>{name || t('全部', 'All')}</button>)}</div>}
+      {chains.length > 1 && <div ref={shopPill.row} className="hl-deals-tabs" role="group" aria-label={t('哪家便宜', 'Cheapest at')}>{['', ...chains].map(name =>
+        <button key={name} type="button" aria-pressed={name === chain} disabled={!!name && !live.some(d => chainOf(d.store) === name && (!cat || d.cat === cat))} onClick={() => { setChain(name); setAll(false); }}>{name || t('全部', 'All')}</button>)}<span ref={shopPill.pill} className="hl-glide-pill" aria-hidden="true" /></div>}
     </div>
-    <div className="hl-deals-cats" role="group" aria-label={t('分类', 'Category')}>
+    <div ref={catPill.row} className="hl-deals-cats" role="group" aria-label={t('分类', 'Category')}>
       {DEALS.groups.map((g, i) => liveIn(i).length > 0 && <button key={g.id} type="button" aria-pressed={i === tab && !cat} onClick={() => pick(i)}>{zh ? g.zh : g.en}</button>)}
       {DEALS.groups.map((g, i) => ((g as { cats?: Cat[] }).cats ?? []).map(c => {
         const inCat = liveIn(i).filter(d => d.cat === c.id);
         const count = i === tab ? inCat.filter(atChain).length : inCat.length;
         return inCat.length > 0 && <button key={g.id + c.id} type="button" aria-pressed={i === tab && c.id === cat} disabled={!count} onClick={() => pick(i, c.id)}>{zh ? c.zh : c.en}<small>{count}</small></button>;
       }))}
+      <span ref={catPill.pill} className="hl-glide-pill" aria-hidden="true" />
     </div>
     <ul className="hl-deals-cards">{cards.map(item)}</ul>
     {more > 0 && <button type="button" className="hl-deals-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t('收起', 'Show less') : zh ? `还有 ${more} 样` : `${more} more`}<ChevronDown aria-hidden="true" /></button>}
