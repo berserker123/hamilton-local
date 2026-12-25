@@ -5214,8 +5214,13 @@ html body .ia-root .v25g-shortcut h3:last-child { grid-row: 1 / span 2; align-se
 
 /* 2026-11-29 homepage: this week's events, address lookup and Tron Eats (HomeSections.tsx). Both themes use the --hl-* tokens. */
 .ia-root .hl-home-band { padding: 72px 0 0; color: var(--hl-ink); }
-.hl-home-heading .ia-kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--hl-muted); }
-.hl-home-heading .ia-kicker svg { width: 14px; height: 14px; }
+/* Same heading as 留学生专题 and 屯里比价 above (Frank 2026-12-25): one bold line, a date under it only when there is one. */
+.hl-home-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; font-family: Inter, 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.ia-root .hl-home-heading h2 { margin: 0; font-family: inherit; font-size: 30px; font-weight: 700; line-height: 1.25; color: var(--hl-ink); }
+.ia-root .hl-home-heading p { display: flex; align-items: center; gap: 7px; margin: 8px 0 0; font-family: inherit; font-size: 15px; line-height: 1.5; color: var(--hl-muted); }
+.hl-home-heading p svg { flex: none; width: 15px; height: 15px; }
+.hl-home-heading .sb-action { flex: none; }
+@media (max-width: 640px) { .ia-root :is(.hl-home-heading, .hl-deals-head, .hl-tt-head) h2 { font-size: 24px; } }
 .hl-home-week-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ia-root .hl-home-event { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 18px 18px 16px; background: var(--hl-surface); border: 1px solid var(--hl-line); border-radius: 14px; color: var(--hl-ink); text-decoration: none; transition: border-color .2s; }
 .ia-root .hl-home-event:hover { border-color: var(--hl-accent); }
@@ -5262,10 +5267,9 @@ html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3
   padding-bottom: 44px;
 }
 .ia-root[data-route="home"] .hl-home-band {
-  padding-top: 24px;
+  padding-top: 52px;
 }
-.ia-root[data-route="home"] .v25g-common-heading,
-.ia-root[data-route="home"] .hl-home-heading {
+.ia-root[data-route="home"] .v25g-common-heading {
   margin-bottom: 20px;
 }
 @media (max-width: 700px) {
@@ -5276,7 +5280,7 @@ html[data-theme="night"] .hl-home-price.is-tbc { background: #3E5A6E; color: #F3
 }
 @media (max-width: 640px) {
   .ia-root[data-route="home"] .hl-home-band {
-    padding-top: 16px;
+    padding-top: 40px;
   }
 }
 
@@ -5991,7 +5995,7 @@ html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid 
 @media (max-width: 760px) {
   .hl-tt { gap: 12px; margin-top: 28px; }
   .hl-tt-head { flex-wrap: nowrap; gap: 12px; }
-  .ia-root .hl-tt-head h2 { font-size: 22px; }
+  .ia-root .hl-tt-head h2 { font-size: 24px; }
   .hl-tt-head-r { flex: none; gap: 8px; }
   .hl-tt-more { padding: 0 14px; font-size: 14px; }
   .hl-tt .hl-tt-step, .hl-tt-ctrl.is-still { display: none; }
@@ -6596,6 +6600,7 @@ html[data-theme="night"] .ia-root .hl-deals-wait > strong { color: var(--hl-deal
 @media (max-width: 1160px) { .ia-root .hl-deals-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .ia-root .hl-deals { padding-top: 40px; }
+  .ia-root .hl-deals-head h2 { font-size: 24px; }
   .ia-root .hl-deals-cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .ia-root .hl-deals-tabs, .ia-root .hl-deals-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; box-sizing: border-box; }
   .ia-root .hl-deals-tabs { max-width: 100%; }

@@ -36,6 +36,8 @@ Frank, 2026-12-25: no unnecessary helper labels or explanations. The layout itse
 
 Chinese is line one. English is line two. Do not swap them.
 
+Frank, 2026-12-25: homepage section titles are one bold sans line (30px, 24px on phones) in the reader's language, with no line above and no English line under the Chinese. Only a date may sit below.
+
 ## Colour and themes
 
 Day is oatmeal canvas, basalt ink, and clay. Night is charcoal with a light ink. No glow, no neon, no text shadow used as a glow.

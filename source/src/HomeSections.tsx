@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CalendarDays, Dices, MapPin, UtensilsCrossed, X } from 'lucide-react';
 import EVENTS from './events-and-markets.json';
 import FOOD from './data/food-guide.json';
-import { BilingualTitle, chineseCardName } from './BilingualTitle';
+import { chineseCardName } from './BilingualTitle';
 import { href } from './site-routes.mjs';
 import { chineseDate, englishDate } from './agenda-dates';
 import { displayPrice, priceTone } from './weekend-status';
@@ -36,8 +36,8 @@ export function HomeWeek({ t }: { t: T }) {
   if (!items.length) return null;
   const total = EVENTS.events_this_week.length;
   return <section className="hl-home-band hl-home-week" aria-label={t('本周活动', 'This week')} data-testid="home-week"><div className="sb-container">
-    <div className="v25g-common-heading hl-home-heading">
-      <div><p className="ia-kicker"><CalendarDays aria-hidden="true" />{t(EVENTS.week_label_zh, EVENTS.week_label_en)}</p><BilingualTitle as="h2" zh="本周活动" en="This week" t={t} /></div>
+    <div className="hl-home-heading">
+      <div><h2>{t('本周活动', 'This week')}</h2><p><CalendarDays aria-hidden="true" />{t(EVENTS.week_label_zh, EVENTS.week_label_en)}</p></div>
       <a href={href('weekend', 'picks')} className="sb-action">{t(`全部 ${total} 项`, `All ${total}`)}<ArrowRight aria-hidden="true" /></a>
     </div>
     <div className="hl-home-week-row">{items.map(e => {
@@ -87,8 +87,8 @@ export function HomeFood({ t }: { t: T }) {
   const why = picked ? (occasion ? reasonFor(picked, occasion) : null) || picked.occasions[0] : null;
   const occ = occasion ? occasions.find(o => o.id === occasion) : null;
   return <section className="hl-home-band hl-home-food" aria-label={t('屯里食堂', 'Tron Eats')} data-testid="home-food"><div className="sb-container">
-    <div className="v25g-common-heading hl-home-heading">
-      <div><p className="ia-kicker">{t(`${total} 家餐厅，按场合找，不打分`, `${total} places by occasion, no scores`)}</p><BilingualTitle as="h2" zh="屯里食堂" en="Tron Eats" t={t} /></div>
+    <div className="hl-home-heading">
+      <h2>{t('屯里食堂', 'Tron Eats')}</h2>
       <a href={href('living', 'dining')} className="sb-action">{t('去食堂', 'Open Tron Eats')}<ArrowRight aria-hidden="true" /></a>
     </div>
     <div className="hl-eats-grid">

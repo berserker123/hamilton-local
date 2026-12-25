@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Briefcase, Car, Hammer, House, MapPin, PawPrint, Phone, Plus, Truck } from 'lucide-react';
 import { GOSPLIT_GO_PATH } from './gosplit-config.mjs';
 import PETS from './pets-v25.json';
-import { BilingualTitle } from './BilingualTitle';
 import { href } from './site-routes.mjs';
 import { servicesJoinHref, servicesJoinIsExternal } from './services-config';
 
@@ -34,8 +33,8 @@ function Join({ t, className = 'sb-action' }: { t: T; className?: string }) {
 }
 
 function Heading({ t }: { t: T }) {
-  return <div className="v25g-common-heading hl-home-heading">
-    <div><p className="ia-kicker">{t('找师傅、找小店、找宠物服务', 'Trades, shops and pet care')}</p><BilingualTitle as="h2" zh="便民黄页" en="Local Services" t={t} /></div>
+  return <div className="hl-home-heading">
+    <h2>{t('便民黄页', 'Local Services')}</h2>
     <a href={href('services', 'daily')} className="sb-action">{t('翻黄页', 'Open the directory')}<ArrowRight aria-hidden="true" /></a>
   </div>;
 }
