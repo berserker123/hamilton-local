@@ -46,6 +46,8 @@ Day is oatmeal canvas, basalt ink, and clay. Night is charcoal with a light ink.
 
 Text never sits on the bare photograph. Titles, lists, and notes sit on a solid surface, or on a dark scrim that keeps the text readable. Section heroes may sit over the page photograph only with that scrim.
 
+The homepage uses the same fixed photograph and sheet as the section pages, below the hero (Frank, 2026-12-25). Its photo is the home entry in section-photos.json.
+
 Page backgrounds run continuously from the header to the footer. No extra colour band between the content and the footer.
 
 Footnotes, photo credits, and the “发现信息有误？告诉我们” link share the left edge and width of the cards above them.

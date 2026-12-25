@@ -3956,6 +3956,12 @@ html body .ia-root .wa:not(.pv) .wa-price.is-faded {
 }
 html body .ia-root .v20-cord-hint { display: none; }
 
+/* Home: the hero, then the same sheet over a fixed photograph as the section pages (Frank 2026-12-25). */
+html body .ia-root.ia-photo-page .sb-hero { z-index: 1; }
+.hl-home-sheet { position: relative; z-index: 1; width: 100%; max-width: 1320px; margin: 40px auto 0; padding-bottom: 40px; border: 1px solid color-mix(in srgb, var(--hl-ink) 10%, transparent); border-radius: 28px; background: var(--hl-canvas); box-shadow: 0 16px 36px rgba(20, 16, 12, .16); overflow: clip; }
+html[data-theme="night"] .hl-home-sheet { border-color: rgba(243, 239, 230, .12); box-shadow: 0 16px 36px rgba(0, 0, 0, .35); }
+@media (max-width: 700px) { .hl-home-sheet { margin-top: 20px; padding-bottom: 28px; border-radius: 22px; } }
+
 /* Section pages: one fixed photograph. The title sits on a dark scrim.
    The tabs and list sit in one sheet that scrolls over it. */
 html body .ia-root.ia-photo-page { background: transparent; }
