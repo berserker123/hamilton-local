@@ -3987,6 +3987,8 @@ html body .ia-root.ia-photo-page .ia-fixed-photo::after {
     linear-gradient(180deg, rgba(16, 12, 10, .82) 0%, rgba(16, 12, 10, .66) 160px, rgba(16, 12, 10, .28) 300px, rgba(16, 12, 10, 0) 460px),
     linear-gradient(90deg, rgba(16, 12, 10, .5) 0%, rgba(16, 12, 10, 0) 58%);
 }
+/* Kids: raise the balloons so the sloth and the tiger clear the sheet. */
+@media (min-width: 701px) { html body .ia-root.ia-photo-page[data-route="kids"] .ia-fixed-photo img { height: 128%; max-width: none; object-position: 100% 50%; transform: translateY(-21.8%); } }
 /* Home has no title on the photograph, so it needs no title scrim. */
 html body .ia-root.ia-photo-page[data-route="home"] .ia-fixed-photo::after { background: rgba(16, 12, 10, .1); }
 html[data-theme="night"] body .ia-root.ia-photo-page[data-route="home"] .ia-fixed-photo::after { background: rgba(16, 12, 10, .45); }

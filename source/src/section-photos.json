@@ -14,16 +14,17 @@
   },
   {
     "route": "kids",
-    "id": "kids-lake",
-    "file": "hamilton-lake.webp",
-    "zh": "汉密尔顿湖",
-    "en": "Hamilton Lake (Lake Rotoroa)",
-    "author": "Emily Walker",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lake_Rotoroa_Hamilton_Lake_(175002898).jpg",
-    "changesZh": "沿用站内已授权的汉密尔顿湖照片，作为亲子遛娃页的固定背景。未改色。",
-    "changesEn": "Existing licensed Hamilton Lake photograph, used as the fixed background on Kids & Family. Colours were not regraded."
+    "id": "kids-balloons",
+    "file": "kids-balloons.webp",
+    "zh": "湖上热气球",
+    "en": "Balloons over the lake",
+    "author": "Hamilton Local",
+    "license": "AI",
+    "licenseUrl": "",
+    "source": "/wallpapers/",
+    "generated": true,
+    "changesZh": "AI 生成图，也在站内壁纸页提供。缩小并转为 WebP。",
+    "changesEn": "AI-generated picture, also offered on the wallpapers page. Resized and converted to WebP."
   },
   {
     "route": "services",
