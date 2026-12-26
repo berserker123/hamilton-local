@@ -17,10 +17,11 @@ test('every Boxing Day item has a price, a retailer link, a photo and a reason',
     assert.ok(fs.existsSync(`public/photos/boxing-day/${i.id}.webp`), i.id + ' photo');
     assert.ok(fs.existsSync(`../photos/boxing-day/${i.id}.webp`), i.id + ' root photo');
     if (i.wasKind === 'typical') assert.ok(['JB Hi-Fi', 'Noel Leeming', 'Harvey Norman', 'PB Tech', 'Farmers'].includes(i.wasStore), i.id + ' must name a major store for its usual price');
+    if (i.cat === 'games') assert.ok(['ps5', 'switch', 'xbox', 'pc'].includes(i.plat), i.id + ' needs a platform');
     if (i.v === 'skip') assert.ok(i.wasKind === 'typical' && i.price >= i.was, i.id + ' must not be cheaper than usual');
     else assert.ok(i.price < i.was, i.id + ' must be cheaper');
   }
-  for (const c of cats) assert.ok(DATA.items.some(i => i.cat === c), c + ' is empty');
+  for (const c of cats) assert.ok(DATA.items.some(i => i.cat === c) || (c === 'digital' && DATA.plans.length > 0), c + ' is empty');
 });
 
 test('Boxing Day holds the seasonal tab from 24 December to 11 January, NZ time', async () => {
