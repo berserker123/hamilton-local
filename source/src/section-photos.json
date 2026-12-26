@@ -1,16 +1,17 @@
 [
   {
     "route": "living",
-    "id": "living-gardens",
-    "file": "hamilton-gardens.webp",
-    "zh": "汉密尔顿花园意大利文艺复兴园",
-    "en": "Italian Renaissance Garden, Hamilton Gardens",
-    "author": "Daderot",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Italian_Renaissance_Garden_-_Hamilton_Gardens_-_Hamilton,_NZ_-_DSC06549.jpg",
-    "changesZh": "沿用站内已授权的花园照片，作为本地生活页的固定背景。未改色。",
-    "changesEn": "Existing licensed gardens photograph, used as the fixed background on Local Living. Colours were not regraded."
+    "id": "living-chinese-garden",
+    "file": "living-chinese-garden.webp",
+    "zh": "中国园",
+    "en": "Chinese garden",
+    "author": "Hamilton Local",
+    "license": "AI",
+    "licenseUrl": "",
+    "source": "/wallpapers/",
+    "generated": true,
+    "changesZh": "AI 生成图，也在站内壁纸页提供。缩小并转为 WebP。",
+    "changesEn": "AI-generated picture, also offered on the wallpapers page. Resized and converted to WebP."
   },
   {
     "route": "kids",
@@ -129,6 +130,19 @@
     "license": "Pexels License",
     "licenseUrl": "https://www.pexels.com/license/",
     "source": "https://www.pexels.com/video/aerial-view-of-hamilton-at-sunset-new-zealand-34974599/",
+    "changesZh": "站内其他卡片使用。缩小并转为 WebP。",
+    "changesEn": "Used on other cards on this site. Resized and converted to WebP."
+  },
+  {
+    "route": "",
+    "id": "living-gardens",
+    "file": "hamilton-gardens.webp",
+    "zh": "汉密尔顿花园意大利文艺复兴园",
+    "en": "Italian Renaissance Garden, Hamilton Gardens",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Italian_Renaissance_Garden_-_Hamilton_Gardens_-_Hamilton,_NZ_-_DSC06549.jpg",
     "changesZh": "站内其他卡片使用。缩小并转为 WebP。",
     "changesEn": "Used on other cards on this site. Resized and converted to WebP."
   }
