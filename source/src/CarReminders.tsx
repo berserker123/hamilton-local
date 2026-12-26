@@ -74,11 +74,12 @@ export function CarReminders({ t, config = CAR_CONFIG, initialToken }: { t: T; c
     soon: ['提醒服务还在准备中，开通后这里就能登记。', 'Reminders are not open yet. You will be able to sign up here soon.'],
     invalid: ['请输入有效的邮箱地址。', 'Please enter a valid email address.'],
     no_month: ['每辆车至少选一个到期月份。', 'Choose at least one due month for each vehicle.'],
+    busy: ['今天登记的人太多了，请明天再试。', 'Too many sign-ups today. Please try again tomorrow.'],
     error: ['没提交成功，请稍后再试。', 'Something went wrong. Please try again later.'],
     expired: ['这个链接已失效。重新登记一次就好。', 'This link has expired. Please sign up again.'],
   };
   const msg = messages[state];
-  const isError = ['invalid', 'no_month', 'error', 'expired'].includes(state);
+  const isError = ['invalid', 'no_month', 'busy', 'error', 'expired'].includes(state);
 
   return <section id="tool-car" className="v25g-tools hl-car">
     <div className="v25-directory-heading v25g-heading">

@@ -3,7 +3,7 @@ import CONFIG from './data/car-reminders.json';
 
 export type CarConfig = { apiBase: string; leadMonths: number[] };
 export type CarRow = { label: string; wofMonth: string; wofYear: string; regoMonth: string; regoYear: string };
-export type CarResult = 'ok' | 'soon' | 'invalid' | 'no_month' | 'error';
+export type CarResult = 'ok' | 'soon' | 'invalid' | 'no_month' | 'busy' | 'error';
 type FetchLike = (url: string, init?: { method?: string; headers?: Record<string, string>; body?: string }) => Promise<{ ok: boolean; status: number; json: () => Promise<any> }>;
 
 export const CAR_CONFIG = CONFIG as CarConfig;
@@ -49,6 +49,7 @@ export async function subscribeCars(config: CarConfig, email: string, rows: CarR
   if (!config.apiBase) return 'soon';
   try {
     const res = await post(config, '/subscribe', { email: email.trim(), vehicles: toPayload(rows), website: honeypot, lang }, fetchImpl);
+    if (res.status === 429) return 'busy';
     return res.ok ? 'ok' : 'error';
   } catch { return 'error'; }
 }

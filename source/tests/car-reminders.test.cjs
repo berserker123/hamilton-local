@@ -230,3 +230,59 @@ test('migration adds the language column to a database made with the first schem
   db.exec(fs.readFileSync(dir+'/migrations/0002_lang.sql','utf8'));
   assert.ok(db.prepare('PRAGMA table_info(subscribers)').all().some(c=>c.name==='lang'));
 });
+
+// 限流（2026-12-26）
+const sub=(call,email,ip)=>call('/subscribe',{method:'POST',headers:ip?{'CF-Connecting-IP':ip}:{},body:JSON.stringify({email,vehicles:[{wofMonth:5}]})});
+
+test('one IP can sign up at most 5 times an hour; other IPs are not affected; no raw IP is stored',async()=>{
+  const {DB,sent,call}=setup();
+  for(let i=0;i<5;i++)assert.equal((await sub(call,`u${i}@example.com`,'203.0.113.7')).status,200);
+  const blocked=await sub(call,'u5@example.com','203.0.113.7');
+  assert.equal(blocked.status,429);
+  assert.equal((await blocked.json()).error,'rate_limited');
+  assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM subscribers WHERE email='u5@example.com'").get().n,0);
+  assert.equal(sent.length,5);
+  assert.equal((await sub(call,'v@example.com','198.51.100.2')).status,200);
+  const dump=JSON.stringify(DB.db.prepare('SELECT * FROM rate_hits').all());
+  assert.ok(!dump.includes('203.0.113.7')&&!dump.includes('198.51.100.2'));
+});
+
+test('confirmation emails stop at 30 a day across all IPs, and nothing is saved once the cap is hit',async()=>{
+  const {DB,sent,call}=setup();
+  for(let i=0;i<30;i++)assert.equal((await sub(call,`c${i}@example.com`,`10.0.${i}.1`)).status,200);
+  const busy=await sub(call,'late@example.com','10.9.9.9');
+  assert.equal(busy.status,429);
+  assert.equal((await busy.json()).error,'busy');
+  assert.equal(sent.length,30);
+  assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM subscribers WHERE email='late@example.com'").get().n,0);
+});
+
+test('reminders use what is left of the 95-a-day budget after confirmation emails',async()=>{
+  const {DB,env,sent}=setup();
+  const now=nz(2026,12,20), day='2026-12-20';
+  DB.db.prepare("INSERT INTO send_log (day, kind, count) VALUES (?, 'confirm', 93)").run(day);
+  for(let i=0;i<4;i++){
+    DB.db.prepare("INSERT INTO subscribers (email, token, lang, confirmed_at, created_at) VALUES (?, ?, 'zh', ?, ?)").run(`r${i}@example.com`,String(i).padStart(48,'a'),day,day);
+    DB.db.prepare('INSERT INTO vehicles (subscriber_id, wof_month) VALUES (?, 1)').run(i+1);
+  }
+  const r=await worker.runReminders(env,now);
+  assert.equal(r.emails,2);
+  assert.equal(sent.length,2);
+  assert.equal(DB.db.prepare("SELECT count FROM send_log WHERE kind='reminder'").get().count,2);
+  // 第二天额度恢复，剩下两位补发
+  assert.equal((await worker.runReminders(env,nz(2026,12,21))).emails,2);
+});
+
+test('the page says to try tomorrow when the API answers 429',async()=>{
+  const f=async()=>({ok:false,status:429,json:async()=>({error:'busy'})});
+  assert.equal(await model.subscribeCars({apiBase:'https://x',leadMonths:[1,0]},'a@b.co',[{...model.emptyRow(),wofMonth:'3'}],'',f),'busy');
+});
+
+test('rate-limit migration creates its tables on a database made before it',()=>{
+  const db=new DatabaseSync(':memory:');
+  const full=fs.readFileSync(dir+'/schema.sql','utf8');
+  db.exec(full.slice(0,full.indexOf('-- 限流')));
+  db.exec(fs.readFileSync(dir+'/migrations/0003_rate_limit.sql','utf8'));
+  const names=db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(r=>r.name);
+  assert.ok(names.includes('rate_hits')&&names.includes('send_log'));
+});
