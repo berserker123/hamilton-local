@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Ban, Footprints, House, ShoppingBag, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Ban, Footprints, Gamepad2, House, ShoppingBag, Smartphone } from 'lucide-react';
 import DATA from './data/boxing-day.json';
 import { BOXING_END, isBoxingDay, isFestivePeriod, nzDateString } from './festive-window.mjs';
 import { href } from './site-routes.mjs';
 
 type T = (zh: string, en: string) => string;
 type Verdict = 'go' | 'home' | 'skip' | 'virtual';
-type Item = { id: string; v: Verdict; cat: string; zh: string; en: string; store: string; price: number; was: number; wasKind: string; wasStore?: string; url: string; whyZh: string; whyEn: string; until?: string };
+type Item = { id: string; v: Verdict; cat: string; plat?: string; zh: string; en: string; store: string; price: number; was: number; wasKind: string; wasStore?: string; url: string; whyZh: string; whyEn: string; until?: string };
 type Start = { at: string; day?: boolean; end?: string; store: string; zh: string; en: string; url: string };
 
 const money = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-NZ') : n.toFixed(2));
@@ -29,13 +29,17 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
   const total = (v: Verdict) => live.filter(i => i.v === v).length + (v === 'virtual' ? plans.length : 0);
   const jumps = ([['go', t('值得跑一趟', 'Worth the trip')], ['home', t('在家下单', 'Order from home')], ['virtual', t('不用等快递', 'Nothing to ship')], ['skip', t('这次别买', 'Skip it')]] as [Verdict, string][]).filter(([v]) => total(v) > 0);
 
+  const platforms: [string, string][] = [['ps5', 'PS5'], ['switch', 'Switch'], ['xbox', 'Xbox'], ['pc', t('电脑 PC', 'PC')]];
+  const platName = (i: Item) => platforms.find(([id]) => id === i.plat)?.[1];
+
   const card = (i: Item) => <li key={i.id}><a className="bd-item" href={i.url} {...out}>
     <img src={`/photos/boxing-day/${i.id}.webp`} alt="" width="150" height="150" loading="lazy" />
     <span className="bd-item-text">
-      <span className="bd-store">{i.store}</span>
+      <span className="bd-store">{i.store}{i.plat && ` · ${i.store === platName(i) ? '' : platName(i) + ' '}${i.v === 'virtual' ? t('下载版', 'download') : t('实体版', 'boxed')}`}</span>
       <strong>{zh ? i.zh : i.en}</strong>
       <span className="bd-price">{money(i.price)}<small>{i.wasKind === 'typical'
         ? (i.v === 'skip' ? t(`${i.wasStore} 平时 ${money(i.was)}`, `usually ${money(i.was)} at ${i.wasStore}`) : <>{t(`${i.wasStore} 平时 `, `${i.wasStore} usually `)}<s>{money(i.was)}</s></>)
+        : i.wasKind === 'eshop' ? t(`${i.wasStore} 卖 ${money(i.was)}`, `${money(i.was)} on ${i.wasStore}`)
         : <>{t('标价 ', 'listed ')}<s>{money(i.was)}</s></>}</small></span>
       <span className="bd-why">{zh ? i.whyZh : i.whyEn}</span>
     </span>
@@ -57,9 +61,13 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
         <strong>{s.store}</strong><span>{zh ? s.zh : s.en}</span></a></li>; })}</ol>
     </div>}
 
-    <div className="bd-cats" role="group" aria-label={t('按品类看', 'By category')}>{[['all', '全部', 'All'], ...DATA.cats].map(([id, z, e]) =>
+    <div className="bd-cats" role="group" aria-label={t('按品类看', 'By category')}>{[['all', '全部', 'All'], ...DATA.cats.filter(([id]) => live.some(i => i.cat === id) || (id === 'digital' && plans.length > 0))].map(([id, z, e]) =>
       <button key={id} type="button" aria-pressed={cat === id} onClick={() => setCat(id)}>{zh ? z : e}</button>)}</div>
 
+    {cat === 'games' ? <section aria-labelledby="bd-games">
+      <div className="bd-head"><span className="bd-mark bd-mark-virtual" aria-hidden="true"><Gamepad2 /></span><div><h3 id="bd-games">{t('游戏，按你的主机找', 'Games, by console')}</h3><p>{t('实体版要主机有光驱或卡槽，PS5 数字版用不了光盘。下载版买了直接下载。', 'Boxed games need a disc drive or card slot, so discs won’t work on a PS5 Digital Edition. Downloads are ready once you buy.')}</p></div></div>
+      {platforms.map(([id, name]) => { const list = shown.filter(i => i.plat === id); return list.length > 0 && <React.Fragment key={id}><h4>{name}</h4><ul className="bd-grid bd-grid-games">{list.map(card)}</ul></React.Fragment>; })}
+    </section> : <>
     {of('go').length > 0 && <section aria-labelledby="bd-go">
       {head('go', <Footprints />, t('值得跑一趟', 'Worth the trip'), t('东西便宜，运费不便宜，顺路去店里拿最划算。到店前先在商品页看有没有货。', 'Cheap items where the shipping isn’t. Check stock on the product page before you go.'))}
       <ul className="bd-grid">{of('go').map(card)}</ul>
@@ -78,6 +86,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
       {head('skip', <Ban />, t('这次别买', 'Skip it this time'), t('跟平时比没降，有的还更贵。', 'No cheaper than usual, and some cost more.'))}
       <ul className="bd-grid bd-grid-skip">{of('skip').map(card)}</ul>
     </section>}
+    </>}
     {shown.length === 0 && !showPlans && <p className="bd-note">{t('这一类暂时没有。', 'Nothing in this category right now.')}</p>}
 
     <div className="bd-two">
@@ -89,7 +98,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
         <p className="bd-note">{t('付款前打开便宜那家的商品页给店员看，能不能谈成由店里决定。', 'Show staff the cheaper product page before you pay; the store decides.')}</p></div>
     </div>
 
-    <p className="bd-foot">{t('「平时」是同款近 3 个月市场最低价的中位数；「标价」是店家自己写的原价，我们没有核过。', '“Usually” is the median of the lowest market price over about the last 3 months. “Listed” is the store’s own original price, which we haven’t verified.')}{isFestivePeriod(now) && <> <a href={href('living', 'festive')}>{t('看圣诞好价', 'See Festive deals')}</a></>}</p>
+    <p className="bd-foot">{t('「标价」是店家自己写的原价，我们没有核过。', '“Listed” is the store’s own original price, which we haven’t verified.')}{isFestivePeriod(now) && <> <a href={href('living', 'festive')}>{t('看圣诞好价', 'See Festive deals')}</a></>}</p>
   </section>;
 }
 
