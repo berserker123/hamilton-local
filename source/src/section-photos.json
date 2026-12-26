@@ -42,7 +42,7 @@
   {
     "route": "tools",
     "id": "tools-river-mist",
-    "file": "home-river-mist.webp",
+    "file": "tools-river-mist.webp",
     "zh": "怀卡托河晨雾",
     "en": "Mist on the Waikato River",
     "author": "Hamilton Local",
@@ -68,10 +68,10 @@
   },
   {
     "route": "home",
-    "id": "home-river-mist",
-    "file": "home-river-mist.webp",
-    "zh": "怀卡托河晨雾",
-    "en": "Mist on the Waikato River",
+    "id": "home-farmland",
+    "file": "home-farmland.webp",
+    "zh": "怀卡托牧场绿野",
+    "en": "Waikato farmland",
     "author": "Hamilton Local",
     "license": "AI",
     "licenseUrl": "",
