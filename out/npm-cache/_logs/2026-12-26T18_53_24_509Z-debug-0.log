@@ -1,0 +1,41 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.20.0
+2 info using node@v26.13.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:F:\Claude Code\hl-home-redesign\source\.npmrc
+5 silly config load:file:C:\Users\zifan\.npmrc
+6 silly config load:file:C:\Users\zifan\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm exec tsc --noEmit -p .
+8 verbose argv "exec" "--" "tsc" "--noEmit" "-p" "."
+9 verbose logfile logs-max:10 dir:F:\Claude Code\hl-home-redesign\out\npm-cache\_logs\2026-12-26T18_53_24_509Z-
+10 verbose logfile F:\Claude Code\hl-home-redesign\out\npm-cache\_logs\2026-12-26T18_53_24_509Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4395630592 maxSize:1098907648 maxEntrySize:549453824
+13 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+14 http fetch GET 200 https://registry.npmjs.org/npm 78ms
+15 http fetch GET 200 https://registry.npmjs.org/tsc 192ms (cache miss)
+16 silly packumentCache heap:4395630592 maxSize:1098907648 maxEntrySize:549453824
+17 silly packumentCache heap:4395630592 maxSize:1098907648 maxEntrySize:549453824
+18 warn exec The following package was not found and will be installed: tsc@2.0.4
+19 silly idealTree buildDeps
+20 silly fetch manifest tsc@2.0.4
+21 silly packumentCache full:https://registry.npmjs.org/tsc cache-miss
+22 http fetch GET 200 https://registry.npmjs.org/tsc 173ms (cache miss)
+23 silly packumentCache full:https://registry.npmjs.org/tsc set size:undefined disposed:false
+24 silly placeDep ROOT tsc@2.0.4 OK for:  want: 2.0.4
+25 silly reify moves {}
+26 http cache tsc@https://registry.npmjs.org/tsc/-/tsc-2.0.4.tgz 0ms (cache hit)
+27 silly tarball no local data for tsc@https://registry.npmjs.org/tsc/-/tsc-2.0.4.tgz. Extracting by manifest.
+28 http fetch GET 200 https://registry.npmjs.org/tsc/-/tsc-2.0.4.tgz 22ms (cache miss)
+29 warn deprecated tsc@2.0.4: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+30 verbose cwd F:\Claude Code\hl-home-redesign\source
+31 verbose os Windows_NT 10.0.26300
+32 verbose node v26.13.0
+33 verbose npm  v11.20.0
+34 notice
+34 notice New major version of npm available! 11.20.0 -> 12.2.3
+34 notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+34 notice To update run: npm install -g npm@12.2.3
+34 notice  { force: true, Symbol(proc-log.meta): true }
+35 verbose exit 1
+36 verbose code 1

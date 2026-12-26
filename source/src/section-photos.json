@@ -66,15 +66,16 @@
   },
   {
     "route": "home",
-    "id": "home-river",
-    "file": "river-hamilton-gardens.webp",
-    "zh": "汉密尔顿花园的怀卡托河",
-    "en": "Waikato River at Hamilton Gardens",
-    "author": "Daderot",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:River_-_Hamilton_Gardens_-_Hamilton,_NZ_-_DSC06553.jpg",
-    "changesZh": "缩小并转为 WebP，作为首页的固定背景。未改色。",
-    "changesEn": "Resized and converted to WebP, used as the fixed background on the homepage. Colours were not regraded."
+    "id": "home-river-mist",
+    "file": "home-river-mist.webp",
+    "zh": "怀卡托河晨雾",
+    "en": "Mist on the Waikato River",
+    "author": "Hamilton Local",
+    "license": "AI",
+    "licenseUrl": "",
+    "source": "/wallpapers/",
+    "generated": true,
+    "changesZh": "AI 生成图，也在站内壁纸页提供。缩小并转为 WebP。",
+    "changesEn": "AI-generated picture, also offered on the wallpapers page. Resized and converted to WebP."
   }
 ]
