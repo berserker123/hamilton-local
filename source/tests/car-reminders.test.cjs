@@ -202,7 +202,7 @@ test('payload drops a year when its month is cleared and round-trips server rows
 });
 
 test('/tools/car/ is a tool tab with its own Chinese title',async()=>{
-  const {PAGES}=await import(path.resolve('src/site-routes.mjs'));
+  const {PAGES}=await import(require('node:url').pathToFileURL(path.resolve('src/site-routes.mjs')).href);
   const page=PAGES.find(p=>p.path==='/tools/car/');
   assert.ok(page);
   assert.match(page.zh.title,/WOF 和 Rego 到期中文邮件提醒/);
@@ -226,7 +226,7 @@ test('English sign-ups get English emails and English manage links',async()=>{
 
 test('migration adds the language column to a database made with the first schema',()=>{
   const db=new DatabaseSync(':memory:');
-  db.exec(fs.readFileSync(dir+'/schema.sql','utf8').replace("  lang TEXT NOT NULL DEFAULT 'zh',     -- 邮件语言：zh / en，跟登记时的网页语言\n",''));
+  db.exec(fs.readFileSync(dir+'/schema.sql','utf8').replace(/\r\n/g,'\n').replace("  lang TEXT NOT NULL DEFAULT 'zh',     -- 邮件语言：zh / en，跟登记时的网页语言\n",''));
   db.exec(fs.readFileSync(dir+'/migrations/0002_lang.sql','utf8'));
   assert.ok(db.prepare('PRAGMA table_info(subscribers)').all().some(c=>c.name==='lang'));
 });
