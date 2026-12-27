@@ -76,7 +76,7 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
         <strong>{zh ? d.zh : d.en}</strong>
         <span className="hl-deal-row is-best"><span>{chainOf(d.store)}</span><b>{money(d.price)}{d.unit && <small>{d.unit}</small>}</b></span>
         {d.vs != null && d.vsZh ? <span className="hl-deal-row"><span>{vsLabel(d, zh)}</span><span>{money(d.vs)}</span></span>
-          : <span className="hl-deal-row is-special"><span>{t('本周传单特价', 'Mailer special')}</span></span>}
+          : <span className="hl-deal-row is-special"><span>{d.store === 'The Warehouse' ? t('门店日常价', 'Regular price') : t('本周传单特价', 'Mailer special')}</span></span>}
         {(save || d.until) && <span className="hl-deal-meta">{save && <em>{zh ? '省' : 'Save'} {money(save)}{d.unit}</em>}{d.until && <span>{zh ? `到 ${day(d.until)}` : `to ${enDay(d.until)}`}</span>}</span>}
       </span>
     </Box></li>;

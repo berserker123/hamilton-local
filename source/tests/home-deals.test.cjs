@@ -53,25 +53,39 @@ const render=(mod,lang)=>renderToStaticMarkup(React.createElement(mod.HomeDeals,
 test('a mailer "was" price shows the saving, and an item with no comparison price has none',()=>{
   assert.equal(saving({price:7.99,vsZh:'传单原价',vsEn:'Mailer was',vs:13.6}),5.61);
   assert.equal(saving({price:5.99}),null);
+  assert.equal(saving({price:3.99,vsZh:'特价前',vsEn:'Was',vs:4.49}),0.5);
   assert.equal(saving({price:5.99,vsZh:'传单原价',vs:5.99}),null);
 });
 
-test('this week shows the Woolworths-only notice, only Woolworths prices from saleId 14482, and no empty 家电家居 tab or 先别急',async ()=>{
+test('this week shows Woolworths, The Warehouse and FreshChoice, with the offline notice and no empty 家电家居 tab or 先别急',async ()=>{
   assert.equal(DEALS.from,'2026-12-28');assert.equal(DEALS.to,'2027-01-03');
-  for(const d of DEALS.groups[0].buy){
-    assert.equal(d.store,'Woolworths',d.zh);
+  const buy=DEALS.groups[0].buy;
+  assert.deepEqual(buy.slice(0,44).map(d=>d.store),Array(44).fill('Woolworths'));
+  for(const d of buy.slice(0,44)){
     assert.equal(d.url,'https://www.woolworths.co.nz/#view=catalogue2&saleId=14482',d.zh);
     if(d.vs!=null){assert.equal(d.vsZh,'传单原价',d.zh);assert.ok(d.vs>d.price,d.zh);}
   }
+  const stores=new Set(buy.map(d=>d.store));
+  assert.deepEqual([...stores].sort(),['FreshChoice','The Warehouse','Woolworths']);
+  for(const d of buy.slice(44)){
+    assert.ok(d.store==='The Warehouse'||d.store==='FreshChoice',d.zh);
+    const host=d.store==='The Warehouse'?'https://www.thewarehouse.co.nz/p/':'https://bormanroad.store.freshchoice.co.nz/lines/';
+    assert.ok(d.url.startsWith(host),d.zh);
+    if(d.store==='FreshChoice'){assert.equal(d.vsZh,'特价前',d.zh);assert.ok(d.vs>d.price,d.zh);}
+    if(d.vs!=null)assert.ok(d.vs>d.price,d.zh);
+  }
+  assert.match(DEALS.notice.zh,/The Warehouse/);
+  assert.match(DEALS.notice.zh,/FreshChoice/);
+  assert.match(DEALS.notice.zh,/PAK'nSAVE 和 New World/);
   const mod=await loadHome();
   const zh=onDay('2026-12-28',()=>render(mod,'zh'));
   assert.match(zh,/data-testid="deals-notice"/);
   assert.ok(zh.includes(DEALS.notice.zh.replace(/'/g,'&#x27;')));
   assert.match(zh,/hl-deals-cards/);
   assert.doesNotMatch(zh,/家电家居|先别急|hl-deals-wait|\$NaN|\$undefined|deals-pause/);
-  assert.doesNotMatch(zh,/PAK'nSAVE 卖|New World 卖|The Warehouse/);
+  assert.doesNotMatch(zh,/PAK'nSAVE 卖|New World 卖/);
   for(const c of ['肉类','蔬果','冷藏冷冻','零食饮料','米面调料','日用'])assert.ok(zh.includes(c),c);
-  const noVs=DEALS.groups[0].buy.slice(0,8).filter(d=>d.vs==null).length;
+  const noVs=buy.slice(0,8).filter(d=>d.vs==null).length;
   assert.equal((zh.match(/本周传单特价/g)||[]).length,noVs,'first screen shows the mailer-special label for items without a comparison price');
   assert.doesNotMatch(zh,/传单原价<\/span><span>\$(0|NaN)/);
   const en=onDay('2026-12-28',()=>render(mod,'en'));

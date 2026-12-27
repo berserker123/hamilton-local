@@ -13,7 +13,7 @@ export function saving(deal: Deal): number | null {
   if (deal.vs == null || deal.vsZh == null) return null;
   const label = vsLabel(deal, true);
   // 2026-12-28: a Woolworths-only week compares with the mailer's own "was" price (price + the printed Save).
-  if (label === '传单原价') { const c = Math.round(deal.vs * 100) - Math.round(deal.price * 100); return c > 0 ? c / 100 : null; }
+  if (label === '传单原价' || label === '特价前') { const c = Math.round(deal.vs * 100) - Math.round(deal.price * 100); return c > 0 ? c / 100 : null; }
   const shop = /^[A-Za-z' ]+$/.test(label) || label === 'Mitre 10' || label === '别家';
   const cents = Math.round(deal.vs * 100) - Math.round(deal.price * 100);
   return shop && cents > 0 ? cents / 100 : null;
