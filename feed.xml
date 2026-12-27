@@ -8,109 +8,249 @@
 <atom:link href="https://hamiltonlocal.nz/feed.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>Thu, 24 Dec 2026 11:00:00 GMT</lastBuildDate>
 <item>
-<title>圣诞老人小屋 Santa’s Grotto / Santa’s Grotto</title>
-<link>https://www.lovethecentre.co.nz/events/santas-grotto/</link>
-<guid isPermaLink="false">hl-event-santas-grotto-2026-1221</guid>
+<title>Garden Place 大圣诞树 SkyCity Christmas Tree / SkyCity Hamilton Christmas Tree</title>
+<link>https://www.lovethecentre.co.nz/events/skycity-hamilton-christmas-tree/</link>
+<guid isPermaLink="false">hl-event-garden-place-christmas-tree-2026-1228</guid>
 <category>周末活动</category>
-<description>2026-12-21 – 2026-12-24 · Daily 10:00–12:00 · Central Library, 9 Garden Place · 免费</description>
+<description>2026-12-28 – 2027-01-03 · Daily · Garden Place · 免费</description>
 </item>
 <item>
-<title>GLOtron 发光迷宫 GLOtron! / GLOtron! glow-in-the-dark maze</title>
-<link>https://www.glowshow.co.nz/glotron</link>
-<guid isPermaLink="false">hl-event-glotron-2026-1221</guid>
+<title>中央图书馆夜间灯光秀 Nightly Light Show / Nightly Light Show at Central Library</title>
+<link>https://hamiltonlibraries.co.nz/location-and-hours/central-library</link>
+<guid isPermaLink="false">hl-event-central-library-light-show-2026-1228</guid>
 <category>周末活动</category>
-<description>2026-12-21 – 2026-12-27 · Daily 11:00–14:55 · Centre Place, Level 1, 501 Victoria Street · 成人 17.50 / 儿童 15.50 纽币</description>
-</item>
-<item>
-<title>花园夏日寻宝 Summer Scavenger Hunt in the Gardens / Summer Scavenger Hunt in the Gardens</title>
-<link>https://hamiltonlibraries.co.nz/all-events/whats-on/summer-scavenger-hunt</link>
-<guid isPermaLink="false">hl-event-library-summer-scavenger-hunt-2026-1221</guid>
-<category>周末活动</category>
-<description>2026-12-21 – 2026-12-24 · Library hours 9:30–17:30 · Hamilton Gardens Gate 2 (Hillcrest Library pop-up), Cobham Drive · 免费</description>
-</item>
-<item>
-<title>剑桥圣诞暮光街市 Christmas Twilight Market / Christmas Twilight Market (Cambridge)</title>
-<link>https://www.eventfinda.co.nz/2026/empire-street-christmas-twilight-market/waikato</link>
-<guid isPermaLink="false">hl-event-cambridge-christmas-twilight-market-2026</guid>
-<category>周末活动</category>
-<description>2026-12-22 · 16:00–19:00 · Empire Street · 免费入场</description>
-</item>
-<item>
-<title>剑桥圣诞暮光农夫市集 Christmas Twilight Farmers’ Market / Christmas Twilight Farmers’ Market (Cambridge)</title>
-<link>https://www.eventfinda.co.nz/2026/cambridge-twilight-farmers-market-20262/cambridge</link>
-<guid isPermaLink="false">hl-event-cambridge-twilight-farmers-market-2026</guid>
-<category>周末活动</category>
-<description>2026-12-23 · 15:00–18:00 · Victoria Square, Victoria Street · 免费入场</description>
-</item>
-<item>
-<title>圣诞快闪派对 Xmas Pop Up Party / Xmas Pop Up Party</title>
-<link>https://www.lovethecentre.co.nz/events/xmas-pop-up-party/</link>
-<guid isPermaLink="false">hl-event-xmas-pop-up-party-2026</guid>
-<category>周末活动</category>
-<description>2026-12-23 · 17:30–21:30 · Garden Place · 免费</description>
-</item>
-<item>
-<title>剑桥赛马场平安夜赛马 Christmas Eve at the Raceway / Christmas Eve at the Raceway</title>
-<link>https://www.cambridgeraceway.co.nz/xmas-eve/</link>
-<guid isPermaLink="false">hl-event-christmas-eve-cambridge-raceway-2026</guid>
-<category>周末活动</category>
-<description>2026-12-24 · 14:00–19:00 · Cambridge Raceway, Taylor Street · 免费入场</description>
-</item>
-<item>
-<title>Waterworld 充气水上乐园 Waterworld Waterpark / Waterworld inflatable waterpark</title>
-<link>https://www.wipeout.co.nz/booking-calendar/lake-karapiro-24-30-december-2026</link>
-<guid isPermaLink="false">hl-event-wipeout-karapiro-2026</guid>
-<category>周末活动</category>
-<description>2026-12-24 – 2026-12-27 · See booking calendar · Lake Karapiro · 需网上订场次</description>
-</item>
-<item>
-<title>节礼日购物 Boxing Day shopping / Boxing Day shopping</title>
-<link>https://www.centreplace.co.nz/en/opening-hours/</link>
-<guid isPermaLink="false">hl-event-boxing-day-shopping-2026</guid>
-<category>周末活动</category>
-<description>2026-12-26 · Centre Place 09:00–18:00; Chartwell 10:00–18:00 · Centre Place / Chartwell (see times) · 免费入场</description>
-</item>
-<item>
-<title>汉密尔顿动物园 Hamilton Zoo / Hamilton Zoo</title>
-<link>https://hamiltonzoo.co.nz/ticket-info</link>
-<guid isPermaLink="false">hl-event-hamilton-zoo-holidays-2026</guid>
-<category>周末活动</category>
-<description>2026-12-26 – 2026-12-27 · 09:30–16:30 (last entry 15:30) · Hamilton Zoo, 183 Brymer Road · 成人 27.50 / 儿童 14 纽币</description>
-</item>
-<item>
-<title>Hamilton Gardens 室内主题园 Enclosed Gardens / Hamilton Gardens Enclosed Gardens</title>
-<link>https://hamiltongardens.co.nz/plan-your-visit-to-hamilton-gardens</link>
-<guid isPermaLink="false">hl-event-hamilton-gardens-holidays-2026</guid>
-<category>周末活动</category>
-<description>2026-12-26 – 2026-12-27 · 10:00–18:00 · Hamilton Gardens, Cobham Drive · 本市居民免费，其他成人 27.50 纽币</description>
-</item>
-<item>
-<title>Zentarge 节礼日音乐会 Zentarge Presents: After Care / Zentarge Presents: After Care</title>
-<link>https://www.eventbrite.co.nz/e/zentarge-presents-after-care-tickets-2004480835137</link>
-<guid isPermaLink="false">hl-event-zentarge-after-care-2026</guid>
-<category>周末活动</category>
-<description>2026-12-26 · 18:00–23:59 · The Local Te Rapa, 36 Bryant Road · 普通票 20 / VIP 50 纽币</description>
+<description>2026-12-28 – 2027-01-03 · Daily · Central Library, 9 Garden Place · 免费</description>
 </item>
 <item>
 <title>乐高圣诞展 Merry Brickmas / Merry Brickmas</title>
 <link>https://hamiltonlibraries.co.nz/all-events/tis-the-season/merry-brickmas</link>
-<guid isPermaLink="false">hl-event-merry-brickmas-2026-1221</guid>
+<guid isPermaLink="false">hl-event-merry-brickmas-2026-1228</guid>
 <category>周末活动</category>
-<description>2026-12-21 – 2026-12-27 · Library opening hours (Sun 09:30–17:00) · Central Library, 9 Garden Place · 免费</description>
+<description>2026-12-29 – 2027-01-03 · Tue &amp; Wed 9:30–17:30, Thu 9:30–20:00, Sun 9:30–17:00 · Central Library, 9 Garden Place · 免费</description>
 </item>
 <item>
-<title>雕塑公园狗狗日 Bring your Dog to the Park Day / Bring your Dog to the Park Day</title>
-<link>https://www.sculpturepark.co.nz/dog-days</link>
-<guid isPermaLink="false">hl-event-sculpture-park-dog-day-2026-12-27</guid>
+<title>夏日摄影与故事展 Love Your Summer, Share Your Summer! / Love Your Summer, Share Your Summer! Exhibition</title>
+<link>https://hamiltonlibraries.co.nz/all-events/whats-on/love-your-summer-share-your-summer-exhibition</link>
+<guid isPermaLink="false">hl-event-library-love-your-summer-exhibition-2026-1228</guid>
 <category>周末活动</category>
-<description>2026-12-27 · 10:00–17:00 · The Sculpture Park at Waitakaruru Arboretum, 207 Scotsman Valley Road · 每人 20 纽币，需预约</description>
+<description>2026-12-29 – 2027-01-03 · Tue &amp; Wed 9:30–17:30, Thu 9:30–20:00, Sun 9:30–17:00 · Central Library, Level 3, 9 Garden Place · 免费</description>
 </item>
 <item>
-<title>花园美食集 Gourmet in the Gardens / Gourmet in the Gardens</title>
-<link>https://hamiltongardens.co.nz/things-to-see-and-do-in-hamilton/whats-on/gourmet-in-the-gardens</link>
-<guid isPermaLink="false">hl-event-gourmet-in-the-gardens-2026-12-27</guid>
+<title>书店史展 Chapters: A Life of Bookstores / Chapters: A Life of Bookstores exhibition</title>
+<link>https://hamiltonlibraries.co.nz/all-events/whats-on/chapters-a-life-of-bookstores-exhibition</link>
+<guid isPermaLink="false">hl-event-library-chapters-bookstores-exhibition-2026-1228</guid>
 <category>周末活动</category>
-<description>2026-12-27 · 16:00–20:00 · Rhododendron Lawn, Hamilton Gardens, Cobham Drive · 免费入场（受天气影响）</description>
+<description>2026-12-29 – 2027-01-03 · Tue &amp; Wed 9:30–17:30, Thu 9:30–20:00, Sun 9:30–17:00 · Te Kete Aronui Rototuna Library, 30 North City Road · 免费</description>
+</item>
+<item>
+<title>毛线编织小组 Dinsdale Magic Circle / Dinsdale Magic Circle (knitting and crochet, 16+)</title>
+<link>https://hamiltonlibraries.co.nz/all-events/whats-on/dinsdale-magic-circle</link>
+<guid isPermaLink="false">hl-event-library-dinsdale-magic-circle-2026-12-29</guid>
+<category>周末活动</category>
+<description>2026-12-29 · 11:00–12:30 · Dinsdale Library · 免费</description>
+</item>
+<item>
+<title>GLOtron 发光迷宫 GLOtron! / GLOtron! glow-in-the-dark maze</title>
+<link>https://www.glowshow.co.nz/glotron</link>
+<guid isPermaLink="false">hl-event-glotron-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 11:00–15:00 (last session 14:20) · Centre Place, Level 1, 501 Victoria Street · 成人 17.50 / 儿童 15.50 纽币</description>
+</item>
+<item>
+<title>汉密尔顿动物园 Hamilton Zoo / Hamilton Zoo</title>
+<link>https://hamiltonzoo.co.nz/ticket-info</link>
+<guid isPermaLink="false">hl-event-hamilton-zoo-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · 09:30–16:30 (last entry 15:30) · Hamilton Zoo, 183 Brymer Road · 成人 27.50 / 儿童 14 纽币</description>
+</item>
+<item>
+<title>Hamilton Gardens 室内主题园 Enclosed Gardens / Hamilton Gardens Enclosed Gardens</title>
+<link>https://hamiltongardens.co.nz/plan-your-visit-to-hamilton-gardens</link>
+<guid isPermaLink="false">hl-event-hamilton-gardens-enclosed-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · 10:00–18:00 · Hamilton Gardens, Cobham Drive · 本市居民免费 / 成人 27.50 纽币</description>
+</item>
+<item>
+<title>编织传承展 Ripoi Anamata, Ripoi Inamata / Ripoi Anamata, Ripoi Inamata</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/ripoi-anamata-ripoi-inamata</link>
+<guid isPermaLink="false">hl-event-ripoi-weaving-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>艺术家展 Diane Prince: Activist Artist / Diane Prince: Activist Artist</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/diane-prince-activist-artist</link>
+<guid isPermaLink="false">hl-event-diane-prince-exhibition-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>艺术与抗议展 Fight The Power, Whawhai ki te Mana / Fight The Power, Whawhai ki te Mana</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/fight-the-power-whawhai-ki-te-mana</link>
+<guid isPermaLink="false">hl-event-fight-the-power-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>Ngaati Hauaa 珍藏展 Whakahokia! / Whakahokia!</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/whakahokia</link>
+<guid isPermaLink="false">hl-event-whakahokia-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>大型编织装置 Hautāmiro: Bound by the Winds / Hautāmiro: Bound by the Winds</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/hautamiro</link>
+<guid isPermaLink="false">hl-event-hautamiro-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>馆藏揭秘展 Collections Unseen / Collections Unseen</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/collections-unseen</link>
+<guid isPermaLink="false">hl-event-collections-unseen-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>徽章展 Tiny Statements: The Power of Badges / Tiny Statements: The Power of Badges</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/iti-te-kupu-nui-te-korero-tiny-statements</link>
+<guid isPermaLink="false">hl-event-iti-te-kupu-badges-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>化石展 Fossil Finds / Fossil Finds</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/fossil-finds</link>
+<guid isPermaLink="false">hl-event-fossil-finds-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>城市历史展 Shaping Hamilton / Shaping Hamilton – Huringa Kirikiriroa</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/shaping-hamilton-huringa-kirikiriroa</link>
+<guid isPermaLink="false">hl-event-shaping-hamilton-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>毛利战船 Te Winika / Te Winika (carved Māori war canoe)</title>
+<link>https://tewharetaonga.nz/whats-on/exhibitions/te-winika</link>
+<guid isPermaLink="false">hl-event-te-winika-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 免费</description>
+</item>
+<item>
+<title>儿童互动科学馆 Exscite / Exscite</title>
+<link>https://tewharetaonga.nz/whats-on/exscite</link>
+<guid isPermaLink="false">hl-event-exscite-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Daily 10:00–17:00 · Te Whare Taonga o Waikato Museum &amp; Gallery, 1 Grantham Street · 成人 6 / 儿童 11 纽币</description>
+</item>
+<item>
+<title>Northern Brave 主场板球双赛 / Super Smash cricket: Northern Brave v Central</title>
+<link>https://ndcricket.flicket.co.nz/events/91cddf5d-2d90-404c-977d-68b6058dbf0e</link>
+<guid isPermaLink="false">hl-event-northern-brave-v-central-2026-12-30</guid>
+<category>周末活动</category>
+<description>2026-12-30 · 14:00–21:00 · Seddon Park, 50 Seddon Road · 成人 10 / 儿童 5 纽币</description>
+</item>
+<item>
+<title>新年湖边 5 公里 Hamilton Lake parkrun / New Year’s Day parkrun, Hamilton Lake</title>
+<link>https://www.parkrun.co.nz/hamiltonlake/</link>
+<guid isPermaLink="false">hl-event-parkrun-hamilton-lake-2027-01-01</guid>
+<category>周末活动</category>
+<description>2027-01-01 – 2027-01-02 · Fri &amp; Sat 08:00 · Innes Common, Hamilton Lake · 免费</description>
+</item>
+<item>
+<title>新年主场板球双赛 / Super Smash cricket: Northern Brave v Auckland</title>
+<link>https://ndcricket.flicket.co.nz/events/2a3d3e86-66dd-4d80-9fd0-0eda2a430e2e</link>
+<guid isPermaLink="false">hl-event-northern-brave-v-auckland-2027-01-02</guid>
+<category>周末活动</category>
+<description>2027-01-02 · 12:00–19:00 · Seddon Park, 50 Seddon Road · 随意捐款入场</description>
+</item>
+<item>
+<title>汉密尔顿农夫市集 Hamilton Farmers’ Market / Hamilton Farmers’ Market</title>
+<link>https://www.waikatofarmersmarkets.co.nz/</link>
+<guid isPermaLink="false">hl-event-hamilton-farmers-2027-01-03</guid>
+<category>周末活动</category>
+<description>2027-01-03 · 08:00–12:00 · The Barn, Claudelands Event Centre, Gate 3, Brooklyn Road · 免费</description>
+</item>
+<item>
+<title>Waterworld 充气水上乐园 Waterworld Waterpark / Waterworld inflatable waterpark</title>
+<link>https://www.wipeout.co.nz/booking-calendar/lake-karapiro-24-30-december-2026</link>
+<guid isPermaLink="false">hl-event-waterworld-karapiro-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2026-12-30 · 11:00–16:00 · Mighty River Domain, 601 Maungatautari Road, Lake Karapiro · 19.90–25 纽币，需网上订</description>
+</item>
+<item>
+<title>教堂圣诞树与天使展 Christmas at St Andrew’s / Christmas at St Andrew’s Church</title>
+<link>https://www.cambridge.co.nz/events/</link>
+<guid isPermaLink="false">hl-event-st-andrews-christmas-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Mon–Fri 11:00–13:00; Sat &amp; Sun 13:00–15:00 · St Andrew’s Church, 85 Hamilton Road · 入场费未标明</description>
+</item>
+<item>
+<title>剑桥元旦 5 公里 Cambridge NZ parkrun / New Year’s Day parkrun, Cambridge</title>
+<link>https://www.parkrun.co.nz/cambridgenz/</link>
+<guid isPermaLink="false">hl-event-parkrun-cambridge-2027-01-01</guid>
+<category>周末活动</category>
+<description>2027-01-01 · 08:00 · The Grassroots Trust Velodrome, 15 Hanlin Road · 免费</description>
+</item>
+<item>
+<title>尼泊尔社区新年野餐 New Year’s Picnic / Nepal NZ Waikato Friendship Society New Year’s Picnic</title>
+<link>https://www.cambridge.co.nz/events/</link>
+<guid isPermaLink="false">hl-event-nepal-new-year-picnic-2027-01-01</guid>
+<category>周末活动</category>
+<description>2027-01-01 · 09:00–15:00 · Karapiro Domain, Lake Karapiro · 成人 10 纽币，12/28 前报名</description>
+</item>
+<item>
+<title>剑桥农夫市集 Cambridge Farmers’ Market / Cambridge Farmers’ Market</title>
+<link>https://www.waikatofarmersmarkets.co.nz/</link>
+<guid isPermaLink="false">hl-event-cambridge-farmers-2027-01-02</guid>
+<category>周末活动</category>
+<description>2027-01-02 · 08:00–12:00 · Victoria Square, Victoria Street · 入场费未标明</description>
+</item>
+<item>
+<title>剑桥手作市集 Empire Street Market / Empire Street Market</title>
+<link>https://www.cambridge.co.nz/events/</link>
+<guid isPermaLink="false">hl-event-empire-street-market-2027-01-03</guid>
+<category>周末活动</category>
+<description>2027-01-03 · 10:00–14:00 · Empire Street · 入场费未标明</description>
+</item>
+<item>
+<title>亲子小农场 Kaipaki Farmyard / Kaipaki Farmyard petting farm</title>
+<link>https://www.kaipakifarmyard.co.nz/</link>
+<guid isPermaLink="false">hl-event-kaipaki-farmyard-2026-1228</guid>
+<category>周末活动</category>
+<description>2026-12-28 – 2027-01-03 · Mon, Wed &amp; Thu 9:30–14:00; Sat &amp; Sun 9:30–15:00 · 515 Kaipaki Road · 成人 16 / 儿童 12 纽币</description>
+</item>
+<item>
+<title>树教堂花园 TreeChurch &amp; Gardens / TreeChurch &amp; Gardens</title>
+<link>https://www.treechurch.co.nz/garden-visits-1</link>
+<guid isPermaLink="false">hl-event-treechurch-2027-01-03</guid>
+<category>周末活动</category>
+<description>2027-01-03 · 10:00–16:00 · 119 West Road · 成人 20 / 儿童 10 纽币</description>
+</item>
+<item>
+<title>Raglan 跨年派对 Tropicana Party / Raglan Tropicana New Year’s Eve Party</title>
+<link>https://www.eventfinda.co.nz/2026/nye-2027-lost-tribe-aotearoa/raglan</link>
+<guid isPermaLink="false">hl-event-harbour-view-nye-2026-12-31</guid>
+<category>周末活动</category>
+<description>2026-12-31 · From 18:00 (live music 21:00) · Harbour View Hotel, 14 Bow Street · 49.42 纽币（含手续费）</description>
+</item>
+<item>
+<title>新西兰电影 Big Girls Don’t Cry（R16） / Film: Big Girls Don’t Cry (R16)</title>
+<link>https://www.raglanartscentre.co.nz/</link>
+<guid isPermaLink="false">hl-event-raglan-film-big-girls-2027-01-02</guid>
+<category>周末活动</category>
+<description>2027-01-02 · 19:00–20:45 · Raglan Arts Centre, 5 Stewart Street · 成人 18 纽币</description>
+</item>
+<item>
+<title>法国喜剧电影 Just an Illusion / Film: Just an Illusion (M)</title>
+<link>https://www.raglanartscentre.co.nz/</link>
+<guid isPermaLink="false">hl-event-raglan-film-just-an-illusion-2027-01-03</guid>
+<category>周末活动</category>
+<description>2027-01-03 · 19:00–21:00 · Raglan Arts Centre, 5 Stewart Street · 成人 18 / 儿童 12 纽币</description>
 </item>
 <item>
 <title>明年 3 月 1 日起，车窗不用再贴 rego 标签 / No more windscreen rego labels from 1 March 2027</title>
