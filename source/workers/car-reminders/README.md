@@ -20,5 +20,11 @@ Cloudflare Worker + D1 数据库 + Resend 发信。网页在 `/tools/car/`（`so
 6. `npx wrangler deploy`，记下给出的网址，填进 `wrangler.toml` 的 `API_URL` 再 deploy 一次
 7. 把同一个网址填进 `source/src/data/car-reminders.json` 的 `apiBase`，build 后网页才会真正提交
 
+## 限流（2026-12-26）
+- 同一个 IP 每小时最多提交 5 次登记（只存 IP 的散列值，两天后删）。
+- 每天（UTC）确认信 / 修改链接信最多 30 封，所有邮件合计最多 95 封（Resend 免费版 100 封）。超了网页提示「明天再试」。
+- 定时提醒只用当天剩下的额度，没发完的第二天补发。
+- 已部署的库要跑一次：`npx wrangler d1 execute hl-car-reminders --remote --file=migrations/0003_rate_limit.sql`，再 `npx wrangler deploy`。
+
 ## 测试
 `cd source && node --test tests/car-reminders.test.cjs`（用 node:sqlite 模拟 D1，不发真邮件）

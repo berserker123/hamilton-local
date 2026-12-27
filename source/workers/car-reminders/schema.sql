@@ -27,3 +27,17 @@ CREATE TABLE IF NOT EXISTS sent (
   sent_at TEXT NOT NULL,
   PRIMARY KEY (vehicle_id, kind, due, stage)
 );
+-- 限流：按 IP 的提交次数（只存 IP 的散列值，按小时分桶，两天后删除）
+CREATE TABLE IF NOT EXISTS rate_hits (
+  key TEXT NOT NULL,                   -- HMAC(IP)，不存原始 IP
+  bucket TEXT NOT NULL,                -- 'YYYY-MM-DDTHH'（UTC）
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (key, bucket)
+);
+-- 每天（UTC）已发邮件数，确认信和提醒信共用 Resend 每天 100 封的额度
+CREATE TABLE IF NOT EXISTS send_log (
+  day TEXT NOT NULL,                   -- 'YYYY-MM-DD'（UTC）
+  kind TEXT NOT NULL,                  -- 'confirm' | 'reminder'
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, kind)
+);

@@ -3956,6 +3956,12 @@ html body .ia-root .wa:not(.pv) .wa-price.is-faded {
 }
 html body .ia-root .v20-cord-hint { display: none; }
 
+/* Home: the hero, then the same sheet over a fixed photograph as the section pages (Frank 2026-12-25). */
+html body .ia-root.ia-photo-page .sb-hero { z-index: 1; }
+.hl-home-sheet { position: relative; z-index: 1; width: 100%; max-width: 1320px; margin: 40px auto 0; padding-bottom: 40px; border: 1px solid color-mix(in srgb, var(--hl-ink) 10%, transparent); border-radius: 28px; background: var(--hl-canvas); box-shadow: 0 16px 36px rgba(20, 16, 12, .16); overflow: clip; }
+html[data-theme="night"] .hl-home-sheet { border-color: rgba(243, 239, 230, .12); box-shadow: 0 16px 36px rgba(0, 0, 0, .35); }
+@media (max-width: 700px) { .hl-home-sheet { margin-top: 20px; padding-bottom: 28px; border-radius: 22px; } }
+
 /* Section pages: one fixed photograph. The title sits on a dark scrim.
    The tabs and list sit in one sheet that scrolls over it. */
 html body .ia-root.ia-photo-page { background: transparent; }
@@ -3981,6 +3987,13 @@ html body .ia-root.ia-photo-page .ia-fixed-photo::after {
     linear-gradient(180deg, rgba(16, 12, 10, .82) 0%, rgba(16, 12, 10, .66) 160px, rgba(16, 12, 10, .28) 300px, rgba(16, 12, 10, 0) 460px),
     linear-gradient(90deg, rgba(16, 12, 10, .5) 0%, rgba(16, 12, 10, 0) 58%);
 }
+/* What's On: the title sits on red flowers, so the scrim is darker behind it. */
+html body .ia-root.ia-photo-page[data-route="weekend"] .ia-fixed-photo::after { background: linear-gradient(180deg, rgba(16, 12, 10, .82) 0%, rgba(16, 12, 10, .6) 200px, rgba(16, 12, 10, .4) 380px, rgba(16, 12, 10, 0) 560px), linear-gradient(90deg, rgba(16, 12, 10, .5) 0%, rgba(16, 12, 10, .3) 30%, rgba(16, 12, 10, 0) 58%); }
+/* Kids: raise the balloons so the sloth and the tiger clear the sheet. */
+@media (min-width: 701px) { html body .ia-root.ia-photo-page[data-route="kids"] .ia-fixed-photo img { height: 128%; max-width: none; object-position: 100% 50%; transform: translateY(-21.8%); } }
+/* Home has no title on the photograph, so it needs no title scrim. */
+html body .ia-root.ia-photo-page[data-route="home"] .ia-fixed-photo::after { background: rgba(16, 12, 10, .1); }
+html[data-theme="night"] body .ia-root.ia-photo-page[data-route="home"] .ia-fixed-photo::after { background: rgba(16, 12, 10, .45); }
 html body .ia-root.ia-photo-page .ia-section-media { display: none; }
 html body .ia-root.ia-photo-page .ia-page-intro { position: relative; z-index: 1; }
 html body .ia-root.ia-photo-page :is(.ia-page-title, .ia-page-en, .ia-breadcrumb, .ia-breadcrumb span, .ia-intro-bottom > p) {

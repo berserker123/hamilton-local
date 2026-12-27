@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { liveArticles, talkHref } from './river-talk.mjs';
+import { EN_PATHS } from './site-routes.mjs';
 
 export const PAGE_SOURCES = {
   '/': ['src/events-and-markets.json', 'src/data/river-talk.json', 'src/HomeSections.tsx', 'src/HomeGuide.tsx'],
@@ -26,6 +27,7 @@ export const PAGE_SOURCES = {
   '/tools/checklist/': ['src/data/student-arrival.json'],
   '/tools/pay/': ['src/pay-scales.json'],
   '/tools/benefits/': ['src/benefits-model.ts'],
+  '/tools/urgent/': ['src/local-data.ts'],
   '/tools/bins/': ['src/BinGuide.tsx', 'src/bin-model.ts'],
   '/tools/car/': ['src/CarReminders.tsx'],
   '/tools/rent/': ['src/data/rent-suburbs.json'],
@@ -57,5 +59,6 @@ export function computeLastmods(sourceRoot) {
     const date = String(a.updated || a.checked || a.published || '').slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(date)) out[talkHref(a.id)] = date;
   }
+  for (const zhPath of EN_PATHS) if (out[zhPath]) out['/en' + zhPath] = out[zhPath];
   return out;
 }

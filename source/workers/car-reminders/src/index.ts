@@ -12,11 +12,18 @@ export interface Env {
   REPLY_TO?: string;
   LEAD_MONTHS?: string;
   ALLOWED_ORIGINS?: string; // 逗号分隔，预览时可加 http://localhost:4173
+  RATE_SALT?: string;       // 选填：IP 散列用的盐；不设就用 RESEND_API_KEY（同样是密钥）
 }
 
 const PAGE_PATH = '/tools/car/';
 const CONFIRM_COOLDOWN_MS = 10 * 60 * 1000;
 const MAX_EMAILS_PER_RUN = 90; // Resend 免费版每天 100 封，留余量；没发完的第二天补
+// 限流（2026-12-26）：防止有人用脚本填大量邮箱，把每天的发信额度用光，真正的提醒发不出去。
+export const LIMITS = {
+  perIpPerHour: 5,        // 同一个 IP 每小时最多提交 5 次登记
+  confirmPerDay: 30,      // 每天（UTC）最多发 30 封确认信 / 修改链接信，给提醒留出至少 65 封
+  dailyBudget: 95,        // 每天（UTC）所有邮件合计不超过 95 封（Resend 免费版 100 封）
+};
 const UNCONFIRMED_TTL_DAYS = 7;
 
 const nowIso = () => new Date().toISOString();
@@ -32,6 +39,40 @@ function cors(env: Env, req: Request): Record<string, string> {
 
 function json(env: Env, req: Request, body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...cors(env, req) } });
+}
+
+const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
+
+async function ipKey(env: Env, req: Request, day: string): Promise<string> {
+  const ip = req.headers.get('CF-Connecting-IP') || req.headers.get('X-Forwarded-For')?.split(',')[0].trim() || 'unknown';
+  const data = new TextEncoder().encode(`${env.RATE_SALT || env.RESEND_API_KEY}|${day}|${ip}`);
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  return Array.from(hash.slice(0, 16), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** 记一次提交，超过每小时上限返回 true。只存 IP 的散列值。 */
+async function overIpLimit(env: Env, req: Request, now = new Date()): Promise<boolean> {
+  const bucket = now.toISOString().slice(0, 13);
+  const key = await ipKey(env, req, utcDay(now));
+  const row = await env.DB.prepare(`INSERT INTO rate_hits (key, bucket, count) VALUES (?, ?, 1)
+    ON CONFLICT(key, bucket) DO UPDATE SET count = count + 1 RETURNING count`).bind(key, bucket).first<{ count: number }>();
+  return (row?.count ?? 1) > LIMITS.perIpPerHour;
+}
+
+async function sentToday(env: Env, now = new Date()): Promise<{ confirm: number; total: number }> {
+  const { results } = await env.DB.prepare('SELECT kind, count FROM send_log WHERE day = ?').bind(utcDay(now)).all<{ kind: string; count: number }>();
+  const confirm = results.find(r => r.kind === 'confirm')?.count ?? 0;
+  return { confirm, total: results.reduce((n, r) => n + r.count, 0) };
+}
+
+async function logSend(env: Env, kind: 'confirm' | 'reminder', now = new Date()) {
+  await env.DB.prepare(`INSERT INTO send_log (day, kind, count) VALUES (?, ?, 1)
+    ON CONFLICT(day, kind) DO UPDATE SET count = count + 1`).bind(utcDay(now), kind).run();
+}
+
+async function confirmBudgetLeft(env: Env): Promise<boolean> {
+  const s = await sentToday(env);
+  return s.confirm < LIMITS.confirmPerDay && s.total < LIMITS.dailyBudget;
 }
 
 export async function sendMail(env: Env, to: string, mail: Mail, unsubscribeToken?: string): Promise<boolean> {
@@ -77,6 +118,7 @@ async function deleteSubscriber(env: Env, id: number) {
 async function handleSubscribe(env: Env, req: Request): Promise<Response> {
   const body = await readJson(req);
   if (!body) return json(env, req, { ok: false, error: 'bad_request' }, 400);
+  if (await overIpLimit(env, req)) return json(env, req, { ok: false, error: 'rate_limited' }, 429);
   if (body.website) return json(env, req, { ok: true }); // 机器人填了隐藏栏，假装成功
   const email = String(body.email || '').trim().toLowerCase();
   const lang = normLang(body.lang);
@@ -87,12 +129,14 @@ async function handleSubscribe(env: Env, req: Request): Promise<Response> {
 
   const existing = await env.DB.prepare('SELECT * FROM subscribers WHERE email = ?').bind(email).first<Sub>();
   const recentlySent = existing?.confirm_sent_at && Date.now() - Date.parse(existing.confirm_sent_at) < CONFIRM_COOLDOWN_MS;
+  // 今天的确认信额度用完了：不登记、不发信，请用户明天再来。
+  if (!recentlySent && !(await confirmBudgetLeft(env))) return json(env, req, { ok: false, error: 'busy' }, 429);
   // 不论邮箱是否已登记，回复都一样，不透露谁订阅了。
   if (existing?.confirmed_at) {
     // 已开通的不直接覆盖（防止别人改你的月份），发一封带修改链接的邮件。
     if (!recentlySent) {
       const l = normLang(existing.lang);
-      await sendMail(env, email, manageLinkMail(manageUrl(env, existing.token, l), l), existing.token);
+      if (await sendMail(env, email, manageLinkMail(manageUrl(env, existing.token, l), l), existing.token)) await logSend(env, 'confirm');
       await env.DB.prepare('UPDATE subscribers SET confirm_sent_at = ? WHERE id = ?').bind(nowIso(), existing.id).run();
     }
     return json(env, req, { ok: true });
@@ -107,7 +151,7 @@ async function handleSubscribe(env: Env, req: Request): Promise<Response> {
   }
   await replaceVehicles(env, sub.id, cleaned);
   if (!recentlySent) {
-    await sendMail(env, email, confirmMail(`${env.API_URL}/confirm?t=${sub.token}`, lang));
+    if (await sendMail(env, email, confirmMail(`${env.API_URL}/confirm?t=${sub.token}`, lang))) await logSend(env, 'confirm');
     await env.DB.prepare('UPDATE subscribers SET confirm_sent_at = ? WHERE id = ?').bind(nowIso(), sub.id).run();
   }
   return json(env, req, { ok: true });
@@ -171,6 +215,11 @@ export async function runReminders(env: Env, now = new Date()): Promise<{ emails
   const cutoff = new Date(now.getTime() - UNCONFIRMED_TTL_DAYS * 86400000).toISOString();
   const stale = await env.DB.prepare('SELECT id FROM subscribers WHERE confirmed_at IS NULL AND created_at < ?').bind(cutoff).all<{ id: number }>();
   for (const { id } of stale.results) await deleteSubscriber(env, id);
+  // 限流记录只留两天，发信计数留 30 天
+  await env.DB.prepare('DELETE FROM rate_hits WHERE bucket < ?').bind(new Date(now.getTime() - 2 * 86400000).toISOString().slice(0, 13)).run();
+  await env.DB.prepare('DELETE FROM send_log WHERE day < ?').bind(utcDay(new Date(now.getTime() - 30 * 86400000))).run();
+  // 今天已经发出的确认信也占 Resend 的每日额度
+  const runLimit = Math.max(0, Math.min(MAX_EMAILS_PER_RUN, LIMITS.dailyBudget - (await sentToday(env, now)).total));
 
   const d = nzDate(now);
   const today = { year: d.year, month: d.month };
@@ -187,12 +236,13 @@ export async function runReminders(env: Env, now = new Date()): Promise<{ emails
   }
   let emails = 0, items = 0;
   for (const sub of bySub.values()) {
-    if (emails >= MAX_EMAILS_PER_RUN) break;
+    if (emails >= runLimit) break;
     const due: DueItem[] = dueReminders(sub.vehicles, today, leads, sentKeys);
     if (!due.length) continue;
     const ok = await sendMail(env, sub.email, reminderMail(due, manageUrl(env, sub.token, sub.lang), sub.lang), sub.token);
     if (!ok) continue; // 发失败不记，第二天再试
     emails++; items += due.length;
+    await logSend(env, 'reminder', now);
     const at = now.toISOString();
     await env.DB.batch(due.map(i => env.DB.prepare('INSERT OR IGNORE INTO sent (vehicle_id, kind, due, stage, sent_at) VALUES (?, ?, ?, ?, ?)').bind(i.vehicleId, i.kind, i.due, i.stage, at)));
   }

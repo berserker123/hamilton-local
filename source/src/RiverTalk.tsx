@@ -6,6 +6,7 @@ import { LongRead } from './LongRead';
 import { StudentJourney } from './StudentJourney';
 import { BilingualTitle } from './BilingualTitle';
 import { TALK_PHOTOS, talkPhotoCredits } from './talk-photos';
+import { TALK_TOOL_LINKS } from './talk-related.mjs';
 import {
   TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
@@ -343,6 +344,7 @@ function LongArticle({ article, t, now }: { article: Article; t: T; now: number 
         </div>
       </aside>;
       })()}
+      <RelatedTools id={article.id} t={t} />
       <footer className="hl-talk-source">
         <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>
         <p>{t('来源：', 'Sources: ')}{article.sources.map((source, index) => <React.Fragment key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></React.Fragment>)}</p>
@@ -373,6 +375,7 @@ function TalkArticle({ article, t, now }: { article: Article; t: T; now: number 
       <ol>{actions.map(action => <li key={action}>{action}</li>)}</ol>
       {article.prompts && <><h2>{t('直接复制去用', 'Copy and use')}</h2><div className="hl-talk-prompts">{article.prompts.map(prompt => <PromptCard key={prompt.titleEn} prompt={prompt} t={t} />)}</div></>}
       {article.cta && <a className="hl-talk-cta" href={article.cta.href} {...linkProps(article.cta.href)}>{t(article.cta.zh, article.cta.en)}</a>}
+      <RelatedTools id={article.id} t={t} />
       <footer className="hl-talk-source">
         <p>{t('核对于 ', 'Checked ')}{formatTalkDate(article.checked, lang)}{t(' · 有效期至 ', ' · Valid until ')}{formatTalkDate(article.validUntil, lang)}</p>
         <p>{t('来源：', 'Sources: ')}{article.sources.map((source, index) => <React.Fragment key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></React.Fragment>)}</p>
@@ -380,6 +383,13 @@ function TalkArticle({ article, t, now }: { article: Article; t: T; now: number 
       <a className="hl-brief-more hl-talk-back" href={talkHref()}>{t('回屯里', 'Back to Tron Talk')}</a>
     </article></div>
   </section>;
+}
+
+
+function RelatedTools({ id, t }: { id: string; t: T }) {
+  const links = (TALK_TOOL_LINKS as Record<string, { href: string; zh: string; en: string }[]>)[id];
+  if (!links?.length) return null;
+  return <p className="hl-talk-note"><strong>{t('相关实用工具：', 'Related tools: ')}</strong>{links.map((item, i) => <React.Fragment key={item.href}>{i > 0 && ' · '}<a href={item.href}>{t(item.zh, item.en)}</a></React.Fragment>)}</p>;
 }
 
 function TalkMissing({ t }: { t: T }) {
