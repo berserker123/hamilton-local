@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>(function(){try{var s=localStorage.getItem('hl-theme');document.documentElement.dataset.theme=s==='day'||s==='night'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');}catch(e){document.documentElement.dataset.theme='day';}})();</script>
+<meta charset="utf-8">
+<title>今天去哪儿 · Hamilton Local</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="按一下，吐一张小票：汉密尔顿附近一个好去处，加一家去吃饭的馆子。">
+<link rel="canonical" href="https://hamiltonlocal.nz/play/today/">
+<meta property="og:title" content="今天去哪儿 · Hamilton Local">
+<meta property="og:description" content="按一下，吐一张小票：汉密尔顿附近一个好去处，加一家去吃饭的馆子。">
+<meta property="og:url" content="https://hamiltonlocal.nz/play/today/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hamilton Local">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://hamiltonlocal.nz/play/today/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#E6DFD5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1d1a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hamilton Local">
+<link rel="preload" href="ticket-font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="today.css">
+</head>
+<body>
+<header>
+  <a class="home" href="/"><img src="/brand/logo-80.webp" alt="" width="32" height="32"><span>Hamilton Local</span></a>
+  <button type="button" id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+  <button type="button" id="lang"></button>
+</header>
+
+<main id="stage">
+  <svg class="hills" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" d="M0 190C160 120 300 96 470 150S800 210 960 130s330-70 640 40v130H0z"/>
+    <path class="near" d="M0 250c220-70 420-50 640-20s420 10 960-50v120H0z"/>
+  </svg>
+  <div id="line" aria-label=""></div>
+  <div id="rig">
+    <div id="paper"></div>
+    <div id="shop">
+      <svg viewBox="0 0 360 214" aria-hidden="true">
+        <path class="brick" d="M12 5h336v46h8v156H4V51h8z"/>
+        <path class="cap" d="M8 4h344v7H8z"/>
+        <path class="sign" d="M24 17h312v32H24z"/>
+        <g id="awning"></g>
+        <path class="slot" d="M14 97h332v6H14z"/>
+        <path class="frame" d="M20 104h84v74H20zM256 104h84v74h-84z"/>
+        <path class="glass" d="M25 109h74v64H25zM261 109h74v64h-74z"/>
+        <path class="sill" d="M14 178h96v7H14zM250 178h96v7h-96z"/>
+        <path class="step" d="M0 203h360v11H0z"/>
+        <circle class="ring" cx="180" cy="144" r="51"/>
+      </svg>
+      <h1 id="title"></h1>
+      <button type="button" id="press"><span></span></button>
+      <button type="button" class="pane" id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span></span></button>
+      <a class="pane" id="map" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></a>
+    </div>
+  </div>
+</main>
+
+<p id="say" class="sr" role="status" aria-live="polite"></p>
+<dialog id="big"><button type="button" id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img id="shot" alt=""><p id="hold"></p><button type="button" id="share"></button></dialog>
+<script type="module" src="today.js"></script>
+</body>
+</html>

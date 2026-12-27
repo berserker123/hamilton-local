@@ -10,6 +10,7 @@ import {writeLongReads} from './src/talk-long.mjs';
 import {APP_DATA_FILES,writeAppData} from './src/app-data.mjs';
 import {APP_LANDING_FILES,renderAppLanding} from './src/app-landing.mjs';
 import {createSeoStatic} from './src/seo-static.mjs';
+import {TICKET_DATA_FILE,writeTicketData} from './src/today-ticket.mjs';
 import {computeLastmods} from './src/sitemap-lastmod.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
@@ -71,7 +72,9 @@ for(const dir of ['play','wallpapers'])fs.cpSync('public/'+dir,path.join(dist,di
 // Same visit counter as every other page; the snippet stays in index.html.
 const counter=template.match(/<!-- Cloudflare Web Analytics[\s\S]*?<\/script>/)[0];
 for(const name of playFiles.filter(name=>name.endsWith('/index.html'))){const file=path.join(dist,name),html=fs.readFileSync(file,'utf8'),end=html.lastIndexOf('</body>');fs.writeFileSync(file,html.slice(0,end)+counter+'\n'+html.slice(end));}
-generated.push(...playFiles);
+// 今天去哪儿 ticket machine: its places and restaurants come from the site's own data.
+writeTicketData(path.join(root,'src'),dist);
+generated.push(...playFiles,TICKET_DATA_FILE);
 // /app/: where the footer QR code points; sends phones on to the right store.
 fs.mkdirSync(path.join(dist,'app'),{recursive:true});
 fs.writeFileSync(path.join(dist,APP_LANDING_FILES[0]),renderAppLanding(counter));
