@@ -35,6 +35,7 @@ export const PAGE_SOURCES = {
   '/talk/': ['src/data/river-talk.json'],
   '/travel/auckland/': ['src/TravelAuckland.tsx', 'src/travel-data.mjs'],
   '/play/waikato/': ['public/play/waikato'],
+  '/play/today/': ['public/play/today', 'src/today-ticket.mjs'],
   '/wallpapers/': ['public/wallpapers'],
 };
 

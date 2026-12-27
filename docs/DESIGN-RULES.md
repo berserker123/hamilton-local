@@ -18,6 +18,8 @@ Phone and tablet header (below 1200px), option A, Frank 2026-11-30: the header u
 
 ## Homepage order
 
+Frank, 2026-12-27: the 今天去哪儿 strip (HomeToday, links to /play/today/) is the first block below the hero, one slim line like the Waikato Hex Map card.
+
 Frank, 2026-12-25: the student/Tron Talk section is numbered tabs over one large card (words and key figures left, photo right; src/talk-photos.ts maps photos, an article without one gets a drawn panel). Tron Prices has shops on the right, one row of categories, then rows of four cards. A saving is shown only for the same pack at another shop (src/deal-model.ts). Everything reads from the existing data files.
 
 Frank, 2026-12-19: the Waikato Hex Map strip (HomeMap) is the first block below the hero, directly above the sheep strip and twice its height. Words sit on solid navy; the map picture fills the right end.

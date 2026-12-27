@@ -6537,6 +6537,13 @@ html body .sb-hero-weather .ia-app-pill:hover { background: #C2532B; }
 .ia-root .hl-map:hover .hl-map-arrow { transform: translateX(4px); }
 .ia-root .hl-map:focus-visible { outline: 3px solid var(--hl-accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .ia-root .hl-map-arrow { transition: none; } }
+/* 今天去哪儿 strip (Frank 2026-12-27): the ticket machine's shop front, its ticket slides out a little on hover. */
+.ia-root .hl-today-row { margin-top: 17px; }
+.ia-root .hl-today-shop { flex: none; width: 82px; height: 60px; }
+.ia-root .hl-today-paper { transform: translateY(-8px); clip-path: inset(8px 0 0); transition: transform .3s, clip-path .3s; }
+.ia-root .hl-today:hover .hl-today-paper { transform: none; clip-path: inset(0); }
+@media (max-width: 700px) { .ia-root .hl-today-shop { grid-row: 1 / 3; } }
+@media (prefers-reduced-motion: reduce) { .ia-root .hl-today-paper { transition: none; } }
 /* The map and the wallpapers share one row (Frank 2026-12-22); phones and small tablets stack them. */
 .ia-root .hl-home-links { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 12px; margin-top: 17px; }
 @media (max-width: 1000px) { .ia-root .hl-home-links { grid-template-columns: minmax(0, 1fr); } }

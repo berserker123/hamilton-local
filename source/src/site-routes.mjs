@@ -309,7 +309,7 @@ export function renderNotFound(template) {
 
 // lastmods: { [path]: 'YYYY-MM-DD' } from src/sitemap-lastmod.mjs (build only); pages without one get no <lastmod>.
 // Standalone pages outside the SPA that search engines should find.
-export const STANDALONE_PATHS = ['/play/waikato/', '/wallpapers/'];
+export const STANDALONE_PATHS = ['/play/waikato/', '/play/today/', '/wallpapers/'];
 
 export function renderSitemap(lastmods = {}) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
