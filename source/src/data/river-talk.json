@@ -1272,6 +1272,102 @@
   ],
   "news": [
     {
+      "id": "hcc-online-services-pause-holiday-2026",
+      "date": "2026-12-24",
+      "until": "2027-01-15",
+      "topics": [
+        "money"
+      ],
+      "titleZh": "市议会部分网上服务暂停，预计 1 月初陆续恢复",
+      "titleEn": "Some council online services are paused until early January",
+      "bodyZh": "汉密尔顿市议会（Hamilton City Council）说，按国家网络安全中心的建议，圣诞新年期间先停掉一部分网上服务，包括网上缴费、地税查询、狗只登记、房产和建筑申请、执照和许可申请。预计 2027 年 1 月初陆续恢复，其他服务照常。",
+      "bodyEn": "Hamilton City Council has taken some online services offline over Christmas and New Year on advice from the National Cyber Security Centre. They include online payments, rates enquiries, dog registrations, property and building requests, and licence and permit applications. They are expected to return gradually in early January 2027. Other services continue as planned.",
+      "takeZh": "网上交不了费先别急，有急事打 07 838 6699。",
+      "takeEn": "If you can’t pay online, it’s not just you. For anything urgent, call 07 838 6699.",
+      "source": "Hamilton City Council",
+      "url": "https://hamilton.govt.nz/your-council/news/council-temporarily-reduce-online-services-over-holiday-period"
+    },
+    {
+      "id": "caro-street-one-way-parking",
+      "date": "2026-12-18",
+      "until": "2027-03-18",
+      "topics": [
+        "travel"
+      ],
+      "titleZh": "市中心 Caro Street 改单行，多了 13 个车位",
+      "titleEn": "Caro Street is now one-way, with 13 more car parks",
+      "bodyZh": "汉密尔顿市议会说，市中心的 Caro Street 改成了单行道，从 Anglesea Street 开进去。路边车位从 1 个增加到 14 个，可以免费停 2 小时，走几步就到 Garden Place 和 BNZ Theatre。",
+      "bodyEn": "Hamilton City Council says Caro Street in the central city is now one-way, with entry from Anglesea Street. It has 14 on-street car parks, up from one, with two hours of free parking, a short walk from Garden Place and BNZ Theatre.",
+      "takeZh": "去图书馆或看演出，可以先来这条街找找车位，记得只能从 Anglesea Street 进。",
+      "takeEn": "Heading to the library or a show? Try here first, and enter from Anglesea Street.",
+      "source": "Hamilton City Council",
+      "url": "https://hamilton.govt.nz/your-council/news/more-central-city-parking-as-caro-street-goes-one-way"
+    },
+    {
+      "id": "blue-spring-parking-summer-2026",
+      "date": "2026-12-18",
+      "until": "2027-03-29",
+      "topics": [
+        "travel"
+      ],
+      "titleZh": "去蓝泉别乱停车，入口今夏有人值守",
+      "titleEn": "Blue Spring: park only in marked areas this summer",
+      "bodyZh": "新西兰交通局（NZTA）提醒，去普塔鲁鲁（Putāruru）附近的蓝泉（Blue Spring）要停在指定车位，禁停标志和黄线处都不能停。Leslie Road 停车场附近降低了限速；2026 年 12 月 19 日到 2027 年 3 月 29 日，人多的时段入口有守护员（kaitiaki）接待。",
+      "bodyEn": "NZTA is asking visitors to Blue Spring near Putāruru to use the designated parking areas and stay off no-stopping lines and signposted no-parking areas. The speed limit near the Leslie Road car park has been reduced, and kaitiaki will welcome visitors at the entrance at peak times from 19 December 2026 to 29 March 2027.",
+      "takeZh": "周末和假期人多，尽量错开高峰，停不下就别硬停路边。",
+      "takeEn": "Weekends and holidays are busy, so go off-peak and don’t squeeze onto the roadside.",
+      "source": "NZ Transport Agency Waka Kotahi",
+      "url": "https://www.nzta.govt.nz/media-releases/blue-springs-visitors-urged-to-park-responsibly-and-keep-everyone-safe-this-summer"
+    },
+    {
+      "id": "hautapu-road-works-2027",
+      "date": "2026-12-18",
+      "until": "2027-03-18",
+      "topics": [
+        "travel"
+      ],
+      "titleZh": "剑桥 Hautapu Road 2 月起大修，要修一年左右",
+      "titleEn": "Hautapu Road works start in February and run about a year",
+      "bodyZh": "怀帕区议会（Waipā District Council）说，剑桥（Cambridge）北边工业区的 Hautapu Road 从 2027 年 2 月初开始重修，预计到 2028 年 3 月左右。工程包括加固路面、在 Allwill Drive 路口装红绿灯，还有新的路灯和步行骑行道。",
+      "bodyEn": "Waipā District Council says work on Hautapu Road, the main route through Cambridge’s Hautapu industrial area, will run from early February 2027 to around March 2028. It includes rebuilding the road, new traffic lights at Allwill Drive, street lighting and pathways.",
+      "takeZh": "2 月以后路过那边，能绕就绕；去里面的店照常营业。",
+      "takeEn": "From February, take another route if you’re just passing through. Businesses there stay open.",
+      "source": "Waipā District Council",
+      "url": "https://www.waipadc.govt.nz/our-council/news?item=id:30kubp9yb17q9sp5px6l"
+    },
+    {
+      "id": "sh1-cambridge-karapiro-contract",
+      "date": "2026-12-18",
+      "until": "2027-03-18",
+      "topics": [
+        "travel"
+      ],
+      "titleZh": "剑桥往南的高速，第一段定下施工方",
+      "titleEn": "Builder named for the first Cambridge to Piarere expressway section",
+      "bodyZh": "新西兰交通局（NZTA）说，1 号公路剑桥到皮亚雷雷（Piarere）高速的第一段交给 Downer 来修。这段从剑桥到卡拉皮罗（Karāpiro），长 6.4 公里，双向四车道，按时速 110 公里设计。整个项目预计要 5 到 6 年。",
+      "bodyEn": "NZTA has awarded Downer the contract for the first section of the SH1 Cambridge to Piarere Expressway. The 6.4km, four-lane section runs from Cambridge to Karāpiro and is designed for 110km/h. The whole project is expected to take 5 to 6 years.",
+      "takeZh": "常走这段去陶朗加或罗托鲁瓦的，往后几年出门前先看看路况。",
+      "takeEn": "If you often drive this way to Tauranga or Rotorua, check road conditions before you go over the next few years.",
+      "source": "NZ Transport Agency Waka Kotahi",
+      "url": "https://www.nzta.govt.nz/media-releases/construction-contract-awarded-for-first-section-of-sh1-cambridge-to-piarere"
+    },
+    {
+      "id": "hinemoa-park-playground",
+      "date": "2026-12-16",
+      "until": "2027-03-16",
+      "topics": [
+        "kids"
+      ],
+      "titleZh": "市中心第一个儿童游乐场开了，在 Hinemoa Park",
+      "titleEn": "Hamilton’s first central city playground opens at Hinemoa Park",
+      "bodyZh": "汉密尔顿市议会说，Hinemoa Park 游乐场 12 月 16 日开放，是市中心第一个。有攀爬架、滑梯、秋千、玩水区和半个篮球场，还有全市第一个能在高台之间滑行的「cliff rider」。公园里有厕所、烧烤设施和座位。",
+      "bodyEn": "Hamilton City Council says the Hinemoa Park playground opened on 16 December, the first in the central city. It has climbing equipment, slides, swings, water play, a half court and Hamilton’s first ‘cliff rider’. The park also has toilets, barbecues and seating.",
+      "takeZh": "假期带娃去市中心，可以来这儿放放电，天热记得带换洗衣服。",
+      "takeEn": "A good stop with the kids in town these holidays. Bring a change of clothes for the water play.",
+      "source": "Hamilton City Council",
+      "url": "https://hamilton.govt.nz/your-council/news/hamiltons-first-central-city-playground-opens"
+    },
+    {
       "id": "rego-label-ends-march-2027",
       "date": "2026-12-15",
       "until": "2027-03-31",
