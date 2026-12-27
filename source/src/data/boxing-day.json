@@ -1,21 +1,7 @@
 {
- "checkedZh": "12/26 ",
- "checkedEn": "26 Dec",
+ "checkedZh": "12/27 下午",
+ "checkedEn": "27 Dec",
  "items": [
-  {
-   "id": "glasses",
-   "v": "go",
-   "cat": "home",
-   "zh": "威士忌杯 4 只",
-   "en": "Ribbed whisky glasses, 4 pack",
-   "store": "Briscoes",
-   "price": 7,
-   "was": 19.99,
-   "wasKind": "store",
-   "url": "https://www.briscoes.co.nz/product/1129474/urban-loft-ribbed-whisky-glass-320ml-pack-of-4/",
-   "whyZh": "网购加 $8 运费，单买一件要 $15",
-   "whyEn": "$15 online once $8 shipping is added"
-  },
   {
    "id": "towel",
    "v": "go",
@@ -27,8 +13,9 @@
    "was": 49.99,
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1133879/hotel-at-home-chamber-bath-towel/",
-   "whyZh": "网购加 $8 运费，单买一件要 $17",
-   "whyEn": "$17 online once $8 shipping is added"
+   "whyZh": "网购加 $8 运费；12/27 查，Northmall 店有 4 种颜色，The Base 店只剩米灰色",
+   "whyEn": "Add $8 shipping online. On 27 Dec, Northmall had 4 colours; The Base only had Pumice",
+   "until": "2026-12-29"
   },
   {
    "id": "beach-towel",
@@ -41,22 +28,9 @@
    "was": 39.99,
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1131351/tudo-home-shoreline-beach-towel/",
-   "whyZh": "网购加 $8 运费，单买一件要 $17",
-   "whyEn": "$17 online once $8 shipping is added"
-  },
-  {
-   "id": "pillow",
-   "v": "go",
-   "cat": "home",
-   "zh": "Hilton 枕头",
-   "en": "Hilton Dream Loft pillow",
-   "store": "Briscoes",
-   "price": 14,
-   "was": 79.99,
-   "wasKind": "store",
-   "url": "https://www.briscoes.co.nz/product/1131644/hilton-dream-loft-pillow/",
-   "whyZh": "网购加 $8 运费，单买一件要 $22",
-   "whyEn": "$22 online once $8 shipping is added"
+   "whyZh": "网购加 $8 运费；12/27 查，Northmall 店只有绿色，The Base 店没货",
+   "whyEn": "Add $8 shipping online. On 27 Dec, Northmall only had green; The Base was out",
+   "until": "2026-12-29"
   },
   {
    "id": "cutlery",
@@ -69,22 +43,9 @@
    "was": 69.99,
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1129126/classic-living-core-cutlery-set-24-piece/",
-   "whyZh": "网购加 $8 运费，单买一件要 $24",
-   "whyEn": "$24 online once $8 shipping is added"
-  },
-  {
-   "id": "camp-chair",
-   "v": "go",
-   "cat": "outdoor",
-   "zh": "露营椅",
-   "en": "Castaway camping chair",
-   "store": "Briscoes",
-   "price": 29,
-   "was": 149.99,
-   "wasKind": "store",
-   "url": "https://www.briscoes.co.nz/product/1051805/outdoor-creations-castaway-camping-chair-green-beige-colour/",
-   "whyZh": "网购加 $8 运费，单买一件要 $37",
-   "whyEn": "$37 online once $8 shipping is added"
+   "whyZh": "网购加 $8 运费；12/27 查，Northmall 店剩的不多，The Base 店没货",
+   "whyEn": "Add $8 shipping online. On 27 Dec, Northmall was low; The Base was out",
+   "until": "2026-12-29"
   },
   {
    "id": "sheets",
@@ -94,11 +55,12 @@
    "en": "Geneva 225TC sheet set",
    "store": "Briscoes",
    "price": 39,
-   "was": 149.99,
+   "was": 109.99,
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1119419/hotel-at-home-geneva-sheet-set/",
-   "whyZh": "网购加 $8 运费，单买一件要 $47",
-   "whyEn": "$47 online once $8 shipping is added"
+   "whyZh": "Queen 没货了，其他尺寸都是 $39；标价 $109.99 到 $169.99，这里按最低的写",
+   "whyEn": "Queen is sold out; other sizes are all $39. Listed at $109.99 to $169.99, and we show the lowest",
+   "until": "2026-12-29"
   },
   {
    "id": "zip-fryer",
@@ -112,7 +74,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1116839/zip-air-fryer-black-3-litre-1021/",
    "whyZh": "网购加 $8 运费，单买一件要 $47",
-   "whyEn": "$47 online once $8 shipping is added"
+   "whyEn": "$47 online once $8 shipping is added",
+   "until": "2026-12-29"
   },
   {
    "id": "fan40",
@@ -200,8 +163,8 @@
    "was": 2899,
    "wasKind": "store",
    "url": "https://www.jbhifi.co.nz/products/victus-15-fa2722tx-15-6-fhd-144hz-gaming-laptop-intel-core-i5geforce-rtx-3050",
-   "whyZh": "每人限购 1 台；26 号当天 Harvey Norman 有 i7 款 $1,198",
-   "whyEn": "Limit 1 per customer; on 26 Dec only, Harvey Norman has an i7 model at $1,198",
+   "whyZh": "每人限购 1 台",
+   "whyEn": "Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -218,21 +181,6 @@
    "whyZh": "显卡同级，先跟 Victus 比一比",
    "whyEn": "Same class of graphics as the Victus; compare first",
    "until": "2027-01-06"
-  },
-  {
-   "id": "tab-s11",
-   "v": "home",
-   "cat": "devices",
-   "zh": "三星 Tab S11 Ultra 256GB",
-   "en": "Samsung Tab S11 Ultra 256GB",
-   "store": "JB Hi-Fi",
-   "price": 1707,
-   "was": 2039,
-   "wasKind": "typical",
-   "wasStore": "Noel Leeming",
-   "url": "https://www.jbhifi.co.nz/products/samsung-galaxy-tab-s11-ultra-14-6-wi-fi-256gb-grey",
-   "whyZh": "12/3 起就是这个价，不用赶",
-   "whyEn": "It has been this price since 3 December"
   },
   {
    "id": "omen-27",
@@ -259,9 +207,9 @@
    "was": 641,
    "wasKind": "typical",
    "wasStore": "PB Tech",
-   "url": "https://www.jbhifi.co.nz/products/apple-watch-series-11-42mm-space-grey-aluminium-case-gps-sport-band-s-m-black",
-   "whyZh": "12/10 起就是这个价，不用赶",
-   "whyEn": "It has been this price since 10 December"
+   "url": "https://www.jbhifi.co.nz/products/apple-watch-series-11-42mm-silver-aluminium-case-gps-sport-band-s-m-purple-fog",
+   "whyZh": "银色表壳配紫雾色 S/M 表带；JB 这款表 12/10 起就有 $577 的，不用赶",
+   "whyEn": "Silver case with a Purple Fog S/M band. JB has had this watch at $577 since 10 December"
   },
   {
    "id": "lg-qned80",
@@ -290,8 +238,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.pbtech.co.nz/product/TVSAM826365/Samsung-R85H-65-Micro-RGB-4K-Vision-AI-Smart-TV",
-   "whyZh": "比平时便宜约 28%；每人限购 1 台",
-   "whyEn": "About 28% below usual. Limit 1 per customer",
+   "whyZh": "比平时便宜约 28%；每人限购 1 台；1/7 才发货",
+   "whyEn": "About 28% below usual. Limit 1 per customer; ships from 7 Jan",
    "until": "2027-01-04"
   },
   {
@@ -337,37 +285,9 @@
    "wasKind": "typical",
    "wasStore": "Harvey Norman",
    "url": "https://www.pbtech.co.nz/product/HOMDYS626407",
-   "whyZh": "12 月中起就是这个价，不用赶",
-   "whyEn": "It has been this price since mid-December",
+   "whyZh": "12 月中起就是这个价；12/27 查时只剩 4 台",
+   "whyEn": "It has been this price since mid-December; 4 left when checked on 27 Dec",
    "until": "2027-01-04"
-  },
-  {
-   "id": "airfryer",
-   "v": "home",
-   "cat": "appliance",
-   "zh": "飞利浦空气炸锅 6.2L",
-   "en": "Philips 6.2L air fryer",
-   "store": "Briscoes",
-   "price": 58,
-   "was": 269.99,
-   "wasKind": "store",
-   "url": "https://www.briscoes.co.nz/product/1124192/philips-1000-series-airfryer-black-na130-00-6-2lt/",
-   "whyZh": "大件，付 $8 运费省得搬",
-   "whyEn": "Bulky, so $8 shipping beats carrying it"
-  },
-  {
-   "id": "nutribullet",
-   "v": "home",
-   "cat": "appliance",
-   "zh": "NutriBullet Mega Pack 套装",
-   "en": "NutriBullet Mega Pack",
-   "store": "Briscoes",
-   "price": 89,
-   "was": 239.99,
-   "wasKind": "store",
-   "url": "https://www.briscoes.co.nz/product/1117194/nutribullet-mega-pack-black-n10-1107ak/",
-   "whyZh": "运费只占一小部分",
-   "whyEn": "Shipping is a small part of the price"
   },
   {
    "id": "dyson-v8",
@@ -381,7 +301,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1132596/dyson-v8-advanced-cordless-vacuum/",
    "whyZh": "运费只占一小部分",
-   "whyEn": "Shipping is a small part of the price"
+   "whyEn": "Shipping is a small part of the price",
+   "until": "2026-12-29"
   },
   {
    "id": "woodfire",
@@ -395,21 +316,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1119350/ninja-woodfire-electric-bbq-grill-smoker-w-smart-probe-og/",
    "whyZh": "又大又重，下单前看清运费",
-   "whyEn": "Large and heavy; check shipping at checkout"
-  },
-  {
-   "id": "frypans",
-   "v": "home",
-   "cat": "home",
-   "zh": "Jamie Oliver 煎锅 3 件",
-   "en": "Jamie Oliver frypans, 3 piece",
-   "store": "Briscoes",
-   "price": 99,
-   "was": 429.99,
-   "wasKind": "store",
-   "url": "https://www.briscoes.co.nz/product/1114938/jamie-oliver-frypan-set-3-piece-20-24-28cm/",
-   "whyZh": "运费只占一小部分",
-   "whyEn": "Shipping is a small part of the price"
+   "whyEn": "Large and heavy; check shipping at checkout",
+   "until": "2026-12-29"
   },
   {
    "id": "ghd-rise",
@@ -422,8 +330,8 @@
    "was": 329,
    "wasKind": "store",
    "url": "https://www.ghdhair.com/nz/hot-brush/ghd-rise-volumising-brush-p-517",
-   "whyZh": "满 $75 包邮",
-   "whyEn": "Free shipping over $75"
+   "whyZh": "用码 SAVE10 再减 10%，约 $222；码到 12/28 为止",
+   "whyEn": "Code SAVE10 takes off another 10% until 28 Dec, about $222"
   },
   {
    "id": "ghd-max",
@@ -436,8 +344,8 @@
    "was": 429,
    "wasKind": "store",
    "url": "https://www.ghdhair.com/nz/hair-straighteners/ghd-max-wide-hair-straightener-p-535",
-   "whyZh": "用码 SAVE10 再减 10%，约 $270",
-   "whyEn": "Code SAVE10 takes off another 10%, about $270"
+   "whyZh": "用码 SAVE10 再减 10%，约 $270；码到 12/28 为止",
+   "whyEn": "Code SAVE10 takes off another 10% until 28 Dec, about $270"
   },
   {
    "id": "glassons-shorts",
@@ -464,8 +372,8 @@
    "was": 129.99,
    "wasKind": "store",
    "url": "https://www.skechers.co.nz/summits-summer-blush-150268-lbmt.html",
-   "whyZh": "知道尺码就能直接下单",
-   "whyEn": "Easy to order if you know your size"
+   "whyZh": "尺码不全，先看有没有你的码",
+   "whyEn": "Some sizes are sold out, so check yours"
   },
   {
    "id": "skechers-joy",
@@ -478,8 +386,8 @@
    "was": 149.99,
    "wasKind": "store",
    "url": "https://www.skechers.co.nz/go-walk-joy-kristy-125718-bkpk.html",
-   "whyZh": "免系带，知道尺码就能下单",
-   "whyEn": "Slip-ins; easy if you know your size"
+   "whyZh": "免系带；尺码不全，先看有没有你的码",
+   "whyEn": "Slip-ins; some sizes are sold out, so check yours"
   },
   {
    "id": "macpac-halo",
@@ -507,8 +415,8 @@
    "was": 199.98,
    "wasKind": "store",
    "url": "https://www.kathmandu.co.nz/products/kids-epiq-down-hooded-jacket-black-stingray",
-   "whyZh": "结账再减 10%，限一周",
-   "whyEn": "Another 10% off at checkout, one week only"
+   "whyZh": "结账再减 10%，到 12/29 为止",
+   "whyEn": "Another 10% off at checkout until 29 Dec"
   },
   {
    "id": "kath-heli",
@@ -521,8 +429,8 @@
    "was": 269.98,
    "wasKind": "store",
    "url": "https://www.kathmandu.co.nz/products/mns-heli-down-hooded-jacket-v3-pure-navy",
-   "whyZh": "结账再减 10%，限一周",
-   "whyEn": "Another 10% off at checkout, one week only"
+   "whyZh": "结账再减 10%，到 12/29 为止",
+   "whyEn": "Another 10% off at checkout until 29 Dec"
   },
   {
    "id": "lego-happy",
@@ -540,21 +448,6 @@
    "until": "2027-01-04"
   },
   {
-   "id": "watertable",
-   "v": "home",
-   "cat": "kids",
-   "zh": "费雪玩水桌",
-   "en": "Fisher-Price water table",
-   "store": "Baby Bunting",
-   "price": 79.99,
-   "was": 99.99,
-   "wasKind": "store",
-   "url": "https://www.babybunting.co.nz/product/fisher-price-sand-n-surf-water-table-130725",
-   "whyZh": "活动到 1/10；价格是 12/25 查的",
-   "whyEn": "On until 10 Jan; price checked 25 Dec",
-   "until": "2027-01-10"
-  },
-  {
    "id": "steriliser",
    "v": "home",
    "cat": "kids",
@@ -565,8 +458,8 @@
    "was": 239.99,
    "wasKind": "store",
    "url": "https://www.babybunting.co.nz/product/dr-browns-electric-clean-steam-steriliser-and-dryer-121374",
-   "whyZh": "活动到 1/10；价格是 12/25 查的",
-   "whyEn": "On until 10 Jan; price checked 25 Dec",
+   "whyZh": "活动到 1/10",
+   "whyEn": "On until 10 Jan",
    "until": "2027-01-10"
   },
   {
@@ -580,8 +473,8 @@
    "was": 499,
    "wasKind": "store",
    "url": "https://www.babybunting.co.nz/product/britax-grow-with-you-convertible-booster-black-126241",
-   "whyZh": "购物车里再减 5%；先确认适合孩子和车；价格是 12/25 查的",
-   "whyEn": "Another 5% off in cart; check it fits your child and car; price checked 25 Dec",
+   "whyZh": "购物车里再减 5%，到 12/29 为止；先确认适合孩子和车",
+   "whyEn": "Another 5% off in cart until 29 Dec; check it fits your child and car",
    "until": "2027-01-10"
   },
   {
@@ -599,22 +492,6 @@
    "whyZh": "只有门店卖 $179，网上 $236.80。12/27 下午查，Te Rapa 店有货；Noel Leeming 门店也是 $179，但怀卡托各店都没货",
    "whyEn": "$179 in store only; $236.80 online. In stock at Te Rapa on the afternoon of 27 Dec. Noel Leeming has the same in-store price, but its Waikato stores were out",
    "until": "2027-01-04"
-  },
-  {
-   "id": "lg-c6",
-   "v": "home",
-   "cat": "tech",
-   "zh": "LG C6 OLED 电视 65 寸",
-   "en": "LG C6 OLED TV, 65″",
-   "store": "Harvey Norman",
-   "price": 2668,
-   "was": 3948,
-   "wasKind": "typical",
-   "wasStore": "Harvey Norman",
-   "url": "https://www.harveynorman.co.nz/tv-and-audio/televisions/lg-65-c6-smart-4k-oled-evo-ai-tv-2026-with-webos-26.html",
-   "whyZh": "只限 26 号；JB 和 Noel Leeming 今天同价",
-   "whyEn": "26 Dec only; JB and Noel Leeming match it today",
-   "until": "2026-12-26"
   },
   {
    "id": "qned75",
@@ -644,8 +521,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/sony-wh-ch530-wireless-on-ear-headphones---black/N254396.html",
-   "whyZh": "比平时便宜约 37%，没有降噪",
-   "whyEn": "About 37% below usual; no noise cancelling",
+   "whyZh": "比平时便宜约 37%，没有降噪；每人限购 1 副",
+   "whyEn": "About 37% below usual; no noise cancelling. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -660,8 +537,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/jbl-charge-6-portable-bluetooth-speaker---sand/N257169.html",
-   "whyZh": "比平时便宜约 28%；Harvey Norman 26 号当天 $148",
-   "whyEn": "About 28% below usual; $148 at Harvey Norman on 26 Dec only",
+   "whyZh": "比平时便宜约 28%",
+   "whyEn": "About 28% below usual",
    "until": "2027-01-06"
   },
   {
@@ -676,8 +553,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/jbl-partybox-encore-2-portable-party-speaker-with-2-mics/N244071.html",
-   "whyZh": "带 2 支麦克风；常打折到约 $400",
-   "whyEn": "Comes with 2 mics; often drops to about $400",
+   "whyZh": "带 2 支麦克风；常打折到约 $400；每人限购 1 台",
+   "whyEn": "Comes with 2 mics; often drops to about $400. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -692,8 +569,8 @@
    "wasKind": "typical",
    "wasStore": "PB Tech",
    "url": "https://www.noelleeming.co.nz/p/tp-link-tapo-d205-2k-3mp-tapo-smart-doorbell-camera/N257777.html",
-   "whyZh": "比平时便宜约一半",
-   "whyEn": "About half the usual price",
+   "whyZh": "比平时便宜约一半；每人限购 1 个",
+   "whyEn": "About half the usual price. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -729,22 +606,6 @@
    "until": "2027-01-05"
   },
   {
-   "id": "slushi",
-   "v": "go",
-   "cat": "appliance",
-   "zh": "Ninja SLUSHi 冰沙机",
-   "en": "Ninja SLUSHi drink maker",
-   "store": "Noel Leeming",
-   "price": 199,
-   "was": 399,
-   "wasKind": "typical",
-   "wasStore": "Noel Leeming",
-   "url": "https://www.noelleeming.co.nz/p/ninja-slushi-professional-frozen-drink-maker/N237267.html",
-   "whyZh": "网上没货了，先在商品页查门店；11 月卖过 $257，现在更低；每人限购 1 台",
-   "whyEn": "Out of stock online, so check stores. It was $257 in November, and this is lower. Limit 1 per customer",
-   "until": "2027-01-06"
-  },
-  {
    "id": "pool8",
    "v": "go",
    "cat": "outdoor",
@@ -755,8 +616,8 @@
    "was": 169.99,
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/bestway-fastset-8ft-pool-with-pump/R3080618.html",
-   "whyZh": "网上没货了，先在商品页查门店；比标价低约 59%",
-   "whyEn": "Out of stock online, so check stores. About 59% below the ticket price",
+   "whyZh": "网上没货了；12/27 查，怀卡托只有 Cambridge 店有；每人限购 4 个",
+   "whyEn": "Out of stock online. On 27 Dec, Cambridge was the only Waikato store with stock. Limit 4 per customer",
    "until": "2027-01-05"
   },
   {
@@ -775,21 +636,6 @@
    "until": "2027-01-05"
   },
   {
-   "id": "umbrella",
-   "v": "go",
-   "cat": "outdoor",
-   "zh": "悬臂遮阳伞",
-   "en": "Aluminium cantilever umbrella",
-   "store": "The Warehouse",
-   "price": 119.99,
-   "was": 199.99,
-   "wasKind": "store",
-   "url": "https://www.thewarehouse.co.nz/p/living-co-aluminium-cantilever-umbrella-black/R3082986.html",
-   "whyZh": "网上没货了，先在商品页查门店；比标价低 40%；底座看清要不要另买",
-   "whyEn": "Out of stock online, so check stores. 40% below the ticket price; base weights cost extra",
-   "until": "2026-12-29"
-  },
-  {
    "id": "pizza-oven",
    "v": "home",
    "cat": "outdoor",
@@ -800,8 +646,8 @@
    "was": 249.99,
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/gascraft-pizza-oven/R3082274.html",
-   "whyZh": "比标价低 40%",
-   "whyEn": "40% below the ticket price",
+   "whyZh": "比标价低 40%；每人限购 4 台",
+   "whyEn": "40% below the ticket price. Limit 4 per customer",
    "until": "2026-12-29"
   },
   {
@@ -927,8 +773,8 @@
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.noelleeming.co.nz/p/samsung-galaxy-s26-ultra-256gb---black/N249060.html",
-   "whyZh": "小网店 NotBadTech $1,749；大店 11 月卖过 $1,664",
-   "whyEn": "$1,749 at NotBadTech, a small online store; chains had it at $1,664 in November",
+   "whyZh": "小网店 NotBadTech $1,749；大店 11 月卖过 $1,664；每人限购 1 台",
+   "whyEn": "$1,749 at NotBadTech, a small online store; chains had it at $1,664 in November. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
@@ -938,7 +784,7 @@
    "zh": "iPad 11 寸 A16 128GB",
    "en": "iPad 11″ A16 128GB",
    "store": "JB Hi-Fi",
-   "price": 848,
+   "price": 838,
    "was": 825,
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
@@ -959,8 +805,8 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/sonos-sub-mini---black/N214518.html",
-   "whyZh": "平时也常卖这个价",
-   "whyEn": "Often sells at this price",
+   "whyZh": "平时也常卖这个价；要向供应商订货，得等",
+   "whyEn": "Often sells at this price. It’s a special order, so expect a wait",
    "until": "2026-12-31"
   },
   {
@@ -1128,7 +974,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1121182/my-genie-hydrosweep-robotic-vacuum/",
    "whyZh": "标价偏高，看 $189 值不值就行",
-   "whyEn": "The list price is high; judge it at $189"
+   "whyEn": "The list price is high; judge it at $189",
+   "until": "2026-12-29"
   },
   {
    "id": "glass-kettle",
@@ -1142,7 +989,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1093874/sunbeam-schott-capri-glass-kettle-1-7-litre-ke6150/",
    "whyZh": "网购加 $8 运费",
-   "whyEn": "Add $8 shipping online"
+   "whyEn": "Add $8 shipping online",
+   "until": "2026-12-29"
   },
   {
    "id": "suitcase",
@@ -1155,8 +1003,9 @@
    "was": 249.99,
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1134267/it-luggage-occurrence-suitcase/",
-   "whyZh": "最小号 $74，中号 $89，大号 $104",
-   "whyEn": "$74 small, $89 medium, $104 large"
+   "whyZh": "小号 $74，中号 $89；大号没货了",
+   "whyEn": "$74 small, $89 medium; large is sold out",
+   "until": "2026-12-29"
   },
   {
    "id": "duvet-cover",
@@ -1169,8 +1018,9 @@
    "was": 169.99,
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1132556/urban-loft-kumo-duvet-cover-set/",
-   "whyZh": "各尺寸都是 $49；有的尺寸已经没货",
-   "whyEn": "All sizes $49; some are sold out"
+   "whyZh": "各尺寸都是 $49；Super King 没货，King 和 Queen 只剩部分颜色",
+   "whyEn": "All sizes $49; Super King is sold out, and King and Queen are down to some colours",
+   "until": "2026-12-29"
   },
   {
    "id": "diffuser",
@@ -1184,7 +1034,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1136509/kinship-by-ecoya-diffuser-set-of-2-200ml/",
    "whyZh": "每瓶 200ml，合 $22.50 一瓶",
-   "whyEn": "200ml each, $22.50 a bottle"
+   "whyEn": "200ml each, $22.50 a bottle",
+   "until": "2026-12-29"
   },
   {
    "id": "storage-60l",
@@ -1212,8 +1063,8 @@
    "was": 349.99,
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/living-co-pocket-spring-mattress-in-box-queen/R2814962.html",
-   "whyZh": "比标价低 30%；单人 $181.99",
-   "whyEn": "30% below list; single is $181.99",
+   "whyZh": "比标价低 30%；单人 $181.99；每人限购 2 张",
+   "whyEn": "30% below list; single is $181.99. Limit 2 per customer",
    "until": "2026-12-29"
   },
   {
@@ -1288,7 +1139,8 @@
    "wasKind": "store",
    "url": "https://www.briscoes.co.nz/product/1133436/philips-shaver-series-1000-s1881-00/",
    "whyZh": "入门款；网购加 $8 运费",
-   "whyEn": "Entry model; add $8 shipping online"
+   "whyEn": "Entry model; add $8 shipping online",
+   "until": "2026-12-29"
   },
   {
    "id": "nike-socks",
@@ -1301,8 +1153,9 @@
    "was": 44.99,
    "wasKind": "store",
    "url": "https://www.rebelsport.co.nz/product/8189382/nike-every-day-cushioned-6-pack-sock/",
-   "whyZh": "比标价低 35%，合 $4.87 一双",
-   "whyEn": "35% below list, $4.87 a pair"
+   "whyZh": "比标价低 35%，合 $4.87 一双；只剩 S 和 XL",
+   "whyEn": "35% below list, $4.87 a pair; only S and XL left",
+   "until": "2026-12-31"
   },
   {
    "id": "nb-530",
@@ -1315,8 +1168,9 @@
    "was": 179.99,
    "wasKind": "store",
    "url": "https://www.rebelsport.co.nz/product/8226961/new-balance-unisex-530-d-lifestyle-shoes/",
-   "whyZh": "比标价低 35%；男女都能穿，先看有没有你的码",
-   "whyEn": "35% below list; unisex, check your size"
+   "whyZh": "比标价低 35%；男女都能穿，尺码不全，先看有没有你的码",
+   "whyEn": "35% below list; unisex. Some sizes are sold out, so check yours",
+   "until": "2026-12-31"
   },
   {
    "id": "runfalcon",
@@ -1329,8 +1183,9 @@
    "was": 109.99,
    "wasKind": "store",
    "url": "https://www.rebelsport.co.nz/product/8238578/adidas-mens-runfalcon-6-running-shoes/",
-   "whyZh": "比标价低 35%；女款同价",
-   "whyEn": "35% below list; the women’s is the same price"
+   "whyZh": "比标价低 35%；男款只剩 US 7–8.5；女款同价",
+   "whyEn": "35% below list; men’s is down to US 7–8.5. The women’s is the same price",
+   "until": "2026-12-31"
   },
   {
    "id": "crocs",
@@ -1344,7 +1199,8 @@
    "wasKind": "store",
    "url": "https://www.rebelsport.co.nz/product/8153893/crocs-unisex-classic-clogs/",
    "whyZh": "比标价低 35%；儿童款 $58.49",
-   "whyEn": "35% below list; kids’ pair $58.49"
+   "whyEn": "35% below list; kids’ pair $58.49",
+   "until": "2026-12-31"
   },
   {
    "id": "canterbury",
@@ -1358,7 +1214,8 @@
    "wasKind": "store",
    "url": "https://www.rebelsport.co.nz/product/8114191/canterbury-mens-stadium-pant/",
    "whyZh": "标价的一半不到；儿童款 $32",
-   "whyEn": "Under half the list price; kids’ $32"
+   "whyEn": "Under half the list price; kids’ $32",
+   "until": "2026-12-31"
   },
   {
    "id": "kids-pj",
@@ -1422,7 +1279,7 @@
   },
   {
    "id": "bluey-pourers",
-   "v": "go",
+   "v": "home",
    "cat": "kids",
    "zh": "Bluey 洗澡玩具",
    "en": "Bluey family pourers",
@@ -1431,8 +1288,8 @@
    "was": 24.99,
    "wasKind": "store",
    "url": "https://www.farmers.co.nz/toys/infants-preschool/bluey-family-pourers-6948972",
-   "whyZh": "比标价低 30%；送货 $7，去店里买省运费",
-   "whyEn": "30% below list; delivery is $7, so buy in store",
+   "whyZh": "比标价低 30%；送货 $7；12/27 查，汉密尔顿 3 家门店都没货",
+   "whyEn": "30% below list; $7 delivery. All 3 Hamilton stores were out on 27 Dec",
    "until": "2026-12-31"
   },
   {
@@ -1446,8 +1303,8 @@
    "was": 34.99,
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/zuru-x-shot-water-warfare-combo-pack-fast-fill-large-water-blaster/R2870371.html",
-   "whyZh": "比标价低 25%；小件，顺路去店里拿",
-   "whyEn": "25% below list; small, so pick it up in store",
+   "whyZh": "比标价低 25%；12/27 查，Hamilton 店有货，Te Rapa 和 Hillcrest 店没货",
+   "whyEn": "25% below list. On 27 Dec, the Hamilton store had stock; Te Rapa and Hillcrest were out",
    "until": "2027-01-05"
   },
   {
@@ -1641,8 +1498,8 @@
    "wasKind": "eshop",
    "wasStore": "Nintendo eShop",
    "url": "https://www.noelleeming.co.nz/p/nintendo-switch-2-mario-kart-world/N242620.html",
-   "whyZh": "只能在 Switch 2 上玩",
-   "whyEn": "Switch 2 only",
+   "whyZh": "只能在 Switch 2 上玩；The Warehouse 卖 $123",
+   "whyEn": "Switch 2 only; $123 at The Warehouse",
    "until": "2027-01-06"
   },
   {
@@ -1658,8 +1515,8 @@
    "wasKind": "eshop",
    "wasStore": "Nintendo eShop",
    "url": "https://www.noelleeming.co.nz/p/nintendo-switch-minecraft-for-switch/N209079.html",
-   "whyZh": "eShop 也在打折，还是这里便宜；The Warehouse 卖 $45",
-   "whyEn": "Cheaper than the eShop sale price; $45 at The Warehouse",
+   "whyZh": "eShop 打折到 12/31，还是这里便宜；The Warehouse 卖 $45",
+   "whyEn": "Cheaper than the eShop sale price, which ends 31 Dec; $45 at The Warehouse",
    "until": "2027-01-06"
   },
   {
@@ -1674,8 +1531,8 @@
    "was": 69,
    "wasKind": "store",
    "url": "https://www.overkill.co.nz/products/ea-sports-fc-27-nintendo-switch",
-   "whyZh": "Noel Leeming 卖 $64；下单前看运费",
-   "whyEn": "$64 at Noel Leeming; check shipping before you order",
+   "whyZh": "Noel Leeming 卖 $64；剩的不多，下单前看运费",
+   "whyEn": "$64 at Noel Leeming. Low stock; check shipping before you order",
    "until": "2026-12-30"
   },
   {
