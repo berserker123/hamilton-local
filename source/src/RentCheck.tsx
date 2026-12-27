@@ -85,8 +85,8 @@ export function RentCheck({ t, initial = {} }: { t: T; initial?: { area?: string
     </div>
 
     <ul className="hl-rent-notes">
-      <li>{t('中位数的意思是一半租约比它贵，一半比它便宜。房子新旧、大小、带不带家具都会影响租金，这里只供参考，不能单独用来定某套房的租金。', 'Half of new tenancies cost more than the median and half cost less. Age, size and furnishings all matter, so use this as a guide only, not to set the rent of a home.')}</li>
-      <li>{t('数据是 2026 年 5 月至 10 月登记的私人租房押金，来自 ', 'Private rental bonds lodged May to October 2026, from ')}<a href={RENT.sourceUrl} target="_blank" rel="noopener noreferrer">Tenancy Services</a>{t('（MBIE）。登记太少的区和房型没有列出，一房数据官方提示可能不准，也没有收录。', ' (MBIE). Suburbs and types with too few bonds are left out, as are one-bedroom homes, which the source warns may be inaccurate.')}</li>
+      <li>{t('中位数的意思是一半租约比它贵，一半比它便宜。房子新旧、大小、带不带家具都会影响租金，这里只供参考，不能单独用来定某套房的租金。', 'Half of tenancies cost more than the median and half cost less. Age, size and furnishings all matter, so use this as a guide only, not to set the rent of a home.')}</li>
+      <li>{t('数据是 2026 年 5 月至 10 月的在册租房押金，含以前签的租约，和现在的标价会有差别，来自 ', 'Active rental bonds, May to October 2026, including existing tenancies, so asking rents may differ. From ')}<a href={RENT.sourceUrl} target="_blank" rel="noopener noreferrer">Tenancy Services</a>{t('（MBIE）。租约太少的区和房型没有列出，一房数据官方提示可能不准，也没有收录。', ' (MBIE). Suburbs and types with too few bonds are left out, as are one-bedroom homes, which the source warns may be inaccurate.')}</li>
       <li><a href={talkHref('hamilton-rent-by-suburb')}>{t('各区租金怎么看，签约前注意什么', 'More on rents by suburb and what to check before signing')}</a>{t('；', '; ')}<a href={href('tools', 'lookup')}>{t('输入地址查学区', 'look up school zones by address')}</a></li>
     </ul>
   </section>;
