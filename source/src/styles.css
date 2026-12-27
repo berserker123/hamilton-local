@@ -6908,6 +6908,3 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact::-webkit-scroll
 }
 @keyframes jr-rise { from { transform: translateY(105%); } }
 @keyframes jr-nudge { 50% { transform: translateY(5px); } }
-
-/* English pages show one name (Frank 2026-12-27): in English these second lines only repeat it in Chinese. */
-html[lang="en-NZ"] .ia-root :is(.ia-page-en, .hl-spot-en[lang="zh-CN"], .pg-card-en) { display: none; }

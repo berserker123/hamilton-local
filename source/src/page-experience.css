@@ -115,8 +115,6 @@ html { color-scheme: light; }
 @media (min-width: 981px) { html body .ia-root .ia-tabs.ia-tabs-compact:has(#tab-bus) { grid-template-columns: none; grid-auto-columns: minmax(max-content, 1fr); gap: 0; } }
 @media (min-width: 721px) and (max-width: 980px) { html body .ia-root .ia-tabs.ia-tabs-compact:has(#tab-bus) { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); border-radius: 24px; } }
 @media (min-width: 721px) { html[lang^="en"] body .ia-root .ia-tabs.ia-tabs-compact:has(#tab-bus) { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); border-radius: 24px; } }
-/* English outing categories are too long for one row: two rows of four. */
-@media (min-width: 721px) { html[lang^="en"] body .ia-root[data-route="kids"] .ia-tabs.ia-tabs-compact:has(> button.sb-tab:nth-child(8)) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 24px; } }
 /* Homepage quick links: the address lookup takes a row, WOF and rent share the next one. */
 html body .ia-root .ia-quick-row--main { flex-wrap: wrap; }
 html body .ia-root .ia-quick-row--main a.ia-quick-lookup { flex: 1 1 100%; }

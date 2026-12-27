@@ -7,10 +7,9 @@ import path from 'node:path';
 import { eventLinkLabel } from './event-links.mjs';
 import { liveArticles, releasedLinks, talkHref } from './river-talk.mjs';
 import { SITE_ORIGIN } from './site-routes.mjs';
-import { localPath } from './site-lang.mjs';
 
-export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 // Small Markdown subset used by the long reads: headings, paragraphs, lists, tables, bold, links.
 function inline(text) {
@@ -58,7 +57,7 @@ export function markdownToHtml(md) {
   return out.join('\n');
 }
 
-export const list = items => items?.length ? '<ul>' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+const list = items => items?.length ? '<ul>' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
 const sources = items => items?.length ? '<h2>来源</h2><ul>' + items.map(s => '<li><a href="' + esc(s.url) + '">' + esc(s.label) + '</a></li>').join('') + '</ul>' : '';
 const nav = '<nav><a href="/">Hamilton Local 首页</a> · <a href="/talk/">屯里二三事</a> · <a href="/living/dining/">屯里食堂</a> · <a href="/living/places/">日常好去处</a> · <a href="/whatson/picks/">本周活动</a> · <a href="/tools/">实用工具</a></nav>';
 const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7}.hl-static nav{font-size:14px;margin-bottom:16px}.hl-static h1{font-size:26px;font-weight:700;margin:8px 0}.hl-static h2,.hl-static h3{font-size:19px;font-weight:700;margin:20px 0 6px}.hl-static p,.hl-static ul,.hl-static ol{margin:8px 0}.hl-static ul,.hl-static ol{padding-left:22px;list-style:disc}.hl-static table{border-collapse:collapse;margin:12px 0}.hl-static th,.hl-static td{border:1px solid #8884;padding:4px 8px;text-align:left}'
@@ -66,7 +65,7 @@ const STATIC_STYLE = '<style>.hl-static{max-width:760px;margin:0 auto;padding:24
   // It appears after 6 seconds if the app still has not started; without JavaScript it shows at once.
   + '.hl-js .hl-static{animation:hl-static-in 0s linear 6s both!important}@keyframes hl-static-in{from{visibility:hidden}to{visibility:visible}}</style>'
   + "<script>document.documentElement.classList.add('hl-js')</script>";
-const wrap = (inner, links = nav) => '<div class="hl-static">' + links + '<main>' + inner + '</main></div>';
+const wrap = inner => '<div class="hl-static">' + nav + '<main>' + inner + '</main></div>';
 
 function articleBody(article, longReads) {
   const head = `<article><h1>${esc(article.titleZh)}</h1><p><time datetime="${esc(article.published)}">${esc(article.published)}</time>${article.updated ? `，更新于 <time datetime="${esc(article.updated)}">${esc(article.updated)}</time>` : ''}</p>`;
@@ -95,7 +94,7 @@ function diningBody(food) {
 }
 
 // Same filter as DAILY_PLACES in App.tsx (indoor kids' places live under 亲子遛娃).
-export const dailyPlaces = places => places.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
+const dailyPlaces = places => places.filter(p => p.id !== 'magical-bridge' && (!p.indoor || (p.km != null && p.km > 10)));
 function placesBody(all) {
   const places = dailyPlaces(all);
   return `<h1>汉密尔顿周边好去处</h1><ul>`
@@ -135,8 +134,8 @@ function staysBody(stays) {
 // Frank 2026-12-13 (SEO round 1): home, grocers, what's on and the lookup intro also get static text.
 const dateRange = dates => { const d = [...(dates || [])].sort(); return !d.length ? '' : d.length === 1 ? d[0] : d[0] + ' 至 ' + d[d.length - 1]; };
 const firstDay = e => [...(e.dates || [])].sort()[0] || '9999';
-export const eventsSorted = data => [...data.events_this_week].sort((a, b) => (firstDay(a) + a.id).localeCompare(firstDay(b) + b.id));
-export const allMarkets = data => [...(data.markets.already_on_site || []), ...(data.markets.hamilton_new || []), ...(data.markets.waikato_other || [])];
+const eventsSorted = data => [...data.events_this_week].sort((a, b) => (firstDay(a) + a.id).localeCompare(firstDay(b) + b.id));
+const allMarkets = data => [...(data.markets.already_on_site || []), ...(data.markets.hamilton_new || []), ...(data.markets.waikato_other || [])];
 const eventLink = e => /^https?:/.test(e.source_url || '') ? '（<a href="' + esc(e.source_url) + '">' + eventLinkLabel(e).zh + '</a>）' : '';
 const eventLine = e => '<li><strong>' + esc(e.title_zh) + '</strong>：' + esc(dateRange(e.dates)) + (e.time ? ' ' + esc(e.time) : '') + '，' + esc([e.venue, e.town].filter(Boolean).join('，')) + (e.price_zh ? '，' + esc(e.price_zh) : '') + eventLink(e) + '</li>';
 
@@ -179,32 +178,13 @@ function lookupBody(lookupVersion) {
 }
 
 const BREADCRUMB_NAMES = { talk: '屯里二三事', living: '本地生活', whatson: '周末活动', kids: '亲子遛娃', tools: '实用工具', services: '便民黄页', travel: '出行攻略' };
-function breadcrumb(page, lang, names) {
+function breadcrumb(page) {
   const parts = page.path.split('/').filter(Boolean);
   if (!parts.length) return null;
-  const at = path => SITE_ORIGIN + localPath(path, lang);
-  const items = [{ name: 'Hamilton Local', url: at('/') }];
-  if (names[parts[0]] && parts.length > 1) items.push({ name: names[parts[0]], url: at('/' + parts[0] + '/') });
-  items.push({ name: page[lang].title.replace(/ · Hamilton Local$/, ''), url: at(page.path) });
+  const items = [{ name: 'Hamilton Local', url: SITE_ORIGIN + '/' }];
+  if (BREADCRUMB_NAMES[parts[0]] && parts.length > 1) items.push({ name: BREADCRUMB_NAMES[parts[0]], url: SITE_ORIGIN + '/' + parts[0] + '/' });
+  items.push({ name: page.zh.title.replace(/ · Hamilton Local$/, ''), url: SITE_ORIGIN + page.path });
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, n) => ({ '@type': 'ListItem', position: n + 1, name: it.name, item: it.url })) };
-}
-
-/** Put the body text and structured data into one page's HTML. Shared with seo-static-en.mjs. */
-export function withStatic(html, { page, lang = 'zh', article, body, nav: links = nav, breadcrumbNames = BREADCRUMB_NAMES }) {
-  const text = lang === 'en' ? 'En' : 'Zh';
-  const ld = [breadcrumb(page, lang, breadcrumbNames)];
-  if (article) ld.push({
-    '@context': 'https://schema.org', '@type': 'Article', headline: article['title' + text], description: article['answer' + text],
-    inLanguage: lang === 'en' ? 'en-NZ' : 'zh-Hans', datePublished: article.published, dateModified: article.updated || article.checked || article.published,
-    ...(article.cover ? { image: SITE_ORIGIN + article.cover } : {}),
-    mainEntityOfPage: SITE_ORIGIN + localPath(page.path, lang),
-    author: { '@type': 'Organization', name: 'Hamilton Local', url: SITE_ORIGIN + '/' },
-    publisher: { '@type': 'Organization', name: 'Hamilton Local', url: SITE_ORIGIN + '/', logo: { '@type': 'ImageObject', url: SITE_ORIGIN + '/icon-512.png' } },
-  });
-  const scripts = ld.filter(Boolean).map(obj => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>').join('\n');
-  let out = scripts ? html.replace('</head>', () => scripts + '\n</head>') : html;
-  if (body) out = out.replace('</head>', () => STATIC_STYLE + '</head>').replace('<div id="root"></div>', () => '<div id="root">' + wrap(body, links) + '</div>');
-  return out;
 }
 
 export function createSeoStatic(srcDir, extra = {}) {
@@ -230,6 +210,18 @@ export function createSeoStatic(srcDir, extra = {}) {
     if (page.noindex) return html;
     const article = byPath.get(page.path);
     const body = article ? articleBody(article, { [article.id]: longReads[article.id] && releasedLinks(longReads[article.id], talk) }) : bodies[page.path]?.();
-    return withStatic(html, { page, article, body });
+    const ld = [breadcrumb(page)];
+    if (article) ld.push({
+      '@context': 'https://schema.org', '@type': 'Article', headline: article.titleZh, description: article.answerZh,
+      inLanguage: 'zh-Hans', datePublished: article.published, dateModified: article.updated || article.checked || article.published,
+      ...(article.cover ? { image: SITE_ORIGIN + article.cover } : {}),
+      mainEntityOfPage: SITE_ORIGIN + page.path,
+      author: { '@type': 'Organization', name: 'Hamilton Local', url: SITE_ORIGIN + '/' },
+      publisher: { '@type': 'Organization', name: 'Hamilton Local', url: SITE_ORIGIN + '/', logo: { '@type': 'ImageObject', url: SITE_ORIGIN + '/icon-512.png' } },
+    });
+    const scripts = ld.filter(Boolean).map(obj => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>').join('\n');
+    let out = scripts ? html.replace('</head>', scripts + '\n</head>') : html;
+    if (body) out = out.replace('</head>', STATIC_STYLE + '</head>').replace('<div id="root"></div>', () => '<div id="root">' + wrap(body) + '</div>');
+    return out;
   };
 }

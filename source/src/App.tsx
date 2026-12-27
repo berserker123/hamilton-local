@@ -37,7 +37,7 @@ import { WeekendPhotoCredit } from './WeekendPhotoCredit';
 import SECTION_PHOTOS from './section-photos.json';
 import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
 import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab } from './site-routes.mjs';
-import { firstLang, navigate, showLangInUrl } from './navigate';
+import { navigate } from './navigate';
 import { gsap, reducedMotion, useGSAP } from './gsap-motion';
 import { RiverTalkPage, TalkFeatureBanner, talkBannerCredits, talkSeasonOn } from './RiverTalk';
 import { talkHref } from './river-talk.mjs';
@@ -46,7 +46,7 @@ import { HomeDeals } from './HomeDeals';
 import { BoxingDay, BoxingDayBanner } from './BoxingDay';
 import { HomeMap } from './HomeMap';
 import { HomeWallpapers } from './HomeWallpapers';
-import { setSiteLang } from './site-lang.mjs';
+import { pickLang } from './site-lang.mjs';
 import { FoodGuide } from './FoodGuide';
 import { LivingMeta } from './LivingHub';
 import { DogWalks, DOG_PICKS } from './DogWalks';
@@ -70,7 +70,6 @@ type Lang = 'zh' | 'en';
 type Route = 'home' | 'living' | 'weekend' | 'kids' | 'services' | 'tools' | 'privacy' | 'search' | 'talk' | 'travel';
 type T = (zh: string, en: string) => string;
 const CHECKED = '11月6日 周五';
-const CHECKED_EN = '6 November 2026';
 const URLS = Object.fromEntries(VERIFIED.verified.map(item => [item.id, item.url]));
 const SECTIONS = [
   { id: 'home', zh: '首页', en: 'Home', Icon: BookOpen },
@@ -115,7 +114,6 @@ function Tabs({ route, tab, t }: { route: Exclude<Route, 'home' | 'privacy' | 's
   }}>{tabs.map(([id, zh, en]) => <a key={id} id={'tab-' + id} data-testid={'tab-' + id} role="tab" aria-selected={id === selected} aria-controls="section-panel" tabIndex={id === selected ? 0 : -1} href={href(route, id)} className={'sb-tab ' + (id === selected ? 'sb-tab-on' : '')}>{t(zh, en)}{route === 'living' && livingCount(id) != null && <span className="hl-tab-count">{livingCount(id)}</span>}</a>)}{route === 'living' && <span ref={slide.pill} className="hl-tab-pill" data-for={selected} aria-hidden="true" />}</div>;
 }
 type Place = typeof PLACES[number];
-const addressEn = (p: Place) => p.id === 'te-awa' ? p.en.area : 'address' in p.en && p.en.address ? p.en.address : p.address;
 function placeHref(p: Place) {
   return ('sourceId' in p && URLS[p.sourceId]) || ('url' in p && p.url) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' Hamilton New Zealand');
 }
@@ -135,7 +133,7 @@ function PlaceDetail({ place: p, lang, t, close, separateName = false }: { place
     <PlaceHighlights place={p} t={t} />
     {'hours' in p && p.hours && <p className="sb-icon-line"><Clock /><span>{t(p.hours, p.en.hours)}</span></p>}
     {'price' in p && p.price && <p>{t(p.price, p.en.price)}</p>}
-    <p className="sb-icon-line"><MapPin /><span>{t(p.address, addressEn(p))}</span></p>
+    <p className="sb-icon-line"><MapPin /><span>{t(p.address, p.id === 'te-awa' ? p.en.area : p.address)}</span></p>
     <p>{('url' in p && p.url) || ('sourceId' in p && URLS[p.sourceId]) ? <a className="sb-action" href={placeHref(p)} target="_blank" rel="noopener noreferrer">{p.id === 'hamilton-gardens' ? t('访问花园官网', 'Visit Hamilton Gardens') : t('打开来源', 'Open source')}<ArrowUpRight aria-hidden="true" /></a> : t('请以官网为准', 'Check the official website.')}</p>
   </dialog>;
 }
@@ -147,7 +145,7 @@ function PlaceGrid({ places, lang, t, separateName = false, accent = 'living', s
   return <><div className="hl-spot-grid" data-accent={accent} data-classic={classic ? '' : undefined}>{places.map(p => {
     const area = t(p.area, p.en.area);
     const pill = showFacts && p.categoryZh ? t(p.categoryZh, p.categoryEn || p.categoryZh) : p.km != null ? `${area} · ${t('约', '~')}${p.km} km` : area;
-    const address = p.address ? t(p.address, addressEn(p)) : '';
+    const address = p.address ? t(p.address, p.id === 'te-awa' ? p.en.area : p.address) : '';
     const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + address);
     const hours = 'hours' in p && p.hours ? t(p.hours, 'hours' in p.en && p.en.hours ? p.en.hours : p.hours) : '';
     const price = 'price' in p && p.price ? t(p.price, 'price' in p.en && p.en.price ? p.en.price : p.price) : '';
@@ -375,10 +373,9 @@ function Home({ lang, t, scene }: { lang: Lang; t: T; scene: number }) {
 }
 export default function App() {
   const [state, setState] = useState(readRoute);
+  const [firstLang] = useState(() => { let stored: string | null = null; try { stored = localStorage.getItem('hl-lang'); } catch {} return pickLang({ search: location.search, stored, languages: [...(navigator.languages || [])], userAgent: navigator.userAgent }); });
   const [lang, setLang] = useState<Lang>(firstLang.lang as Lang);
   const [offerZh, setOfferZh] = useState(firstLang.offer);
-  // Links rendered below follow the language on screen.
-  setSiteLang(lang);
   const experience = usePageExperience(state.route, lang, { services: SERVICE_PICKS, tools: TOOL_PICKS });
   const hasCord = state.route !== 'privacy' && state.route !== 'search' && state.route !== 'talk' && state.route !== 'travel' && (state.route !== 'home' || readHeroMode() === 'window');
   // One-time migration: discard the obsolete v20 choice, never read or write a theme.
@@ -394,9 +391,7 @@ export default function App() {
   const footCredits = footerCredits(state.route, state.tab);
   function toast(text: string) { setMessage(text); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setMessage(''), 3200); }
   useEffect(() => { const change = () => { setState(readRoute()); setModal(null); }; window.addEventListener('hl-navigate', change); return () => { window.removeEventListener('hl-navigate', change); clearTimeout(toastTimer.current); }; }, []);
-  // A Chinese reader who opened an /en/ link keeps their saved language until they answer the offer.
-  useEffect(() => { if (!(firstLang.keepSaved && offerZh)) try { localStorage.setItem('hl-lang', lang); } catch {} }, [lang, offerZh]);
-  useEffect(() => { showLangInUrl(lang); applyDocumentMeta(location.pathname, lang, location.search, location.hostname); }, [lang, state]);
+  useEffect(() => { try { localStorage.setItem('hl-lang', lang); } catch {} applyDocumentMeta(location.pathname, lang, location.search, location.hostname); }, [lang, state]);
   // A short fade when the page or tab changes. It starts before the browser paints, so the new page never shows at full strength first.
   const faded = useRef({ route: state.route, tab: state.tab });
   useGSAP(() => {
@@ -429,7 +424,7 @@ export default function App() {
   {state.route === 'services' && <Services tab={state.tab} t={t} toast={toast} />}
   {state.route === 'tools' && <Tools tab={state.tab} lang={lang} t={t} />}
   <FeedbackLink section={t(current.zh, current.en)} /></div></div></Reveal></>}</main>
-  <footer className="sb-footer ia-footer hl-ft"><div className="sb-container"><div className="hl-ft-grid"><ContactCard t={t} /><div className="hl-ft-card hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div><AppDownload t={t} /></div><div className="hl-ft-bar"><div className="hl-ft-brand"><a href={href('home')} className="sb-footer-brand"><LogoMark /><span>Hamilton Local</span></a><p className="hl-ft-note">{t('离生活近一点 · 独立整理，与所列机构及商家无关联（资料核对于 ', 'A little closer to everyday life · An independent guide, unaffiliated with listed organisations and businesses (records checked ')}{t(CHECKED, CHECKED_EN)}{t('）。信息可能变化，请以官方渠道为准。', '). Details may change; confirm with official sources.')}</p></div><div className="hl-ft-links"><button data-testid="credits-btn" type="button" className="hl-ft-pill" onClick={() => setModal('credits')}>{t('图片来源与授权', 'Photo credits')}<ArrowUpRight aria-hidden="true" /></button><button type="button" className="hl-ft-pill" onClick={() => setModal('sources')}>{t('资料来源', 'Sources')}<BookOpen aria-hidden="true" /></button><a className="hl-ft-pill" href={href('travel')}>{t('去奥克兰怎么走', 'Getting to Auckland')}</a></div></div><div className="ia-footer-bottom hl-ft-bottom"><span>© 2026 Hamilton Local</span><span>{t('汉密尔顿 Hamilton · 怀卡托 Waikato · New Zealand', 'Hamilton · Waikato · New Zealand')}</span></div>{(bgCredit || footCredits.length > 0) && <div className="hl-ft-credits">{bgCredit && <span className="ia-bg-credit">{t('背景', 'Photo')} · {bgCredit.author} · <a href={bgCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{bgCredit.license}</a> · <a href={bgCredit.source} target="_blank" rel="noopener noreferrer">{t(bgCredit.zh, bgCredit.en)}</a></span>}{footCredits.map((c, i) => <span key={c.id} data-foot-credit={c.id}>{(bgCredit || i > 0) && ' · '}{t(c.zh, c.name)} · {c.photoCredit} · <a href={c.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{c.photoLicense}</a> · <a href={c.photoSource} target="_blank" rel="noopener noreferrer">{t('原图', 'Original')}</a></span>)}</div>}</div></footer>
+  <footer className="sb-footer ia-footer hl-ft"><div className="sb-container"><div className="hl-ft-grid"><ContactCard t={t} /><div className="hl-ft-card hl-footer-subscribe"><Subscribe t={t} variant="compact" /></div><AppDownload t={t} /></div><div className="hl-ft-bar"><div className="hl-ft-brand"><a href={href('home')} className="sb-footer-brand"><LogoMark /><span>Hamilton Local</span></a><p className="hl-ft-note">{t('离生活近一点 · 独立整理，与所列机构及商家无关联（资料核对于 ', 'A little closer to everyday life · An independent guide, unaffiliated with listed organisations and businesses (records checked ')}{CHECKED}{t('）。信息可能变化，请以官方渠道为准。', '). Details may change; confirm with official sources.')}</p></div><div className="hl-ft-links"><button data-testid="credits-btn" type="button" className="hl-ft-pill" onClick={() => setModal('credits')}>{t('图片来源与授权', 'Photo credits')}<ArrowUpRight aria-hidden="true" /></button><button type="button" className="hl-ft-pill" onClick={() => setModal('sources')}>{t('资料来源', 'Sources')}<BookOpen aria-hidden="true" /></button><a className="hl-ft-pill" href={href('travel')}>{t('去奥克兰怎么走', 'Getting to Auckland')}</a></div></div><div className="ia-footer-bottom hl-ft-bottom"><span>© 2026 Hamilton Local</span><span>{t('汉密尔顿 Hamilton · 怀卡托 Waikato · New Zealand', 'Hamilton · Waikato · New Zealand')}</span></div>{(bgCredit || footCredits.length > 0) && <div className="hl-ft-credits">{bgCredit && <span className="ia-bg-credit">{t('背景', 'Photo')} · {bgCredit.author} · <a href={bgCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{bgCredit.license}</a> · <a href={bgCredit.source} target="_blank" rel="noopener noreferrer">{t(bgCredit.zh, bgCredit.en)}</a></span>}{footCredits.map((c, i) => <span key={c.id} data-foot-credit={c.id}>{(bgCredit || i > 0) && ' · '}{t(c.zh, c.name)} · {c.photoCredit} · <a href={c.photoLicenseUrl} target="_blank" rel="noopener noreferrer">{c.photoLicense}</a> · <a href={c.photoSource} target="_blank" rel="noopener noreferrer">{t('原图', 'Original')}</a></span>)}</div>}</div></footer>
   <FeedbackLauncher />
   <CordResult result={experience.result} dismiss={experience.dismiss} lang={lang} />
   <PageEffects route={state.route} season={experience.season} active={experience.active} burst={experience.burst} />
