@@ -60,7 +60,7 @@ header svg, .pane svg, #close svg { fill: none; stroke: currentColor; stroke-wid
 #paper { position: absolute; left: 50%; bottom: calc(var(--shop) * .316); z-index: 2; width: var(--ticket); height: 92svh; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
 #paper canvas { position: absolute; top: 100%; left: 0; width: 100%; will-change: transform; cursor: zoom-in; pointer-events: auto; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .28)); }
 #paper::after { content: ""; position: absolute; inset: auto 0 0; height: 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .3)); opacity: var(--out, 1); }
-.torn { position: fixed; z-index: 1; pointer-events: none; }
+.torn { position: fixed; z-index: 3; pointer-events: none; }
 
 #line { position: absolute; inset: 0; }
 #line svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--wire); stroke-width: 1.5; opacity: 0; transition: opacity .4s; }
