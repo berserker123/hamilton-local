@@ -37,3 +37,57 @@ test('homepage article photos exist, belong to real articles and resolve their c
     if(photo.credit){const [c]=talkPhotoCredits([id]);assert.ok(c&&c.photoCredit&&c.photoLicense&&c.photoSource.startsWith('https://'),id);}
   }
 });
+
+// Paused week (2026-12-28): once `to` has passed, a `pauseNotice` keeps the heading and shows one notice, never last week's prices.
+const React=require('react');
+const {renderToStaticMarkup}=require('react-dom/server');
+async function loadHome(deals){
+  const r=await esbuild.build({entryPoints:['src/HomeDeals.tsx'],bundle:true,platform:'node',format:'cjs',write:false,logLevel:'silent',external:['react','react-dom','lucide-react'],
+    plugins:deals?[{name:'deals',setup(b){b.onLoad({filter:/data[\\/]deals\.json$/},()=>({contents:JSON.stringify(deals),loader:'json'}));}}]:[]});
+  const m={exports:{}};new Function('module','exports','require',r.outputFiles[0].text)(m,m.exports,require);return m.exports;
+}
+function onDay(iso,fn){const Real=Date;const fixed=Real.parse(iso+'T10:00:00+13:00');class Fake extends Real{constructor(...a){if(a.length)super(...a);else super(fixed);}static now(){return fixed;}}global.Date=Fake;try{return fn();}finally{global.Date=Real;}}
+const render=(mod,lang)=>renderToStaticMarkup(React.createElement(mod.HomeDeals,{t:(a,b)=>lang==='zh'?a:b,lang}));
+const names=DEALS.groups.flatMap(g=>g.buy.map(d=>d.zh));
+
+test('which view 屯里比价 shows: cards in the week, the pause notice after it only when the data has one',async ()=>{
+  const {dealsView}=await loadHome();
+  const notice={zhTitle:'x',zhBody:'x',enTitle:'x',enBody:'x'};
+  assert.equal(dealsView('2026-12-27','2026-12-27',notice),'cards');
+  assert.equal(dealsView('2026-12-28','2026-12-27',notice),'paused');
+  assert.equal(dealsView('2026-12-28','2026-12-27',undefined),'hidden');
+  assert.equal(dealsView('2027-01-02','2027-01-03',undefined),'cards');
+});
+
+test('after the week ends, the pause notice shows under the 屯里比价 heading without any expired price',async ()=>{
+  assert.ok(DEALS.pauseNotice,'deals.json carries this week\'s pause notice');
+  const mod=await loadHome();
+  const zh=onDay('2026-12-28',()=>render(mod,'zh'));
+  assert.match(zh,/data-testid="home-deals"/);
+  assert.match(zh,/<h2>屯里比价<\/h2>/);
+  assert.match(zh,/本周比价暂停更新/);
+  assert.match(zh,/宁缺毋滥/);
+  assert.match(zh,/2026-12-28 更新/);
+  assert.doesNotMatch(zh,/hl-deal"|hl-deals-cards|\$\d/);
+  for(const n of names)assert.ok(!zh.includes(n),n);
+  const en=onDay('2026-12-28',()=>render(mod,'en'));
+  assert.match(en,/<h2>Tron Prices<\/h2>/);
+  assert.match(en,/Weekly price check paused/);
+  assert.match(en,/Updated 28 Dec/);
+  assert.doesNotMatch(en,/hl-deals-cards/);
+});
+
+test('while the week is current the cards render as before, even if a pause notice is still in the data',async ()=>{
+  const mod=await loadHome();
+  const zh=onDay('2026-12-23',()=>render(mod,'zh'));
+  assert.match(zh,/hl-deals-cards/);
+  assert.doesNotMatch(zh,/deals-pause/);
+  assert.ok(names.some(n=>zh.includes(n)));
+});
+
+test('after the week ends with no pause notice, the section hides itself as before',async ()=>{
+  const {pauseNotice,...rest}=DEALS;
+  const mod=await loadHome(rest);
+  assert.equal(onDay('2026-12-28',()=>render(mod,'zh')),'');
+  assert.match(onDay('2026-12-23',()=>render(mod,'zh')),/hl-deals-cards/);
+});

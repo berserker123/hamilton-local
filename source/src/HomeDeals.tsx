@@ -16,7 +16,17 @@ const firstCards = () => (typeof matchMedia === 'function' && matchMedia('(max-w
 
 /** Homepage 屯里比价 (Frank's third design, 2026-12-25): pick a shop on the right, a category below, read rows of four cards.
  *  Data: data/deals.json, refreshed every Monday; `art` names a drawing in public/photos/deals/. Shops, categories, counts and
- *  savings all come from it. The whole section hides itself once the week is over. */
+ *  savings all come from it. Once the week is over the section hides itself, unless the data carries a `pauseNotice`
+ *  (zhTitle, zhBody, enTitle, enBody, updated): then the heading stays and one card says why this week is paused, with no prices.
+ *  The next Monday update sets a new `to` and drops `pauseNotice`, and the cards come back. */
+
+type PauseNotice = { zhTitle: string; zhBody: string; enTitle: string; enBody: string; updated?: string };
+
+/** Which view the section shows on a New Zealand date: this week's cards, the pause notice, or nothing. */
+export function dealsView(today: string, to: string, pause?: PauseNotice | null): 'cards' | 'paused' | 'hidden' {
+  if (today <= to) return 'cards';
+  return pause ? 'paused' : 'hidden';
+}
 export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
   const [tab, setTab] = useState(0);
   const [allWait, setAllWait] = useState(false);
@@ -25,8 +35,18 @@ export function HomeDeals({ t, lang }: { t: T; lang: 'zh' | 'en' }) {
   const [all, setAll] = useState(false);
   const [first] = useState(firstCards);
   const today = nzToday();
-  if (today > DEALS.to) return null;
   const zh = lang === 'zh';
+  const pause = (DEALS as { pauseNotice?: PauseNotice }).pauseNotice;
+  const view = dealsView(today, DEALS.to, pause);
+  if (view === 'hidden') return null;
+  if (view === 'paused' && pause) return <section className="hl-deals" aria-label={t('屯里比价', 'Tron Prices')} data-testid="home-deals"><div className="sb-container">
+    <div className="hl-deals-head"><div><h2>{zh ? '屯里比价' : 'Tron Prices'}</h2>
+      {pause.updated && <p><Clock aria-hidden="true" /><time dateTime={pause.updated}>{zh ? `${pause.updated} 更新` : `Updated ${enDay(pause.updated)} ${pause.updated.slice(0, 4)}`}</time></p>}</div></div>
+    <div className="hl-deals-pause" data-testid="deals-pause">
+      <strong>{zh ? pause.zhTitle : pause.enTitle}</strong>
+      <p>{zh ? pause.zhBody : pause.enBody}</p>
+    </div>
+  </div></section>;
   const liveIn = (i: number) => (DEALS.groups[i].buy as Deal[]).filter(d => (d.until ?? DEALS.to) >= today);
   const group = DEALS.groups[tab];
   const live = liveIn(tab);

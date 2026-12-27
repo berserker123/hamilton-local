@@ -2,6 +2,13 @@
   "checked": "2026-12-22",
   "from": "2026-12-21",
   "to": "2026-12-27",
+  "pauseNotice": {
+    "zhTitle": "本周比价暂停更新",
+    "zhBody": "PAK'nSAVE 和 New World 官网平安夜起暂时维护离线，Woolworths 网店也尚未恢复，本周无法在线核对三家现价，宁缺毋滥。待官网恢复后我们会第一时间恢复更新。",
+    "enTitle": "Weekly price check paused",
+    "enBody": "PAK'nSAVE and New World websites have been offline since Christmas Eve and Woolworths online remains unavailable, so we can't verify this week's prices across all three supermarkets. We'll resume as soon as their sites are back.",
+    "updated": "2026-12-28"
+  },
   "groups": [
     {
       "id": "grocery",
