@@ -19,7 +19,7 @@ const NAV = '<nav>' + [['/', 'Hamilton Local'], ['/whatson/', "What's on"], ['/k
 const day = date => formatTalkDate(date, 'en');
 const dateRange = dates => { const d = [...(dates || [])].sort(); return !d.length ? '' : d.length === 1 ? day(d[0]) : day(d[0]) + ' to ' + day(d[d.length - 1]); };
 const source = item => /^https?:/.test(item.source_url || '') ? ' <a href="' + esc(item.source_url) + '">' + eventLinkLabel(item).en + '</a>' : '';
-const eventLine = e => strong(e.title_en) + ': ' + esc([dateRange(e.dates), e.time, e.venue, e.town, e.price_en].filter(Boolean).join(', ')) + '.' + source(e);
+const eventLine = e => strong(e.title_en) + ': ' + esc([dateRange(e.dates), marketHoursEn(e.time || ''), e.venue, e.town, e.price_en].filter(Boolean).join(', ')) + '.' + source(e);
 const marketLine = m => strong(m.title_en) + ': ' + esc([marketDayEn(m.day), marketHoursEn(m.hours), m.venue, m.town].filter(Boolean).join(', ')) + '.' + source(m);
 
 function homeBody(events) {
