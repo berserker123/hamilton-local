@@ -22,7 +22,7 @@ const credit = (m: Mural, t: T) => [m.artist, m.year, m.festival ? m.festival.re
 
 // Cards use data-classic: Frank 2026-12-15, same big cards as 日常好去处.
 // CBD walk, north to south, using murals that have a location. Frank fills in the café later.
-const ROUTE_IDS = ['pauly-b-liverpool-st-2021', 'craig-mcclure-barton-st', 'enox-ward-st-2019', 'ahsin-ward-st', 'ormsby-shirley-garden-place-2019', 'cinzah-caro-st-2023', 'craig-mcclure-collingwood-st-2021', 'flox-collingwood-lane', 'techs-x-alexandra-st', 'pauly-b-the-lighthouse', 'williams-a-love-story-2018'];
+const ROUTE_IDS = ['pauly-b-liverpool-st-2021', 'jesse-mosen-victoria-st-2023', 'enox-ward-st-2019', 'daniel-ormsby-garden-place-2019', 'cinzah-caro-st-2023', 'craig-mcclure-collingwood-st-2017', 'williams-a-love-story-2018', 'alison-mooney-artspost-2025', 'trustme-100-chiefs', 'gina-kiel-meteor-2018'];
 const ROUTE = ROUTE_IDS.map(id => SHOWN_MURALS.find(m => m.id === id)).filter((m): m is Mural => !!m && hasPin(m));
 const km = (a: Mural, b: Mural) => { const r = Math.PI / 180, x = (b.lng! - a.lng!) * r * Math.cos((a.lat! + b.lat!) * r / 2), y = (b.lat! - a.lat!) * r; return Math.hypot(x, y) * 6371; };
 const ROUTE_KM = ROUTE.slice(1).reduce((sum, m, i) => sum + km(ROUTE[i], m), 0);
@@ -106,12 +106,11 @@ export function StreetArt({ t }: { t: T }) {
   const [open, setOpen] = useState<Mural | null>(null);
   const { open: feedback } = useFeedback();
   const shown = useMemo(() => SHOWN_MURALS.filter(m => area === 'all' || m.area === area), [area]);
-  const anyPending = SHOWN_MURALS.some(m => !m.verified);
   const out = { target: '_blank', rel: 'noopener noreferrer' };
   return <section id="street-art" className="v25-directory hl-sa">
     <div className="hl-sa-hero" aria-hidden="true"><Palette /><span>{t('头图待实拍', 'Header photo coming')}</span></div>
     <DirectoryHeading zh={`壁画打卡 · ${SHOWN_MURALS.length} 幅`} en={`Street art · ${SHOWN_MURALS.length}`} introZh="汉密尔顿街头已经有 100 多幅壁画，大多出自每年的 Boon 街头艺术节。按区找一面墙，走过去拍一张。" introEn="Hamilton has more than 100 murals, most painted for the yearly Boon Street Art Festival. Pick a wall by area and go and see it." t={t} />
-    {anyPending && <p className="hl-sa-note">{t('位置和作者来自 Street Art Cities 和新闻报道，还没和 Boon 官方地图逐一核对，标「待核实」。有的墙可能已重刷，去之前可以先看看地图街景。', 'Locations and artists come from Street Art Cities and news reports and are not yet checked against the Boon map, so each is marked “to be verified”. Some walls may have been repainted.')}</p>}
+    <p className="hl-sa-note">{t(`作者和位置已按 Boon Arts 官网的壁画清单核对（${DATA.checkedAt}），已被刷掉的不收录。`, `Artists and locations checked against the Boon Arts mural list (${DATA.checkedAt}); murals marked removed are left out.`)}</p>
 
     <MuralMap murals={shown} t={t} onOpen={setOpen} />
 
@@ -128,7 +127,7 @@ export function StreetArt({ t }: { t: T }) {
 
     {ROUTE.length > 1 && <section className="hl-sa-block" aria-labelledby="sa-route">
       <h2 id="sa-route"><Route aria-hidden="true" />{t('市中心壁画散步', 'Central city mural walk')}</h2>
-      <p>{t(`从北边的 Liverpool 街一路往南，走到河边的巨型隼，串起 ${ROUTE.length} 处壁画。各点之间直线距离合计约 ${ROUTE_KM.toFixed(1)} 公里，实际走路会更长一点。`, `From Liverpool Street in the north down to the giant falcon by the river: ${ROUTE.length} stops, about ${ROUTE_KM.toFixed(1)} km in straight lines between them; the walk itself is a little longer.`)}</p>
+      <p>{t(`从北边的 Liverpool 街一路往南，经过河边的巨型隼，走到 Meteor 剧场，串起 ${ROUTE.length} 处壁画。各点之间直线距离合计约 ${ROUTE_KM.toFixed(1)} 公里，实际走路会更长一点。`, `From Liverpool Street in the north, past the giant falcon by the river, to the Meteor Theatre: ${ROUTE.length} stops, about ${ROUTE_KM.toFixed(1)} km in straight lines between them; the walk itself is a little longer.`)}</p>
       <ol className="hl-sa-route">{ROUTE.map(m => <li key={m.id}><button type="button" onClick={() => setOpen(m)}>{t(m.title_zh, enTitle(m))}</button><span>{m.artist} · {m.address.replace(/, Hamilton Central$/, '')}</span></li>)}</ol>
       <a className="hl-sa-go" href={routeHref()} {...out}><Navigation aria-hidden="true" />{t('用 Google 地图走这条路线', 'Walk this route in Google Maps')}<ArrowUpRight aria-hidden="true" /></a>
     </section>}
@@ -143,7 +142,7 @@ export function StreetArt({ t }: { t: T }) {
     <section className="hl-sa-block hl-sa-credits" aria-labelledby="sa-credits">
       <h2 id="sa-credits">{t('版权与致谢', 'Copyright and thanks')}</h2>
       <p>{t('每幅壁画的版权归原作者所有。感谢 Boon Arts 多年来把这些作品带到汉密尔顿的街头。本页照片待我们自己实拍，不使用其他网站的图片。', 'Each mural is the copyright of its artist. Thanks to Boon Arts for bringing these works to Hamilton’s streets. Photos on this page will be our own; we do not use images from other sites.')}</p>
-      <p className="hl-sa-note">{t('资料来源', 'Sources')} · <a href="https://streetartcities.com/cities/hamilton" {...out}>Street Art Cities · Hamilton</a> · <a href="https://www.nzherald.co.nz/waikato-news/" {...out}>Waikato Herald</a> · <a href="https://waikatoindependent.co.nz/" {...out}>Waikato Independent</a> · <a href="https://creativewaikato.co.nz/" {...out}>Creative Waikato</a> · {t('核对日期', 'Checked')} {DATA.checkedAt}</p>
+      <p className="hl-sa-note">{t('资料来源', 'Sources')} · <a href="https://www.boonarts.co.nz/murals-and-map" {...out}>Boon Arts · Murals and map</a> · <a href="https://streetartcities.com/cities/hamilton" {...out}>Street Art Cities · Hamilton</a> · <a href="https://www.nzherald.co.nz/waikato-news/" {...out}>Waikato Herald</a> · <a href="https://waikatoindependent.co.nz/" {...out}>Waikato Independent</a> · <a href="https://creativewaikato.co.nz/" {...out}>Creative Waikato</a> · {t('核对日期', 'Checked')} {DATA.checkedAt}</p>
     </section>
     {open && <MuralDetail m={open} t={t} close={() => setOpen(null)} />}
   </section>;

@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15",
-  "note": "All entries are unverified (verified:false). Locations and artists come from Street Art Cities pages and news reports listed in sources. Check against the Boon official map before setting verified:true. Photos: Frank to take his own; do not use photos from other sites.",
+  "checkedAt": "2026-12-27",
+  "note": "verified:true = matched artist, year and pin against the Boon Arts murals-and-map page (checked 2026-12-27). Only verified murals are shown. Unverified ones come from Street Art Cities only and are not on the Boon list.",
   "areas": [
     [
       "cbd",
@@ -38,8 +38,8 @@
       "festival": "Boon Street Art Festival 2021",
       "area": "cbd",
       "address": "13 Liverpool Street, Hamilton Central",
-      "lat": -37.7802392,
-      "lng": 175.2757773,
+      "lat": -37.780369,
+      "lng": 175.275871,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -49,21 +49,22 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/ace5d562-9b53-42eb-9712-d6e7cee64672"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "craig-mcclure-liverpool-st",
       "title_zh": "Liverpool 街「三只眼国王」",
       "title_en": "Untitled",
       "artist": "Craig McClure",
-      "year": null,
-      "festival": "Boon Street Art Festival",
+      "year": 2021,
+      "festival": "Boon Street Art Festival 2021",
       "area": "cbd",
       "address": "13 Liverpool Street, Hamilton Central",
-      "lat": -37.780186,
-      "lng": 175.275667,
+      "lat": -37.780216,
+      "lng": 175.275568,
       "photo": null,
       "photo_credit": null,
       "description_zh": "色彩鲜艳的大幅壁画，画家的招牌风格，画里有一位三只眼的国王。",
@@ -73,9 +74,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/d2ac4d5b-fad7-439e-94e4-961eb9215606"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "xavier-tapp-liverpool-st-2021",
@@ -86,8 +88,8 @@
       "festival": "Boon Street Art Festival 2021",
       "area": "cbd",
       "address": "15 Liverpool Street, Hamilton Central",
-      "lat": -37.780311,
-      "lng": 175.275803,
+      "lat": -37.780488,
+      "lng": 175.275697,
       "photo": null,
       "photo_credit": null,
       "description_zh": "本地几何艺术家的作品，灵感来自粗野主义建筑和视错觉。",
@@ -97,21 +99,22 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/22df1264-99be-4cd0-a158-1b8b6e1df420"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "rach-kiddie-liverpool-st-2021",
       "title_zh": "Liverpool 街 17 号壁画",
       "title_en": "Untitled",
-      "artist": "Rach_Kiddie",
+      "artist": "Rach Kiddie",
       "year": 2021,
       "festival": "Boon Street Art Festival 2021",
       "area": "cbd",
       "address": "17 Liverpool Street, Hamilton Central",
-      "lat": -37.780208,
-      "lng": 175.275069,
+      "lat": -37.780162,
+      "lng": 175.27512,
       "photo": null,
       "photo_credit": null,
       "description_zh": "用大色块、图案、文字和插画，画日常生活里的小幽默。",
@@ -121,9 +124,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/b240f02f-7011-4e5d-8345-05d552b5ceda"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "cinzah-caro-st-2023",
@@ -134,8 +138,8 @@
       "festival": "Boon Street Art Festival 2023",
       "area": "cbd",
       "address": "7 Caro Street, Hamilton Central",
-      "lat": -37.788564,
-      "lng": 175.281206,
+      "lat": -37.788499,
+      "lng": 175.281103,
       "photo": null,
       "photo_credit": null,
       "description_zh": "画在汉密尔顿市政府大楼上。",
@@ -145,22 +149,23 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/20edbb51-d99d-44e4-933a-368cf783ad8e",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2023-hamilton-east-and-cbd-adorned-with-seven-new-murals/SWZSXBQYUFFBXA2T4OBNUSHE24"
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "ormsby-shirley-garden-place-2019",
+      "id": "daniel-ormsby-garden-place-2019",
       "title_zh": "Garden Place 毛利艺术壁画",
       "title_en": "Untitled",
-      "artist": "Daniel Ormsby, Jeremy Shirley",
+      "artist": "Daniel Ormsby",
       "year": 2019,
       "festival": "Boon Street Art Festival 2019",
       "area": "cbd",
       "address": "12 Garden Place, Hamilton Central",
-      "lat": -37.787719,
-      "lng": 175.281586,
+      "lat": -37.78787,
+      "lng": 175.281498,
       "photo": null,
       "photo_credit": null,
       "description_zh": "毛利艺术家 Daniel Ormsby 的作品，本地壁画家 Jeremy Shirley 协助完成，想让毛利艺术在市中心更常见。",
@@ -170,9 +175,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/0e4287c3-412f-4cb7-861b-fa03e8ebb9ee"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "enox-ward-st-2019",
@@ -183,8 +189,8 @@
       "festival": "Boon Street Art Festival 2019",
       "area": "cbd",
       "address": "102 Ward Street, Hamilton Central",
-      "lat": -37.786864,
-      "lng": 175.27925,
+      "lat": -37.786859,
+      "lng": 175.279279,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -194,9 +200,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/96235610-0f16-42b2-8c4c-e5002f141d4a"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "williams-a-love-story-2018",
@@ -207,8 +214,8 @@
       "festival": "Boon Street Art Festival 2018",
       "area": "cbd",
       "address": "Victoria on the River, 312 Victoria Street, Hamilton Central",
-      "lat": -37.787392,
-      "lng": 175.284286,
+      "lat": -37.787182,
+      "lng": 175.284203,
       "photo": null,
       "photo_credit": null,
       "description_zh": "俯瞰河边公共空间的大墙。画的是毛利传说：一只新西兰隼（kārearea）载着双胞胎 Reipae 和 Reitu 从怀卡托飞往 Whangārei，画面里还有 Taupiri 山和怀卡托河。",
@@ -218,10 +225,11 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/89465134-6acf-4320-b60c-55a19172f29b",
         "https://waikatoindependent.co.nz/2018/04/boon-street-art-gives-hamilton-a-love-story/32213"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "haser-rostrevor-st",
@@ -248,16 +256,16 @@
       "verified": false
     },
     {
-      "id": "craig-mcclure-collingwood-st-2021",
+      "id": "craig-mcclure-collingwood-st-2017",
       "title_zh": "Collingwood 街壁画",
       "title_en": "Untitled",
       "artist": "Craig McClure",
-      "year": 2021,
-      "festival": "Boon Street Art Festival 2021",
+      "year": 2017,
+      "festival": "Boon Street Art Festival 2017",
       "area": "cbd",
       "address": "50 Collingwood Street, Hamilton Central",
-      "lat": -37.789161,
-      "lng": 175.281997,
+      "lat": -37.789211,
+      "lng": 175.281733,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -267,9 +275,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/7aa25021-a035-436f-bf58-fa65cfe362b5"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "craig-mcclure-barton-st",
@@ -372,12 +381,12 @@
       "title_zh": "《100 Chiefs》",
       "title_en": "100 Chiefs",
       "artist": "TrustMe",
-      "year": null,
-      "festival": "",
+      "year": 2015,
+      "festival": "Boon Street Art Festival 2015",
       "area": "cbd",
       "address": "21 Victoria Street, Hamilton Central",
-      "lat": -37.7919544,
-      "lng": 175.2871426,
+      "lat": -37.791908,
+      "lng": 175.287048,
       "photo": null,
       "photo_credit": null,
       "description_zh": "取自毛利谚语：Waikato taniwha rau, he piko he taniwha。",
@@ -387,9 +396,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/cities/hamilton/markers/2854"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "flox-collingwood-lane",
@@ -448,8 +458,8 @@
       "festival": "Boon Street Art Festival 2018",
       "area": "cbd",
       "address": "Meteor Theatre, Victoria Street, Hamilton Central",
-      "lat": null,
-      "lng": null,
+      "lat": -37.792267,
+      "lng": 175.287581,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -459,34 +469,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://creativewaikato.co.nz/news/frankton-gets-fancy-thanks-to-street-artists-endeavours"
       ],
-      "verified": false
-    },
-    {
-      "id": "kell-sunshine-municipal-pools-2018",
-      "title_zh": "旧市政游泳池外墙",
-      "title_en": "Untitled",
-      "artist": "Kell Sunshine",
-      "year": 2018,
-      "festival": "Boon Street Art Festival 2018",
-      "area": "cbd",
-      "address": "Old Municipal Pools, Victoria Street, Hamilton Central",
-      "lat": null,
-      "lng": null,
-      "photo": null,
-      "photo_credit": null,
-      "description_zh": "以自然保育为主题的梦境画面。",
-      "description_en": "A conservation dreamscape.",
-      "photo_tip_zh": "",
-      "kid_friendly": null,
-      "parking_zh": "",
-      "nearby_zh": "",
-      "sources": [
-        "https://waikatoindependent.co.nz/2018/04/boon-street-art-gives-hamilton-a-love-story/32213",
-        "https://creativewaikato.co.nz/news/frankton-gets-fancy-thanks-to-street-artists-endeavours"
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "jesse-mosen-victoria-st-2023",
@@ -497,8 +483,8 @@
       "festival": "Boon Street Art Festival 2023",
       "area": "cbd",
       "address": "Near Norris Ward McKinnon House, Victoria Street, Hamilton Central",
-      "lat": null,
-      "lng": null,
+      "lat": -37.782791,
+      "lng": 175.278553,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -508,9 +494,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2023-hamilton-east-and-cbd-adorned-with-seven-new-murals/SWZSXBQYUFFBXA2T4OBNUSHE24"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "alison-mooney-artspost-2025",
@@ -521,8 +508,8 @@
       "festival": "Boon Street Art Festival 2025",
       "area": "cbd",
       "address": "100 Victoria Street (behind ArtsPost Gallery), Hamilton Central",
-      "lat": null,
-      "lng": null,
+      "lat": -37.789756,
+      "lng": 175.285874,
       "photo": null,
       "photo_credit": null,
       "description_zh": "画上是 Te Puea Hērangi 公主的一句话「Mehemea ka moemoeā ahau, ko ahau anake」，寓意大家一起做，好过一个人做得完美。",
@@ -532,9 +519,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2025-hamiltons-100th-mural-a-community-collaboration/JGSB333HLJCEFI6XUEQYIASUUU/"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "pauly-b-transport-centre",
@@ -569,8 +557,8 @@
       "festival": "Boon Street Art Festival 2022",
       "area": "cbd",
       "address": "Bryce Street, next to Seddon Park",
-      "lat": null,
-      "lng": null,
+      "lat": -37.787653,
+      "lng": 175.276009,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -580,9 +568,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "alice-alva-hayes-common-2023",
@@ -593,8 +582,8 @@
       "festival": "Boon Street Art Festival 2023",
       "area": "east",
       "address": "Next to Hayes Common, 33 Jellicoe Drive, Hamilton East",
-      "lat": null,
-      "lng": null,
+      "lat": -37.799034,
+      "lng": 175.289299,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -604,9 +593,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2023-hamilton-east-and-cbd-adorned-with-seven-new-murals/SWZSXBQYUFFBXA2T4OBNUSHE24"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "alice-alva-lovegrove-lane-2025",
@@ -617,8 +607,8 @@
       "festival": "Boon Street Art Festival 2025",
       "area": "east",
       "address": "Lovegrove Lane, Hamilton East",
-      "lat": null,
-      "lng": null,
+      "lat": -37.792644,
+      "lng": 175.294416,
       "photo": null,
       "photo_credit": null,
       "description_zh": "社区一起画的墙，头两天就有 80 多个孩子参与。",
@@ -628,9 +618,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2025-hamiltons-100th-mural-a-community-collaboration/JGSB333HLJCEFI6XUEQYIASUUU/"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "haser-cook-st-2023",
@@ -638,11 +629,11 @@
       "title_en": "Untitled",
       "artist": "Haser",
       "year": 2023,
-      "festival": "",
+      "festival": "Boon Street Art Festival 2023",
       "area": "east",
       "address": "5 Cook Street, Hamilton East",
-      "lat": -37.793758,
-      "lng": 175.29335,
+      "lat": -37.793671,
+      "lng": 175.293249,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -652,9 +643,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/70445cab-0eb3-45aa-b9ed-f65f18f2ebb4"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "kell-sunshine-grey-st-2023",
@@ -665,8 +657,8 @@
       "festival": "Boon Street Art Festival 2023",
       "area": "east",
       "address": "Grey Street, next to the Made market precinct, Hamilton East",
-      "lat": null,
-      "lng": null,
+      "lat": -37.792819,
+      "lng": 175.29293,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -676,9 +668,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2023-hamilton-east-and-cbd-adorned-with-seven-new-murals/SWZSXBQYUFFBXA2T4OBNUSHE24"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "koryu-grey-st-2023",
@@ -689,8 +682,8 @@
       "festival": "Boon Street Art Festival 2023",
       "area": "east",
       "address": "Grey Street, next to the Made market precinct, Hamilton East",
-      "lat": null,
-      "lng": null,
+      "lat": -37.792816,
+      "lng": 175.292793,
       "photo": null,
       "photo_credit": null,
       "description_zh": "",
@@ -700,9 +693,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2023-hamilton-east-and-cbd-adorned-with-seven-new-murals/SWZSXBQYUFFBXA2T4OBNUSHE24"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "gary-venn-grey-st-2023",
@@ -713,8 +707,8 @@
       "festival": "Boon Street Art Festival 2023",
       "area": "east",
       "address": "Grey Street, Hamilton East",
-      "lat": null,
-      "lng": null,
+      "lat": -37.792572,
+      "lng": 175.293371,
       "photo": null,
       "photo_credit": null,
       "description_zh": "画家自己编出来的怪兽，用直线条模仿中世纪木雕。",
@@ -724,9 +718,10 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2023-hamilton-east-and-cbd-adorned-with-seven-new-murals/SWZSXBQYUFFBXA2T4OBNUSHE24"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "eliza-webster-claudelands-rd",
@@ -805,12 +800,12 @@
       "title_zh": "怀卡托大学集装箱壁画",
       "title_en": "Untitled",
       "artist": "Pauly B",
-      "year": null,
-      "festival": "",
+      "year": 2022,
+      "festival": "Boon on Campus 2022",
       "area": "other",
       "address": "Knighton Road, University of Waikato, Hillcrest",
-      "lat": -37.7864393,
-      "lng": 175.3150648,
+      "lat": -37.786579,
+      "lng": 175.314367,
       "photo": null,
       "photo_credit": null,
       "description_zh": "画在一个装生物燃料系统的集装箱上，主题是人和自然的紧密联系。",
@@ -820,9 +815,284 @@
       "parking_zh": "",
       "nearby_zh": "",
       "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
         "https://streetartcities.com/markers/3fc53322-e045-4ae9-ab19-3e109c454f15"
       ],
-      "verified": false
+      "verified": true
+    },
+    {
+      "id": "guy-moskon-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Guy Moskon）",
+      "title_en": "Untitled",
+      "artist": "Guy Moskon",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.79543,
+      "lng": 175.247624,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "te-marunui-hotene-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Te Marunui Hotene）",
+      "title_en": "Untitled",
+      "artist": "Te Marunui Hotene",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.7956,
+      "lng": 175.247408,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "zarna-torpey-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Zarna Torpey）",
+      "title_en": "Untitled",
+      "artist": "Zarna Torpey",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.795397,
+      "lng": 175.246624,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "stephen-templer-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Stephen Templer）",
+      "title_en": "Untitled",
+      "artist": "Stephen Templer",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.795304,
+      "lng": 175.246341,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "pounamu-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Pounamu）",
+      "title_en": "Untitled",
+      "artist": "Pounamu",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.795667,
+      "lng": 175.24651,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "leilani-shaw-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Leilani Shaw）",
+      "title_en": "Untitled",
+      "artist": "Leilani Shaw",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.795572,
+      "lng": 175.246864,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "brya-rose-dinsdale-2022",
+      "title_zh": "Dinsdale 壁画（Brya Rose）",
+      "title_en": "Untitled",
+      "artist": "Brya Rose",
+      "year": 2022,
+      "festival": "Boon Street Art Festival 2022",
+      "area": "dinsdale",
+      "address": "Near Dinsdale Shopping Centre, Dinsdale",
+      "lat": -37.795535,
+      "lng": 175.247252,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
+      ],
+      "verified": true
+    },
+    {
+      "id": "underwater-collective-frankton-2018",
+      "title_zh": "Frankton 壁画（Underwater Collective）",
+      "title_en": "Untitled",
+      "artist": "Underwater Collective",
+      "year": 2018,
+      "festival": "Boon Street Art Festival 2018",
+      "area": "frankton",
+      "address": "Frankton village",
+      "lat": -37.788318,
+      "lng": 175.265107,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map"
+      ],
+      "verified": true
+    },
+    {
+      "id": "rachel-hope-peary-frankton-2018",
+      "title_zh": "Frankton 抽象壁画",
+      "title_en": "Untitled",
+      "artist": "Rachel Hope Peary",
+      "year": 2018,
+      "festival": "Boon Street Art Festival 2018",
+      "area": "frankton",
+      "address": "Kent Street area, Frankton",
+      "lat": -37.788256,
+      "lng": 175.264995,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "画家自己说这幅抽象画「什么也不关于」。",
+      "description_en": "An abstract work the artist describes as being about nothing.",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://creativewaikato.co.nz/news/frankton-gets-fancy-thanks-to-street-artists-endeavours"
+      ],
+      "verified": true
+    },
+    {
+      "id": "flox-frankton-2018",
+      "title_zh": "Frankton 鸟主题壁画",
+      "title_en": "Untitled",
+      "artist": "Flox",
+      "year": 2018,
+      "festival": "Boon Street Art Festival 2018",
+      "area": "frankton",
+      "address": "Frankton village",
+      "lat": -37.788319,
+      "lng": 175.26522,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "以鸟为主题。",
+      "description_en": "A bird-themed piece.",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://creativewaikato.co.nz/news/frankton-gets-fancy-thanks-to-street-artists-endeavours"
+      ],
+      "verified": true
+    },
+    {
+      "id": "cracked-ink-frankton-2018",
+      "title_zh": "Frankton 壁画（Cracked Ink）",
+      "title_en": "Untitled",
+      "artist": "Cracked Ink",
+      "year": 2018,
+      "festival": "Boon Street Art Festival 2018",
+      "area": "frankton",
+      "address": "Frankton village",
+      "lat": -37.788548,
+      "lng": 175.265017,
+      "photo": null,
+      "photo_credit": null,
+      "description_zh": "",
+      "description_en": "",
+      "photo_tip_zh": "",
+      "kid_friendly": null,
+      "parking_zh": "",
+      "nearby_zh": "",
+      "sources": [
+        "https://www.boonarts.co.nz/murals-and-map",
+        "https://creativewaikato.co.nz/news/frankton-gets-fancy-thanks-to-street-artists-endeavours"
+      ],
+      "verified": true
     }
   ],
   "pending": [
@@ -834,20 +1104,20 @@
       "note": "Edo Japanese restaurant wall, Hamilton East (Boon 2023) — no source found yet for artist or exact wall"
     },
     {
-      "note": "Dinsdale, around Dinsdale Shopping Centre (Boon 2022) — several murals; article does not match artists to walls; needs the Boon official map",
-      "source": "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
-    },
-    {
       "note": "Next to Waikato Museum; Norris Ward Park Arts Centre; 127 Collingwood Street (Boon 2022) — artists not matched",
       "source": "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-murals-2022-bring-colour-and-love-to-dinsdale-hamilton-cbd/454ML73KUFCXVPROOX7KGOX4OQ"
     },
     {
-      "note": "Frankton 2018: Cracked Ink (downtown Frankton), Rachel Peary (Kent Street), Liam Bourton (Kent Street toilet block), Flox (Frankton) — no exact walls",
-      "source": "https://creativewaikato.co.nz/news/frankton-gets-fancy-thanks-to-street-artists-endeavours"
-    },
-    {
       "note": "Boon 2025: Grey St (between Pita Pit and Sushi Club), SkyCity car park, Alexandra St next to The Factory — artists not matched to walls",
       "source": "https://www.nzherald.co.nz/waikato-news/news/boon-street-art-festival-2025-hamiltons-100th-mural-a-community-collaboration/JGSB333HLJCEFI6XUEQYIASUUU/"
+    },
+    {
+      "note": "Kell Sunshine 2018, old Municipal Pools: marked Removed on the Boon map (checked 2026-12-27); taken off the page",
+      "source": "https://www.boonarts.co.nz/murals-and-map"
+    },
+    {
+      "note": "Techs_x at 54 Alexandra St (Street Art Cities) sits on the pin Boon gives to Te Haunui Tuna (2015); artist unclear, left unverified",
+      "source": "https://www.boonarts.co.nz/murals-and-map"
     }
   ]
 }

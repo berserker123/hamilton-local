@@ -122,8 +122,9 @@ function dogsBody(d) {
 }
 
 function streetArtBody(d) {
-  return '<h1>汉密尔顿壁画打卡</h1><p>位置和作者来自 Street Art Cities 与新闻报道，待和 Boon 官方地图核对（' + esc(d.checkedAt) + '）。</p><ul>'
-    + d.murals.map(m => `<li><strong>${esc(m.title_zh)}</strong>，作者 ${esc(m.artist)}${m.year ? '（' + m.year + '）' : ''}，${esc(m.address)}${m.description_zh ? '：' + esc(m.description_zh) : ''}</li>`).join('') + '</ul>';
+  const shown = d.murals.some(m => m.verified) ? d.murals.filter(m => m.verified) : d.murals;
+  return '<h1>汉密尔顿壁画打卡</h1><p>作者和位置已按 Boon Arts 官网壁画清单核对（' + esc(d.checkedAt) + '）。</p><ul>'
+    + shown.map(m => `<li><strong>${esc(m.title_zh)}</strong>，作者 ${esc(m.artist)}${m.year ? '（' + m.year + '）' : ''}，${esc(m.address)}${m.description_zh ? '：' + esc(m.description_zh) : ''}</li>`).join('') + '</ul>';
 }
 
 function staysBody(stays) {
