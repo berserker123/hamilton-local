@@ -630,6 +630,7 @@
     "photo": "rotopiko.webp",
     "photoAlt": "Rotopiko 湿地的木栈道与湖面",
     "en": {
+      "address": "State Highway 3, between McFall Road and Jary Road, Ōhaupō (left turn in and out only)",
       "tag": "Wetland walks",
       "area": "Ōhaupō",
       "description": "Peat lakes and wetland inside a pest-proof fence, with two easy 15-minute loops and a 1.5 km family discovery trail. No dogs.",
@@ -660,6 +661,7 @@
     "photoLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "photoSource": "https://www.flickr.com/photos/65041041@N08/25813264380",
     "en": {
+      "address": "Gorst Avenue, Te Awamutu (opposite the visitor centre)",
       "tag": "Rose garden",
       "area": "Te Awamutu",
       "description": "A town-centre rose garden opened in 1969, with over 50 varieties and 2,500 plants flowering from November to May.",
@@ -686,6 +688,7 @@
     "photo": "rangiriri.webp",
     "photoAlt": "Rangiriri 古战场遗址上长满青草的战壕",
     "en": {
+      "address": "Rangiriri Road, Rangiriri (beside State Highway 1)",
       "tag": "Historic site",
       "area": "Rangiriri",
       "description": "Site of the 1863 Battle of Rangiriri in the Waikato War. In 2022 Ngāti Naho and Waikato-Tainui rebuilt a 120-metre section of the trenches to tell its story.",

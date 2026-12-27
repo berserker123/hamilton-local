@@ -4,12 +4,14 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {execFileSync} from 'node:child_process';
 import {renderFeed} from './src/feed.mjs';
-import {PAGES,renderDocument,renderNotFound,renderSitemap} from './src/site-routes.mjs';
+import {EN_PAGES,PAGES,renderDocument,renderNotFound,renderSitemap} from './src/site-routes.mjs';
 import {renderGoPage,GOSPLIT_GO_PATH,GOSPLIT_EXTRA} from './src/gosplit-config.mjs';
 import {writeLongReads} from './src/talk-long.mjs';
 import {APP_DATA_FILES,writeAppData} from './src/app-data.mjs';
 import {APP_LANDING_FILES,renderAppLanding} from './src/app-landing.mjs';
 import {createSeoStatic} from './src/seo-static.mjs';
+import {createSeoStaticEn} from './src/seo-static-en.mjs';
+import {localPath} from './src/site-lang.mjs';
 import {computeLastmods} from './src/sitemap-lastmod.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
@@ -47,17 +49,22 @@ fs.copyFileSync('node_modules/leaflet/LICENSE',path.join(dist,'licenses/Leaflet.
 const template=fs.readFileSync('index.html','utf8');
 // Page text and structured data written into the static HTML for search engines (src/seo-static.mjs).
 // The grocer list lives in a TS module: bundle it in memory so the static HTML uses the same records as the app.
-const localData=await build({entryPoints:['src/local-data.ts'],bundle:true,format:'esm',platform:'node',write:false});
-const {SUPERMARKETS,GROCERS_CHECKED}=await import('data:text/javascript;base64,'+Buffer.from(localData.outputFiles[0].text).toString('base64'));
+const loadTs=async file=>{const out=await build({entryPoints:[file],bundle:true,format:'esm',platform:'node',write:false});return import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64'));};
+const {SUPERMARKETS,GROCERS_CHECKED}=await loadTs('src/local-data.ts');
+const {familyOutings}=await loadTs('src/kids-outings.ts');
 const lookupVersion=lookupFiles.length?JSON.parse(fs.readFileSync(path.join('public',lookupFiles[lookupFiles.length-1]),'utf8')).version:'';
 const seoStatic=createSeoStatic(path.join(root,'src'),{supermarkets:SUPERMARKETS,grocersChecked:GROCERS_CHECKED,lookupVersion});
+const seoStaticEn=createSeoStaticEn(path.join(root,'src'),{supermarkets:SUPERMARKETS,grocersChecked:GROCERS_CHECKED,familyOutings:familyOutings()});
+const pageFile=(page,lang)=>localPath(page.path,lang).slice(1)+'index.html';
 const repoRoot=path.resolve(root,'..');
-const generated=['app.js','journey.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...Object.values(GOSPLIT_EXTRA).map(e=>e.path.slice(1)+'index.html'),...lookupFiles,...coverFiles,...PAGES.map(page=>page.path.slice(1)+'index.html')];
-for(const page of PAGES){
-  const file=path.join(dist,page.path.slice(1),'index.html');
+const generated=['app.js','journey.js','manifest.webmanifest','sw.js','icon-192.png','icon-512-maskable.png','app.css','404.html','sitemap.xml','feed.xml','og-travel-auckland.jpg',GOSPLIT_GO_PATH.slice(1)+'index.html',...Object.values(GOSPLIT_EXTRA).map(e=>e.path.slice(1)+'index.html'),...lookupFiles,...coverFiles,...PAGES.map(page=>pageFile(page,'zh')),...EN_PAGES.map(page=>pageFile(page,'en'))];
+const writePage=(page,lang,fill)=>{
+  const file=path.join(dist,pageFile(page,lang));
   fs.mkdirSync(path.dirname(file),{recursive:true});
-  fs.writeFileSync(file,seoStatic(renderDocument(template,page),page));
-}
+  fs.writeFileSync(file,fill(renderDocument(template,page,lang),page));
+};
+for(const page of PAGES)writePage(page,'zh',seoStatic);
+for(const page of EN_PAGES)writePage(page,'en',seoStaticEn);
 fs.writeFileSync(path.join(dist,'404.html'),renderNotFound(template));
 // GoSplit click counter: a static page outside the SPA routes (see src/gosplit-config.mjs).
 fs.mkdirSync(path.join(dist,GOSPLIT_GO_PATH.slice(1)),{recursive:true});
@@ -93,4 +100,4 @@ for(const name of generated){
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.copyFileSync(path.join(dist,name),target);
 }
-console.log('BUILD_OK: dist + root deployment files ('+PAGES.length+' canonical pages)');
+console.log('BUILD_OK: dist + root deployment files ('+PAGES.length+' pages, '+EN_PAGES.length+' in English)');

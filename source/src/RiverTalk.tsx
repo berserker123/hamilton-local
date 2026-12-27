@@ -7,7 +7,7 @@ import { StudentJourney } from './StudentJourney';
 import { BilingualTitle } from './BilingualTitle';
 import { TALK_PHOTOS, talkPhotoCredits } from './talk-photos';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath, talkPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -291,7 +291,7 @@ function PromptCard({ prompt, t }: { prompt: PromptBlock; t: T }) {
 const GUIDE_PHOTOS: Record<string, string> = { '/living/dining/': 'food-dumpling-house-grey-street.webp', '/living/places/': 'hamilton-gardens.webp', '/whatson/picks/': 'band-market.webp' };
 const GUIDE_ICONS: Record<string, typeof Bus> = { '/tools/checklist/': CheckSquare, '/travel/auckland/': Plane, '/tools/lookup/': MapPin, '/tools/bus/': Bus, '/living/grocers/': ShoppingBasket, '/tools/units/': Bed, '/tools/pay/': Calculator, '/tools/urgent/': HeartPulse };
 function guideMedia(href: string) {
-  const cover = (DATA.articles as Article[]).find(item => talkHref(item.id) === href)?.cover;
+  const cover = (DATA.articles as Article[]).find(item => talkPath(item.id) === href)?.cover;
   const src = cover || (GUIDE_PHOTOS[href] && './photos/' + GUIDE_PHOTOS[href]);
   if (src) return <img src={src} alt="" loading="lazy" />;
   const Icon = GUIDE_ICONS[href] || MapPin;

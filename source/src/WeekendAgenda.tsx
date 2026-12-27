@@ -6,6 +6,7 @@ import DATA from './events-and-markets.json';
 import { AGENDA } from './agenda-data';
 import { chineseDate, englishDate } from './agenda-dates';
 import { eventLinkLabel } from './event-links.mjs';
+import { marketDayEn, marketHoursEn } from './market-days.mjs';
 import { displayPrice, priceTone } from './weekend-status';
 
 type T = (zh: string, en: string) => string;
@@ -70,7 +71,7 @@ function EventRow({ item, t }: { item: Event; t: T }) {
       <BilingualTitle as="h4" className="title-3 wa-event-title" zh={item.title_zh} en={item.title_en} t={t} />
       <p className="wa-venue caption-4"><MapPin aria-hidden="true" /><span>{t(item.venue, item.venue)}{regionOf(item.town) === 'other' ? ` · ${item.town}` : ''}</span></p>
       {multi && <p className="wa-hours caption-4">{eventTimeLabel(item.time, t)}</p>}
-      {notes.length > 0 && <div className="wa-event-note">{notes.map(note => <p key={note} className="caption-5">{note}</p>)}</div>}
+      {notes.length > 0 && t('中', 'en') !== 'en' && <div className="wa-event-note">{notes.map(note => <p key={note} className="caption-5">{note}</p>)}</div>}
     </div>
     <div className="wa-tail wa-event-side">
       <p className={'wa-price caption-4 ' + priceTone(item.price_zh, item.price_en)}>{t(price.zh, price.en)}</p>
@@ -80,20 +81,21 @@ function EventRow({ item, t }: { item: Event; t: T }) {
 }
 function marketPublicNote(item: Market, t: T) {
   if (!('note_zh' in item) || !item.note_zh) return null;
+  if (t('中', 'en') === 'en' && !('note_en' in item && item.note_en)) return null;
   if (item.id === 'cambridge-trash-n-treasure') return <p className="wa-caution caption-5">{item.note_zh}</p>;
   if (item.id === 'hamilton-farmers-market') return <p className="wa-caution caption-5">{t(item.note_zh, 'note_en' in item && item.note_en ? String(item.note_en) : item.note_zh)}</p>;
   return null;
 }
 function MarketRow({ item, t }: { item: Market; t: T }) {
-  const day = item.day.replace('Every Sunday', t('每周日', 'Every Sunday')).replace('2026-10-02', '10月2日');
+  const day = t(item.day.replace('Every Sunday', '每周日').replace('2026-10-02', '10月2日'), marketDayEn(item.day));
   const past = ['cambridge-trash-n-treasure'].includes(item.id);
   const priced = DATA.events_this_week.find(event => event.town === item.town && event.title_zh === item.title_zh);
   const raw = 'price_zh' in item ? { zh: item.price_zh!, en: item.price_en! } : priced ? { zh: priced.price_zh, en: priced.price_en } : { zh: '费用待确认', en: 'Price unconfirmed' };
   const price = displayPrice(raw.zh, raw.en);
   const tone = priceTone(raw.zh, raw.en, past);
   return <article className="wa-row" data-weekend-market-id={item.id}>
-    <div className={'wa-time caption-4' + (item.hours.startsWith('待确认') ? ' is-tbc' : '')}><span>{item.hours.startsWith('待确认') ? t('时间待确认', 'Time unconfirmed') : item.hours}</span></div>
-    <div className="wa-main"><BilingualTitle as="h4" className="title-3" zh={item.title_zh} en={item.title_en} t={t} /><p className={'wa-hours caption-4' + (past ? ' wa-caution' : '')}>{past ? t('本周无场次 · ', 'No session this week · ') : ''}{day}</p><p className="wa-venue caption-4"><MapPin aria-hidden="true" /><span>{t(item.venue, item.venue)}{regionOf(item.town)==='other'?` · ${item.town}`:''}</span></p>{item.hours.startsWith('待确认') && <p className="wa-caution caption-5">{item.hours}</p>}{marketPublicNote(item, t)}</div>
+    <div className={'wa-time caption-4' + (item.hours.startsWith('待确认') ? ' is-tbc' : '')}><span>{item.hours.startsWith('待确认') ? t('时间待确认', 'Time unconfirmed') : t(item.hours, marketHoursEn(item.hours))}</span></div>
+    <div className="wa-main"><BilingualTitle as="h4" className="title-3" zh={item.title_zh} en={item.title_en} t={t} /><p className={'wa-hours caption-4' + (past ? ' wa-caution' : '')}>{past ? t('本周无场次 · ', 'No session this week · ') : ''}{day}</p><p className="wa-venue caption-4"><MapPin aria-hidden="true" /><span>{t(item.venue, item.venue)}{regionOf(item.town)==='other'?` · ${item.town}`:''}</span></p>{item.hours.startsWith('待确认') && t('中', 'en') !== 'en' && <p className="wa-caution caption-5">{item.hours}</p>}{marketPublicNote(item, t)}</div>
     <div className="wa-tail"><p className={'wa-price caption-4 ' + tone}>{t(price.zh, price.en)}</p><Sources item={item} t={t} /></div>
   </article>;
 }
@@ -112,7 +114,7 @@ export function WeekendAgenda({ mode, t }: { mode: 'picks' | 'markets' | 'festiv
   const active = selection==='all' || available.some(r=>r.id===selection) ? selection : available[0]?.id || 'all';
   const shown = active==='all' ? available : available.filter(r=>r.id===active);
   return <div className="wa" data-agenda-mode={mode}>
-    <div className="wa-heading"><div><p className="caption-4 wa-eyebrow">{t(mode==='picks'?'活动日历':mode==='festivals'?'节日活动':'周末集市',mode==='picks'?'Events Calendar':mode==='festivals'?'Festivals':'Weekend markets')}</p><h2 className="heading-4" data-week-label>{DATA.week_label_zh}</h2><p className="caption-5 wa-muted" lang="en-NZ">{DATA.week_label_en}</p></div><span className="wa-total caption-4">{items.length} {t(mode!=='markets'?'项活动':'个集市',mode!=='markets'?'events':'markets')}</span></div>
+    <div className="wa-heading"><div><p className="caption-4 wa-eyebrow">{t(mode==='picks'?'活动日历':mode==='festivals'?'节日活动':'周末集市',mode==='picks'?'Events Calendar':mode==='festivals'?'Festivals':'Weekend markets')}</p><h2 className="heading-4" data-week-label>{t(DATA.week_label_zh, DATA.week_label_en)}</h2>{t('中', 'en') !== 'en' && <p className="caption-5 wa-muted" lang="en-NZ">{DATA.week_label_en}</p>}</div><span className="wa-total caption-4">{items.length} {t(mode!=='markets'?'项活动':'个集市',mode!=='markets'?'events':'markets')}</span></div>
     <RegionFilter label={t('按地区筛选', 'Filter by region')} moreLabel={t('更多地区', 'More areas')} attrName="data-region" value={active} onChange={setSelection} options={[{id:'all',zh:'全部',en:'All'},...available].map(region => ({ id: region.id, label: t(region.zh, region.en), count: region.id === 'all' ? items.length : items.filter(item => regionOf(item.town) === region.id).length }))} />
     <div id={`agenda-${mode}`} className="wa-results" key={`${mode}-${active}`}>
       {shown.map(region=><section className="wa-region" data-region-group={region.id} key={region.id} aria-labelledby={`region-${mode}-${region.id}`}>

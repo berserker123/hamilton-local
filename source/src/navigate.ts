@@ -1,4 +1,22 @@
 import { PAGES, normalizeLocation } from './site-routes.mjs';
+import { localPath, pickLang, setSiteLang, stripEnglish } from './site-lang.mjs';
+
+/** The language for this visit, read from the address the visitor arrived on, before it is normalized. */
+export const firstLang = (() => {
+  if (typeof location === 'undefined') return { lang: 'zh', offer: false };
+  let stored: string | null = null;
+  try { stored = localStorage.getItem('hl-lang'); } catch {}
+  return pickLang({ pathname: location.pathname, search: location.search, stored, languages: [...(navigator.languages || [])], userAgent: navigator.userAgent });
+})();
+
+/** Show the address of the current page in this language, without leaving the page. */
+export function showLangInUrl(lang: string) {
+  setSiteLang(lang);
+  const params = new URLSearchParams(location.search);
+  params.delete('lang');
+  const dest = localPath(location.pathname) + (params.size ? '?' + params : '') + location.hash;
+  if (dest !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', dest);
+}
 
 /** Same-document navigation; the shared event also drives route-sensitive controls. */
 export function navigate(url: string, replace = false) {
@@ -17,6 +35,7 @@ export function navigate(url: string, replace = false) {
 }
 
 export function installNavigation() {
+  setSiteLang(firstLang.lang);
   const sync = () => navigate(location.href, true);
   // Normalize before React reads the initial route, including old bare anchors.
   const dest = normalizeLocation(location);
@@ -29,7 +48,7 @@ export function installNavigation() {
     if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
     if (anchor.getAttribute('href')?.startsWith('#')) return;
     const url = new URL(anchor.href);
-    if (url.origin !== location.origin || !PAGES.some(page => page.path === url.pathname)) return;
+    if (url.origin !== location.origin || !PAGES.some(page => page.path === stripEnglish(url.pathname))) return;
     event.preventDefault();
     navigate(url.href);
   });

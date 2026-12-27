@@ -117,7 +117,7 @@ export function BenefitsTool({ t }: { t: T }) {
           {b.watch.length > 0 && <div className="hl-ben-watch"><h4>{t('容易踩的坑', 'Watch out for')}</h4><ul className="hl-ben-list">{b.watch.map(x => <li key={x.en}>{t(x.zh, x.en)}</li>)}</ul></div>}
           <footer className="v25g-sources">
             <span>{t('核对日期 ' + CHECKED_ON + ' · 以官网为准', 'Checked ' + CHECKED_ON + ' · official sites take precedence')}</span>
-            <div>{b.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{t(s.label, s.label.split(' · ')[0] + ' · Official source')}{s.updated ? t('（官网更新 ' + s.updated + '）', ' (updated ' + s.updated + ')') : ''}<ArrowUpRight aria-hidden="true" /></a>)}</div>
+            <div>{b.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{t(s.label, (/[\u4e00-\u9fff]/.test(s.label.split(' · ')[0]) ? b.agencyEn : s.label.split(' · ')[0]) + ' · Official source')}{s.updated ? t('（官网更新 ' + s.updated + '）', ' (updated ' + s.updated + ')') : ''}<ArrowUpRight aria-hidden="true" /></a>)}</div>
           </footer>
         </div>
       </details>)}</div>

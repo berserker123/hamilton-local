@@ -88,7 +88,7 @@ function MuralMap({ murals, t, onOpen }: { murals: Mural[]; t: T; onOpen: (m: Mu
       add('span', areaLabel(mural.area, t)); add('h3', t(mural.title_zh, enTitle(mural))); add('p', credit(mural, t));
       const more = add('button', t('查看详情', 'Details')) as HTMLButtonElement; more.type = 'button'; more.addEventListener('click', () => onOpen(mural));
       const go = add('a', t('导航 ↗', 'Directions ↗')) as HTMLAnchorElement; go.href = muralNav(mural); go.target = '_blank'; go.rel = 'noopener noreferrer';
-      L.marker([mural.lat!, mural.lng!], { title: mural.title_zh, alt: mural.title_zh, icon: pinIcon(mural) }).bindPopup(pop, { maxWidth: 260, minWidth: 180 }).addTo(group);
+      L.marker([mural.lat!, mural.lng!], { title: t(mural.title_zh, enTitle(mural)), alt: t(mural.title_zh, enTitle(mural)), icon: pinIcon(mural) }).bindPopup(pop, { maxWidth: 260, minWidth: 180 }).addTo(group);
     });
     if (pins.length) m.fitBounds(L.latLngBounds(pins.map(p => [p.lat!, p.lng!] as L.LatLngTuple)), { padding: [28, 28], maxZoom: 16, animate: false });
     return () => { m.removeLayer(group); };

@@ -68,7 +68,7 @@ test('canonicalization handles slashless paths, section queries, old path aliase
 });
 
 test('each static document has distinct title, description, canonical and matching social metadata',async()=>{
-  const {PAGES,renderDocument,renderSitemap,renderNotFound}=await routes();
+  const {PAGES,EN_PAGES,renderDocument,renderSitemap,renderNotFound}=await routes();
   const template=fs.readFileSync('index.html','utf8');
   const titles=new Set(),descriptions=new Set();
   // The retired Black Friday URL deliberately reuses the festive page's title and canonical (Frank 2026-12-02).
@@ -94,7 +94,7 @@ test('each static document has distinct title, description, canonical and matchi
   assert.doesNotMatch(retiredHtml,/黑五/);
   const sitemap=renderSitemap();
   const excluded=['/services/home/','/services/trades/','/services/daily/','/services/advisors/','/search/'];
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,PAGES.filter(p=>!p.noindex).length+2,'the pages, the Waikato Hex Map and the wallpapers');
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,PAGES.filter(p=>!p.noindex).length+EN_PAGES.length+2,'the pages in both languages, the Waikato Hex Map and the wallpapers');
   for(const path of ['/play/waikato/','/wallpapers/','/tools/bus/','/living/festive/','/services/pets/','/whatson/picks/','/living/dining/'])assert.ok(sitemap.includes('https://hamiltonlocal.nz'+path),path);
   assert.ok(!sitemap.includes('/living/blackfriday/'),'retired Black Friday URL is out of the sitemap');
   for(const path of excluded){

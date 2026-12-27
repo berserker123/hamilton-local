@@ -1,6 +1,7 @@
 // Shared by the SPA and the static GitHub Pages build.
 import riverTalkData from './data/river-talk.json' with { type: 'json' };
-import { liveArticles, talkHref, talkIdFromPath } from './river-talk.mjs';
+import { liveArticles, talkHref, talkIdFromPath, talkPath } from './river-talk.mjs';
+import { localPath, registerEnglishPaths, stripEnglish } from './site-lang.mjs';
 import { FESTIVE_META, isAfterFestive, isBoxingDay, showFestive, showDealsTab } from './festive-window.mjs';
 import { TRAVEL_PATH, TRAVEL_META, TRAVEL_OG_IMAGE } from './travel-data.mjs';
 import { SEO_META } from './seo-meta.mjs';
@@ -89,13 +90,13 @@ export const NOINDEX_PATHS = new Set([
 const sectionPath = route => route === 'weekend' ? 'whatson' : route;
 
 export function href(route, tab, q, at) {
-  if (route === 'travel') return TRAVEL_PATH;
+  if (route === 'travel') return localPath(TRAVEL_PATH);
   const knownTab = TABS[route]?.some(item => item[0] === tab) || (route === 'living' && DEAL_TABS.has(tab));
   const path = route === 'home' || !Object.hasOwn(SECTIONS, route) ? '/' : '/' + sectionPath(route) + '/' + (knownTab ? tab + '/' : '');
   const params = new URLSearchParams();
   if (q) params.set('q', q);
   if (AT_IDS.has(at)) params.set('at', at);
-  return path + (params.size ? '?' + params : '');
+  return localPath(path) + (params.size ? '?' + params : '');
 }
 
 // 本地生活 tab bar (Frank 2026-12-09 redesign): overview plus four core lists. U-Pick, seasonal deals and
@@ -174,7 +175,7 @@ export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
   zh: { title: SECTIONS.talk[0] + ' · Hamilton Local', description: SECTIONS.talk[2] },
   en: { title: SECTIONS.talk[1] + ' · Hamilton Local', description: SECTIONS.talk[3] },
 }, ...liveArticles(riverTalkData).map(article => ({
-  path: talkHref(article.id), route: 'talk', tab: '', noindex: false, ...(article.cover ? { ogImage: article.cover } : {}),
+  path: talkPath(article.id), route: 'talk', tab: '', noindex: false, longRead: article.format === 'long', ...(article.cover ? { ogImage: article.cover } : {}),
   zh: { title: article.titleZh + ' · Hamilton Local', description: clipChars(article.answerZh, 120) },
   en: { title: article.titleEn + ' · ' + SECTIONS.talk[1] + ' · Hamilton Local', description: clipChars(article.answerEn, 160) },
 })), {
@@ -185,8 +186,16 @@ export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
 // Search-friendly titles and descriptions (src/seo-meta.mjs).
 for (const page of PAGES) if (Object.hasOwn(SEO_META, page.path)) Object.assign(page, SEO_META[page.path]);
 
+/** Pages with an English address under /en/ (Frank 2026-12-27). Left out: pages closed to search, the seasonal
+ *  deals, and the long reads, whose body is only in Chinese. */
+export const hasEnglish = page => !page.noindex && !page.longRead && !(page.route === 'living' && DEAL_TABS.has(page.tab));
+export const EN_PAGES = PAGES.filter(hasEnglish);
+registerEnglishPaths(EN_PAGES.map(page => page.path));
+/** hreflang links between the two addresses. The Chinese address is the default: it picks a language by browser. */
+const alternates = page => hasEnglish(page) ? [['zh-Hans', page.path], ['en', localPath(page.path, 'en')], ['x-default', page.path]] : [];
+
 function parse(pathname, search = '') {
-  const parts = pathname.split('/').filter(Boolean);
+  const parts = stripEnglish(pathname).split('/').filter(Boolean);
   const params = new URLSearchParams(search);
   // The daily briefing was retired; its old links land on the column.
   if (parts[0] === 'news') return { route: 'talk', tab: '', params, explicitTab: false, talkId: '' };
@@ -216,7 +225,7 @@ export function readRoute(pathname = '/', search = '') {
 function pathWithParams(parsed) {
   const {route,tab,params,explicitTab} = parsed;
   params.delete('tab');
-  const base = route === 'talk' ? talkHref(parsed.talkId) : route === 'travel' ? TRAVEL_PATH : href(route, explicitTab ? tab : undefined);
+  const base = route === 'talk' ? talkHref(parsed.talkId) : route === 'travel' ? localPath(TRAVEL_PATH) : href(route, explicitTab ? tab : undefined);
   return base + (params.size ? '?' + params : '');
 }
 
@@ -237,15 +246,18 @@ export function normalizeLocation({pathname = '/', search = '', hash = ''}) {
     for (const [key, value] of url.searchParams) params.set(key, value);
     return url.pathname + (params.size ? '?' + params : '');
   }
-  const knownSection = ['whatson','weekend','supermarkets','privacy','search','news','talk','travel',...Object.keys(TABS)].includes(pathname.split('/').filter(Boolean)[0]);
-  if (pathname !== '/' && !knownSection) return pathname + search + hash;
+  const knownSection = ['whatson','weekend','supermarkets','privacy','search','news','talk','travel',...Object.keys(TABS)].includes(stripEnglish(pathname).split('/').filter(Boolean)[0]);
+  if (stripEnglish(pathname) !== '/' && !knownSection) return pathname + search + hash;
   return pathWithParams(parse(pathname, search)) + hash;
 }
 
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-export function renderDocument(template, page) {
-  const {title,description} = page.zh;
-  const url = SITE_ORIGIN + (page.canonical || page.path);
+export function renderDocument(template, page, lang = 'zh') {
+  const {title,description} = page[lang];
+  const url = SITE_ORIGIN + localPath(page.canonical || page.path, lang);
+  if (lang === 'en') template = template.replace('<html lang="zh-CN">', '<html lang="en-NZ">').replace('content="zh_CN"', 'content="en_NZ"')
+    .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*(")/g, (_all,start,end) => start + 'Hamilton Local, an everyday guide to life by the Waikato River' + end);
+  const links = alternates(page).map(([code, path]) => '<link rel="alternate" hreflang="' + code + '" href="' + SITE_ORIGIN + path + '">').join('');
   const image = page.ogImage ? SITE_ORIGIN + page.ogImage : '';
   const baseTag = page.noindex ? '<base href="/"><meta name="robots" content="noindex">' : '<base href="/">';
   return template.replace(/\r\n/g, '\n').replace('<head>', '<head>' + baseTag)
@@ -253,6 +265,7 @@ export function renderDocument(template, page) {
     .replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*(")/g, (_all,start,end) => start + esc(description) + end)
     .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]*(")/g, (_all,start,end) => start + esc(title) + end)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, (_all,start,end) => start + url + end)
+    .replace('</head>', () => links + '</head>')
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (_all,start,end) => start + url + end)
     .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*(")/g, (all,start,end) => image ? start + image + end : all)
     .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*(")/g, (all,start,end) => image ? start + esc(title) + end : all);
@@ -267,12 +280,14 @@ export function renderNotFound(template) {
 export const STANDALONE_PATHS = ['/play/waikato/', '/wallpapers/'];
 
 export function renderSitemap(lastmods = {}) {
+  const pages = [...PAGES.filter(page => !page.noindex), ...EN_PAGES.map(page => ({ path: localPath(page.path, 'en') })), ...STANDALONE_PATHS.map(path => ({ path }))];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + [...PAGES.filter(page => !page.noindex), ...STANDALONE_PATHS.map(path => ({ path }))].map(page => '  <url><loc>' + SITE_ORIGIN + page.path + '</loc>' + (lastmods[page.path] ? '<lastmod>' + lastmods[page.path] + '</lastmod>' : '') + '</url>').join('\n')
+    + pages.map(page => '  <url><loc>' + SITE_ORIGIN + page.path + '</loc>' + (lastmods[stripEnglish(page.path)] ? '<lastmod>' + lastmods[stripEnglish(page.path)] + '</lastmod>' : '') + '</url>').join('\n')
     + '\n</urlset>\n';
 }
 
 export function applyDocumentMeta(pathname, lang, search = '', hostname) {
+  pathname = stripEnglish(pathname);
   let page = PAGES.find(page => page.path === pathname);
   const festiveOn = showFestive({ search, hostname });
   if (pathname === '/living/blackfriday/' && festiveOn) page = PAGES.find(page => page.path === '/living/festive/') || page;
@@ -296,7 +311,15 @@ export function applyDocumentMeta(pathname, lang, search = '', hostname) {
   for (const selector of ['meta[property="og:title"]','meta[name="twitter:title"]']) set(selector, 'content', copy.title);
   const canonicalPath = (festiveOn && (pathname === '/living/blackfriday/' || pathname === '/living/festive/'))
     ? '/living/festive/'
-    : (page?.path || pathname);
+    : localPath(page?.path || pathname, lang);
   set('link[rel="canonical"]', 'href', SITE_ORIGIN + canonicalPath);
   set('meta[property="og:url"]', 'content', SITE_ORIGIN + canonicalPath);
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
+  for (const [code, path] of page ? alternates(page) : []) {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = code;
+    link.href = SITE_ORIGIN + path;
+    document.head.appendChild(link);
+  }
 }

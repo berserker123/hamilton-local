@@ -1,4 +1,5 @@
 // 屯里二三事 / Tron Talk: shared by the SPA, static build, feed and tests.
+import { localPath, stripEnglish } from './site-lang.mjs';
 export const ALERT_LIMIT = 3;
 export const HOME_CARD_LIMIT = 6;
 export const TALK_TOPICS = [
@@ -8,12 +9,14 @@ export const TALK_TOPICS = [
   { id: 'health', zh: '身子骨', en: 'Health' },
 ];
 
-export function talkHref(id) {
+/** The article's fixed address, for comparing and for the build. Links on the page use talkHref. */
+export function talkPath(id) {
   return id ? '/talk/' + encodeURIComponent(id) + '/' : '/talk/';
 }
+export const talkHref = id => localPath(talkPath(id));
 
 export function talkIdFromPath(pathname = '/') {
-  const parts = String(pathname || '').split('/').filter(Boolean);
+  const parts = stripEnglish(String(pathname || '')).split('/').filter(Boolean);
   if (parts[0] !== 'talk' || !parts[1]) return '';
   try { return decodeURIComponent(parts[1]); } catch { return ''; }
 }
@@ -50,7 +53,7 @@ export function releasedLinks(markdown, data, now = Date.now()) {
 
 /** The season guide an article belongs to, if one is running and links to it. */
 export function guideFor(article, data, bodies, now = Date.now()) {
-  return activeArticles(data, now).find(item => item.layout === 'hub' && item.id !== article.id && (bodies[item.id] || '').includes('](' + talkHref(article.id) + ')'));
+  return activeArticles(data, now).find(item => item.layout === 'hub' && item.id !== article.id && (bodies[item.id] || '').includes('](' + talkPath(article.id) + ')'));
 }
 
 export function activeArticles(data, now = Date.now()) {

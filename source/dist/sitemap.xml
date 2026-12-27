@@ -4,7 +4,7 @@
   <url><loc>https://hamiltonlocal.nz/living/</loc></url>
   <url><loc>https://hamiltonlocal.nz/living/grocers/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/living/dining/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://hamiltonlocal.nz/living/places/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/living/places/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/living/dogs/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/living/street-art/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/living/upick/</loc><lastmod>2026-12-13</lastmod></url>
@@ -28,7 +28,7 @@
   <url><loc>https://hamiltonlocal.nz/tools/rent/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/tools/checklist/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/tools/benefits/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://hamiltonlocal.nz/tools/car/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/tools/car/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/tools/gst/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/units/</loc></url>
   <url><loc>https://hamiltonlocal.nz/tools/seasonal/</loc></url>
@@ -50,6 +50,47 @@
   <url><loc>https://hamiltonlocal.nz/talk/nz-student-part-time-work/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/talk/convert-overseas-driver-licence-nz/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/travel/auckland/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/grocers/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/dining/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/places/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/dogs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/street-art/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/upick/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/stays/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/living/travel/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/whatson/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/whatson/picks/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/whatson/markets/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/kids/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/kids/map/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/kids/places/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/kids/parties/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/lookup/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/bins/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/urgent/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/bus/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/pay/</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/rent/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/checklist/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/benefits/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/car/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/gst/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/units/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/seasonal/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/tools/other/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/services/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/services/pets/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/privacy/</loc></url>
+  <url><loc>https://hamiltonlocal.nz/en/talk/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/talk/hamilton-budget-rates-2027/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/talk/ai-storytelling-10-minutes/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/talk/fairfield-wastewater-tanks/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/talk/level-1-just-landed/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/talk/festive-free-parking/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://hamiltonlocal.nz/en/travel/auckland/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/play/waikato/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://hamiltonlocal.nz/wallpapers/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
