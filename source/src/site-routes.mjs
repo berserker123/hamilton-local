@@ -185,7 +185,39 @@ export const PAGES = [...CORE_PAGES, BLACKFRIDAY_PAGE, {
 // Search-friendly titles and descriptions (src/seo-meta.mjs).
 for (const page of PAGES) if (Object.hasOwn(SEO_META, page.path)) Object.assign(page, SEO_META[page.path]);
 
+// SEO round 2 (2026-12-27): independent /en/... routes for high-impression pages, sharing the same data.
+export const EN_PATHS = [
+  '/living/grocers/',
+  '/tools/urgent/',
+  '/living/upick/',
+  '/living/dining/',
+  '/whatson/',
+];
+const EN_PATH_SET = new Set(EN_PATHS);
+export const enPathFor = path => EN_PATH_SET.has(path) ? '/en' + path : null;
+export const zhPathFor = path => path.startsWith('/en/') && EN_PATH_SET.has(path.slice(3)) ? path.slice(3) : null;
+export const isEnPath = path => zhPathFor(path) !== null;
+
+for (const zhPath of EN_PATHS) {
+  const base = PAGES.find(p => p.path === zhPath);
+  if (!base) continue;
+  PAGES.push({
+    path: '/en' + zhPath,
+    route: base.route,
+    tab: base.tab,
+    noindex: false,
+    lang: 'en',
+    zhPath,
+    ...(base.ogImage ? { ogImage: base.ogImage } : {}),
+    zh: base.zh,
+    en: base.en,
+  });
+}
+
 function parse(pathname, search = '') {
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
+    return { ...parse(pathname.slice(3) || '/', search), enPrefix: true };
+  }
   const parts = pathname.split('/').filter(Boolean);
   const params = new URLSearchParams(search);
   // The daily briefing was retired; its old links land on the column.
@@ -214,10 +246,11 @@ export function readRoute(pathname = '/', search = '') {
 }
 
 function pathWithParams(parsed) {
-  const {route,tab,params,explicitTab} = parsed;
+  const {route,tab,params,explicitTab,enPrefix} = parsed;
   params.delete('tab');
   const base = route === 'talk' ? talkHref(parsed.talkId) : route === 'travel' ? TRAVEL_PATH : href(route, explicitTab ? tab : undefined);
-  return base + (params.size ? '?' + params : '');
+  const full = enPrefix && EN_PATH_SET.has(base) ? '/en' + base : base;
+  return full + (params.size ? '?' + params : '');
 }
 
 export function legacyHashPath(hash) {
@@ -237,22 +270,34 @@ export function normalizeLocation({pathname = '/', search = '', hash = ''}) {
     for (const [key, value] of url.searchParams) params.set(key, value);
     return url.pathname + (params.size ? '?' + params : '');
   }
-  const knownSection = ['whatson','weekend','supermarkets','privacy','search','news','talk','travel',...Object.keys(TABS)].includes(pathname.split('/').filter(Boolean)[0]);
+  const knownSection = ['en','whatson','weekend','supermarkets','privacy','search','news','talk','travel',...Object.keys(TABS)].includes(pathname.split('/').filter(Boolean)[0]);
   if (pathname !== '/' && !knownSection) return pathname + search + hash;
   return pathWithParams(parse(pathname, search)) + hash;
 }
 
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function renderDocument(template, page) {
-  const {title,description} = page.zh;
+  const isEn = page.lang === 'en';
+  const {title,description} = isEn ? page.en : page.zh;
   const url = SITE_ORIGIN + (page.canonical || page.path);
   const image = page.ogImage ? SITE_ORIGIN + page.ogImage : '';
   const baseTag = page.noindex ? '<base href="/"><meta name="robots" content="noindex">' : '<base href="/">';
-  return template.replace(/\r\n/g, '\n').replace('<head>', '<head>' + baseTag)
+  const pairZh = isEn ? page.zhPath : (EN_PATH_SET.has(page.path) ? page.path : null);
+  const hreflangs = pairZh
+    ? '\n<link rel="alternate" hreflang="zh-Hans" href="' + SITE_ORIGIN + pairZh + '">'
+      + '\n<link rel="alternate" hreflang="en-NZ" href="' + SITE_ORIGIN + '/en' + pairZh + '">'
+      + '\n<link rel="alternate" hreflang="x-default" href="' + SITE_ORIGIN + pairZh + '">'
+    : '';
+  let out = template.replace(/\r\n/g, '\n').replace('<head>', '<head>' + baseTag);
+  if (isEn) {
+    out = out.replace('<html lang="zh-CN">', '<html lang="en-NZ">')
+      .replace('<meta property="og:locale" content="zh_CN">', '<meta property="og:locale" content="en_NZ">');
+  }
+  return out
     .replace(/<title>.*?<\/title>/, () => '<title>' + esc(title) + '</title>')
     .replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*(")/g, (_all,start,end) => start + esc(description) + end)
     .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]*(")/g, (_all,start,end) => start + esc(title) + end)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, (_all,start,end) => start + url + end)
+    .replace(/(<link rel="canonical" href=")[^"]*("[^>]*>)/, (_all,start,end) => start + url + end + hreflangs)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (_all,start,end) => start + url + end)
     .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*(")/g, (all,start,end) => image ? start + image + end : all)
     .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*(")/g, (all,start,end) => image ? start + esc(title) + end : all);
@@ -299,4 +344,5 @@ export function applyDocumentMeta(pathname, lang, search = '', hostname) {
     : (page?.path || pathname);
   set('link[rel="canonical"]', 'href', SITE_ORIGIN + canonicalPath);
   set('meta[property="og:url"]', 'content', SITE_ORIGIN + canonicalPath);
+  set('meta[property="og:locale"]', 'content', lang === 'en' ? 'en_NZ' : 'zh_CN');
 }

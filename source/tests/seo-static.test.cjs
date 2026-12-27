@@ -54,3 +54,50 @@ test('grocers, rents and the school zone lookup link to each other',()=>{
   assert.match(read(grocers),/适合买：.*离怀卡托大学 [\d.]+ 公里/);
   assert.match(read(rent),/更新于 <time/);
 });
+
+test('SEO round 2: 5 /en/ pages, 3 new zh prerendered pages, FAQs and /talk/ tool links',()=>{
+  const read=p=>fs.readFileSync(path.join(root,'dist',p,'index.html'),'utf8');
+  const enPages=['en/living/grocers','en/tools/urgent','en/living/upick','en/living/dining','en/whatson'];
+  for(const p of enPages){
+    const html=read(p);
+    assert.match(html,/<html lang="en-NZ">/,p+' lang');
+    assert.match(html,/<div id="root"><div class="hl-static">/,p+' static body');
+    assert.equal((html.match(/<h1>/g)||[]).length,1,p+' single h1');
+    assert.match(html,/"@type":"BreadcrumbList"/,p+' breadcrumb');
+    const title=html.match(/<title>(.*?)<\/title>/)[1];
+    assert.doesNotMatch(title,/[\u4e00-\u9fff]/,p+' pure English title');
+  }
+  assert.match(read('en/living/grocers'),/New Save Asian Fresh Supermarket/);
+  assert.match(read('en/tools/urgent'),/Anglesea Clinic Urgent Care/);
+  assert.match(read('en/living/upick'),/Blueberry Country/);
+  assert.match(read('en/living/dining'),/Where to Eat in Hamilton/);
+  assert.match(read('en/whatson'),/What&#39;s On in Hamilton/);
+
+  // 3 newly prerendered Chinese pages
+  for(const [p,needle] of [['tools/urgent',/Anglesea/],['tools/bins',/红桶周/],['services/pets',/Pet Essentials Hamilton/]]){
+    const html=read(p);
+    assert.match(html,/<div id="root"><div class="hl-static">/,p+' static body');
+    assert.equal((html.match(/<h1>/g)||[]).length,1,p+' single h1');
+    assert.match(html,needle,p+' verified content');
+  }
+
+  // FAQPage JSON-LD + Q&As on 4 Chinese pages
+  for(const p of ['living/grocers','tools/urgent','tools/bins','living/upick']){
+    const html=read(p);
+    assert.match(html,/"@type":"FAQPage"/,p+' FAQPage JSON-LD');
+    assert.match(html,/<h2>常见问答<\/h2>/,p+' FAQ heading');
+    assert.match(html,/哈密尔顿/,p+' alternate spelling');
+  }
+
+  // Internal links between /talk/ guides and tools
+  assert.ok(read('talk/hamilton-primary-intermediate-guide').includes('href="/tools/lookup/"'));
+  assert.ok(read('talk/hamilton-early-learning-guide').includes('href="/tools/benefits/"'));
+  assert.ok(read('talk/convert-overseas-driver-licence-nz').includes('href="/tools/car/"'));
+  assert.ok(read('talk/hamilton-rent-by-suburb').includes('href="/tools/bins/"'));
+
+  // Sitemap includes all 5 /en/ pages with lastmod
+  const sitemap=fs.readFileSync(path.join(root,'dist','sitemap.xml'),'utf8');
+  for(const p of enPages){
+    assert.match(sitemap,new RegExp('<loc>https://hamiltonlocal\\.nz/'+p+'/</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>'),p+' sitemap lastmod');
+  }
+});

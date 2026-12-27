@@ -6,7 +6,7 @@ const routes=()=>import('../src/site-routes.mjs');
 test('every current section and tab round-trips through a canonical trailing-slash URL',async()=>{
   const {PAGES,readRoute,href,legacyHashPath}=await routes();
   const tabs={tools:['bins','lookup','urgent','bus','pay','rent','checklist','benefits','car','gst','units','seasonal','other'],living:['grocers','dining','places','dogs','street-art','upick','stays','travel','festive','boxing-day'],weekend:['picks','markets'],kids:['map','places','parties'],services:['home','trades','daily','pets','advisors']};
-  const sectionPages=PAGES.filter(p=>!p.path.startsWith('/talk/')&&!p.path.startsWith('/travel/'));
+  const sectionPages=PAGES.filter(p=>!p.path.startsWith('/talk/')&&!p.path.startsWith('/travel/')&&!p.path.startsWith('/en/'));
   assert.equal(sectionPages.length,42);
   assert.ok(!PAGES.some(p=>p.path.startsWith('/news/')));
   assert.deepEqual(readRoute('/news/'),{route:'talk',tab:'',q:'',at:''});
@@ -111,4 +111,37 @@ test('each static document has distinct title, description, canonical and matchi
   assert.ok(dated.includes('<loc>https://hamiltonlocal.nz/living/upick/</loc><lastmod>2026-12-13</lastmod>'));
   assert.ok(!sitemap.includes('<lastmod>'),'no lastmod unless the build passes dates');
   assert.match(renderNotFound(template),/<meta name="robots" content="noindex">/);
+});
+
+test('SEO round 2: independent /en/... routes canonicalize, pair with hreflang, and join sitemap',async()=>{
+  const {PAGES,EN_PATHS,enPathFor,zhPathFor,isEnPath,readRoute,normalizeLocation,renderDocument,renderSitemap}=await routes();
+  const {pickLang}=await import('../src/site-lang.mjs');
+  const template=fs.readFileSync('index.html','utf8');
+  assert.equal(EN_PATHS.length,5);
+  const sitemap=renderSitemap();
+  for(const zhPath of EN_PATHS){
+    const enPath='/en'+zhPath;
+    assert.equal(enPathFor(zhPath),enPath);
+    assert.equal(zhPathFor(enPath),zhPath);
+    assert.equal(isEnPath(enPath),true);
+    assert.equal(isEnPath(zhPath),false);
+    assert.equal(normalizeLocation({pathname:enPath.slice(0,-1),search:'',hash:''}),enPath);
+    assert.deepEqual(readRoute(enPath),readRoute(zhPath));
+    assert.deepEqual(pickLang({pathname:enPath,stored:'zh',languages:['zh-CN']}),{lang:'en',offer:false});
+    const zhPage=PAGES.find(p=>p.path===zhPath);
+    const enPage=PAGES.find(p=>p.path===enPath);
+    assert.ok(zhPage&&enPage,enPath);
+    assert.equal(enPage.lang,'en');
+    const enHtml=renderDocument(template,enPage);
+    const zhHtml=renderDocument(template,zhPage);
+    assert.match(enHtml,/<html lang="en-NZ">/);
+    assert.match(enHtml,/<meta property="og:locale" content="en_NZ">/);
+    assert.match(zhHtml,/<html lang="zh-CN">/);
+    for(const html of [enHtml,zhHtml]){
+      assert.ok(html.includes('<link rel="alternate" hreflang="zh-Hans" href="https://hamiltonlocal.nz'+zhPath+'">'),enPath+' zh-Hans');
+      assert.ok(html.includes('<link rel="alternate" hreflang="en-NZ" href="https://hamiltonlocal.nz'+enPath+'">'),enPath+' en-NZ');
+      assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://hamiltonlocal.nz'+zhPath+'">'),enPath+' x-default');
+    }
+    assert.ok(sitemap.includes('<loc>https://hamiltonlocal.nz'+enPath+'</loc>'),enPath+' in sitemap');
+  }
 });

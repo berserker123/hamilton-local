@@ -36,7 +36,8 @@ import { PhotoPlaceholderCaption } from './PhotoPlaceholderCaption';
 import { WeekendPhotoCredit } from './WeekendPhotoCredit';
 import SECTION_PHOTOS from './section-photos.json';
 import { PracticalTools, CommonTools, ToolSources } from './PracticalTools';
-import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab } from './site-routes.mjs';
+import { SECTION_ORDER, TABS, href, readRoute as readPathRoute, applyDocumentMeta, navTabs, selectedNavTab, enPathFor, zhPathFor, isEnPath } from './site-routes.mjs';
+import { navigate } from './navigate';
 import { navigate } from './navigate';
 import { gsap, reducedMotion, useGSAP } from './gsap-motion';
 import { RiverTalkPage, TalkFeatureBanner, talkBannerCredits, talkSeasonOn } from './RiverTalk';
@@ -373,7 +374,7 @@ function Home({ lang, t, scene }: { lang: Lang; t: T; scene: number }) {
 }
 export default function App() {
   const [state, setState] = useState(readRoute);
-  const [firstLang] = useState(() => { let stored: string | null = null; try { stored = localStorage.getItem('hl-lang'); } catch {} return pickLang({ search: location.search, stored, languages: [...(navigator.languages || [])], userAgent: navigator.userAgent }); });
+  const [firstLang] = useState(() => { let stored: string | null = null; try { stored = localStorage.getItem('hl-lang'); } catch {} return pickLang({ pathname: location.pathname, search: location.search, stored, languages: [...(navigator.languages || [])], userAgent: navigator.userAgent }); });
   const [lang, setLang] = useState<Lang>(firstLang.lang as Lang);
   const [offerZh, setOfferZh] = useState(firstLang.offer);
   const experience = usePageExperience(state.route, lang, { services: SERVICE_PICKS, tools: TOOL_PICKS });
@@ -390,7 +391,27 @@ export default function App() {
   const bgCredit = sectionPhoto && sectionPhoto.source !== '/wallpapers/' ? sectionPhoto : undefined;
   const footCredits = footerCredits(state.route, state.tab);
   function toast(text: string) { setMessage(text); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setMessage(''), 3200); }
-  useEffect(() => { const change = () => { setState(readRoute()); setModal(null); }; window.addEventListener('hl-navigate', change); return () => { window.removeEventListener('hl-navigate', change); clearTimeout(toastTimer.current); }; }, []);
+  const lastPathRef = useRef(location.pathname);
+  useEffect(() => {
+    const change = () => {
+      const nextPath = location.pathname;
+      const prevPath = lastPathRef.current;
+      lastPathRef.current = nextPath;
+      setState(readRoute());
+      if (isEnPath(nextPath)) { setLang('en'); setOfferZh(false); }
+      else if (isEnPath(prevPath) && zhPathFor(prevPath) === nextPath) { setLang('zh'); setOfferZh(false); }
+      setModal(null);
+    };
+    window.addEventListener('hl-navigate', change);
+    return () => { window.removeEventListener('hl-navigate', change); clearTimeout(toastTimer.current); };
+  }, []);
+  function switchLang(nextLang: Lang) {
+    setOfferZh(false);
+    setLang(nextLang);
+    const cur = location.pathname;
+    if (nextLang === 'en' && enPathFor(cur)) navigate(enPathFor(cur)! + location.search + location.hash);
+    else if (nextLang === 'zh' && zhPathFor(cur)) navigate(zhPathFor(cur)! + location.search + location.hash);
+  }
   useEffect(() => { try { localStorage.setItem('hl-lang', lang); } catch {} applyDocumentMeta(location.pathname, lang, location.search, location.hostname); }, [lang, state]);
   // A short fade when the page or tab changes. It starts before the browser paints, so the new page never shows at full strength first.
   const faded = useRef({ route: state.route, tab: state.tab });
@@ -416,7 +437,7 @@ export default function App() {
     }
     if (routeChanged) { window.scrollTo({ top: 0, behavior: 'instant' }); document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }); }
   }, [state.route, state.tab, state.at]);
-  return <FeedbackProvider lang={lang} section={t(current.zh, current.en) + (state.tab ? " / " + state.tab : "")}><div className={'sb-root sb-dark ia-root' + (sectionPhoto ? ' ia-photo-page' : '')} data-route={state.route}>{sectionPhoto && <div className="ia-fixed-photo" aria-hidden="true"><img src={'./photos/' + sectionPhoto.file} alt="" /></div>}<a className="ia-skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t('跳转到内容', 'Skip to content')}</a><header className="sb-header"><div className="sb-header-inner"><a href={href('home')} className="sb-brand"><span className="sb-logo"><LogoMark /></span><span><span className="sb-brand-name">Hamilton Local</span><span className="sb-brand-sub">{lang === 'zh' ? '汉密尔顿生活指南' : 'Your local field guide'}</span></span></a><nav className="sb-desktop-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-nav ' + (s.id === state.route || (s.id === 'living' && state.route === 'talk') ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav><div className="sb-header-actions"><span className="ia-preview">{t('预览', 'Preview')}</span><ThemeToggle t={t} /><button data-testid="lang" className="sb-pill sb-language" aria-label={t('切换到英文', 'Switch to Chinese')} onClick={() => { setOfferZh(false); setLang(lang === 'zh' ? 'en' : 'zh'); }}><Globe />{lang === 'zh' ? 'EN' : '中文'}</button>{offerZh && lang === 'en' && <div className="hl-lang-offer" role="region" aria-label="Language" data-testid="lang-offer"><button type="button" lang="zh-CN" className="hl-lang-offer-go" onClick={() => { setOfferZh(false); setLang('zh'); }}>切换到中文</button><button type="button" className="hl-lang-offer-x" aria-label="Keep English" onClick={() => setOfferZh(false)}>×</button></div>}{hasCord && <PullCord key={state.route} lang={lang} label={experience.label} status={experience.status} badge={experience.badge} onActivate={experience.activate} />}</div></div><nav className="sb-mobile-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-mnav ' + (s.id === state.route || (s.id === 'living' && state.route === 'talk') ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav></header>
+  return <FeedbackProvider lang={lang} section={t(current.zh, current.en) + (state.tab ? " / " + state.tab : "")}><div className={'sb-root sb-dark ia-root' + (sectionPhoto ? ' ia-photo-page' : '')} data-route={state.route}>{sectionPhoto && <div className="ia-fixed-photo" aria-hidden="true"><img src={'./photos/' + sectionPhoto.file} alt="" /></div>}<a className="ia-skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t('跳转到内容', 'Skip to content')}</a><header className="sb-header"><div className="sb-header-inner"><a href={href('home')} className="sb-brand"><span className="sb-logo"><LogoMark /></span><span><span className="sb-brand-name">Hamilton Local</span><span className="sb-brand-sub">{lang === 'zh' ? '汉密尔顿生活指南' : 'Your local field guide'}</span></span></a><nav className="sb-desktop-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-nav ' + (s.id === state.route || (s.id === 'living' && state.route === 'talk') ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav><div className="sb-header-actions"><span className="ia-preview">{t('预览', 'Preview')}</span><ThemeToggle t={t} /><button data-testid="lang" className="sb-pill sb-language" aria-label={t('切换到英文', 'Switch to Chinese')} onClick={() => switchLang(lang === 'zh' ? 'en' : 'zh')}><Globe />{lang === 'zh' ? 'EN' : '中文'}</button>{offerZh && lang === 'en' && <div className="hl-lang-offer" role="region" aria-label="Language" data-testid="lang-offer"><button type="button" lang="zh-CN" className="hl-lang-offer-go" onClick={() => switchLang('zh')}>切换到中文</button><button type="button" className="hl-lang-offer-x" aria-label="Keep English" onClick={() => setOfferZh(false)}>×</button></div>}{hasCord && <PullCord key={state.route} lang={lang} label={experience.label} status={experience.status} badge={experience.badge} onActivate={experience.activate} />}</div></div><nav className="sb-mobile-nav" aria-label={t('主导航', 'Main navigation')}>{NAV_ITEMS.map(s => <a key={s.id} href={href(s.id)} aria-current={s.id === state.route ? 'page' : undefined} className={'sb-mnav ' + (s.id === state.route || (s.id === 'living' && state.route === 'talk') ? 'sb-nav-on' : '')}>{t(s.zh, s.en)}</a>)}</nav></header>
   <main id="main" tabIndex={-1}>{state.route === 'home' ? <Home lang={lang} t={t} scene={experience.scene} /> : state.route === 'privacy' ? <Privacy t={t} /> : state.route === 'search' ? <SearchResults query={state.q} t={t} /> : state.route === 'talk' ? <RiverTalkPage t={t} /> : state.route === 'travel' ? <TravelAuckland t={t} /> : <><div className={"ia-section-media" + (state.route === "weekend" ? " v25g-weekend-media" : "")} aria-hidden="true"><img src={'./photos/' + PAGE[state.route].photo} alt="" /></div><div className="sb-container ia-page-intro"><div className="ia-breadcrumb"><a href={href('home')}>{t('首页', 'Home')}</a><span>/</span><span>{t(current.zh, current.en)}</span></div><h1 className="ia-page-title" tabIndex={-1} key={current.id + lang}><BlurText text={t(current.zh, current.en)} /></h1><p className="ia-page-en">{lang === 'zh' ? current.en : current.zh}</p><div className="ia-intro-bottom"><p>{t(PAGE[state.route].zh, PAGE[state.route].en)}</p><button data-testid="sources-btn" className="sb-action" onClick={() => setModal('sources')}><BookOpen />{t('资料来源', 'Sources')}</button></div></div><Reveal className="ia-content" key={state.route}><div className="sb-container">{state.route === 'living' && <LivingMeta t={t} listed={livingListed()} />}<Tabs route={state.route} tab={state.tab} t={t} />{state.route === 'weekend' && <TravelLink t={t} variant="events" />}<div id="section-panel" role="tabpanel" aria-labelledby={'tab-' + state.tab} tabIndex={0}>
   {state.route === 'living' && <Living key={state.tab + state.q} tab={state.tab} query={state.q} lang={lang} t={t} toast={toast} />}
   {state.route === 'weekend' && <Weekend tab={state.tab} t={t} />}
