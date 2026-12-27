@@ -69,7 +69,7 @@ export function BoxingDay({ t, now = Date.now() }: { t: T; now?: number }) {
       {platforms.map(([id, name]) => { const list = shown.filter(i => i.plat === id); return list.length > 0 && <React.Fragment key={id}><h4>{name}</h4><ul className="bd-grid bd-grid-games">{list.map(card)}</ul></React.Fragment>; })}
     </section> : <>
     {of('go').length > 0 && <section aria-labelledby="bd-go">
-      {head('go', <Footprints />, t('值得跑一趟', 'Worth the trip'), t('东西便宜，运费不便宜，顺路去店里拿最划算。到店前先在商品页看有没有货。', 'Cheap items where the shipping isn’t. Check stock on the product page before you go.'))}
+      {head('go', <Footprints />, t('值得跑一趟', 'Worth the trip'), t('有的东西便宜、运费不便宜，有的只有门店有这个价或有货。到店前先在商品页看有没有货。', 'Cheap items where the shipping isn’t, and deals you only get in store. Check stock on the product page before you go.'))}
       <ul className="bd-grid">{of('go').map(card)}</ul>
     </section>}
     {of('home').length > 0 && <section aria-labelledby="bd-home">

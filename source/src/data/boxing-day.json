@@ -285,13 +285,13 @@
    "zh": "三星 R85H 电视 65 寸",
    "en": "Samsung R85H TV, 65″",
    "store": "PB Tech",
-   "price": 1979,
+   "price": 1849,
    "was": 2568,
    "wasKind": "typical",
    "wasStore": "JB Hi-Fi",
    "url": "https://www.pbtech.co.nz/product/TVSAM826365/Samsung-R85H-65-Micro-RGB-4K-Vision-AI-Smart-TV",
-   "whyZh": "比平时便宜约 23%；JB 现在 $1,988",
-   "whyEn": "About 23% below usual; JB has it at $1,988",
+   "whyZh": "比平时便宜约 28%；每人限购 1 台",
+   "whyEn": "About 28% below usual. Limit 1 per customer",
    "until": "2027-01-04"
   },
   {
@@ -586,19 +586,19 @@
   },
   {
    "id": "airpods5",
-   "v": "home",
+   "v": "go",
    "cat": "tech",
    "zh": "AirPods 5（USB-C 充电盒）",
    "en": "AirPods 5 (USB-C case)",
-   "store": "Noel Leeming",
+   "store": "PB Tech",
    "price": 179,
    "was": 249,
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
-   "url": "https://www.noelleeming.co.nz/p/apple-airpods-5/N256234.html",
-   "whyZh": "比平时便宜约 28%，11 月卖过 $175；每人限购 1 副",
-   "whyEn": "About 28% below usual; $175 in November. Limit 1 per customer",
-   "until": "2027-01-06"
+   "url": "https://www.pbtech.co.nz/product/HSTAPP6331710/Apple-AirPods-5-True-Wireless-In-Ear-Headphones-wi",
+   "whyZh": "只有门店卖 $179，网上 $236.80。12/27 下午查，Te Rapa 店有货；Noel Leeming 门店也是 $179，但怀卡托各店都没货",
+   "whyEn": "$179 in store only; $236.80 online. In stock at Te Rapa on the afternoon of 27 Dec. Noel Leeming has the same in-store price, but its Waikato stores were out",
+   "until": "2027-01-04"
   },
   {
    "id": "lg-c6",
@@ -730,7 +730,7 @@
   },
   {
    "id": "slushi",
-   "v": "home",
+   "v": "go",
    "cat": "appliance",
    "zh": "Ninja SLUSHi 冰沙机",
    "en": "Ninja SLUSHi drink maker",
@@ -740,13 +740,13 @@
    "wasKind": "typical",
    "wasStore": "Noel Leeming",
    "url": "https://www.noelleeming.co.nz/p/ninja-slushi-professional-frozen-drink-maker/N237267.html",
-   "whyZh": "11 月卖过 $257，现在更低；每人限购 1 台",
-   "whyEn": "It was $257 in November, and this is lower. Limit 1 per customer",
+   "whyZh": "网上没货了，先在商品页查门店；11 月卖过 $257，现在更低；每人限购 1 台",
+   "whyEn": "Out of stock online, so check stores. It was $257 in November, and this is lower. Limit 1 per customer",
    "until": "2027-01-06"
   },
   {
    "id": "pool8",
-   "v": "home",
+   "v": "go",
    "cat": "outdoor",
    "zh": "Bestway 8 尺泳池（带水泵）",
    "en": "Bestway 8ft pool with pump",
@@ -755,8 +755,8 @@
    "was": 169.99,
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/bestway-fastset-8ft-pool-with-pump/R3080618.html",
-   "whyZh": "比标价低约 59%",
-   "whyEn": "About 59% below the ticket price",
+   "whyZh": "网上没货了，先在商品页查门店；比标价低约 59%",
+   "whyEn": "Out of stock online, so check stores. About 59% below the ticket price",
    "until": "2027-01-05"
   },
   {
@@ -776,7 +776,7 @@
   },
   {
    "id": "umbrella",
-   "v": "home",
+   "v": "go",
    "cat": "outdoor",
    "zh": "悬臂遮阳伞",
    "en": "Aluminium cantilever umbrella",
@@ -785,8 +785,8 @@
    "was": 199.99,
    "wasKind": "store",
    "url": "https://www.thewarehouse.co.nz/p/living-co-aluminium-cantilever-umbrella-black/R3082986.html",
-   "whyZh": "比标价低 40%；底座看清要不要另买",
-   "whyEn": "40% below the ticket price; base weights cost extra",
+   "whyZh": "网上没货了，先在商品页查门店；比标价低 40%；底座看清要不要另买",
+   "whyEn": "Out of stock online, so check stores. 40% below the ticket price; base weights cost extra",
    "until": "2026-12-29"
   },
   {
