@@ -600,6 +600,25 @@
     },
     {
       "from_facebook": false,
+      "family_friendly": false,
+      "http_status": 200,
+      "id": "skycity-hamilton-nye-2026-12-31",
+      "title_zh": "SkyCity Hamilton 跨年夜（20+）",
+      "title_en": "New Year's Eve at SkyCity Hamilton (R20)",
+      "dates": [
+        "2026-12-31"
+      ],
+      "time": "20:00–01:00",
+      "venue": "SkyCity Hamilton, 346 Victoria Street",
+      "town": "Hamilton",
+      "price_zh": "免费入场（20+）",
+      "price_en": "Free entry (20+)",
+      "source_url": "https://skycityhamilton.co.nz/whats-on/casino/nye/",
+      "source_kind": "Official SkyCity Hamilton",
+      "notes_zh": "Number Eight Bar 现场乐队 20:00 起，Amuse Bar & Kitchen 现场乐队 21:00–01:00；$2,027 现金抽奖 20:30、22:30、00:30，仅限会员。仅限 20 岁以上。"
+    },
+    {
+      "from_facebook": false,
       "family_friendly": true,
       "http_status": 200,
       "id": "waterworld-karapiro-2026-1228",
@@ -1028,11 +1047,6 @@
       "name": "1814 The Black Tour 12/29、12/30（Raglan）",
       "reason": "仅限 18 岁以上。",
       "url": "https://www.theyardraglan.com/raglan-events"
-    },
-    {
-      "name": "SkyCity Hamilton 跨年夜",
-      "reason": "赌场酒吧活动，抽奖只限会员。",
-      "url": "https://skycityhamilton.co.nz/whats-on/casino/nye/"
     },
     {
       "name": "See in the New Year at the Clements（Cambridge）",
