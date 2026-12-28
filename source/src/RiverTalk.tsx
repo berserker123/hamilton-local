@@ -167,7 +167,6 @@ export const talkBannerCredits = () => talkPhotoCredits((bannerArticles(DATA, Da
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
   const season = bannerSeason(DATA, now ?? Date.now());
-  const latest = seasonLatest(DATA, now ?? Date.now()) as Article | null;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -235,10 +234,53 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
         </div>)}
       </div>
     </div>
-    {latest && <a className="hl-tt-latest" href={talkHref(latest.id)} data-testid="talk-latest">
-      <strong>{t('最新文章', 'Latest')}</strong><span>{lang === 'en' ? latest.titleEn : latest.titleZh}</span>
-      <time dateTime={latest.published}>{formatTalkDate(latest.published, lang)}</time><i aria-hidden="true">→</i>
-    </a>}
+  </section>;
+}
+
+/** 最新文章 (Frank 2026-12-28): a row of article cards under 留学生专题 that moves one card every 5 s. A native scroller, so it
+ *  also swipes; it waits on hover, focus or touch, has a pause button, and stays still for people who ask for reduced motion. */
+export function TalkLatestRow({ t, now }: { t: T; now?: number }) {
+  const items = seasonLatest(DATA, now ?? Date.now()) as Article[];
+  const row = useRef<HTMLDivElement>(null);
+  const waiting = useRef(false);
+  const [stopped, setStopped] = useState(false);
+  const count = items.length;
+  const lang = uiLang(t);
+  const step = (dir: number) => {
+    const box = row.current, card = box?.firstElementChild as HTMLElement | null;
+    if (!box || !card) return;
+    const size = card.offsetWidth + (parseFloat(getComputedStyle(box).columnGap) || 0), end = box.scrollWidth - box.clientWidth;
+    const left = dir > 0 ? (box.scrollLeft >= end - 4 ? 0 : box.scrollLeft + size) : (box.scrollLeft <= 4 ? end : box.scrollLeft - size);
+    box.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  useEffect(() => {
+    if (count < 2 || stopped || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => { if (!waiting.current && !document.hidden) step(1); }, ROTATE_MS);
+    return () => window.clearInterval(id);
+  }, [count, stopped]);
+  if (!count) return null;
+  return <section className="sb-container hl-tt hl-tl" aria-label={t('最新文章', 'Latest articles')} data-testid="talk-latest"
+    onMouseEnter={() => { waiting.current = true; }} onMouseLeave={() => { waiting.current = false; }}
+    onTouchStart={() => { waiting.current = true; }} onTouchEnd={() => { waiting.current = false; }}
+    onFocus={() => { waiting.current = true; }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) waiting.current = false; }}>
+    <div className="hl-tt-head">
+      <h2>{t('最新文章', 'Latest articles')}</h2>
+      <div className="hl-tt-head-r">
+        {count > 1 && <div className="hl-tt-ctrl">
+          <button type="button" className="hl-tt-step" aria-label={t('往前滚', 'Scroll back')} onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></button>
+          <button type="button" aria-label={stopped ? t('继续滚动', 'Resume') : t('暂停滚动', 'Pause')} aria-pressed={stopped} onClick={() => setStopped(s => !s)}>{stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>
+          <button type="button" className="hl-tt-step" aria-label={t('往后滚', 'Scroll on')} onClick={() => step(1)}><ChevronRight aria-hidden="true" /></button>
+        </div>}
+        <a className="hl-tt-more" href={talkHref()}>{t('全部文章', 'All articles')}<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div ref={row} className="hl-tl-row">
+      {items.map(article => <a key={article.id} className="hl-tl-card" href={talkHref(article.id)}>
+        <img src={article.cover} alt="" width="1200" height="630" loading="lazy" />
+        <strong>{lang === 'en' ? article.titleEn : article.titleZh}</strong>
+        <time dateTime={article.published}>{formatTalkDate(article.published, lang)}</time>
+      </a>)}
+    </div>
   </section>;
 }
 

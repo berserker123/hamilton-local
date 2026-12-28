@@ -107,13 +107,13 @@ export function bannerArticles(data, now = Date.now()) {
   return [...pinned, ...rest.slice(0, before), ...featured, ...rest.slice(before)].slice(0, BANNER_LIMIT);
 }
 
-/** The line under the season section (Frank 2026-12-28): the newest article published since the guide went up.
+/** The 最新文章 row under the season section (Frank 2026-12-28): the newest articles the section does not show.
  *  The section itself keeps its own articles, so new ones appear here instead of replacing them. */
+export const LATEST_LIMIT = 6;
 export function seasonLatest(data, now = Date.now()) {
-  const pin = pinnedArticle(data, now);
-  if (!pin?.season) return null;
+  if (!bannerSeason(data, now)) return [];
   const shown = new Set(bannerArticles(data, now).map(article => article.id));
-  return activeArticles(data, now).find(article => article.published > pin.published && !shown.has(article.id)) || null;
+  return activeArticles(data, now).filter(article => article.cover && !shown.has(article.id)).slice(0, LATEST_LIMIT);
 }
 
 /** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.

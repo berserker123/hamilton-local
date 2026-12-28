@@ -299,8 +299,7 @@ test('the student season guide leads the banner, links only to released articles
 
 test('one student article a day from 30 December to 10 January, listed in Tron Talk but never replacing the homepage four (Frank 2026-12-28)',async()=>{
   const {activeArticles,bannerArticles,seasonLatest}=await model();
-  assert.equal(seasonLatest(data,at('2026-12-29')),null,'no line before the first one is out');
-  assert.equal(seasonLatest(data,at('2027-03-08')),null,'gone when the season ends');
+  assert.deepEqual(seasonLatest(data,at('2027-03-08')),[],'gone when the season ends');
   const four=bannerArticles(data,at('2026-12-29')).map(a=>a.id);
   assert.deepEqual([...four].sort(),['convert-overseas-driver-licence-nz','hamilton-rent-by-suburb','hamilton-student-start-2027','nz-student-part-time-work']);
   for(let i=0;i<12;i++){
@@ -309,7 +308,9 @@ test('one student article a day from 30 December to 10 January, listed in Tron T
     assert.equal(out.length,1,day);
     assert.equal(activeArticles(data,at(day))[0].id,out[0].id,day);
     assert.deepEqual(bannerArticles(data,at(day)).map(a=>a.id),four,day);
-    assert.equal(seasonLatest(data,at(day)).id,out[0].id,day+' on the line under the section');
+    const latest=seasonLatest(data,at(day));
+    assert.equal(latest[0].id,out[0].id,day+' first in the 最新文章 row');
+    assert.ok(latest.length>=4&&latest.length<=6&&latest.every(a=>!four.includes(a.id)),day);
   }
 });
 

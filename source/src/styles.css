@@ -6001,13 +6001,15 @@ html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid 
 .hl-tt-media { position: relative; display: grid; place-items: center; overflow: hidden; }
 .hl-tt-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hl-tt-media svg { width: 104px; height: 104px; stroke-width: 1.1; }
-/* One line under the season section: the newest article (Frank 2026-12-28). */
-.hl-tt-latest { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 18px; border: 1px solid var(--hl-line); border-radius: 12px; background: var(--hl-surface); color: var(--hl-ink); font-size: 15px; line-height: 1.5; text-decoration: none; }
-.hl-tt-latest:hover { border-color: var(--hl-fill); }
-.hl-tt-latest strong { flex: none; color: var(--hl-clay); }
-.hl-tt-latest span { flex: 1; min-width: 0; }
-.hl-tt-latest time { flex: none; color: var(--hl-muted); font-size: 13px; }
-.hl-tt-latest i { flex: none; font-style: normal; }
+/* 最新文章: a scrolling row of cover cards under the season section (Frank 2026-12-28). */
+.hl-tl-row { display: grid; grid-auto-columns: calc((100% - 32px) / 3); grid-auto-flow: column; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hl-tl-row::-webkit-scrollbar { display: none; }
+.hl-tl-card { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-width: 0; padding-bottom: 14px; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--hl-line); border-radius: 16px; background: var(--hl-surface); color: var(--hl-ink); text-decoration: none; }
+.hl-tl-card:hover { border-color: var(--hl-fill); }
+.hl-tt .hl-tl-card:focus-visible { outline-offset: -3px; }
+.hl-tl-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.hl-tl-card strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 4px 16px 0; font-size: 16px; line-height: 1.5; }
+.hl-tl-card time { margin: 0 16px; color: var(--hl-muted); font-size: 13px; }
 @media (max-width: 1000px) {
   .hl-tt-rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 3px 16px; }
   .hl-tt-tab { flex: none; max-width: 260px; min-height: 46px; padding: 0 14px; }
@@ -6019,8 +6021,7 @@ html body footer.hl-ft :is(button, a, input):focus-visible { outline: 2px solid 
   .hl-tt-head-r { flex: none; gap: 8px; }
   .hl-tt-more { padding: 0 14px; font-size: 14px; }
   .hl-tt .hl-tt-step, .hl-tt-ctrl.is-still { display: none; }
-  .hl-tt-latest { padding: 10px 14px; }
-  .hl-tt-latest time { display: none; }
+  .hl-tl-row { grid-auto-columns: 78%; gap: 12px; }
   .hl-tt-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; }
   .hl-tt-media { grid-row: 1; aspect-ratio: 16 / 9; }
   .hl-tt-body { justify-content: flex-start; gap: 12px; padding: 18px 18px 20px; }
