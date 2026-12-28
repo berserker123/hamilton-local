@@ -1047,8 +1047,8 @@
       "kickerEn": "Student savings",
       "titleZh": "汉密尔顿留学生省钱清单（2027 版）：公交、花园、电影、手机",
       "titleEn": "Student savings in Hamilton 2027: buses, gardens, movies and phones",
-      "answerZh": "怀卡托大学学生用登记过的 Bee Card 坐 BUSIT 半价；汉密尔顿花园居民免费，外地学生 25 纽币；Event Cinemas 学生周一半价不含 Chartwell 店，但周二 Cinebuzz 半价能用。还有学生折扣平台、手机套餐和软件优惠。",
-      "answerEn": "University of Waikato students ride BUSIT at half price with a registered Bee Card; Hamilton Gardens is free for residents and NZ$25 for visiting students; Event Cinemas student Mondays exclude Chartwell, but Cinebuzz half-price Tuesdays work there. Plus student discount platforms, phone plans and software deals.",
+      "answerZh": "怀卡托大学学生用登记过的 Bee Card 坐 BUSIT 半价；汉密尔顿花园居民免费，外地学生 25 纽币；Event Cinemas Chartwell 店每天全天半价。还有学生折扣平台、手机套餐和软件优惠。",
+      "answerEn": "University of Waikato students ride BUSIT at half price with a registered Bee Card; Hamilton Gardens is free for residents and NZ$25 for visiting students; Event Cinemas Chartwell has half-price tickets all day, every day. Plus student discount platforms, phone plans and software deals.",
       "whoZh": "在汉密尔顿读书的留学生。",
       "whoEn": "International students studying in Hamilton.",
       "statsZh": [
@@ -1135,7 +1135,7 @@
       ],
       "format": "long",
       "cover": "/covers/hamilton-student-transport.png",
-      "coverAltZh": "没车怎么上学封面：Bee Card 每周封顶，2 小时内换乘免费",
+      "coverAltZh": "没车怎么上学封面：Bee Card 每周封顶，下车后 30 分钟内换乘免费",
       "coverAltEn": "Cover: getting to campus, weekly fare caps and free transfers",
       "published": "2026-12-30",
       "checked": "2026-12-12",
@@ -1144,8 +1144,8 @@
       "kickerEn": "Getting to campus",
       "titleZh": "在汉密尔顿没车怎么上学：去怀卡托大学和 Wintec 坐哪路车",
       "titleEn": "No car in Hamilton? Buses to the University of Waikato and Wintec",
-      "answerZh": "去怀卡托大学可以坐 13、17、20、22 路和 Orbiter、Meteor；去 Wintec City Campus 在市中心公交总站下车。Bee Card 注册后成人每周封顶，市中心区 13.50 纽币，2 小时内换乘免费；怀卡托大学学生登记后半价。",
-      "answerEn": "Routes 13, 17, 20, 22, the Orbiter and the Meteor serve the University of Waikato; for Wintec City Campus, get off at the Transport Centre. A registered Bee Card caps adult fares each week (NZ$13.50 in the city zone) with free transfers within 2 hours; Waikato students get half price.",
+      "answerZh": "去怀卡托大学可以坐 13、17、20、22 路和 Orbiter、Meteor；去 Wintec City Campus 在市中心公交总站下车。Bee Card 注册后成人每周封顶，市中心区 13.50 纽币；下车后 30 分钟内换乘免费（全程 2 小时内）；怀卡托大学学生登记后半价。",
+      "answerEn": "Routes 13, 17, 20, 22, the Orbiter and the Meteor serve the University of Waikato; for Wintec City Campus, get off at the Transport Centre. A registered Bee Card caps adult fares each week (NZ$13.50 in the city zone) with free transfers if you board again within 30 minutes and finish within 2 hours; Waikato students get half price.",
       "whoZh": "在汉密尔顿读书、没有车的学生。",
       "whoEn": "Students in Hamilton without a car.",
       "statsZh": [
@@ -1156,8 +1156,8 @@
         ],
         [
           "免费换乘",
-          "2 小时",
-          "最多 5 次"
+          "30 分钟内",
+          "下车后再上车，全程 2 小时内"
         ]
       ],
       "statsEn": [
@@ -1168,8 +1168,8 @@
         ],
         [
           "Free transfers",
-          "2 hours",
-          "up to 5"
+          "30 minutes",
+          "to board again, 2 hours in total"
         ]
       ],
       "sources": [

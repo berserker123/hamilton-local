@@ -15,8 +15,9 @@ Wintec 的同学：BUSIT 官网目前只列了怀卡托大学，先问学校。�
 
 ## 三、看电影注意
 
-- Event Cinemas 学生**周一半价**，条款写明 **Chartwell 店不参加**。
-- 但**周二 Cinebuzz 会员成人全价票半价**，Chartwell 店能用（网上订票每张加 1.80 纽币）。
+- **Event Cinemas Chartwell 店：** 官网写明每天全天半价，不用挑日子，条款以官网为准。
+- **Event Cinemas 其他店：** 学生周一半价，Cinebuzz 会员周二半价。
+- 网上订票每张加 1.80 纽币。
 
 ## 四、学生折扣平台
 
