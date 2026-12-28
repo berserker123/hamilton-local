@@ -19,10 +19,10 @@ export function SiteNotice({t}:{t:T}) {
     </button>
     <dialog ref={dialog} className="hl-notice-dialog" aria-labelledby="notice-title" onClose={()=>setOpen(false)} onClick={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
       <div className="hl-notice-panel">
-        <div className="hl-notice-head"><h2 id="notice-title">{t('1 月小公告','January notice')}</h2><button type="button" className="hl-ft-qr-close" onClick={()=>setOpen(false)} aria-label={t('关闭','Close')}><X aria-hidden="true" /></button></div>
-        <p>{t('本周活动照常每周更新。','This week’s events are still updated every week.')}</p>
-        <p>{t('屯里二三事的短讯休息一个月，2 月回来。','Tron Talk news briefs are taking a month off and return in February.')}</p>
-        <p>{t('有事发邮件，1 月回复会慢一点，看到都会回。','Need something? Send an email. Replies will be slower in January, but we answer every one.')}</p>
+        <div className="hl-notice-head"><h2 id="notice-title">{t('短讯放暑假了','The news briefs are on summer break')}</h2><button type="button" className="hl-ft-qr-close" onClick={()=>setOpen(false)} aria-label={t('关闭','Close')}><X aria-hidden="true" /></button></div>
+        <p>{t('屯里二三事的短讯放暑假去了，2 月开学。','Tron Talk’s news briefs are off for the summer. School’s back in February.')}</p>
+        <p>{t('本周活动没请到假，每周照常上班。','This week’s events didn’t get their leave approved, so they still turn up every week.')}</p>
+        <p>{t('有事发邮件。1 月的回信像海运包裹：慢，但会到。','Need something? Send an email. January replies travel by sea mail: slow, but they get there.')}</p>
         <a className="hl-notice-mail" href={'mailto:'+NOTICE_EMAIL}><Mail aria-hidden="true" />{NOTICE_EMAIL}</a>
       </div>
     </dialog>
