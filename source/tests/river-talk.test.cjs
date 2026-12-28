@@ -284,7 +284,7 @@ test('the student season guide leads the banner, links only to released articles
   const id='hamilton-student-start-2027', guide=data.articles.find(a=>a.id===id);
   const links=now=>[...releasedLinks(bodies[id],data,at(now)).matchAll(/\]\((\/[^)]+)\)/g)].map(m=>m[1]);
   const late=['/talk/hamilton-student-discounts-2027/','/talk/hamilton-student-transport/'];
-  assert.ok(late.every(l=>!links('2027-01-04').includes(l)),'scheduled articles are not linked early');
+  assert.ok(late.every(l=>!links('2027-01-01').includes(l)),'scheduled articles are not linked early');
   assert.ok(late.every(l=>links('2027-01-30').includes(l)),'and appear on their day');
   for(const l of links('2027-01-30')){
     const talk=talkIdFromPath(l);
@@ -295,6 +295,19 @@ test('the student season guide leads the banner, links only to released articles
   assert.equal(guideFor(data.articles.find(a=>a.id==='hamilton-rent-by-suburb'),data,bodies,at('2027-02-01')).id,id);
   assert.equal(guideFor(guide,data,bodies,at('2027-02-01')),undefined);
   assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
+});
+
+test('one student article a day from 30 December to 10 January, listed in Tron Talk but never replacing the homepage four (Frank 2026-12-28)',async()=>{
+  const {activeArticles,bannerArticles}=await model();
+  const four=bannerArticles(data,at('2026-12-29')).map(a=>a.id);
+  assert.deepEqual([...four].sort(),['convert-overseas-driver-licence-nz','hamilton-rent-by-suburb','hamilton-student-start-2027','nz-student-part-time-work']);
+  for(let i=0;i<12;i++){
+    const day=new Date(Date.UTC(2026,11,30+i)).toISOString().slice(0,10);
+    const out=data.articles.filter(a=>a.published===day);
+    assert.equal(out.length,1,day);
+    assert.equal(activeArticles(data,at(day))[0].id,out[0].id,day);
+    assert.deepEqual(bannerArticles(data,at(day)).map(a=>a.id),four,day);
+  }
 });
 
 test('an article with pinFrom is readable early but stays off the homepage until that day',async()=>{
@@ -317,17 +330,15 @@ test('the homepage section becomes 留学生专题 from 25 December to 7 March, 
   const {bannerArticles,bannerSeason,activeArticles,BANNER_LIMIT}=await model();
   const id='hamilton-student-start-2027';
   assert.equal(bannerSeason(data,at('2026-12-24','23:59:00')),null);
-  for(const day of ['2026-12-25','2027-01-02','2027-01-04','2027-01-09','2027-01-16','2027-01-23','2027-01-30','2027-03-07']){
+  for(const day of ['2026-12-25','2027-01-02','2027-01-04','2027-01-09','2027-01-10','2027-01-16','2027-01-30','2027-03-07']){
     const season=bannerSeason(data,at(day)), banner=bannerArticles(data,at(day));
     assert.equal(season.zh,'留学生专题',day);
     assert.equal(season.id,id);
     assert.equal(banner[0].id,id,day+' guide first');
-    // Three student articles are already out at the start; the summer pools one (2 January, added by Frank 2026-12-25) fills the fifth slot.
-    assert.equal(banner.length,day<'2027-01-02'?4:BANNER_LIMIT,day);
+    // Frank 2026-12-28: the section keeps these four; newer articles never replace them.
+    assert.equal(banner.length,4,day);
     assert.ok(banner.slice(1).every(a=>season.with.includes(a.id)),day+' season articles only');
   }
-  assert.equal(bannerArticles(data,at('2027-01-02'))[1].id,'hamilton-swimming-pools');
-  assert.ok(!bannerArticles(data,at('2027-01-01')).some(a=>a.id==='hamilton-swimming-pools'));
   assert.ok(data.articles.find(a=>a.id===id).season.with.every(x=>data.articles.some(a=>a.id===x)),'every listed article exists');
   assert.equal(bannerSeason(data,at('2027-03-08','00:01:00')),null);
   const after=bannerArticles(data,at('2027-03-08'));

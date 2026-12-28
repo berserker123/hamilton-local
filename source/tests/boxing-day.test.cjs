@@ -24,11 +24,15 @@ test('every Boxing Day item has a price, a retailer link, a photo and a reason',
   for (const c of cats) assert.ok(DATA.items.some(i => i.cat === c) || (c === 'digital' && DATA.plans.length > 0), c + ' is empty');
 });
 
-test('Boxing Day holds the seasonal tab from 24 December to 11 January, NZ time', async () => {
+test('Boxing Day is off the homepage and 本地生活 from 28 December (Frank 2026-12-28), and festive deals do not come back', async () => {
   const { livingNavTabs, selectedNavTab } = await import('../src/site-routes.mjs');
+  const { isBoxingDay } = await import('../src/festive-window.mjs');
   const last = day => livingNavTabs({ now: at(day) }).at(-1)[0];
   assert.equal(last('2026-12-23'), 'festive');
-  for (const day of ['2026-12-24', '2026-12-26', '2026-12-27', '2027-01-11']) assert.equal(last(day), 'boxing-day', day);
-  assert.ok(!livingNavTabs({ now: at('2027-01-12') }).some(([id]) => id === 'boxing-day'));
+  for (const day of ['2026-12-24', '2026-12-26', '2026-12-27']) assert.equal(last(day), 'boxing-day', day);
+  for (const day of ['2026-12-28', '2027-01-11']) {
+    assert.equal(isBoxingDay(at(day)), false, day);
+    assert.ok(!livingNavTabs({ now: at(day) }).some(([id]) => id === 'boxing-day' || id === 'festive'), day);
+  }
   assert.equal(selectedNavTab('living', 'festive', livingNavTabs({ now: at('2026-12-24') })), 'boxing-day');
 });

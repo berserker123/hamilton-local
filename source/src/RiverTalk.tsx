@@ -125,6 +125,7 @@ const POSTERS = [
 const TALK_ICONS: Record<string, typeof Bus> = {
   'hamilton-student-start-2027': GraduationCap, 'hamilton-rent-by-suburb': House, 'nz-student-part-time-work': Briefcase, 'convert-overseas-driver-licence-nz': Car,
   'hamilton-swimming-pools': Waves, 'hamilton-libraries-free': LibraryBig, 'hamilton-second-hand-shops': Armchair, 'hamilton-student-discounts-2027': PiggyBank, 'hamilton-student-transport': Bus,
+  'hamilton-student-dates-2027': GraduationCap, 'nz-rental-scams-students': House, 'hamilton-student-groceries': ShoppingBasket, 'nz-student-first-job': Briefcase, 'nz-student-buy-car-wof': Car, 'hamilton-hot-springs-lakes': Waves, 'hamilton-events-feb-mar-2027': MapPin,
   'hamilton-early-learning-guide': Baby, 'hamilton-primary-intermediate-guide': School, 'hamilton-high-schools-2025': School,
 };
 const talkIcon = (id: string) => TALK_ICONS[id] || Newspaper;

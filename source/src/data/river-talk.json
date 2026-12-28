@@ -60,14 +60,9 @@
         "zh": "留学生专题",
         "en": "New student guide",
         "with": [
-          "hamilton-student-transport",
-          "hamilton-student-discounts-2027",
-          "hamilton-second-hand-shops",
-          "hamilton-libraries-free",
           "hamilton-rent-by-suburb",
           "nz-student-part-time-work",
-          "convert-overseas-driver-licence-nz",
-          "hamilton-swimming-pools"
+          "convert-overseas-driver-licence-nz"
         ]
       },
       "cover": "/covers/hamilton-student-start-2027.png",
@@ -913,7 +908,7 @@
       "cover": "/covers/hamilton-swimming-pools.png",
       "coverAltZh": "Hamilton Pools 夏天游泳封面：学生 5 纽币，5 岁以下免费",
       "coverAltEn": "Cover: Hamilton pools, students NZ$5, under-5s free",
-      "published": "2027-01-02",
+      "published": "2027-01-01",
       "checked": "2026-12-22",
       "validUntil": "2027-04-30",
       "kickerZh": "夏天去哪游泳",
@@ -981,7 +976,7 @@
       "cover": "/covers/hamilton-second-hand-shops.png",
       "coverAltZh": "留学生买二手封面：汉密尔顿慈善二手店",
       "coverAltEn": "Cover: second-hand shopping in Hamilton",
-      "published": "2027-01-16",
+      "published": "2027-01-04",
       "checked": "2026-12-12",
       "validUntil": "2027-06-30",
       "kickerZh": "留学生买二手",
@@ -1045,7 +1040,7 @@
       "cover": "/covers/hamilton-student-discounts-2027.png",
       "coverAltZh": "汉密尔顿留学生省钱清单封面：公交半价",
       "coverAltEn": "Cover: student savings in Hamilton, half-price buses",
-      "published": "2027-01-23",
+      "published": "2027-01-06",
       "checked": "2026-12-12",
       "validUntil": "2027-03-31",
       "kickerZh": "留学生省钱清单",
@@ -1142,7 +1137,7 @@
       "cover": "/covers/hamilton-student-transport.png",
       "coverAltZh": "没车怎么上学封面：Bee Card 每周封顶，2 小时内换乘免费",
       "coverAltEn": "Cover: getting to campus, weekly fare caps and free transfers",
-      "published": "2027-01-30",
+      "published": "2027-01-02",
       "checked": "2026-12-12",
       "validUntil": "2027-06-30",
       "kickerZh": "没车怎么上学",
@@ -1211,7 +1206,7 @@
       "cover": "/covers/hamilton-libraries-free.png",
       "coverAltZh": "汉密尔顿图书馆免费能用什么封面",
       "coverAltEn": "Cover: what's free at Hamilton libraries",
-      "published": "2027-01-09",
+      "published": "2027-01-05",
       "checked": "2026-12-12",
       "validUntil": "2027-06-30",
       "kickerZh": "图书馆免费用",
@@ -1266,6 +1261,473 @@
         {
           "label": "Hamilton City Libraries · Central Library",
           "url": "https://hamiltonlibraries.co.nz/location-and-hours/central-library"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-student-dates-2027",
+      "board": "levels",
+      "topics": [
+        "travel"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-student-dates-2027.png",
+      "coverAltZh": "2 月来读书的日期封面：怀卡托大学 3 月 1 日开课，Wintec 迎新 1 月 29 日起",
+      "coverAltEn": "Cover: key dates for students, Waikato classes from 1 March, Wintec orientation from 29 January",
+      "published": "2026-12-30",
+      "checked": "2026-12-28",
+      "validUntil": "2027-03-31",
+      "kickerZh": "开学日期",
+      "kickerEn": "Key dates",
+      "titleZh": "2027 年 2 月来汉密尔顿读书，这几个日期先记下来",
+      "titleEn": "Studying in Hamilton from February 2027: the dates to note",
+      "answerZh": "怀卡托大学 2 月 22–26 日迎新，3 月 1 日开课，建议至少提前两周到；免费接机要提前 7 天交到达表，1 月 18 日前没有接机。Wintec 国际学生迎新在 1 月 29 日、2 月 5 日和 2 月 19 日，看你哪天到。",
+      "answerEn": "Waikato orientation is 22–26 February and classes start 1 March; arrive at least two weeks early and send the arrival form 7 days ahead for a free pickup, which is not running before 18 January. Wintec international orientation is on 29 January, 5 February or 19 February, depending on when you arrive.",
+      "whoZh": "2027 年 2 月前后来怀卡托大学或 Wintec 读书的留学生。",
+      "whoEn": "International students starting at Waikato or Wintec around February 2027.",
+      "statsZh": [
+        [
+          "怀大开课",
+          "3 月 1 日",
+          "迎新周 2 月 22–26 日"
+        ],
+        [
+          "Wintec 国际生迎新",
+          "1 月 29 日起",
+          "另有 2 月 5 日、19 日"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Waikato classes start",
+          "1 March",
+          "Orientation 22–26 Feb"
+        ],
+        [
+          "Wintec orientation",
+          "From 29 Jan",
+          "Also 5 and 19 Feb"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "University of Waikato · Key dates",
+          "url": "https://www.waikato.ac.nz/study/key-university-dates/"
+        },
+        {
+          "label": "University of Waikato · Pre-arrival checklist",
+          "url": "https://www.waikato.ac.nz/study/apply/pre-arrival-checklist-for-international-students/"
+        },
+        {
+          "label": "Wintec · International orientation",
+          "url": "https://www.wintec.ac.nz/international/studentsupport/on-your-first-day"
+        }
+      ]
+    },
+    {
+      "id": "nz-rental-scams-students",
+      "board": "levels",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/nz-rental-scams-students.png",
+      "coverAltZh": "租房防骗封面：押金最多 4 周房租，预付最多 2 周",
+      "coverAltEn": "Cover: rental scams, bond is at most 4 weeks rent and rent in advance at most 2 weeks",
+      "published": "2026-12-31",
+      "checked": "2026-12-28",
+      "validUntil": "2027-06-30",
+      "kickerZh": "租房防骗",
+      "kickerEn": "Rental scams",
+      "titleZh": "人还没到新西兰，先别急着转押金：租房防骗和收费上限",
+      "titleEn": "Renting before you arrive in New Zealand: how to avoid scams, and what a landlord can charge",
+      "answerZh": "新西兰警方提醒过，有人冒充房东或中介，在微信上专找还在中国的租客。核实不了对方就不转钱，请在新西兰的朋友先看房。正规租房押金最多 4 周房租，预付最多 2 周，向租客收中介费是违法的。",
+      "answerEn": "NZ Police have warned about fake landlords and agents who target renters still in China over WeChat. Do not pay anyone you cannot verify, and ask a friend in New Zealand to view the place first. Bond is at most 4 weeks rent, rent in advance at most 2 weeks, and letting fees are illegal.",
+      "whoZh": "还没到新西兰、正在网上找房的留学生。",
+      "whoEn": "Students looking for a room online before they arrive.",
+      "statsZh": [
+        [
+          "押金最多",
+          "4 周房租",
+          "房东 23 个工作日内登记"
+        ],
+        [
+          "预付房租最多",
+          "2 周",
+          "收中介费违法"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Maximum bond",
+          "4 weeks",
+          "Lodged within 23 working days"
+        ],
+        [
+          "Rent in advance",
+          "2 weeks",
+          "Letting fees are illegal"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "NZ Police · Rental scams",
+          "url": "https://www.police.govt.nz/node/76203"
+        },
+        {
+          "label": "Consumer Protection · Preparing to rent",
+          "url": "https://consumerprotection.govt.nz/help-product-service/buying-or-renting-a-house/preparing-to-rent"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-student-groceries",
+      "board": "frugal",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-student-groceries.png",
+      "coverAltZh": "留学生买菜封面：8 家亚洲超市，周日农贸市场 8 到 12 点",
+      "coverAltEn": "Cover: groceries for students, 8 Asian grocers and the Sunday farmers market from 8am to 12pm",
+      "published": "2027-01-03",
+      "checked": "2026-12-28",
+      "validUntil": "2027-06-30",
+      "kickerZh": "留学生买菜",
+      "kickerEn": "Groceries",
+      "titleZh": "留学生在汉密尔顿买菜：8 家亚超和 4 个省钱习惯",
+      "titleEn": "Groceries for students in Hamilton: 8 Asian grocers and 4 ways to save",
+      "answerZh": "离怀卡托大学最近的亚超是 Grey Street 的绿盈超市，约 3.2 公里，每天 8:30–18:30。大超市办 Club+ 和 Everyday Rewards 两张免费会员卡，买之前比单位价格；周日 8:00–12:00 可以去 Claudelands 的农贸市场。",
+      "answerEn": "The closest Asian grocer to the University of Waikato is Green Patch on Grey Street, about 3.2 km away, open daily 8:30am–6:30pm. Get the free Club+ and Everyday Rewards cards, compare unit prices, and try the farmers market at Claudelands on Sundays from 8am to 12pm.",
+      "whoZh": "刚到汉密尔顿、自己做饭的留学生。",
+      "whoEn": "Students new to Hamilton who cook for themselves.",
+      "statsZh": [
+        [
+          "亚洲超市",
+          "8 家",
+          "附地址和营业时间"
+        ],
+        [
+          "农贸市场",
+          "周日 8–12 点",
+          "Claudelands，入场免费"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Asian grocers",
+          "8",
+          "with addresses and hours"
+        ],
+        [
+          "Farmers market",
+          "Sun 8am–12pm",
+          "Claudelands, free entry"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Waikato Farmers’ Markets",
+          "url": "https://www.waikatofarmersmarkets.co.nz/"
+        },
+        {
+          "label": "Foodstuffs · Club+",
+          "url": "https://www.foodstuffs.co.nz/news-room/2026/new-world-pak-nsave-four-square-launch-club---a-smarter-way-to-save-on-groceries"
+        },
+        {
+          "label": "Consumer Protection · Unit prices",
+          "url": "https://www.consumerprotection.govt.nz/general-help/guide-to-buying-smart/saving-at-the-supermarket-with-unit-prices"
+        },
+        {
+          "label": "Go Eco · Fair Share Market",
+          "url": "https://www.goeco.org.nz/event-details/fair-share-market-2026-12-12-09-00"
+        }
+      ]
+    },
+    {
+      "id": "nz-student-first-job",
+      "board": "levels",
+      "topics": [
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/nz-student-first-job.png",
+      "coverAltZh": "留学生找第一份工封面：失业率 5.7%，上课期间每周最多打工 25 小时",
+      "coverAltEn": "Cover: finding a first job, unemployment 5.7 percent, up to 25 hours a week during study",
+      "published": "2027-01-07",
+      "checked": "2026-12-28",
+      "validUntil": "2027-03-31",
+      "kickerZh": "找第一份工",
+      "kickerEn": "First job",
+      "titleZh": "新西兰找工作难不难：先看数据，再看留学生去哪找第一份工",
+      "titleEn": "Finding a first job in New Zealand as a student: the numbers and where to look",
+      "answerZh": "2026 年 9 月季度新西兰失业率 5.7%，SEEK 每个职位的申请数创新高，找工作确实不容易。留学生可以先试 Student Job Search 和学校的 Careers，投之前看清自己的 eVisa、办好 IRD 号码。",
+      "answerEn": "Unemployment was 5.7% in the September 2026 quarter and SEEK reports record applications per job ad, so it is a hard market. Start with Student Job Search and your university careers team, and check your eVisa and get an IRD number before you apply.",
+      "whoZh": "在新西兰读书、想找第一份兼职的留学生。",
+      "whoEn": "International students looking for a first part-time job.",
+      "statsZh": [
+        [
+          "失业率",
+          "5.7%",
+          "2026 年 9 月季度"
+        ],
+        [
+          "上课期间每周最多",
+          "25 小时",
+          "以自己的 eVisa 为准"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Unemployment",
+          "5.7%",
+          "September 2026 quarter"
+        ],
+        [
+          "Max during study",
+          "25 hrs",
+          "a week, check your eVisa"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "interest.co.nz · September quarter unemployment",
+          "url": "https://www.interest.co.nz/economy/140940/new-zealand%E2%80%99s-jobless-rate-increased-57-september-quarter-174000-people-unemployed"
+        },
+        {
+          "label": "B2B News · SEEK job ads, November 2026",
+          "url": "https://b2bnews.co.nz/news/seek-job-ads-fall-fourth-straight-month-on-election-limbo/"
+        },
+        {
+          "label": "Student Job Search · International students",
+          "url": "https://help.sjs.co.nz/en/job-seekers/i-m-an-international-student-can-i-use-student-job-search"
+        },
+        {
+          "label": "University of Waikato · Finding a job",
+          "url": "https://www.waikato.ac.nz/int/students/finding-a-job/"
+        },
+        {
+          "label": "Immigration NZ · Working on a student visa",
+          "url": "https://www.immigration.govt.nz/study/once-you-have-a-student-visa/working-on-a-student-visa"
+        },
+        {
+          "label": "Employment NZ · Minimum wage rates",
+          "url": "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/minimum-wage/minimum-wage-rates-and-types"
+        }
+      ]
+    },
+    {
+      "id": "nz-student-buy-car-wof",
+      "board": "levels",
+      "topics": [
+        "travel",
+        "money"
+      ],
+      "format": "long",
+      "cover": "/covers/nz-student-buy-car-wof.png",
+      "coverAltZh": "留学生买二手车封面：付钱前查 5 件事，WOF 过期超过 2 个月罚 350 纽币",
+      "coverAltEn": "Cover: buying a used car, 5 checks before you pay, NZ$350 fine for a WOF expired over two months",
+      "published": "2027-01-08",
+      "checked": "2026-12-28",
+      "validUntil": "2027-10-31",
+      "kickerZh": "留学生买车",
+      "kickerEn": "Buying a car",
+      "titleZh": "留学生买二手车：付钱前查什么，WOF 新规怎么算",
+      "titleEn": "Buying a used car as a student: what to check, and the new WOF rules",
+      "answerZh": "付钱前查 PPSR 有没有欠款，找师傅检查，要求 WOF 不到一个月。没有新西兰驾照不能在网上过户，要去代办点。2026 年 11 月起，2019 年 11 月以后首次注册、车龄 4–14 年的车改成两年查一次 WOF。",
+      "answerEn": "Before you pay, check the PPSR for money owing, get an inspection and ask for a WOF less than a month old. Without a New Zealand licence you change ownership at an agent, not online. Since November 2026, cars aged 4–14 first registered from November 2019 need a WOF every two years.",
+      "whoZh": "打算在新西兰买第一辆二手车的留学生。",
+      "whoEn": "Students buying their first used car in New Zealand.",
+      "statsZh": [
+        [
+          "付钱前",
+          "查 5 件事",
+          "欠款、来历、车况、WOF、Rego"
+        ],
+        [
+          "WOF 过期超 2 个月",
+          "350 纽币",
+          "罚款，原来 200"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Before you pay",
+          "5 checks",
+          "money owing, history, condition, WOF, rego"
+        ],
+        [
+          "WOF expired 2+ months",
+          "NZ$350",
+          "fine, was 200"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "NZTA · Buying a vehicle",
+          "url": "https://nzta.govt.nz/vehicles/buying-and-selling-a-vehicle/buying-a-vehicle"
+        },
+        {
+          "label": "Consumer Protection · Before buying a used car",
+          "url": "https://www.consumerprotection.govt.nz/help-product-service/cars/before-buying-used-car"
+        },
+        {
+          "label": "AA · Changing WOF rules",
+          "url": "https://www.aa.co.nz/membership/aa-directions/driver/what-you-need-to-know-about-changing-wof-rules/"
+        },
+        {
+          "label": "NZTA · Warrant of fitness",
+          "url": "https://www.nzta.govt.nz/vehicles/warrants-and-certificates/warrant-of-fitness/"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-hot-springs-lakes",
+      "board": "tips",
+      "topics": [
+        "travel",
+        "kids"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-hot-springs-lakes.png",
+      "coverAltZh": "温泉和湖封面：3 处温泉，Opal 学生票 12 纽币",
+      "coverAltEn": "Cover: hot springs and lakes, 3 hot springs, Opal student entry NZ$12",
+      "published": "2027-01-09",
+      "checked": "2026-12-28",
+      "validUntil": "2027-06-30",
+      "kickerZh": "温泉和湖",
+      "kickerEn": "Hot springs",
+      "titleZh": "汉密尔顿周边 3 处温泉和 6 个湖：票价、时间和注意事项",
+      "titleEn": "3 hot springs and 6 lakes near Hamilton: prices, hours and what to know",
+      "answerZh": "汉密尔顿开车一小时左右有 3 处温泉：Opal 成人 15 纽币、学生 12 纽币；Okoroire 成人 20 纽币，周一、周四关闭；Te Aroha 私人木桶温泉要预订，至少两位成人。另有 6 个适合散步野餐的湖。",
+      "answerEn": "Three hot springs are about an hour from Hamilton: Opal is NZ$15, or NZ$12 for students; Okoroire is NZ$20 and closed Mondays and Thursdays; Te Aroha has private tubs to book for at least two adults. There are also six lakes for walks and picnics.",
+      "whoZh": "想周末出去走走的留学生和家庭。",
+      "whoEn": "Students and families after a weekend outing.",
+      "statsZh": [
+        [
+          "Opal 温泉学生票",
+          "12 纽币",
+          "成人 15 纽币"
+        ],
+        [
+          "湖边散步野餐",
+          "6 个湖",
+          "下水前先查 LAWA"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Opal, student",
+          "NZ$12",
+          "adults NZ$15"
+        ],
+        [
+          "Lakes to walk",
+          "6",
+          "check LAWA before you swim"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Opal Hot Springs · Pools",
+          "url": "https://www.opalhotsprings.co.nz/our-pools/outdoor-pools"
+        },
+        {
+          "label": "Okoroire Hot Springs Hotel",
+          "url": "https://okohotel.co.nz/experiences/hot-springs/"
+        },
+        {
+          "label": "Hamilton & Waikato Tourism · Te Aroha Mineral Spas",
+          "url": "https://waikatonz.com/experiences/te-aroha-mineral-spas"
+        },
+        {
+          "label": "National Wetland Trust · Rotopiko",
+          "url": "https://www.wetlandtrust.org.nz/what-we-do/national-wetland-centre/"
+        },
+        {
+          "label": "Waikato District Council · Rivers and lakes",
+          "url": "https://www.waikatodistrict.govt.nz/recreation/rivers-and-lakes"
+        },
+        {
+          "label": "Waipā District Council · Lake Ngā Roto",
+          "url": "https://www.waipadc.govt.nz/your-waipa/parks-and-reserves/te-awamutu-parks-and-reserves/lake-nga-roto-te-awamutu"
+        }
+      ]
+    },
+    {
+      "id": "hamilton-events-feb-mar-2027",
+      "board": "tips",
+      "topics": [
+        "travel",
+        "kids"
+      ],
+      "format": "long",
+      "cover": "/covers/hamilton-events-feb-mar-2027.png",
+      "coverAltZh": "2 到 3 月活动日历封面：艺术节 2 月 19 日起，热气球节 3 月 13 日起",
+      "coverAltEn": "Cover: February and March events, arts festival from 19 February, balloons from 13 March",
+      "published": "2027-01-10",
+      "checked": "2026-12-28",
+      "validUntil": "2027-04-03",
+      "kickerZh": "活动日历",
+      "kickerEn": "Events",
+      "titleZh": "2027 年 2–3 月汉密尔顿活动日历：艺术节、热气球节，开学前后别错过",
+      "titleEn": "Hamilton events in February and March 2027: arts festival and balloons",
+      "answerZh": "汉密尔顿艺术节 2 月 19–28 日，共 49 场；热气球节 3 月 13–19 日，清晨在 Innes Common 放飞免费看，3 月 13 日怀卡托大学的夜光秀也免费，但要提前在网上领票。4 月 3 日有 Homegrown 音乐节，限 18 岁以上。",
+      "answerEn": "The Hamilton Arts Festival runs 19–28 February with 49 events. Balloons Over Waikato is 13–19 March: morning flights at Innes Common are free, and the 13 March Night Glow at the University is free with a ticket booked online. Homegrown is on 3 April, R18.",
+      "whoZh": "2 月到 3 月在汉密尔顿的留学生和家庭。",
+      "whoEn": "Students and families in Hamilton in February and March.",
+      "statsZh": [
+        [
+          "艺术节",
+          "2 月 19–28 日",
+          "共 49 场"
+        ],
+        [
+          "热气球节",
+          "3 月 13–19 日",
+          "清晨放飞免费看"
+        ]
+      ],
+      "statsEn": [
+        [
+          "Arts festival",
+          "19–28 Feb",
+          "49 events"
+        ],
+        [
+          "Balloons",
+          "13–19 Mar",
+          "free morning flights"
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Hamilton Arts Festival 2027",
+          "url": "https://hamiltonartsfestival.co.nz/events-2027"
+        },
+        {
+          "label": "Explore Hamilton · Arts Festival",
+          "url": "https://explorehamilton.co.nz/hamilton-arts-festival-2027/"
+        },
+        {
+          "label": "Balloons Over Waikato",
+          "url": "https://balloonsoverwaikato.co.nz/"
+        },
+        {
+          "label": "Balloons Over Waikato · Night Glow",
+          "url": "https://balloonsoverwaikato.co.nz/this-years-festival/plan-your-visit-to-the-zuru-night-glow/"
+        },
+        {
+          "label": "Hamilton & Waikato Tourism · Early Riser",
+          "url": "https://www.waikatonz.com/all-events/early-riser/"
+        },
+        {
+          "label": "Hamilton & Waikato Tourism · Homegrown",
+          "url": "https://www.waikatonz.com/all-events/jim-beam-homegrown-2027/"
+        },
+        {
+          "label": "Waikato Museum · Fossil Finds",
+          "url": "https://tewharetaonga.nz/whats-on/exhibitions/fossil-finds"
         }
       ]
     }
