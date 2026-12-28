@@ -8,7 +8,7 @@ import { BilingualTitle } from './BilingualTitle';
 import { TALK_PHOTOS, talkPhotoCredits } from './talk-photos';
 import { TALK_TOOL_LINKS } from './talk-related.mjs';
 import {
-  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, talkHref, talkIdFromPath,
+  TALK_TOPICS, activeAlerts, activeArticles, isReleased, activeNews, bannerArticles, bannerSeason, featuredArticles, formatTalkDate, guideFor, hasTopic, isCurrent, releasedLinks, seasonLatest, talkHref, talkIdFromPath,
 } from './river-talk.mjs';
 
 type T = (zh: string, en: string) => string;
@@ -167,6 +167,7 @@ export const talkBannerCredits = () => talkPhotoCredits((bannerArticles(DATA, Da
 export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
   const items = bannerArticles(DATA, now ?? Date.now()) as Article[];
   const season = bannerSeason(DATA, now ?? Date.now());
+  const latest = seasonLatest(DATA, now ?? Date.now()) as Article | null;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -234,6 +235,10 @@ export function TalkFeatureBanner({ t, now }: { t: T; now?: number }) {
         </div>)}
       </div>
     </div>
+    {latest && <a className="hl-tt-latest" href={talkHref(latest.id)} data-testid="talk-latest">
+      <strong>{t('最新文章', 'Latest')}</strong><span>{lang === 'en' ? latest.titleEn : latest.titleZh}</span>
+      <time dateTime={latest.published}>{formatTalkDate(latest.published, lang)}</time><i aria-hidden="true">→</i>
+    </a>}
   </section>;
 }
 

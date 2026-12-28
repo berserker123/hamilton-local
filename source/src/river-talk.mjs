@@ -107,6 +107,15 @@ export function bannerArticles(data, now = Date.now()) {
   return [...pinned, ...rest.slice(0, before), ...featured, ...rest.slice(before)].slice(0, BANNER_LIMIT);
 }
 
+/** The line under the season section (Frank 2026-12-28): the newest article published since the guide went up.
+ *  The section itself keeps its own articles, so new ones appear here instead of replacing them. */
+export function seasonLatest(data, now = Date.now()) {
+  const pin = pinnedArticle(data, now);
+  if (!pin?.season) return null;
+  const shown = new Set(bannerArticles(data, now).map(article => article.id));
+  return activeArticles(data, now).find(article => article.published > pin.published && !shown.has(article.id)) || null;
+}
+
 /** Homepage cards: hand-picked items first, then the newest. Expired items drop out automatically.
  *  Articles already in the banner are left out here. */
 export function homeFeed(data, now = Date.now()) {
