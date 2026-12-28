@@ -6933,3 +6933,21 @@ html body .ia-root[data-route="living"] .ia-tabs.ia-tabs-compact::-webkit-scroll
 }
 @keyframes jr-rise { from { transform: translateY(105%); } }
 @keyframes jr-nudge { 50% { transform: translateY(5px); } }
+
+/* Home hero: small square notice button (Frank 2026-12-28), beside the weather and app pills. */
+.hl-notice-btn { display: grid; flex: none; place-content: center; justify-items: center; gap: 2px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #F2C230; color: #1C2420; cursor: pointer; }
+.hl-notice-btn:hover { background: #FFD24A; }
+.hl-notice-btn svg { width: 17px; height: 17px; }
+.hl-notice-btn span { font-size: 11px; font-weight: 700; line-height: 1; }
+.hl-notice-dialog { margin: auto; padding: 0; border: 0; border-radius: 20px; background: transparent; max-width: calc(100vw - 32px); }
+.hl-notice-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.hl-notice-panel { display: grid; gap: 14px; width: 380px; max-width: 100%; box-sizing: border-box; padding: 22px 24px 24px; border-radius: 20px; background: #F5F1E8; color: #1C2420; }
+.hl-notice-head { display: flex; align-items: center; justify-content: space-between; }
+.hl-notice-head h2 { margin: 0; color: #1C2420; font-family: var(--serif); font-size: 22px; font-weight: 700; }
+.hl-notice-panel p { margin: 0; color: #1C2420; font-size: 15px; line-height: 1.7; }
+.hl-notice-mail { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #1F4D3A; color: #fff; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+.hl-notice-mail svg { flex: none; width: 17px; height: 17px; }
+@media (max-width: 380px) {
+  html body .ia-root .sb-hero-weather { gap: 4px; left: 10px; right: 10px; }
+  html body .ia-root .sb-hero-weather .ia-weather { gap: 4px; padding: 0 8px; font-size: 9.5px; }
+}
