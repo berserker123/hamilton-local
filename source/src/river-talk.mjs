@@ -109,7 +109,7 @@ export function bannerArticles(data, now = Date.now()) {
 
 /** The 最新文章 row under the season section (Frank 2026-12-28): the newest articles the section does not show.
  *  The section itself keeps its own articles, so new ones appear here instead of replacing them. */
-export const LATEST_LIMIT = 6;
+export const LATEST_LIMIT = 10;
 export function seasonLatest(data, now = Date.now()) {
   if (!bannerSeason(data, now)) return [];
   const shown = new Set(bannerArticles(data, now).map(article => article.id));

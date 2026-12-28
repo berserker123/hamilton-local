@@ -278,7 +278,6 @@ export function TalkLatestRow({ t, now }: { t: T; now?: number }) {
       {items.map(article => <a key={article.id} className="hl-tl-card" href={talkHref(article.id)}>
         <img src={article.cover} alt="" width="1200" height="630" loading="lazy" />
         <strong>{lang === 'en' ? article.titleEn : article.titleZh}</strong>
-        <time dateTime={article.published}>{formatTalkDate(article.published, lang)}</time>
       </a>)}
     </div>
   </section>;

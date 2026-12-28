@@ -310,7 +310,7 @@ test('one student article a day from 30 December to 10 January, listed in Tron T
     assert.deepEqual(bannerArticles(data,at(day)).map(a=>a.id),four,day);
     const latest=seasonLatest(data,at(day));
     assert.equal(latest[0].id,out[0].id,day+' first in the 最新文章 row');
-    assert.ok(latest.length>=4&&latest.length<=6&&latest.every(a=>!four.includes(a.id)),day);
+    assert.ok(latest.length>5&&latest.length<=10&&latest.every(a=>!four.includes(a.id)),day);
   }
 });
 
