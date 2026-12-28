@@ -284,7 +284,7 @@ test('the student season guide leads the banner, links only to released articles
   const id='hamilton-student-start-2027', guide=data.articles.find(a=>a.id===id);
   const links=now=>[...releasedLinks(bodies[id],data,at(now)).matchAll(/\]\((\/[^)]+)\)/g)].map(m=>m[1]);
   const late=['/talk/hamilton-student-discounts-2027/','/talk/hamilton-student-transport/'];
-  assert.ok(late.every(l=>!links('2027-01-01').includes(l)),'scheduled articles are not linked early');
+  assert.ok(late.every(l=>!links('2026-12-29').includes(l)),'scheduled articles are not linked early');
   assert.ok(late.every(l=>links('2027-01-30').includes(l)),'and appear on their day');
   for(const l of links('2027-01-30')){
     const talk=talkIdFromPath(l);
@@ -297,20 +297,19 @@ test('the student season guide leads the banner, links only to released articles
   assert.notEqual(bannerArticles(data,at('2027-04-01'))[0].id,id);
 });
 
-test('one student article a day from 30 December to 10 January, listed in Tron Talk but never replacing the homepage four (Frank 2026-12-28)',async()=>{
+test('the 12 student articles come out in two batches of six, 30 December and 11 January, in 最新文章 and never in place of the homepage four (Frank 2026-12-28)',async()=>{
   const {activeArticles,bannerArticles,seasonLatest}=await model();
   assert.deepEqual(seasonLatest(data,at('2027-03-08')),[],'gone when the season ends');
   const four=bannerArticles(data,at('2026-12-29')).map(a=>a.id);
   assert.deepEqual([...four].sort(),['convert-overseas-driver-licence-nz','hamilton-rent-by-suburb','hamilton-student-start-2027','nz-student-part-time-work']);
-  for(let i=0;i<12;i++){
-    const day=new Date(Date.UTC(2026,11,30+i)).toISOString().slice(0,10);
-    const out=data.articles.filter(a=>a.published===day);
-    assert.equal(out.length,1,day);
-    assert.equal(activeArticles(data,at(day))[0].id,out[0].id,day);
+  for(const day of ['2026-12-30','2027-01-11']){
+    const out=data.articles.filter(a=>a.published===day).map(a=>a.id);
+    assert.equal(out.length,6,day);
+    assert.ok(out.every(id=>activeArticles(data,at(day)).some(a=>a.id===id)),day);
     assert.deepEqual(bannerArticles(data,at(day)).map(a=>a.id),four,day);
-    const latest=seasonLatest(data,at(day));
-    assert.equal(latest[0].id,out[0].id,day+' first in the 最新文章 row');
-    assert.ok(latest.length>5&&latest.length<=10&&latest.every(a=>!four.includes(a.id)),day);
+    const latest=seasonLatest(data,at(day)).map(a=>a.id);
+    assert.deepEqual(latest.slice(0,6).sort(),[...out].sort(),day+' lead the 最新文章 row');
+    assert.ok(latest.length<=10&&latest.every(id=>!four.includes(id)),day);
   }
 });
 
